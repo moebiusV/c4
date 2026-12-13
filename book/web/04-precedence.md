@@ -25,7 +25,7 @@ C's precedence table was never a monument of mathematical necessity. It was a st
 
 The first design rule of C4's precedence ladder is simple: **anyone who has taken high school math already knows the upper half of the table.**
 
-Every twelve-year-old learns **BEDMAS**: Brackets, Exponents, Division and Multiplication, Addition and Subtraction. You do not relitigate what every human being learned in school. When an early draft of Project Facet considered the Zig and Pony "parenthesize-to-mix" approach (making mixed shifts and arithmetic, or even `a * b + c` in Pony, a compile error), that rule was rejected on the spot: *high school BEDMAS stays intact.*
+Every twelve-year-old learns **BEDMAS**: Brackets, Exponents, Division and Multiplication, Addition and Subtraction. You do not relitigate what every human being learned in school. When an early draft of C4 considered the Zig and Pony "parenthesize-to-mix" approach (making mixed shifts and arithmetic, or even `a * b + c` in Pony, a compile error), that rule was rejected on the spot: *high school BEDMAS stays intact.*
 
 From BEDMAS, the entire C4 ladder grew in three natural steps:
 1. **BEDMAS to BERLDMAS:** Insert Right shift (`>>`) and Left shift (`<<`) right at the Exponent rung, above Division and Multiplication, because shifting by `n` *is* scaling by `2^n` (base-2 exponentiation). Just as `D` and `M` in BEDMAS are co-equal left-to-right (not all divisions before all multiplications), `R` and `L` (`>>` and `<<`) are co-equal left-to-right.
@@ -44,7 +44,7 @@ From tightest (Tier 1) to loosest (Tier 15):
 |---|---|---|---|---|
 | 1 | **Postfix** | `f(...)`, `a[...]`, `.field`, `as T`, `x++`, `x--` | Left | `?` reserved for `tunion` error-prop |
 | 2 | **Unary (ALL tight)** | `~`/`¬`, `not`, `@`, `!`, `-`, `+`, `++x`, `--x` | Right | **Position B:** every unary binds tighter than every binary op |
-| 3 | **Exponent** | `^` | **Right** | `a^b^c = a^(b^c)`; typed `facet_pow*`, never `pow()` |
+| 3 | **Exponent** | `^` | **Right** | `a^b^c = a^(b^c)`; typed `c4_pow*`, never `pow()` |
 | 4 | **Shift (base-2 exp)** | `<<` `>>` | Left | Exponent tier, above `*` (`x << n = x * 2^n`) |
 | 5 | **Multiplicative** | `*` `/` `%` | Left | Linear scaling (co-tier, L to R) |
 | 6 | **Additive** | `+` `-` | Left | Offset (co-tier, L to R); `x - y` is `x + (-y)` |
@@ -88,7 +88,7 @@ Bitwise operators are strictly **sigils** (`&`, `&|`, `|`, `~`); logical operato
 
 C squandered `^` on bitwise XOR, breaking the notation shared by ALGOL 60, BASIC, TeX, Knuth, and Iverson's J. C4 reclaims `^` for right-associative exponentiation (`2^3^4 = 2^(3^4)`). Bitwise XOR moves to `⊕` (U+2295) with ASCII digraph `&|`, motivated directly by the Boolean identity `A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)`.
 
-Building the expression parser surfaced a critical lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`facet_powi`, `facet_powu`, `facet_powf`, `facet_pow`) with `_Generic` fallback only for untyped identifiers.
+Building the expression parser surfaced a critical lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`c4_powi`, `c4_powu`, `c4_powf`, `c4_pow`) with `_Generic` fallback only for untyped identifiers.
 
 ## §4.7
 
@@ -135,7 +135,7 @@ a &| b          // desugars semantically to:  (a & ~b) | (~a & b)
 not x           // desugars semantically to:  1 &| or_reduce(x)     (1-bit truth collapse)
 
 // 5. Typed exponentiation (never C libm double pow()!):
-flags | 2 ^ k   // desugars to:               flags | facet_powu(2, k)
+flags | 2 ^ k   // desugars to:               flags | c4_powu(2, k)
 ```
 
 A companion standing principle governs any future operator addition: **no silent grouping where reasonable readers disagree.** If two readings each carry real intellectual weight and neither the gradient nor hardware identity decides between them, the parser refuses to guess silently and requires parentheses.
@@ -248,7 +248,7 @@ flags &|= mask;         // xor-assign (derived cleanly from &|)
 
 // Desugars to:
 x     := fold(+,  x, delta);        // x := x + delta
-x     := fold(^,  x, power);        // x := facet_powi(x, power)
+x     := fold(^,  x, power);        // x := c4_powi(x, power)
 flags := fold(&|, flags, mask);     // flags := flags &| mask
 
 // 3. Side-effecting lvalue (writable memory location, such as an array slot) evaluated ONCE:
@@ -403,7 +403,7 @@ uint32_t m = flags | pow(2, bit_pos);     // COMPILE ERROR: double operand to |!
 2^3 * 4                   // (2^3) * 4 = 32
 2^3 + 4                   // (2^3) + 4 = 12
 2^3 = 8                   // (2^3) = 8 -> true
-flags | 2 ^ bit_pos       // flags | facet_powu(2, bit_pos)
+flags | 2 ^ bit_pos       // flags | c4_powu(2, bit_pos)
 const BIG is 2^100;       // exact compile-time bignum constant folding!
 ```
 
@@ -559,7 +559,7 @@ if (x <> 2) { ... }            // inequality (Unicode: ≠)
 a[f()] += 1;                   // calls f() ONCE
 x += a, b, c;                  // x := fold(+, x, a, b, c)
 crc &|= b0, b1, b2, b3;        // crc := fold(&|, crc, b0, b1, b2, b3)
-x ^= n;                        // x := facet_powi(x, n)
+x ^= n;                        // x := c4_powi(x, n)
 ```
 
 ### 21. Subtraction Inheriting Overflow From Addition (`5 - 7`)
@@ -613,7 +613,7 @@ Every single one of these twenty-four cases follows the exact same shape: a read
 
 Across all 196 ordered binary operator pairs, exactly 61 pairs diverge between C and C4 (22 from reclaiming `^` alone). Independently, the mathematical language **PARI/GP** reached several of the same calls: lifting `<<`/`>>` above `+`, making `^` right-associative, making assignment an expression, and pairing `<>` with `/=`. C4 pushes the cleanup all the way through by forbidding GP's silent lvalue regrouping, binding unary `-` tightly, placing bitwise operators above comparison, ordering `and > xor > or`, chaining comparisons, and encoding integer overflow honestly.
 
-To test the ladder against real-world code rather than opinion, Project Facet designed **The Bracketizer**: a concrete-syntax-tree (CST, a parse tree preserving every parenthesis and comment) tool that fully parenthesizes real C corpora (starting with Research Unix V4 through V7) under both C's table and C4's table, counting redundant parentheses (every place a human wrote parentheses the grammar did not require is a place where the grammar disagreed with the human's mental model) and surfacing every single expression where the two tables disagree. Sampling those disagreements turns "this reads better" from an aesthetic claim into a measurement.
+To test the ladder against real-world code rather than opinion, the C4 project designed **The Bracketizer**: a concrete-syntax-tree (CST, a parse tree preserving every parenthesis and comment) tool that fully parenthesizes real C corpora (starting with Research Unix V4 through V7) under both C's table and C4's table, counting redundant parentheses (every place a human wrote parentheses the grammar did not require is a place where the grammar disagreed with the human's mental model) and surfacing every single expression where the two tables disagree. Sampling those disagreements turns "this reads better" from an aesthetic claim into a measurement.
 
 <!-- web-nav-bot -->
 ---

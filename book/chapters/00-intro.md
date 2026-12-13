@@ -10,7 +10,7 @@ From the other direction, the modern successors offered a different bargain: *we
 
 The language-design mainstream spent three decades optimizing for *making bad things impossible*, and paid for it by making many useful, ordinary systems patterns awkward or forbidden.
 
-This book documents a different path. The research effort behind it started under the working name **Project Facet** (bits are a fixed crystal; every typed view is a facet on those bits). The language that emerged from that work is **C4**: explosively powerful, directly descended from standard C, and built to give you back your portable assembler.
+This book documents a different path. The research effort behind it started from one idea: bits are a fixed crystal, and every typed view is a window onto those bits. The language that emerged from that work is **C4**: explosively powerful, directly descended from standard C, and built to give you back your portable assembler.
 
 C4 starts from a simple premise: **keep the power, fix the warts, and refuse to surrender either the machine or your ergonomics.**
 
@@ -20,4 +20,4 @@ C4 starts from a simple premise: **keep the power, fix the warts, and refuse to 
 - The compiled binary carries its own interface metadata, and that same calling-convention and register knowledge segues straight into cooperative inline assembly where names are addresses and clobbers (the CPU registers and flags an instruction overwrites) are inferred.
 - When you want to read a global, grab the kernel clock from a signal handler, or write a log line without threading an `Io` capability through forty callers, C4 lets you do it, and hands you a compiler-persisted codebase graph showing every caller, reader, and writer across the entire program so nothing is ever hidden.
 
-This book is drawn from the complete design chronicle of Project Facet (May 2025 through December 2026): the historical Unix compiler forensics, the C warts audit, the precedence debates, the dead ends, and the settled solutions. Chapter 1 begins where C4 itself began: with the twelve warts of C.
+This book is drawn from the complete design chronicle of C4 (May 2025 through December 2026): the historical Unix compiler forensics, the C warts audit, the precedence debates, the dead ends, and the settled solutions. Chapter 1 begins where C4 itself began: with the twelve warts of C.

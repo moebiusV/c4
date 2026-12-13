@@ -32,7 +32,7 @@ Five discipline rules keep builds fast and predictable:
 
 ## {{s:id13002}}
 
-Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on specific workloads because their signatures communicate aliasing, purity, and stride facts that C's pointer model threw away. C4 exposes every one of those contracts directly in the signature and persists them inside `.facet.iface`, giving **whole-program optimization across `.a` archives without LTO (Link-Time Optimization, re-optimizing all object files together during linking)**:
+Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on specific workloads because their signatures communicate aliasing, purity, and stride facts that C's pointer model threw away. C4 exposes every one of those contracts directly in the signature and persists them inside `.c4.iface`, giving **whole-program optimization across `.a` archives without LTO (Link-Time Optimization, re-optimizing all object files together during linking)**:
 
 - **Stride distinct from extent (`LDA`, Fortran/LAPACK's Leading Dimension of Array: the row-to-row step in memory):** Shaped arrays and matrices separate logical extent from memory stride, making submatrix views and cache tiling first-class while matching Fortran 2018's `CFI_cdesc_t` descriptor directly for zero-overhead LAPACK calls.
 - **LAPACK storage formats on the layout axis:** `full`, `packed`, `band`, `tridiagonal`, and `UPLO` live in the type.
@@ -44,7 +44,7 @@ Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on 
 
 ```c4
 // LAPACK-compatible matrix multiply: stride (LDA) distinct from extent,
-// verified `pure`, `in`/`inout` modes, and disjoint slices persisted in `.facet.iface`!
+// verified `pure`, `in`/`inout` modes, and disjoint slices persisted in `.c4.iface`!
 pub pure define dgemm_kernel(
     in    alpha f64,
     in    a     matrix[m, k](f64) col_major stride(lda),

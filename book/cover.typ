@@ -1,8 +1,8 @@
-// Print cover — The Design of C4
+// Print cover — The C4 Programming Language
 // 6x9 in trade paperback, single integrated spread (KDP / Lulu compatible).
 // Typographic cover in the manner of a classic programming-language text:
 // white page, double blue rules, a very large blue letterform, light
-// capitals above and below, a red stamp, authors in blue.  No picture.
+// capitals above and below, the author in blue.  No picture.
 // buildabook cover rewrites the spine width below.
 // Compile: typst compile cover.typ the-design-of-c4-cover.pdf
 
@@ -25,7 +25,6 @@
 #let sm   = 0.55in                     // safety margin from trim edges
 
 #let blue  = rgb("#1B75B3")
-#let red   = rgb("#C9302C")
 #let ink   = rgb("#111111")
 #let serif = ("Libertinus Sans", "Lato", "Liberation Sans")   // light humanist capitals
 
@@ -45,33 +44,18 @@
   place(top + left, dx: rx, dy: bd + dy + 0.055in, line(length: rw, stroke: 1pt + blue))
 }
 
-// Edition line
-#at(0.62in, text(fill: red, size: 14pt, style: "italic")[FIRST EDITION])
-
 #rule2(1.05in)
 
 // Title, upper part
-#at(1.32in, text(font: serif, fill: ink, size: 31pt, tracking: 0.02em)[THE DESIGN OF])
+#at(1.3in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[THE])
 #rule1(2.12in)
 
 // The large letterform
 #at(2.4in, text(fill: blue, size: 205pt, weight: "bold", tracking: -0.03em)[C4])
 
-// Stamp
-#place(top + left, dx: fc-l + 3.5in, dy: bd + 4.15in,
-  rotate(-9deg, origin: center + horizon,
-    rect(width: 1.55in, height: 0.95in, stroke: 2.2pt + red, inset: 0pt,
-      align(center + horizon,
-        text(fill: red, size: 17pt, weight: "bold", tracking: 0.06em)[EVOLVED \ FROM C]
-      )
-    )
-  )
-)
-
 #rule1(5.12in)
 
-// Subtitle
-#at(5.33in, text(font: serif, fill: ink, size: 26pt, tracking: 0.015em)[GIVE ME BACK MY \ PORTABLE ASSEMBLER])
+#at(5.22in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[PROGRAMMING \ LANGUAGE])
 
 #rule2(6.7in)
 
@@ -96,7 +80,7 @@
   )
 }
 
-#spine-text("The Design of C4", size: 13pt, dy: 3.7in)
+#spine-text("The C4 Programming Language", size: 12pt, dy: 3.3in)
 #spine-text("DAVID WALTHER", size: 8.5pt, dy: 7.35in, tracking: 0.18em, weight: "regular")
 
 // ═══════════════════════════════════════════════════════════════════════════

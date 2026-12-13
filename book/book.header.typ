@@ -7,7 +7,7 @@
 
 #let book-title     = "The Design of C4"
 #let book-subtitle  = "Give Me Back My Portable Assembler"
-#let book-tagline   = "Explosively powerful. A systems language evolved from C (Project Facet)."
+#let book-tagline   = "Explosively powerful. A systems language evolved from C."
 #let book-author    = "David Walther"
 #let book-year      = "2026"
 
@@ -165,7 +165,7 @@
   #set par(first-line-indent: 0em, leading: 0.7em)
   Copyright #sym.copyright #book-year #book-author. Licensed under the ISC License.
 
-  Compiled with `buildabook` and typeset with Typst. Drawn from the complete May 2025 to December 2026 design chronicle of Project Facet and the C4 programming language.
+  Compiled with `buildabook` and typeset with Typst. Drawn from the complete May 2025 to December 2026 design chronicle of the C4 programming language.
 ]
 
 #show: fm-pages

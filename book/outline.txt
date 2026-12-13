@@ -1,4 +1,4 @@
-# outline.txt — The Design of C4 (Project Facet)
+# outline.txt — The Design of C4
 # Order is the order of the book; UUIDs are pure identity, not numbers.
 
 c:label:Chapter

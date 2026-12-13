@@ -81,7 +81,7 @@ def main():
         with open(md_path, "w") as f:
             f.write(top + body + bot)
 
-    # Write book/web/README.md (GitHub Pages index at /facetlang/book/web/)
+    # Write book/web/README.md (the GitHub Pages index of the web edition)
     toc_lines = [
         "# The Design of C4",
         "",
@@ -90,7 +90,7 @@ def main():
         "Read the book online chapter by chapter below, or download the typeset "
         "[**PDF (the-design-of-c4.pdf)**](../the-design-of-c4.pdf) or single-file "
         "[**HTML**](../the-design-of-c4.html). "
-        "Back to [Project Facet / C4 Home](../../).",
+        "Back to [C4 Home](../../).",
         "",
         "## Chapters",
         "",

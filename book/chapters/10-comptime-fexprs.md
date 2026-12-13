@@ -53,14 +53,14 @@ compile_when (target.os = .linux) {
 // Compile-time type dispatch (clean replacement for C11 _Generic)
 define pow_typed(base T, exp T) T where T is numeric {
     return compile_match (T) {
-        i32 | i64 => facet_powi(base, exp),
-        u32 | u64 => facet_powu(base, exp),
-        f32 | f64 => facet_powf(base, exp)
+        i32 | i64 => c4_powi(base, exp),
+        u32 | u64 => c4_powu(base, exp),
+        f32 | f64 => c4_powf(base, exp)
     };
 }
 ```
 
-In August 2026 (Thread 514), Project Facet also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). Whether `□`/`◇` serve as Unicode aliases for `compile_` or replace the prefix outright is tracked in the Afterword's decision queue.
+In August 2026 (Thread 514), the C4 project also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). Whether `□`/`◇` serve as Unicode aliases for `compile_` or replace the prefix outright is tracked in the Afterword's decision queue.
 
 ## {{s:id10003}}
 

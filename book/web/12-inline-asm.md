@@ -148,7 +148,7 @@ pub define scale_store(dst @u64, val u64) {
 Constant expressions such as `(STRIDE * 4 + 1)` fold implicitly in immediate operand positions; placing a runtime variable into an immediate-only slot produces an immediate compile error.
 
 ### 3. Calling Regular C4 or C Functions Straight From Inside `asm`
-Because Chapter 11 persists every function's exact calling convention, register slots, and effect set inside `.facet.iface`, you can call a normal C4 or C function directly from inside an `asm` block. The compiler looks up the callee's ABI record and automatically unions the callee's effects and architecture caller-saved registers into the `asm` block's clobber set:
+Because Chapter 11 persists every function's exact calling convention, register slots, and effect set inside `.c4.iface`, you can call a normal C4 or C function directly from inside an `asm` block. The compiler looks up the callee's ABI record and automatically unions the callee's effects and architecture caller-saved registers into the `asm` block's clobber set:
 
 ```c4
 noinline define on_counter_wrap(tag u32, last_val u64) {

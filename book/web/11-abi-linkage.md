@@ -21,15 +21,15 @@ Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linka
 C4 is designed as a drop-in partner to C with zero surprising optimizations:
 - **Default `extern "C"` linkage:** The `pub`/private visibility line *is* the ABI boundary. Every `pub` function exports a plain C symbol using the platform's standard psABI (processor-specific Application Binary Interface, such as System V AMD64 on Linux/BSD), so C callers, `dlsym` (runtime dynamic symbol lookup), `LD_PRELOAD` (overriding shared-library functions at launch time), `gdb`, and `perf` work out of the box. Private items have internal linkage owned entirely by the compiler.
 - **Byte-identical standalone and embedded interface sections:** Every compilation unit emits a content-addressed interface artifact both as a standalone sidecar file (surviving Linux distro `strip`, learning from Rust's `.rmeta` experience) and inside a custom binary section:
-  - **ELF** (Linux/BSD): `.facet.iface`
-  - **Mach-O** (macOS): `__FACET,__abi` (within Mach-O's 16-byte section name limit)
+  - **ELF** (Linux/BSD): `.c4.iface`
+  - **Mach-O** (macOS): `__C4,__abi` (within Mach-O's 16-byte section name limit)
   - **PE/COFF** (Windows): `.fctabi` (within PE's 8-byte image section limit)
 
 Because the artifact carries exact types, field offsets, byte order, refinements, constant values, rounding modes, and calling-convention slots, a C4 compiler linking against a C4 library reads the authoritative truth straight from the artifact instead of trusting a stale hand-maintained header.
 
 ## §11.2
 
-Every exported item in `.facet.iface` carries **two distinct content hashes**:
+Every exported item in `.c4.iface` carries **two distinct content hashes**:
 1. **Source-interface hash:** Covers C4-level semantics (types, refinement predicates, linearity, effects, constant values, rounding modes). Checked at module compile time.
 2. **Lowered-ABI hash:** Covers machine-level lowering (exact register assignments, stack frame offsets, alignment, `sret` hidden pointers, the extra pointer argument compilers secretly pass when a returned struct is too large for CPU registers, and psABI rules). Checked at link time.
 
@@ -42,8 +42,8 @@ The platform C psABI is designed for compatibility, not for passing fat slices, 
 C4 solves both cleanly via **opt-in dual-body compilation**:
 - **Default:** Emit a single body following the standard C psABI.
 - **Opt-in build flag:** Whenever a `pub` function's C4 lowering hash differs from its C psABI lowering hash (aggregates, multiple returns, tagged unions), the compiler emits a **second full body** (never a thunk wrapper, a tiny trampoline function that shuffles arguments and jumps to the real body, so the C body writes directly into the caller's `sret` buffer without an extra copy).
-- **Private sections only:** Fast-path symbols live exclusively in **`.facet.symtab`**, and fast-path machine code lives exclusively in **`.text.facet.*`**. Standard `.symtab` and `.dynsym` contain **only the single C symbol**, so `nm`, `objdump`, and standard linkers see a 100% ordinary C object.
-- **Free garbage collection:** On a C-only link, standard `--gc-sections` automatically drops every unused `.text.facet.*` body.
+- **Private sections only:** Fast-path symbols live exclusively in **`.c4.symtab`**, and fast-path machine code lives exclusively in **`.text.c4.*`**. Standard `.symtab` and `.dynsym` contain **only the single C symbol**, so `nm`, `objdump`, and standard linkers see a 100% ordinary C object.
+- **Free garbage collection:** On a C-only link, standard `--gc-sections` automatically drops every unused `.text.c4.*` body.
 - **Preserves `LD_PRELOAD`:** Fast-path calls never cross a dynamic `.so` boundary (static/private linking only), so dynamic symbol interposition is never bypassed.
 - **Debugger visibility:** DWARF (the standard debugging-information format read by `gdb`, `addr2line`, and `perf`) `DW_TAG_subprogram` entries (`low_pc` / `high_pc`) name fast-path frames without polluting `.symtab`.
 
@@ -69,17 +69,17 @@ pub define register_lisp_cb(cb define(i64, *u8) i64) {
 
 ## §11.5
 
-Because `.facet.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
-1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.facet.iface` (using `facet_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):
+Because `.c4.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
+1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.c4.iface` (using `c4_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):
    ```c
-   /* Auto-generated from libnet.a (.facet.iface sha256:9a41e0c2): DO NOT EDIT */
-   typedef struct facet_packet_header {
+   /* Auto-generated from libnet.a (.c4.iface sha256:9a41e0c2): DO NOT EDIT */
+   typedef struct c4_packet_header {
        uint8_t  version;
        uint8_t  flags;
        uint16_t length;   /* wire: u16 be */
-   } facet_packet_header;
-   _Static_assert(sizeof(facet_packet_header) == 4, "ABI size mismatch");
-   _Static_assert(offsetof(facet_packet_header, length) == 2, "ABI offset mismatch");
+   } c4_packet_header;
+   _Static_assert(sizeof(c4_packet_header) == 4, "ABI size mismatch");
+   _Static_assert(offsetof(c4_packet_header, length) == 2, "ABI offset mismatch");
    ```
 2. **`c4 explain fn foo`:** Queries the persisted artifact to print exact parameter registers, stack slots, `sret` buffers, callee-saved registers, frame offsets, explicit padding bytes, which psABI rule fired, DCE regions, and combinator fusion results:
    ```text
@@ -90,7 +90,7 @@ Because `.facet.iface` is a persisted, machine-readable build artifact rather th
               limit  (usize) -> rdx
    return:    ParseResult    -> sret hidden pointer in rcx (size 24B, align 8B, 2B pad @ +2)
    clobbers:  rax rcx rdx rsi rdi r8-r11
-   dual-body: .text.facet.parse_packet (returns 24B in rax/rdx/r8; static callers only)
+   dual-body: .text.c4.parse_packet (returns 24B in rax/rdx/r8; static callers only)
    ```
 3. **`c4 abi-diff old new`:** Diffs two compiled binaries directly from first-class ABI metadata rather than guessing from stripped DWARF:
    ```text

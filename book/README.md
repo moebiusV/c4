@@ -4,7 +4,7 @@ Explosively powerful. Give me back my portable assembler. (16 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-10</small>
 
-*The Design of C4* is the complete architectural narrative of C4 (designed under Project Facet),
+*The Design of C4* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
 of low-level fun and power under weaponized undefined behavior and nanny-language abstractions,
 the book catalogs the twelve structural warts of C, sets out seven founding principles, and walks
@@ -30,7 +30,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 ## Contents
 
-**[Introduction: Where Did the Fun and Power Go?](the-design-of-c4.html#ch-00-intro)**: Where the fun and power of C went under weaponized UB and nanny abstractions, and how Project Facet designed C4 to take the machine back.
+**[Introduction: Where Did the Fun and Power Go?](the-design-of-c4.html#ch-00-intro)**: Where the fun and power of C went under weaponized UB and nanny abstractions, and how C4 was designed to take the machine back.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
@@ -50,7 +50,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 5: Syntax Niceties That Pay Rent](the-design-of-c4.html#ch-05-syntax-niceties)**: Splitting is/=/ :=, <> inequality, inclusive .. and exclusive ... ranges, @x and prefix !r references, progn blocks, K&R juxtaposed initializers, (T){...} constructors, spiral-rule abolition, facetver, and first-class v-prefix versions.
+**[Chapter 5: Syntax Niceties That Pay Rent](the-design-of-c4.html#ch-05-syntax-niceties)**: Splitting is/=/ :=, <> inequality, inclusive .. and exclusive ... ranges, @x and prefix !r references, progn blocks, K&R juxtaposed initializers, (T){...} constructors, spiral-rule abolition, c4ver, and first-class v-prefix versions.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
@@ -74,7 +74,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 11: The ABI: The Interface Travels With the Binary](the-design-of-c4.html#ch-11-abi-linkage)**: Default extern C linkage, .facet.iface/.facet.symtab/.text.facet.* sections, two-hash verification split, opt-in dual-body compilation, c4 explain and abi-diff tooling, and the bridge into inline assembly.
+**[Chapter 11: The ABI: The Interface Travels With the Binary](the-design-of-c4.html#ch-11-abi-linkage)**: Default extern C linkage, .c4.iface/.c4.symtab/.text.c4.* sections, two-hash verification split, opt-in dual-body compilation, c4 explain and abi-diff tooling, and the bridge into inline assembly.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
@@ -86,7 +86,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Afterword: From Chronicle to Compiler](the-design-of-c4.html#ch-14-afterword)**: Three converging implementation tracks (HyperBNF Facet-0, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
+**[Afterword: From Chronicle to Compiler](the-design-of-c4.html#ch-14-afterword)**: Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

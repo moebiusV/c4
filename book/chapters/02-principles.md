@@ -1,6 +1,6 @@
 # {{c:id00200}}
 
-Eight days before the project was even named Facet, on May 17, 2026, the founding charter of C4 crystallized in a single design session: *imagine an update to C with no backward-compatibility shackles, transparent CPU and GPU assembly interop, zero undefined behavior, exact queryable memory/disk/wire layout, real non-opaque function pointers with calling conventions, no angle-bracket generics, no textual preprocessor, no function coloring, and no forced monadic plumbing.*
+Eight days before the project had any name at all, on May 17, 2026, the founding charter of C4 crystallized in a single design session: *imagine an update to C with no backward-compatibility shackles, transparent CPU and GPU assembly interop, zero undefined behavior, exact queryable memory/disk/wire layout, real non-opaque function pointers with calling conventions, no angle-bracket generics, no textual preprocessor, no function coloring, and no forced monadic plumbing.*
 
 Seven principles govern every decision in C4. When two designs compete, these seven rules settle the contest.
 
@@ -20,7 +20,7 @@ You never have to lie about the bits to get static safety, and you never have to
 
 Nothing expensive looks free. If a string allocates on the heap, `in heap` is written in its type (`type String is [..]byte utf8 in heap`). If an integer addition is permitted to assume no overflow, `nowrap` is written in its type.
 
-An equally important corollary emerged during the design chronicle: **the One Law is a discoverability law, not a verbosity tax.** Nobody wants to type `bit32 unsigned le wrap local` on every loop index. Defaults are fixed by the specification so code reads cleanly, while `--show-resolved` and `c4 explain` (formerly `facet explain`) report every resolved width, byte order, padding byte, register slot, promotion, allocation, and loop-fusion choice on demand.
+An equally important corollary emerged during the design chronicle: **the One Law is a discoverability law, not a verbosity tax.** Nobody wants to type `bit32 unsigned le wrap local` on every loop index. Defaults are fixed by the specification so code reads cleanly, while `--show-resolved` and `c4 explain` report every resolved width, byte order, padding byte, register slot, promotion, allocation, and loop-fusion choice on demand.
 
 ## {{s:id02003}}
 
@@ -28,7 +28,7 @@ An equally important corollary emerged during the design chronicle: **the One La
 
 Reinventing syntax for solved problems burns human memory and stalls implementations for years. Mandatory `;` statement terminators, `{}` blocks, `//` and `/* */` comments, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` compound literals carry straight over from C. Every divergence from C must earn its keep by eliminating a real wart or unlocking concrete power.
 
-This governing rule also collapses the bootstrap problem: Core C4 (`Facet-0`) parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved directly from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
+This governing rule also collapses the bootstrap problem: Core C4 parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved directly from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
 
 ## {{s:id02004}}
 

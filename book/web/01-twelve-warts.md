@@ -33,7 +33,7 @@ C's preprocessor is a second, scope-blind macro language bolted onto the front o
 ### 5. Implicit `int` and Implicit Function Declarations
 Calling a function without a prototype silently guessed an `int` return and unchecked arguments, letting signature mismatches survive to link time and corrupt the stack. Even after C99 banned implicit prototypes, C's split between `.h` headers and `.o`/`.a` binaries still lets a header lie about what the compiled object actually expects.
 
-*C4's answer:* Explicit declarations everywhere, and the interface travels inside the binary in `.facet.iface` with a two-hash source and lowered-ABI (Application Binary Interface: the machine-level rules for register arguments, return values, and struct layout) split so a caller and a compiled library can never silently disagree (Chapter 11).
+*C4's answer:* Explicit declarations everywhere, and the interface travels inside the binary in `.c4.iface` with a two-hash source and lowered-ABI (Application Binary Interface: the machine-level rules for register arguments, return values, and struct layout) split so a caller and a compiled library can never silently disagree (Chapter 11).
 
 ### 6. Array-to-Pointer Decay
 Arrays silently decay into bare pointers the instant they cross a function call. `sizeof(arr)` gives the byte count inside the declaring scope and 8 bytes inside the callee. `void f(int a[10])` is a polite lie that actually means `void f(int *a)`. The type system drops buffer sizes at the exact boundary where bugs happen.

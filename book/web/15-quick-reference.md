@@ -6,13 +6,13 @@
 
 # Quick Reference Card: C4 for C Programmers
 
-Keep this sheet beside your keyboard when reading or writing **C4** (the language of Project Facet). Everything assumes standard C99/PCC as the baseline, showing only where C4 repairs or replaces C.
+Keep this sheet beside your keyboard when reading or writing **C4**. Everything assumes standard C99/PCC as the baseline, showing only where C4 repairs or replaces C.
 
 ## 1. Governing Rule & C-to-C4 Side-by-Side Table
 
 > **Start from standard C, then modify it to fit the C4 specification.** Mandatory `;`, `{ }`, `//` / `/* */`, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` carry straight over from C.
 
-| Concept | Standard C | C4 (Project Facet) |
+| Concept | Standard C | C4 |
 |---|---|---|
 | Equality test | `x == y` | `x = y` (`==` is forbidden!) |
 | Inequality test | `x != y` | `x <> y` or `x ≠ y` (`!=` is forbidden!) |
@@ -20,7 +20,7 @@ Keep this sheet beside your keyboard when reading or writing **C4** (the languag
 | Compile-time def / alias | `#define N 64`, `typedef ...` | `const N is 64;`, `type Port is u16 be;` |
 | Immutable / mutable local | `const int x = 5; int y = 0;` | `let x i32 := 5;` (or `let x i32 5;`), `var y i32 := 0;` |
 | Bitwise XOR | `a ^ b` | `a &| b` or `a ⊕ b` |
-| Exponentiation | `pow(a, b)` (returns `double`!) | `a ^ b` (right-assoc, typed `facet_pow*`) |
+| Exponentiation | `pow(a, b)` (returns `double`!) | `a ^ b` (right-assoc, typed `c4_pow*`) |
 | Logical AND / XOR / OR / NOT | `&&`, `(a != 0) ^ (b != 0)`, `\|\|`, `!` | `and`, `xor`, `or`, `not` (keywords only!) |
 | Bitwise NOT | `~x` | `~x` or `¬x` |
 | Address-of / Dereference | `&x`, `*p` | `@x`, `!p` (prefix! references auto-deref) |
@@ -35,7 +35,7 @@ Keep this sheet beside your keyboard when reading or writing **C4** (the languag
 | Arrays / bounded buffers | `u8 buf[16]` (decays to ptr!) | `[16]u8` / `[..16]u8` (pinned), `[1..]u8` / `[..]u8` (movable) |
 | Strings | NUL-terminated `char *` | `str`, `Text` slice, `[..N]byte utf8`, `String` (`in heap`) |
 | Conditional compile | `#ifdef DEBUG` (rots unused arm) | `if (DEBUG)` (guaranteed DCE) or `compile_when` |
-| Modules | `#include "foo.h"` + header guards | `module`, `import`, `use foo { a, b }`, `.facet.iface` |
+| Modules | `#include "foo.h"` + header guards | `module`, `import`, `use foo { a, b }`, `.c4.iface` |
 | Inline assembly | `__asm__ volatile("..." : ...)` | `asm (x86_64) { ... } else { ... }` (clobbers inferred!) |
 
 ## 2. The Fifteen-Tier Precedence Ladder
@@ -120,7 +120,7 @@ lazy define gen() yield u64 { ... }    // -> lazy unfold(init_state, step_fn) (f
 ## 5. Copy-Paste Idioms Skeleton
 
 ```c4
-facetver v1.0.0
+c4ver v1.0.0
 module net.frame;
 import io;
 use io { struct PacketHeader };
@@ -169,7 +169,7 @@ pub define inspect_packet(raw []u8) {
 
 **Inspection commands** (Principle 2 and Principle 6, *Debuggable, Not Preventive*):
 - `c4 build --show-resolved file.c4`: print all inferred widths, byte orders, overflow rules, and number-tower promotions.
-- `c4 explain fn foo`: print parameter registers, `sret` slots, padding bytes, DCE blocks, and pipeline fusion proofs from `.facet.iface`.
+- `c4 explain fn foo`: print parameter registers, `sret` slots, padding bytes, DCE blocks, and pipeline fusion proofs from `.c4.iface`.
 - `c4 abi-diff old.a new.a`: compare source-interface hashes vs. lowered-ABI hashes directly from compiled binaries.
 - `c4 graph writers global_name` / `c4 graph effects fn_name`: query the compiler-persisted codebase call and side-effect graph.
 
