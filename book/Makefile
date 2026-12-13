@@ -1,7 +1,7 @@
 # book/Makefile — The Design of C4
 BUILDABOOK ?= buildabook
 
-all: pdf html web readme
+all: pdf html web readme cover
 
 pdf:
 	$(BUILDABOOK) typst --literal-code
@@ -14,6 +14,9 @@ web:
 	$(BUILDABOOK) markdown --literal-code --md-out web
 	python3 build-web.py
 
+cover: pdf
+	$(BUILDABOOK) cover
+
 readme:
 	$(BUILDABOOK) readme --literal-code
 	python3 -c 'p="README.md"; s=open(p).read().replace(" \u2014 ", ": "); open(p,"w").write(s)'
@@ -22,6 +25,6 @@ check:
 	$(BUILDABOOK) check --literal-code
 
 clean:
-	rm -rf rendered web number_map.csv the-design-of-c4.pdf the-design-of-c4.html
+	rm -rf rendered web number_map.csv the-design-of-c4.pdf the-design-of-c4.html the-design-of-c4-cover.pdf
 
-.PHONY: all pdf html web readme check clean
+.PHONY: all pdf html web readme cover check clean
