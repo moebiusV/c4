@@ -79,7 +79,7 @@ Because `asm (arch) { ... }` is a structured block rather than a string literal,
 
 ## §12.3 — Names Are Addresses and Effects Are Inferred
 
-Inside an `asm` block, two simple rules replace GCC's entire constraint mini-language:
+Inside an `asm` block, two rules replace GCC's constraint mini-language:
 
 1. **Names are addresses:** A bare C4 variable name (`crc`, `buf`, `hi`) refers directly to its address; a function name refers directly to its entry point; CPU registers are named directly (`mov [hi], edx`). There is no `%0`, `%1`, `"=r"`, or `"+m"` translation puzzle.
 2. **Effects and clobbers are inferred from opcode semantics:** Every compiler backend already carries a machine-readable instruction semantics table (the same tables LLVM TableGen or a native assembler uses for scheduling and register allocation). C4 exposes that opcode model to the `asm` front end, so the compiler automatically infers every register read, register written, CPU flag modified, memory barrier, trap, and control transfer straight from the instructions themselves.
@@ -194,7 +194,7 @@ Notice how cleanly Chapter 11 and Chapter 12 interlock: the hot path stays four 
 
 Modern C compilers split hardware programming into two messy worlds: quoted `asm` strings on one side and thousands of compiler-magic intrinsic builtins (`_mm256_fmadd_ps`, `__atomic_fetch_add`) on the other.
 
-C4 collapses that split completely. SIMD vectors and atomics are first-class types whose operations are readable standard-library `inline asm` functions that inline straight down to single instructions:
+C4 collapses that split. SIMD vectors and atomics are first-class types whose operations are readable standard-library `inline asm` functions that inline straight down to single instructions:
 
 ```c4
 pub inline define fmadd8(a, b, c v8xf32) v8xf32 {

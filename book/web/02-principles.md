@@ -48,7 +48,7 @@ Zero UB keeps raw addresses, manual memory, and bit-exact overlays intact while 
 
 ## §2.5 — Parsimony of Concepts and ACM Pseudocode Parity
 
-Anyone who has completed high school math already knows **BEDMAS** (Brackets, Exponents, Division and Multiplication, Addition and Subtraction). The principle of least astonishment says a programming language must never relitigate what every reader learned at age twelve. C4 keeps grade-school BEDMAS completely intact, seats bit-shifts right at the Exponent rung where power-of-two scaling belongs (**BERLDMAS**), and extends the exact same downward scaling gradient into bitwise logic, comparisons, and boolean keywords.
+Anyone who has completed high school math already knows **BEDMAS** (Brackets, Exponents, Division and Multiplication, Addition and Subtraction). The principle of least astonishment says a programming language must never relitigate what every reader learned at age twelve. C4 keeps grade-school BEDMAS intact, seats bit-shifts right at the Exponent rung where power-of-two scaling belongs (**BERLDMAS**), and extends the exact same downward scaling gradient into bitwise logic, comparisons, and boolean keywords.
 
 Paired with ACM (Association for Computing Machinery) algorithm pseudocode parity (*pseudocode's notation with the representation restored*), a reader who knows high school math and C can read C4 expressions on sight without consulting a lookup table:
 - `=` tests equality; `:=` (or `←`) assigns.
@@ -70,7 +70,7 @@ C4 takes the opposite stand: **the principle of least astonishment given full au
 Most languages wall off high-level types, low-level byte casting, and inline assembly behind incompatible `unsafe` cliffs and opaque string blocks. C4 builds one continuous, compiler-analyzable descent:
 1. **Values** carry refinements, physical units, algebraic laws, and tagged variants.
 2. **Views** drop cleanly to zero-copy byte layouts with checked bit compatibility and linear lexical suspension.
-3. **Cooperative `asm`** drops all the way to raw target instructions, sharing the exact same symbol addresses, binary ABI metadata, and compiler-inferred register and effect sets.
+3. **Cooperative `asm`** drops to raw target instructions, sharing the exact same symbol addresses, binary ABI metadata, and compiler-inferred register and effect sets.
 
 <!-- web-nav-bot -->
 ---

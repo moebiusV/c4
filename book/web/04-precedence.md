@@ -23,11 +23,11 @@ C's precedence table was never a monument of mathematical necessity. It was a st
 
 ## §4.2 — The High-School BEDMAS Rule: From BEDMAS to BERLDMAS
 
-The first design rule of C4's precedence ladder is simple: **anyone who has taken high school math already knows the upper half of the table.**
+The first design rule of C4's precedence ladder is, **anyone who has taken high school math already knows the upper half of the table.**
 
 Every twelve-year-old learns **BEDMAS**: Brackets, Exponents, Division and Multiplication, Addition and Subtraction. You do not relitigate what every human being learned in school. When an early draft of C4 considered the Zig and Pony "parenthesize-to-mix" approach (making mixed shifts and arithmetic, or even `a * b + c` in Pony, a compile error), that rule was rejected on the spot: *high school BEDMAS stays intact.*
 
-From BEDMAS, the entire C4 ladder grew in three natural steps:
+From BEDMAS, the C4 ladder grew in three natural steps:
 1. **BEDMAS to BERLDMAS:** Insert Right shift (`>>`) and Left shift (`<<`) right at the Exponent rung, above Division and Multiplication, because shifting by `n` *is* scaling by `2^n` (base-2 exponentiation). Just as `D` and `M` in BEDMAS are co-equal left-to-right (not all divisions before all multiplications), `R` and `L` (`>>` and `<<`) are co-equal left-to-right.
    - Note the one subtle edge case tested during the chronicle: `a * b << c` gives the same mathematical value whether shift sits above or alongside `*` (though fixed-width overflow can still differ), whereas `a / b << c` diverges immediately (`10 / 3 << 1` is `10 / 6 = 1` when shift is above `/`, vs. `3 << 1 = 6` when co-equal). Placing shift strictly above `* / %` won because the monotonic scaling gradient (`Exponent > Shift > Multiply > Add`) stays unbroken.
    - We also tested and explicitly discarded the heuristic *"least expected usage gets tighter precedence."* Bitwise `&` disproved it immediately: alignment (`base + offset & MASK`) wants `&` looser than `+`, while flag testing (`x & FLAG = FLAG`) wants `&` tighter than `=`. Semantic grouping consistency, not rarity, governs the table.
@@ -88,7 +88,7 @@ Bitwise operators are strictly **sigils** (`&`, `#`, `|`, `~`); logical operator
 
 C squandered `^` on bitwise XOR, breaking the notation shared by ALGOL 60, BASIC, TeX, Knuth, and Iverson's J. C4 reclaims `^` for right-associative exponentiation (`2^3^4 = 2^(3^4)`). Bitwise XOR moves to `#`, a character C4 has free because it has no textual preprocessor, with `⊕` (U+2295) as its Unicode alias. The meaning is the Boolean identity `A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)`.
 
-Building the expression parser surfaced a critical lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`c4_powi`, `c4_powu`, `c4_powf`, `c4_pow`) with `_Generic` fallback only for untyped identifiers.
+Building the expression parser surfaced a lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`c4_powi`, `c4_powu`, `c4_powf`, `c4_pow`) with `_Generic` fallback only for untyped identifiers.
 
 ## §4.7 — Shifts at the Exponent Tier and the Negative-Shift Caveat
 
@@ -142,7 +142,7 @@ A companion standing principle governs any future operator addition: **no silent
 
 ## §4.10 — Chainable Comparisons and Assignment Mini-Folds
 
-Every "sugar" operator in C4 has a simple, mechanical, zero-surprise desugaring. Two deserve full walkthroughs because their edge cases trap careless implementations: **chainable comparisons** and **assignment mini-folds**.
+Every "sugar" operator in C4 has a mechanical, zero-surprise desugaring. Two deserve full walkthroughs because their edge cases trap careless implementations: **chainable comparisons** and **assignment mini-folds**.
 
 ### Comparison Chaining: Desugaring and Every Gotcha
 
@@ -288,7 +288,7 @@ Compound assignment is strictly `op=`, never V6 C's deprecated `=op`: **`x =- 4`
 
 ## §4.11 — Worked Examples: How Bad It Looks Any Other Way
 
-The fastest way to see why C4's ladder matters is to line up every single contested expression from the design sessions that breaks or looks absurd in other languages, side by side with C4.
+The fastest way to see why C4's ladder matters is to line up every contested expression from the design sessions that breaks or looks absurd in other languages, side by side with C4.
 
 ### 1. Shift vs. Addition (`1 << 2 + 3`, `1 << 14 + 256`, `flags >> 3 + 1`)
 ```c
@@ -607,13 +607,13 @@ Pony (ban all cross-class precedence):       a * b + c  =  COMPILE ERROR!
 2 + 3 * 4             // 2 + (3 * 4) = 14
 ```
 
-Every single one of these twenty-four cases follows the exact same shape: a reading in C (or another mainstream language) that shocks a human reader, a C4 reading that matches high school math and hardware reality on sight, and one underlying structural rule that produces it without ad-hoc exceptions.
+Every one of these twenty-four cases follows the exact same shape: a reading in C (or another mainstream language) that shocks a human reader, a C4 reading that matches high school math and hardware reality on sight, and one underlying structural rule that produces it without ad-hoc exceptions.
 
 ## §4.12 — External Validation: PARI/GP and The Bracketizer
 
 Across all 196 ordered binary operator pairs, exactly 61 pairs diverge between C and C4 (22 from reclaiming `^` alone). Independently, the mathematical language **PARI/GP** reached several of the same calls: lifting `<<`/`>>` above `+`, making `^` right-associative, making assignment an expression, and pairing `<>` with `/=`. C4 pushes the cleanup all the way through by forbidding GP's silent lvalue regrouping, binding unary `-` tightly, placing bitwise operators above comparison, ordering `and > xor > or`, chaining comparisons, and encoding integer overflow honestly.
 
-To test the ladder against real-world code rather than opinion, the C4 project designed **The Bracketizer**: a concrete-syntax-tree (CST, a parse tree preserving every parenthesis and comment) tool that fully parenthesizes real C corpora (starting with Research Unix V4 through V7) under both C's table and C4's table, counting redundant parentheses (every place a human wrote parentheses the grammar did not require is a place where the grammar disagreed with the human's mental model) and surfacing every single expression where the two tables disagree. Sampling those disagreements turns "this reads better" from an aesthetic claim into a measurement.
+To test the ladder against real-world code rather than opinion, the C4 project designed **The Bracketizer**: a concrete-syntax-tree (CST, a parse tree preserving every parenthesis and comment) tool that fully parenthesizes real C corpora (starting with Research Unix V4 through V7) under both C's table and C4's table, counting redundant parentheses (every place a human wrote parentheses the grammar did not require is a place where the grammar disagreed with the human's mental model) and surfacing every expression where the two tables disagree. Sampling those disagreements turns "this reads better" from an aesthetic claim into a measurement.
 
 <!-- web-nav-bot -->
 ---

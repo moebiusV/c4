@@ -6,7 +6,7 @@
 
 # Chapter 9 — Functional Programming Without Hidden Allocation
 
-Systems programmers want higher-order data pipelines (`map`, `filter`, `fold`, `reduce`) for the exact same reason mathematicians do: they replace off-by-one index loops with clear, composable intent. The reason C programmers distrust them in higher-level languages is simple: in most languages, pipelines secretly allocate intermediate arrays, copy accumulators quadratically, or silently reassociate floating-point sums.
+Systems programmers want higher-order data pipelines (`map`, `filter`, `fold`, `reduce`) for the exact same reason mathematicians do: they replace off-by-one index loops with clear, composable intent. The reason C programmers distrust them in higher-level languages is this: in most languages, pipelines secretly allocate intermediate arrays, copy accumulators quadratically, or silently reassociate floating-point sums.
 
 C4 delivers clean functional programming with **zero hidden allocation, guaranteed single-pass fusion, and bracketless generics.**
 

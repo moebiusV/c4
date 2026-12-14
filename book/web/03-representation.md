@@ -114,7 +114,7 @@ C4 separates honesty from optimization by putting overflow policy on Axis 3:
 - **`trap`**: faults deterministically on overflow in every build mode.
 - **`promote`**: result type statically widens to the next rank in the number tower (Chapter 8).
 
-Optimizers keep every fast-loop proof they actually need, while ordinary integer math never turns into an invisible miscompilation trap.
+Optimizers keep every fast-loop proof they need, while ordinary integer math never turns into an invisible miscompilation trap.
 
 ## §3.5 — Adjective Juxtaposition and Curly Aspect Escape Hatches
 

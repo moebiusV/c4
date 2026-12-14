@@ -23,7 +23,7 @@ type Weird is u32 where (even and positive) or sentinel;
 ```
 
 At every boundary where an unrefined integer enters a refined type, the compiler runs three steps in order:
-1. **Prove it statically** (for example, inside a dominating `if (raw in 0..100)` branch) and elide the runtime check completely.
+1. **Prove it statically** (for example, inside a dominating `if (raw in 0..100)` branch) and elide the runtime check.
 2. **Disprove it statically** (for example, assigning `150` to a `trap` percentage) and reject it at compile time.
 3. **Emit a single boundary check.** Once a value inhabits `Pct`, interior code trusts it and never rechecks it:
 
