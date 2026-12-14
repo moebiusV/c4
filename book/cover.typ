@@ -26,7 +26,7 @@
 
 #let blue  = rgb("#648EF3")
 #let ink   = rgb("#111111")
-#let serif = ("Libertinus Sans", "Lato", "Liberation Sans")   // light humanist capitals
+#let serif = ("URW Classico", "Libertinus Sans", "Liberation Sans")   // Optima-style capitals (Zapf)
 
 #rect(width: 100%, height: 100%, fill: white)
 
