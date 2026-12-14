@@ -1,4 +1,4 @@
-; c4-core-words.hbnf — lexical tokens for Core Facet (Facet-0).
+; c4-core-words.hbnf — lexical tokens for Core C4.
 ; Evolved from HBNF's c99-words.hbnf per the C-evolution rule: standard C tokens
 ; modified to match spec/c4-v4.md (Unicode operators, 0b/0o/0x
 ; literals, '_' digit separators, 3e5 floats without colliding with '..' ranges).

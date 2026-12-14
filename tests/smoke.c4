@@ -1,4 +1,4 @@
-// Core Facet (Facet-0) smoke test — exercises types, adjectives, tunion, match,
+// Core C4 smoke test — exercises types, adjectives, tunion, match,
 // precedence, blocks-as-expressions, loops, references, and mini-fold assignment.
 
 pub type Port is u16 be nowrap where self in 1..65535;

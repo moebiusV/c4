@@ -1,16 +1,16 @@
-; c4-core.hbnf — Core Facet (Facet-0) grammar in HyperBNF.
+; c4-core.hbnf — Core C4 grammar in HyperBNF.
 ;
 ; Governing rule: Standard C (evolved from HBNF's c99.hbnf), modified to fit
-; spec/c4-v4.md (canonical Facet Specification Revision 4.0).
+; spec/c4-v4.md (canonical C4 Specification Revision 4.0).
 ;
-; Settled Facet-0 syntax choices:
+; Settled Core C4 syntax choices:
 ;   - Mandatory ';' statement terminators (except trailing value expression in a block).
 ;   - Repaired monotonic precedence ladder (tight unary including '-'/'+', right-assoc '^',
 ;     '<<'/'>>' at exponent tier, bitwise above comparison, chainable comparisons,
 ;     keyword logic 'and'/'xor'/'or', right-assoc assignment/mini-fold ':=').
 ;   - No '==', '!=', '&&', '||', '?:', or comma operator.
 ;   - Constructor literals use C compound-literal shape '(Type){ ... }' so header
-;     expressions never collide with body braces (spec/facet-brace-ambiguity-note.md §5.2).
+;     expressions never collide with body braces (see spec/c4-v4.md).
 prefix none
 include "c4-core-words.hbnf"
 %start translation-unit
@@ -106,7 +106,7 @@ field-pat        = identifier [ ":" pattern ]
 init-list        = init-item *( "," init-item ) [ "," ]
 init-item        = [ "." identifier ":" / "[" expression "]" ":" ] simple-assign-expr
 
-; ---- Expressions (strictly ordered per spec/facet-rulings-handoff.md §1–10) ----
+; ---- Expressions (strictly ordered per spec/c4-v4.md, the precedence ladder) ----
 primary-expr     = constant
                  | 1*string-literal
                  | one of ( "true" "false" "null" )
