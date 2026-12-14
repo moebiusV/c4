@@ -79,7 +79,7 @@ Before designing a new language, we checked whether an existing C successor had 
 - **Rust** solved memory safety without a GC, at the price of a borrow checker that fights everyday low-level data structures, `unsafe` raw-pointer UB rules stricter than C's, and angle-bracket generic soup (`Vec<HashMap<K, V>>`).
 - **C3, Odin, and Hare** each solved slices of the problem (C3's scoped temporary allocator even mirrored newLISP's One-Reference-Only evaluation-level scopes, a key observation from July 2025), without unifying physical representation, operator precedence, disciplined overlays, and ABI transparency into one coherent whole.
 
-The space was still wide open for a direct evolution of C with no GC, no UB, no forced monadic plumbing, honest representation in the type, and an operator ladder that reads like mathematics.
+The space was still wide open for an evolution of C with no GC, no UB, no forced monadic plumbing, honest representation in the type, and an operator ladder that reads like mathematics.
 
 <!-- web-nav-bot -->
 ---
