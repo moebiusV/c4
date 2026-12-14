@@ -76,7 +76,7 @@ s1:id09002  Core Combinators and Guaranteed Pipeline Fusion
 s1:id09003  Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
 c:id01000  Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
-s1:id10001  Guaranteed Scheme-TCO-Grade Dead-Code Elimination
+s1:id10001  Guaranteed Dead-Code Elimination
 s1:id10002  Parse-Don't-Resolve Conditionals and Modal Notation
 s1:id10003  Three-Level Inlining Policy
 s1:id10004  Special Forms and Hybrid Linkable Fexprs

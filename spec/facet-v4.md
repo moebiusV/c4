@@ -350,7 +350,7 @@ Hybrid execution model: **monomorphized** per concrete type (C++/Rust performanc
 
 ## 10. Compile-Time, Guaranteed DCE, Special Forms & Hybrid Fexprs
 
-### 10.1 Guaranteed Scheme-TCO-Grade Dead-Code Elimination
+### 10.1 Guaranteed Dead-Code Elimination
 Named compile-time constants (`const`) trigger **guaranteed DCE** across `if`, `and`/`or` short-circuiting, and `match` in syntactic constant context — promised as strictly as Scheme promises tail-call optimization:
 - **Eliminated means:** zero code, zero data, zero retained string literals, and **zero undefined linker symbol references**, even at `-O0`.
 - **Checked `if` vs. unchecked `compile_if`:** Statement-level `if` on a named constant **type-checks both branches** (preventing `DEBUG` code rot). `compile_if`, `compile_when`, `compile_match` (C11 `_Generic` analog), `compile_for`, and `compile_switch` are structural **parse-don't-resolve** forms whose dead branches are syntax-checked but skipped for name resolution (for target-specific absent symbols or declaration-scope conditionals).

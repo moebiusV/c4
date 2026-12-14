@@ -71,7 +71,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 10: Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](the-c4-programming-language.html#ch-10-comptime-fexprs)**: Guaranteed Scheme-TCO-grade dead-code elimination on named constants, parse-don't-resolve compile_ conditionals and modal notation, three-level inlining policy, special forms, and hybrid linkable fexprs.
+**[Chapter 10: Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](the-c4-programming-language.html#ch-10-comptime-fexprs)**: Guaranteed dead-code elimination on named constants, parse-don't-resolve compile_ conditionals and modal notation, three-level inlining policy, special forms, and hybrid linkable fexprs.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

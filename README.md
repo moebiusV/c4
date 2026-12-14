@@ -57,4 +57,4 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 
 ## Licence
 
-The book is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/; commercial publication, paper editions included, is reserved to the copyright holder. The grammars and tests are under the [ISC licence](LICENSE).
+The book and the specification are licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/; commercial publication, paper editions included, is reserved to the copyright holder. The grammars and tests are software and are under the [ISC licence](LICENSE).

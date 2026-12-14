@@ -6,9 +6,9 @@ C's preprocessor survived fifty years not because anyone loved textual macro exp
 
 C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (with real modules handled in Chapter 13).
 
-## {{s:id10001}} — Guaranteed Scheme-TCO-Grade Dead-Code Elimination
+## {{s:id10001}} — Guaranteed Dead-Code Elimination
 
-Plan 9 C showed thirty years ago that most `#ifdef DEBUG` blocks do not need a preprocessor at all: an ordinary `if` testing a compile-time constant lets the compiler eliminate the dead branch cleanly. C4 elevates that observation into a **Scheme-TCO-grade language guarantee**:
+Plan 9 C showed thirty years ago that most `#ifdef DEBUG` blocks do not need a preprocessor at all: an ordinary `if` testing a compile-time constant lets the compiler eliminate the dead branch cleanly. C4 elevates that observation into a **language guarantee**:
 
 Whenever a named `const` governs an `if`, an `and`/`or` short-circuit, or a `match` in syntactic constant context, dead-code elimination is **guaranteed by the specification, even at `-O0`**. "Eliminated" means:
 - Zero machine code emitted.

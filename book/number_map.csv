@@ -61,7 +61,7 @@ id09001,section,Bracketless Generics Bounded by Where,,,arabic,1,§9.1,id00900
 id09002,section,Core Combinators and Guaranteed Pipeline Fusion,,,arabic,2,§9.2,id00900
 id09003,section,"Accumulation Loops, Comprehensions, Laziness, and Tail Calls",,,arabic,3,§9.3,id00900
 id01000,chapter,"Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs",Chapter,Chapter,arabic,10,Chapter 10,
-id10001,section,Guaranteed Scheme-TCO-Grade Dead-Code Elimination,,,arabic,1,§10.1,id01000
+id10001,section,Guaranteed Dead-Code Elimination,,,arabic,1,§10.1,id01000
 id10002,section,Parse-Don't-Resolve Conditionals and Modal Notation,,,arabic,2,§10.2,id01000
 id10003,section,Three-Level Inlining Policy,,,arabic,3,§10.3,id01000
 id10004,section,Special Forms and Hybrid Linkable Fexprs,,,arabic,4,§10.4,id01000
