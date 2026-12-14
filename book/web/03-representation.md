@@ -6,7 +6,7 @@
 
 # Chapter 3 — Representation in the Type: The Five Axes
 
-*Warts solved: Weaponized integer overflow (Wart #1), silent integer promotion traps (Wart #9), and weak `typedef` aliases (Wart #10).*
+*Footguns solved: Weaponized integer overflow (Footgun #1), silent integer promotion traps (Footgun #9), and weak `typedef` aliases (Footgun #10).*
 
 When you parse a network header or program a disk controller in C, five real facts describe a single 16-bit field: it is 16 bits wide, unsigned, big-endian on the wire (most significant byte stored first, the reverse of x86's little-endian order), aligned to 2 bytes, and must not silently wrap past 65,535. C lets you write `uint16_t` and forces you to hide the remaining four facts in comments and scattered `ntohs()` calls. Miss one `ntohs()` and the code compiles cleanly and corrupts live traffic on every little-endian host.
 

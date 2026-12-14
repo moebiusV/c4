@@ -27,7 +27,7 @@ Where the Facet specification is silent, standard C semantics win; where the Fac
 Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 90-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
-- [Chapter 1: The Twelve Warts of C](book/web/01-twelve-warts.html)
+- [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)
 - [Chapter 2: The Founding Principles](book/web/02-principles.html)
 - [Chapter 3: Representation in the Type: The Five Axes](book/web/03-representation.html)
 - [Chapter 4: The Crown Jewel: The Operator Precedence Ladder](book/web/04-precedence.html)

@@ -1,6 +1,6 @@
 # {{c:id01100}} — The ABI: The Interface Travels With the Binary
 
-*Wart solved: Implicit declarations, header-vs-binary drift, and opaque FFI calling conventions (Wart #5).*
+*Footgun solved: Implicit declarations, header-vs-binary drift, and opaque FFI calling conventions (Footgun #5).*
 
 In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable bond between them. Recompile a library with a reordered struct field or an extra `#define` flag, forget to update one client's header, and the linker happily stitches the mismatched pieces together into silent memory corruption. JeanHeyd Meneide put it plainly in *To Save C, We Must Save ABI*: headers lie, dynamic linkers cannot check struct layouts, and stripping removes whatever fragile debug notes were left behind.
 

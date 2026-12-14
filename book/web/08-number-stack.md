@@ -6,7 +6,7 @@
 
 # Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras
 
-*Warts solved: Silent integer promotions (Wart #9) and weak `typedef` without decimal, unit, or algebraic safety (Wart #10).*
+*Footguns solved: Silent integer promotions (Footgun #9) and weak `typedef` without decimal, unit, or algebraic safety (Footgun #10).*
 
 Systems programmers do not live on `int` and `double` alone. Real software moves money (where binary floating-point loses pennies), drives physics and control hardware (where mixing meters and seconds crashes spacecraft), rotates 3D frames with quaternions, and solves linear systems with LAPACK (Linear Algebra Package, the standard numerical matrix library) matrices. C left all four domains to fragile macros, `typedef` comments, and manual scaling factors. C4 builds a clean, zero-overhead **Number Stack** directly into the type system.
 

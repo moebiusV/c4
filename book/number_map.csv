@@ -1,6 +1,6 @@
 uuid,kind,title,label,short,style,n,rendered,parent
 id00001,division,Introduction: Where Did the Fun and Power Go?,,,,,Introduction: Where Did the Fun and Power Go?,
-id00100,chapter,The Twelve Warts of C,Chapter,Chapter,arabic,1,Chapter 1,
+id00100,chapter,The Twelve Footguns of C,Chapter,Chapter,arabic,1,Chapter 1,
 id01001,section,The Twelve Structural Defects,,,arabic,1,§1.1,id00100
 id01002,section,Why Existing Successors Missed the Mark,,,arabic,2,§1.2,id00100
 id00200,chapter,The Founding Principles,Chapter,Chapter,arabic,2,Chapter 2,
@@ -40,7 +40,7 @@ id05005,section,Juxtaposed Initializers and Compound-Literal Constructors,,,arab
 id05006,section,Go-Style Functions and the Death of the Spiral Rule,,,arabic,6,§5.6,id00500
 id05007,section,Per-File Editions and First-Class Semantic Versions,,,arabic,7,§5.7,id00500
 id00600,chapter,"Tunion, Match, and Disciplined Early-C Overlays",Chapter,Chapter,arabic,6,Chapter 6,
-id06001,section,Keeping Early C's Power Without Its Warts,,,arabic,1,§6.1,id00600
+id06001,section,Keeping Early C's Power Without Its Footguns,,,arabic,1,§6.1,id00600
 id06002,section,Four Aggregate Constructs,,,arabic,2,§6.2,id00600
 id06003,section,Layout-Explicit Tunion Overlays and Shared Headers,,,arabic,3,§6.3,id00600
 id06004,section,Linear Views: Dissolving Strict Aliasing and Volatile MMIO,,,arabic,4,§6.4,id00600

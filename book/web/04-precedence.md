@@ -6,7 +6,7 @@
 
 # Chapter 4 — The Crown Jewel: The Operator Precedence Ladder
 
-*Wart solved: C's broken operator precedence (`a & b == c`, `1 << 14 + 256`, `a < b < c`, `if (x = 5)`, and `^` squandered on XOR) (Wart #11).*
+*Footgun solved: C's broken operator precedence (`a & b == c`, `1 << 14 + 256`, `a < b < c`, `if (x = 5)`, and `^` squandered on XOR) (Footgun #11).*
 
 If C4 has a crown jewel, this precedence ladder is it.
 
@@ -502,7 +502,7 @@ if (a <> b <> c)      // (a <> b) and (b <> c) -> GOTCHA: TRUE for 1 <> 2 <> 1! 
 
 ### 17. Producers Above Consumers (`0 <= x and x <= 100`, `a < b and c < d`)
 ```pascal
-{ Pascal's infamous wart: `and` sits at the `*` tier ABOVE `<`! }
+{ Pascal's infamous footgun: `and` sits at the `*` tier ABOVE `<`! }
 if a < b and c < d then ...   { parses as a < (b and c) < d -> SYNTAX/TYPE ERROR! }
 ```
 ```c4

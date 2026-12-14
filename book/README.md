@@ -7,7 +7,7 @@ Explosively powerful. Give me back my portable assembler. (16 documents)
 *The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
 of low-level fun and power under weaponized undefined behavior and nanny-language abstractions,
-the book catalogs the twelve structural warts of C, sets out seven founding principles, and walks
+the book catalogs the twelve structural footguns of C, sets out seven founding principles, and walks
 chapter by chapter through every mechanism C4 introduces to fix C without surrendering the machine.
 
 Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator
@@ -34,7 +34,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 1: The Twelve Warts of C](the-c4-programming-language.html#ch-01-twelve-warts)**: The twelve structural warts of C (from March 29, 2026) and why existing successors (D, Zig, Rust, C3, Odin) missed the complete mark.
+**[Chapter 1: The Twelve Footguns of C](the-c4-programming-language.html#ch-01-twelve-footguns)**: The twelve structural footguns of C (from March 29, 2026) and why existing successors (D, Zig, Rust, C3, Odin) missed the complete mark.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
@@ -54,7 +54,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 6: Tunion, Match, and Disciplined Early-C Overlays](the-c4-programming-language.html#ch-06-tunion-overlays)**: Recovering earliest C zero-copy overlay power without its warts: layout-explicit tunion, shared Plan 9 anonymous headers, linear as views, MMIO as pinned views, quarantined union, and switch vs. match symmetry.
+**[Chapter 6: Tunion, Match, and Disciplined Early-C Overlays](the-c4-programming-language.html#ch-06-tunion-overlays)**: Recovering earliest C zero-copy overlay power without its footguns: layout-explicit tunion, shared Plan 9 anonymous headers, linear as views, MMIO as pinned views, quarantined union, and switch vs. match symmetry.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

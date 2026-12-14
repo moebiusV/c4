@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 1 — The Twelve Warts of C](01-twelve-warts.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 — Representation in the Type: The Five Axes →](03-representation.html)
+[← Chapter 1 — The Twelve Footguns of C](01-twelve-footguns.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 — Representation in the Type: The Five Axes →](03-representation.html)
 
 ---
 <!-- /web-nav-top -->
@@ -32,7 +32,7 @@ An equally important corollary emerged during the design chronicle: **the One La
 
 > Standard C (modern PCC (Portable C Compiler) dialect: C99 + `_Generic` + `({ ... })` + `__typeof__`), modified to fit this specification.
 
-Reinventing syntax for solved problems burns human memory and stalls implementations for years. Mandatory `;` statement terminators, `{}` blocks, `//` and `/* */` comments, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` compound literals carry straight over from C. Every divergence from C must earn its keep by eliminating a real wart or unlocking concrete power.
+Reinventing syntax for solved problems burns human memory and stalls implementations for years. Mandatory `;` statement terminators, `{}` blocks, `//` and `/* */` comments, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` compound literals carry straight over from C. Every divergence from C must earn its keep by eliminating a real footgun or unlocking concrete power.
 
 This governing rule also collapses the bootstrap problem: Core C4 parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved directly from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
 
@@ -75,5 +75,5 @@ Most languages wall off high-level types, low-level byte casting, and inline ass
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 1 — The Twelve Warts of C](01-twelve-warts.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 — Representation in the Type: The Five Axes →](03-representation.html)
+[← Chapter 1 — The Twelve Footguns of C](01-twelve-footguns.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 — Representation in the Type: The Five Axes →](03-representation.html)
 <!-- /web-nav-bot -->

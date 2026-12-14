@@ -6,15 +6,15 @@
 
 # Chapter 6 — Tunion, Match, and Disciplined Early-C Overlays
 
-*Warts solved: Strict-aliasing UB (Wart #1), inverted `switch` fall-through (Wart #8), and overloaded `volatile` for MMIO (Wart #12).*
+*Footguns solved: Strict-aliasing UB (Footgun #1), inverted `switch` fall-through (Footgun #8), and overloaded `volatile` for MMIO (Footgun #12).*
 
-## §6.1 — Keeping Early C's Power Without Its Warts
+## §6.1 — Keeping Early C's Power Without Its Footguns
 
 Before strict aliasing arrived in ANSI C, earliest C (Research Unix V4, V5, and V6) handed systems programmers a remarkable tool: you could lay multiple structured faces directly over the same bytes with zero copies, read shared header fields straight off a buffer pointer, pack tag bits inside an existing control word, or view an IEEE float as a 32-bit integer word.
 
-Earliest C also brought genuine warts: flat global struct-member namespaces (where `0177770->r` worked on an arbitrary integer), silent wrong-face reads when a manual tag drifted out of sync with a `union`, and later C/C++ active-member UB that let optimizers miscompile union punning altogether.
+Earliest C also brought genuine footguns: flat global struct-member namespaces (where `0177770->r` worked on an arbitrary integer), silent wrong-face reads when a manual tag drifted out of sync with a `union`, and later C/C++ active-member UB that let optimizers miscompile union punning altogether.
 
-C4 keeps **every ounce of early C's overlay power** and leaves **every single wart** behind.
+C4 keeps **every ounce of early C's overlay power** and leaves **every single footgun** behind.
 
 ## §6.2 — Four Aggregate Constructs
 

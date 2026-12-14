@@ -6,7 +6,7 @@
 
 # Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability
 
-*Warts solved: Textual `#include` and header guards (Wart #4), overloaded `volatile` and fragile reentrancy (Wart #12), and spooky action at a distance.*
+*Footguns solved: Textual `#include` and header guards (Footgun #4), overloaded `volatile` and fragile reentrancy (Footgun #12), and spooky action at a distance.*
 
 A systems language does not live inside one source file. Real programs span dozens of modules, link against Fortran/LAPACK and C libraries, run across multiple cores and signal handlers, and get debugged at two in the morning when an unexpected write corrupts shared state. Chapter 13 ties together C4's module system, its whole-program optimization signatures, its concurrency axis, and its compiler-persisted debuggability.
 

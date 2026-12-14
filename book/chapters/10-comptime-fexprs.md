@@ -1,6 +1,6 @@
 # {{c:id01000}} — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
 
-*Wart solved: The scope-blind textual C preprocessor (`cpp`) (Wart #4).*
+*Footgun solved: The scope-blind textual C preprocessor (`cpp`) (Footgun #4).*
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 

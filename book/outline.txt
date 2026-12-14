@@ -6,7 +6,7 @@ s:root:unit
 
 d:id00001  Introduction: Where Did the Fun and Power Go?
 
-c:id00100  The Twelve Warts of C
+c:id00100  The Twelve Footguns of C
 s1:id01001  The Twelve Structural Defects
 s1:id01002  Why Existing Successors Missed the Mark
 
@@ -51,7 +51,7 @@ s1:id05006  Go-Style Functions and the Death of the Spiral Rule
 s1:id05007  Per-File Editions and First-Class Semantic Versions
 
 c:id00600  Tunion, Match, and Disciplined Early-C Overlays
-s1:id06001  Keeping Early C's Power Without Its Warts
+s1:id06001  Keeping Early C's Power Without Its Footguns
 s1:id06002  Four Aggregate Constructs
 s1:id06003  Layout-Explicit Tunion Overlays and Shared Headers
 s1:id06004  Linear Views: Dissolving Strict Aliasing and Volatile MMIO

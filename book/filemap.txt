@@ -1,7 +1,7 @@
 # filemap.txt — authoritative UUID:filename mapping (relative to chapters/)
 
 id00001:00-intro.md
-id00100:01-twelve-warts.md
+id00100:01-twelve-footguns.md
 id00200:02-principles.md
 id00300:03-representation.md
 id00400:04-precedence.md

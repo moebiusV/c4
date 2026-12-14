@@ -6,7 +6,7 @@
 
 # Chapter 5 — Syntax Niceties That Pay Rent
 
-*Warts solved: Spiral-rule declarations (Wart #2), `++`/`--` sequencing (Wart #3), implicit declarations (Wart #5), and `=`/`==`/comma traps (Wart #11).*
+*Footguns solved: Spiral-rule declarations (Footgun #2), `++`/`--` sequencing (Footgun #3), implicit declarations (Footgun #5), and `=`/`==`/comma traps (Footgun #11).*
 
 C4 does not invent new punctuation for novelty. Every syntactic departure from standard C earns its rent by closing an ambiguity, eliminating an ancient bug class, or making everyday systems code readable on the first pass.
 
@@ -88,7 +88,7 @@ uint8_t grade = ({
 
 C4 explicitly rejects Rust's trailing-semicolon trap, where adding `;` silently discards the block's result. GNU statement expressions `({ a; b; c })` cease to be a special extension because they fall straight out of parenthesizing an ordinary block expression.
 
-Two C warts vanish as a direct consequence:
+Two C footguns vanish as a direct consequence:
 1. **No comma sequence operator:** `{ a; b; c }` already sequences expressions cleanly, so `,` is purely a separator (call arguments, mini-fold arguments, `where` clauses).
 2. **No `?:` ternary operator:** `if cond then a else b` (and expression-valued block `if`) handles conditionals cleanly, leaving **`?` reserved** for future `tunion` error propagation (`f()?`).
 

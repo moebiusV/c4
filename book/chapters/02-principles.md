@@ -26,7 +26,7 @@ An equally important corollary emerged during the design chronicle: **the One La
 
 > Standard C (modern PCC (Portable C Compiler) dialect: C99 + `_Generic` + `({ ... })` + `__typeof__`), modified to fit this specification.
 
-Reinventing syntax for solved problems burns human memory and stalls implementations for years. Mandatory `;` statement terminators, `{}` blocks, `//` and `/* */` comments, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` compound literals carry straight over from C. Every divergence from C must earn its keep by eliminating a real wart or unlocking concrete power.
+Reinventing syntax for solved problems burns human memory and stalls implementations for years. Mandatory `;` statement terminators, `{}` blocks, `//` and `/* */` comments, `while`, `for`, `switch`, `break`, `continue`, `goto`, `struct`, `union`, `enum`, `++`, `--`, and `(Type){ ... }` compound literals carry straight over from C. Every divergence from C must earn its keep by eliminating a real footgun or unlocking concrete power.
 
 This governing rule also collapses the bootstrap problem: Core C4 parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved directly from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
 

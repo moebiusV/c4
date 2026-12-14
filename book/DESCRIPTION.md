@@ -5,7 +5,7 @@ Creation-Date: 2026-12-10
 *The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
 of low-level fun and power under weaponized undefined behavior and nanny-language abstractions,
-the book catalogs the twelve structural warts of C, sets out seven founding principles, and walks
+the book catalogs the twelve structural footguns of C, sets out seven founding principles, and walks
 chapter by chapter through every mechanism C4 introduces to fix C without surrendering the machine.
 
 Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator

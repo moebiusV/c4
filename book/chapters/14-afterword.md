@@ -33,4 +33,4 @@ Everything foundational in C4 is settled. Only twelve narrow syntax and semantic
 11. **Headerless binary `import`:** Path-with-extension (`import "path/lib.a"`) vs. logical module name on flat search path (`import "net/http"`).
 12. **Mixed-direction comparison chain lint:** Keep `a < b > c` legal as `(a < b) and (b > c)` with an optional lint warning?
 
-None of these twelve forks threatens the core architecture. The twelve warts of C have clear, tested answers; the precedence ladder stands intact; the ABI connects straight to the hardware; and the portable assembler is back in the programmer's hands.
+None of these twelve forks threatens the core architecture. The twelve footguns of C have clear, tested answers; the precedence ladder stands intact; the ABI connects straight to the hardware; and the portable assembler is back in the programmer's hands.

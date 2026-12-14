@@ -6,7 +6,7 @@
 
 # Chapter 7 — Refinements, Storage, Mobility, and Honest Strings
 
-*Warts solved: Array-to-pointer decay (Wart #6), null-terminated string buffer overflows (Wart #7), and weak `typedef` without invariant enforcement (Wart #10).*
+*Footguns solved: Array-to-pointer decay (Footgun #6), null-terminated string buffer overflows (Footgun #7), and weak `typedef` without invariant enforcement (Footgun #10).*
 
 In C, a percentage is an `int` with a comment reading `/* 0..100 */`. A 16-byte buffer decays into a bare pointer the moment you pass it to a helper function. A string is a `char *` whose length you cannot know without scanning memory until you hit a zero byte or a page fault. Every one of these failures comes from throwing away bounds, capacity, and invariants at function boundaries.
 
