@@ -25,7 +25,7 @@ From BEDMAS, the entire C4 ladder grew in three natural steps:
 1. **BEDMAS to BERLDMAS:** Insert Right shift (`>>`) and Left shift (`<<`) right at the Exponent rung, above Division and Multiplication, because shifting by `n` *is* scaling by `2^n` (base-2 exponentiation). Just as `D` and `M` in BEDMAS are co-equal left-to-right (not all divisions before all multiplications), `R` and `L` (`>>` and `<<`) are co-equal left-to-right.
    - Note the one subtle edge case tested during the chronicle: `a * b << c` gives the same mathematical value whether shift sits above or alongside `*` (though fixed-width overflow can still differ), whereas `a / b << c` diverges immediately (`10 / 3 << 1` is `10 / 6 = 1` when shift is above `/`, vs. `3 << 1 = 6` when co-equal). Placing shift strictly above `* / %` won because the monotonic scaling gradient (`Exponent > Shift > Multiply > Add`) stays unbroken.
    - We also tested and explicitly discarded the heuristic *"least expected usage gets tighter precedence."* Bitwise `&` disproved it immediately: alignment (`base + offset & MASK`) wants `&` looser than `+`, while flag testing (`x & FLAG = FLAG`) wants `&` tighter than `=`. Semantic grouping consistency, not rarity, governs the table.
-2. **BERLDMAS to BERLDMASAXOE:** Extend the exact same downward descent below `+ -` into the bitwise operators (`&`, `&|`/`⊕`, `|`), which are carry-free, bit-local restrictions of arithmetic, and seat comparison (`=`, `<>`, `<`, `<=`, `>`, `>=`) beneath them as the predicate seam.
+2. **BERLDMAS to BERLDMASAXOE:** Extend the exact same downward descent below `+ -` into the bitwise operators (`&`, `#`/`⊕`, `|`), which are carry-free, bit-local restrictions of arithmetic, and seat comparison (`=`, `<>`, `<`, `<=`, `>`, `>=`) beneath them as the predicate seam.
 3. **BERLDMASAXOE to BERLDMASAXOCL:** Seat the keyword boolean combinators (`and`, `xor`, `or`) at the floor below comparison, where they consume the booleans that comparisons produce.
 
 You never have to memorize the acronym, because the shape *is* the mnemonic: **high school BEDMAS on top, carry-free bitwise product/sum/join underneath, comparison at the value-to-boolean seam, and boolean product/sum/join at the floor.**
@@ -43,14 +43,14 @@ From tightest (Tier 1) to loosest (Tier 15):
 | 5 | **Multiplicative** | `*` `/` `%` | Left | Linear scaling (co-tier, L to R) |
 | 6 | **Additive** | `+` `-` | Left | Offset (co-tier, L to R); `x - y` is `x + (-y)` |
 | 7 | **Bitwise AND** | `&` | Left | Boolean-ring product (1/4 true) |
-| 8 | **Bitwise XOR** | `&|` / `⊕` (U+2295) | Left | Boolean-ring sum mod 2 (2/4 true) |
+| 8 | **Bitwise XOR** | `#` / `⊕` (U+2295) | Left | Boolean-ring sum mod 2 (2/4 true) |
 | 9 | **Bitwise OR** | `|` | Left | Boolean-ring join (3/4 true) |
 | 10 | **Range** | `..` (inclusive), `...` (exclusive) | Non-assoc | `0..255` includes `255` |
 | 11 | **Comparison** | `=` `<>`/`≠` `<` `<=`/`≤` `>` `>=`/`≥` `in` | **Chain** | Value-to-boolean seam; middle evaluated once |
 | 12 | **Logical AND** | `and` | Left | Word-only, short-circuit, boolean product |
 | 13 | **Logical XOR** | `xor` | Left | Word-only, evaluates both operands, boolean sum |
 | 14 | **Logical OR** | `or` | Left | Word-only, short-circuit, boolean join |
-| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= &|=` | **Right** | Expression yielding value; multi-arg `x += a, b, c` |
+| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= #=` | **Right** | Expression yielding value; multi-arg `x += a, b, c` |
 
 ## {{s:id04004}} — Pascal's Gradient Finished and the Bitwise Paradox Dissolved
 
@@ -73,14 +73,14 @@ let ok      bool  := 0 <= idx < len and ready; // ((0 <= idx) and (idx < len)) a
 
 Early drafts tried leaving bitwise `& ^ |` and logical `and xor or` as flat co-equal tiers until a single real condition (`if admin or active and verified`) proved that every reader expects `and` to bind tighter than `or`. Ordering both bands identically exposes the repeating Boolean-ring (GF(2), two-element finite-field arithmetic modulo 2) motif:
 1. **Product** (`&`, `and`): distributes over sum; true for 1 of 4 input pairs (tightest).
-2. **Sum mod 2** (`&|`, `xor`): carry-free addition; true for 2 of 4 input pairs.
+2. **Sum mod 2** (`#`, `xor`): carry-free addition; true for 2 of 4 input pairs.
 3. **Lattice join** (`|`, `or`): broadest combiner, `a ⊕ b ⊕ (a & b)`; true for 3 of 4 input pairs (loosest).
 
-Bitwise operators are strictly **sigils** (`&`, `&|`, `|`, `~`); logical operators are strictly **words** (`and`, `xor`, `or`, `not`). Because `&` and `and` sit six tiers apart, they never look like one-character typos of each other (unlike C's `&` vs. `&&`). Unicode lookalikes `∧` and `∨` were deliberately excluded so `∧` can never be misread as `^`.
+Bitwise operators are strictly **sigils** (`&`, `#`, `|`, `~`); logical operators are strictly **words** (`and`, `xor`, `or`, `not`). Because `&` and `and` sit six tiers apart, they never look like one-character typos of each other (unlike C's `&` vs. `&&`). Unicode lookalikes `∧` and `∨` were deliberately excluded so `∧` can never be misread as `^`.
 
 ## {{s:id04006}} — Reclaiming Caret for Exponentiation and Typed Lowering
 
-C squandered `^` on bitwise XOR, breaking the notation shared by ALGOL 60, BASIC, TeX, Knuth, and Iverson's J. C4 reclaims `^` for right-associative exponentiation (`2^3^4 = 2^(3^4)`). Bitwise XOR moves to `⊕` (U+2295) with ASCII digraph `&|`, motivated directly by the Boolean identity `A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)`.
+C squandered `^` on bitwise XOR, breaking the notation shared by ALGOL 60, BASIC, TeX, Knuth, and Iverson's J. C4 reclaims `^` for right-associative exponentiation (`2^3^4 = 2^(3^4)`). Bitwise XOR moves to `#`, a character C4 has free because it has no textual preprocessor, with `⊕` (U+2295) as its Unicode alias. The meaning is the Boolean identity `A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)`.
 
 Building the expression parser surfaced a critical lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`c4_powi`, `c4_powu`, `c4_powf`, `c4_pow`) with `_Generic` fallback only for untyped identifiers.
 
@@ -109,7 +109,7 @@ Two proofs settled the debate permanently:
 Four hardware-honest identities unify the ladder and serve as exact semantic desugarings:
 1. `shift` is base-2 exponentiation (one rung below `^`).
 2. `x - y` is semantically `x + (-y)` (a two's-complement adder has one control line, not a separate subtractor; subtraction inherits `+`'s `wrap`/`sat`/`trap` overflow behavior automatically).
-3. `bitwise op` is the logical op applied per bit in parallel, and `&|` (`⊕`) is the Boolean-ring sum `(a & ~b) | (~a & b)`.
+3. `bitwise op` is the logical op applied per bit in parallel, and `#` (`⊕`) is the Boolean-ring sum `(a & ~b) | (~a & b)`.
 4. `~x` and `not x` are XOR with all-ones of target width (N bits for `~`, or 1 bit after OR-reduce for `not`).
 
 ```c4
@@ -121,12 +121,12 @@ x >> n          // desugars semantically to:  floor(x / (2 ^ n))  (ASR on signed
 // 2. Subtraction as two's-complement addition (inherits + overflow policy!):
 x - y           // desugars semantically to:  x + (-y)  =  x + (~y + 1)
 
-// 3. Bitwise XOR (&| / ⊕) as AND-OR Boolean identity:
-a &| b          // desugars semantically to:  (a & ~b) | (~a & b)
+// 3. Bitwise XOR (# / ⊕) as AND-OR Boolean identity:
+a # b          // desugars semantically to:  (a & ~b) | (~a & b)
 
 // 4. Bitwise ~ and logical `not` as XOR with all-ones at two grain sizes:
-~x              // desugars semantically to:  x &| (~0)             (N-bit all-ones)
-not x           // desugars semantically to:  1 &| or_reduce(x)     (1-bit truth collapse)
+~x              // desugars semantically to:  x # (~0)             (N-bit all-ones)
+not x           // desugars semantically to:  1 # or_reduce(x)     (1-bit truth collapse)
 
 // 5. Typed exponentiation (never C libm double pow()!):
 flags | 2 ^ k   // desugars to:               flags | c4_powu(2, k)
@@ -224,7 +224,7 @@ One final subtlety from Chapter 5's semantic versions (and IEEE floats): on **no
 
 ### Assignment and Compound `op=` Mini-Folds: Complete Desugaring
 
-Assignment in C4 is a right-associative expression yielding the assigned value, and the entire compound-assignment family (`+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `^=`, `&=`, `|=`, `&|=`) is unified as **mini-folds** where `:=` is the identity element:
+Assignment in C4 is a right-associative expression yielding the assigned value, and the entire compound-assignment family (`+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `^=`, `&=`, `|=`, `#=`) is unified as **mini-folds** where `:=` is the identity element:
 
 ```c4
 // 1. Plain `:=` is the identity mini-fold (and right-associative for chaining):
@@ -238,12 +238,12 @@ x := (y := (z := 0));   // each := returns the assigned value (0)
 // Sugar:
 x += delta;
 x ^= power;             // exponent-assign (derived cleanly from ^)
-flags &|= mask;         // xor-assign (derived cleanly from &|)
+flags #= mask;         // xor-assign (derived cleanly from #)
 
 // Desugars to:
 x     := fold(+,  x, delta);        // x := x + delta
 x     := fold(^,  x, power);        // x := c4_powi(x, power)
-flags := fold(&|, flags, mask);     // flags := flags &| mask
+flags := fold(#, flags, mask);     // flags := flags # mask
 
 // 3. Side-effecting lvalue (writable memory location, such as an array slot) evaluated ONCE:
 // Sugar:
@@ -258,14 +258,14 @@ table[next_slot()] += 1;
 // 4. Multi-argument mini-fold `x op= a, b, c` -> `x := fold(op, x, a, b, c)`:
 // Sugar:
 total += subtotal, tax, shipping;
-crc   &|= b0, b1, b2, b3;
+crc   #= b0, b1, b2, b3;
 
 // Desugars to (left-associative fold into the accumulator):
 total := fold(+, total, subtotal, tax, shipping);
 // -> total := (((total + subtotal) + tax) + shipping);
 
-crc   := fold(&|, crc, b0, b1, b2, b3);
-// -> crc := ((((crc &| b0) &| b1) &| b2) &| b3);
+crc   := fold(#, crc, b0, b1, b2, b3);
+// -> crc := ((((crc # b0) # b1) # b2) # b3);
 
 // 5. Pre- and post-increment/decrement as 1-step mini-folds:
 // Sugar:
@@ -358,17 +358,17 @@ let aligned usize := base + offset & ALIGN_MASK;   // (base + offset) & ALIGN_MA
 if (base + offset & ALIGN_MASK = 0) { ... }        // ((base + offset) & ALIGN_MASK) = 0
 ```
 
-### 7. Bitwise Sum-of-Products (`a & b | c & d`, `a | b & c`, `a & b &| c`, `a &| b | c`)
+### 7. Bitwise Sum-of-Products (`a & b | c & d`, `a | b & c`, `a & b # c`, `a # b | c`)
 ```ada
 -- Ada makes bitwise/logical operators co-equal and refuses to compile without parens:
 X := A and B or C and D;   -- COMPILE ERROR in Ada
 ```
 ```c4
-// C4 follows Boolean-ring GF(2) algebra: product (&) > sum (&|/⊕) > join (|)
+// C4 follows Boolean-ring GF(2) algebra: product (&) > sum (#/⊕) > join (|)
 let x u32 := a & b | c & d;  // (a & b) | (c & d), matching a*b + c*d
 let y u32 := a | b & c;      // a | (b & c)
-let z u32 := a & b &| c;     // (a & b) &| c
-let w u32 := a &| b | c;     // (a &| b) | c
+let z u32 := a & b # c;     // (a & b) # c
+let w u32 := a # b | c;     // (a # b) | c
 ```
 
 ### 8. Historic Unix `|` vs. `^` Schizophrenia (`a | b ^ c` and `b | c ^ a`)
@@ -382,8 +382,8 @@ a | b ^ c   // parsed as a | (b ^ c)
 // System III (1980) shipped BOTH compilers in the same OS release!
 ```
 ```c4
-// C4: uniform & > &|/⊕ > | everywhere, and ^ is reclaimed for exponentiation
-a | b &| c  // a | (b &| c)  (identical on every CPU and era)
+// C4: uniform & > #/⊕ > | everywhere, and ^ is reclaimed for exponentiation
+a | b # c  // a | (b # c)  (identical on every CPU and era)
 ```
 
 ### 9. Exponentiation Composing With Arithmetic, Bitwise, and Comparison
@@ -552,7 +552,7 @@ if (x <> 2) { ... }            // inequality (Unicode: ≠)
 // Multi-argument mini-folds and single-evaluation lvalues:
 a[f()] += 1;                   // calls f() ONCE
 x += a, b, c;                  // x := fold(+, x, a, b, c)
-crc &|= b0, b1, b2, b3;        // crc := fold(&|, crc, b0, b1, b2, b3)
+crc #= b0, b1, b2, b3;        // crc := fold(#, crc, b0, b1, b2, b3)
 x ^= n;                        // x := c4_powi(x, n)
 ```
 

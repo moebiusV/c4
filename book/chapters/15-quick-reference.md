@@ -13,7 +13,7 @@ Keep this sheet beside your keyboard when reading or writing **C4**. Everything 
 | Assignment (expression) | `x = y` | `x := y` or `x ← y` |
 | Compile-time def / alias | `#define N 64`, `typedef ...` | `const N is 64;`, `type Port is u16 be;` |
 | Immutable / mutable local | `const int x = 5; int y = 0;` | `let x i32 := 5;` (or `let x i32 5;`), `var y i32 := 0;` |
-| Bitwise XOR | `a ^ b` | `a &| b` or `a ⊕ b` |
+| Bitwise XOR | `a ^ b` | `a # b` or `a ⊕ b` |
 | Exponentiation | `pow(a, b)` (returns `double`!) | `a ^ b` (right-assoc, typed `c4_pow*`) |
 | Logical AND / XOR / OR / NOT | `&&`, `(a != 0) ^ (b != 0)`, `\|\|`, `!` | `and`, `xor`, `or`, `not` (keywords only!) |
 | Bitwise NOT | `~x` | `~x` or `¬x` |
@@ -21,7 +21,7 @@ Keep this sheet beside your keyboard when reading or writing **C4**. Everything 
 | Conditional expression | `c ? a : b` | `if c then a else b` (`?:` forbidden; `?` reserved) |
 | Statement sequencing | `(a, b, c)` (comma operator) | `{ a; b; c; }` (`progn` block yields last expr!) |
 | Inclusive / half-open range | manual comparisons | `0..255` (incl.), `0...len` (excl.), `x in a..b` |
-| Compound assign (mini-fold) | `x += e` | `x op= e`, `x ^= n`, `x &\|= mask`, `x += a, b, c` |
+| Compound assign (mini-fold) | `x += e` | `x op= e`, `x ^= n`, `x #= mask`, `x += a, b, c` |
 | Function decl / type | `int (*f)(int)` (spiral rule) | `define f(x i32) i32`, type `define(i32) i32` |
 | Indirect call / fn address | `&f`, `(*fp)(x)` | bare `f` is address, `fp(x)` is sole call syntax |
 | `switch` fall-through | implicit fall-through (`break` opt) | stops by default (`continue` opts in!) |
@@ -45,14 +45,14 @@ Shape mnemonic: **high-school BEDMAS** -> **BERLDMAS** (shifts = base-2 exp) -> 
 | 5 | Multiplicative | `*`, `/`, `%` | Left |
 | 6 | Additive | `+`, `-` (`x - y` is `x + (-y)`) | Left |
 | 7 | Bitwise AND | `&` (GF(2) product) | Left |
-| 8 | Bitwise XOR | `&\|`, `⊕` (GF(2) sum mod 2) | Left |
+| 8 | Bitwise XOR | `#`, `⊕` (GF(2) sum mod 2) | Left |
 | 9 | Bitwise OR | `\|` (GF(2) join) | Left |
 | 10 | Range | `..` (inclusive), `...` (exclusive) | Non-assoc |
 | 11 | Comparison | `=`, `<>`/`≠`, `<`, `<=`/`≤`, `>`, `>=`/`≥`, `in` | **Chain** |
 | 12 | Logical AND | `and` (short-circuit) | Left |
 | 13 | Logical XOR | `xor` (evaluates both sides) | Left |
 | 14 | Logical OR | `or` (short-circuit) | Left |
-| 15 | Assignment & Folds | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= \|= &\|=` | **Right** |
+| 15 | Assignment & Folds | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= \|= #=` | **Right** |
 
 **Six instant sanity checks:**
 - `1 << 2 + 3` = `(1 << 2) + 3 = 7` (not C's `32`)
@@ -92,14 +92,14 @@ next_byte() in 'a'..'z'  // -> { let _c u8 := next_byte(); ('a' <= _c) and (_c <
 
 // 3. Compound assignment mini-folds & single-evaluation lvalue:
 x += a, b, c;            // -> x := fold(+, x, a, b, c)  ->  x := ((x + a) + b) + c
-crc &|= b0, b1, b2;      // -> crc := fold(&|, crc, b0, b1, b2)
+crc #= b0, b1, b2;      // -> crc := fold(#, crc, b0, b1, b2)
 table[next_slot()] += 1; // -> { let _p @u32 := @table[next_slot()]; !_p := !_p + 1; }
 
 // 4. Hardware-honest arithmetic / bitwise identities:
 x - y                    // -> x + (-y)  =  x + (~y + 1)   (inherits + overflow rule!)
-a &| b                   // -> (a & ~b) | (~a & b)
-~x                       // -> x &| (~0)
-not x                    // -> 1 &| or_reduce(x)
+a # b                   // -> (a & ~b) | (~a & b)
+~x                       // -> x # (~0)
+not x                    // -> 1 # or_reduce(x)
 
 // 5. Declarations, auto-deref, and control-flow sugar:
 let n u32 5;             // -> let n u32 := 5;            (K&R juxtaposed init)
@@ -158,7 +158,7 @@ pub define inspect_packet(raw []u8) {
 | `:=` | `←` | `U+2190` | Assignment |
 | `<>` | `≠` | `U+2260` | Inequality |
 | `<=` / `>=` | `≤` / `≥` | `U+2264` / `U+2265` | Ordering |
-| `&\|` | `⊕` | `U+2295` | Bitwise XOR |
+| `#` | `⊕` | `U+2295` | Bitwise XOR |
 | `~` | `¬` | `U+00AC` | Bitwise NOT |
 
 **Inspection commands** (Principle 2 and Principle 6, *Debuggable, Not Preventive*):

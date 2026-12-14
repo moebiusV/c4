@@ -343,3 +343,7 @@ Concrete defects discovered by cross-checking the chronicle against the supersed
 | `facet-design-report-v3.md` §4.1 | Claimed `x >> n` is `x / 2^n` without negative-operand floor-vs-truncate caveat *(fixed in v4 §4)* | ASR rounds toward $-\infty$ (`(-7) >> 1 = -4`), division truncates toward $0$. |
 | `facet-design-report-v3.md` §4.12 & line 447 | Stale §4.12 heading; line 447 `p.version = 1` *(fixed in v4)* | Tight unary prefixes; `p.version := 1`; `facet_pow*` & `x =- 4` hard error integrated. |
 | `facet-grammar.md` & `facet-state.md` | Frozen at Aug 19 (superseded by Aug 19–25 & Sep rulings; removed) | Superseded by canonical [`facet-v4.md`](facet-v4.md). |
+
+## Amendment, 2026-12-13
+
+The author replaced the bitwise XOR digraph `&|` with `#` (`⊕` stays as its Unicode alias, `#=` is the assignment form). C4 has no textual preprocessor, so `#` is free; the ladder is still `& > # > |`. The entries above that say `&|` are the record as it stood on their dates; `facet-v4.md` and `grammars/facet0.hbnf` carry the change.

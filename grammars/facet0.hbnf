@@ -151,10 +151,10 @@ mul-expr         = shift-expr *( ( "*" / "/" / "%" ) shift-expr )
 add-expr         = mul-expr *( ( "+" / "-" ) mul-expr )
 
 ; Tier 6: Bitwise AND (above comparison, §1)
-band-expr        = add-expr *( "&" !( "|" / "=" ) add-expr )
+band-expr        = add-expr *( "&" !"=" add-expr )
 
-; Tier 7: Bitwise XOR ('&|' or '⊕', §2)
-bxor-expr        = band-expr *( ( "&|" !"=" / u-xor ) band-expr )
+; Tier 7: Bitwise XOR ('#' or '⊕', §2)
+bxor-expr        = band-expr *( ( "#" !"=" / u-xor ) band-expr )
 
 ; Tier 8: Bitwise OR
 bor-expr         = bxor-expr *( "|" !"=" bxor-expr )
@@ -177,7 +177,7 @@ lor-expr         = lxor-expr *( "or" lxor-expr )
 ; so multi-arg mini-folds ('acc += 1, 2, 3') never swallow list separators.
 simple-assign-expr = lor-expr [ assign-op simple-assign-expr ]
 assign-expr        = lor-expr [ assign-op simple-assign-expr *( "," simple-assign-expr ) ]
-assign-op          = one of ( "<<=" ">>=" "&|=" ":=" "+=" "-=" "*=" "/=" "%=" "^=" "&=" "|=" )
+assign-op          = one of ( "<<=" ">>=" "#=" ":=" "+=" "-=" "*=" "/=" "%=" "^=" "&=" "|=" )
                    / u-assign
 
 expression       = assign-expr

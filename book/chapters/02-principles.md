@@ -46,7 +46,7 @@ Anyone who has completed high school math already knows **BEDMAS** (Brackets, Ex
 
 Paired with ACM (Association for Computing Machinery) algorithm pseudocode parity (*pseudocode's notation with the representation restored*), a reader who knows high school math and C can read C4 expressions on sight without consulting a lookup table:
 - `=` tests equality; `:=` (or `←`) assigns.
-- `^` is exponentiation; `&|` (or `⊕`) is bitwise XOR.
+- `^` is exponentiation; `#` (or `⊕`) is bitwise XOR.
 - `<>` (or `≠`) is not-equal.
 - `a < b < c` means `(a < b) and (b < c)` with `b` evaluated once.
 - `0..255` includes `255`.

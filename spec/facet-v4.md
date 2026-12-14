@@ -90,7 +90,7 @@ type Sensor is u16 { order = big, align = 4, on_overflow = saturate, range = 0..
 - Integer literals: decimal, `0x` hex, `0b` binary, `0o` octal, `_` digit separators (`65_536`).
 - Floating literals: `3.14`, `3e5`, `3e-6` — a digit is required after `.` so `0..10` and `0...len` never lex as floats.
 - String literals use JavaScript escape sequences (`\n \t \r \\ \" \0 \xHH \uHHHH \u{1..6 hex}`). Adjacent string concatenation `"a" "b"` is the sole implicit token composition.
-- Whitespace separates tokens strictly: `- -x` never collapses to `--x`. Maximal munch applies to digraphs (`:=`, `<>`, `&|`, `<=`, `>=`, `<<`, `>>`, `++`, `--`).
+- Whitespace separates tokens strictly: `- -x` never collapses to `--x`. Maximal munch applies to digraphs (`:=`, `<>`, `<=`, `>=`, `<<`, `>>`, `#=`, `++`, `--`).
 - Source files are UTF-8 clean; Unicode operator aliases (`¬`, `⊕`, `≤`, `≥`, `≠`, `←`) lex to the identical tokens as their ASCII counterparts.
 
 ---
@@ -166,19 +166,19 @@ Struct and aggregate construction uses C's compound-literal shape `(PacketHeader
 | 5 | **Multiplicative** | `*` `/` `%` | Left | Linear scaling. |
 | 6 | **Additive** | `+` `-` | Left | Offset. Semantically `x - y ≡ x + (-y)` (two's-complement ALU; inherits `+`'s overflow policy). |
 | 7 | **Bitwise AND** | `&` | Left | Boolean-ring product (1/4 true). `∧` rejected (collides visually with `^`). |
-| 8 | **Bitwise XOR** | `&|` / `⊕` (U+2295) | Left | Boolean-ring sum mod 2 (2/4 true). `&|` reflects `(A ∧ ¬B) ∨ (¬A ∧ B)`. |
+| 8 | **Bitwise XOR** | `#` / `⊕` (U+2295) | Left | Boolean-ring sum mod 2 (2/4 true). `a # b` is `(A ∧ ¬B) ∨ (¬A ∧ B)`; `#` is free because C4 has no textual preprocessor (decision of 2026-12-13, replacing `&|`). |
 | 9 | **Bitwise OR** | `|` | Left | Boolean-ring join (3/4 true). `∨` rejected (lookalike). |
 | 10 | **Range** | `..` (inclusive), `...` (exclusive) | Non-assoc | `0..255` includes `255`; `0...len` excludes `len`. |
 | 11 | **Comparison** | `=` `<>`/`≠` `<` `<=`/`≤` `>` `>=`/`≥` `in` | **Chainable** | Value-to-boolean seam. `a < b < c` desugars to `(a < b) and (b < c)` with `b` evaluated **once**. `=` is equality only; `<>` is not-equal. |
 | 12 | **Logical AND** | `and` | Left | Word-only, short-circuit, boolean product. |
 | 13 | **Logical XOR** | `xor` | Left | Word-only, evaluates both operands, boolean sum. |
 | 14 | **Logical OR** | `or` | Left | Word-only, short-circuit, boolean join. |
-| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= &|=` | **Right** | Expression yielding assigned value (`while (line := read()) <> null`). `:=` is identity element; `x op= a, b, c` is `x := fold(op, x, a, b, c)`. **`x =- 4` is a hard syntax error** (V6 `=op` forbidden). |
+| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= #=` | **Right** | Expression yielding assigned value (`while (line := read()) <> null`). `:=` is identity element; `x op= a, b, c` is `x := fold(op, x, a, b, c)`. **`x =- 4` is a hard syntax error** (V6 `=op` forbidden). |
 
 ### 4.1 Governing Laws of the Ladder
 1. **Pascal's Gradient Finished:** Moving shift *up* above `*` and comparison *down* below `|` dissolves both notorious C traps simultaneously: `1 << 4 + 1` = `(1 << 4) + 1`, `base + offset & MASK` = `(base + offset) & MASK`, and `x & FLAG = FLAG` = `(x & FLAG) = FLAG` — all with zero parentheses.
-2. **Repeating Product / Sum / Join Motif:** Both bitwise (`& > &| > |`) and logical (`and > xor > or`) follow the Boolean-ring order (product > sum mod 2 > join; selectivity 1/4 > 2/4 > 3/4).
-3. **Sigil = Bitwise, Word = Logical:** The visual gap between `&`/`&|`/`|` and `and`/`xor`/`or` reflects their six-tier altitude separation.
+2. **Repeating Product / Sum / Join Motif:** Both bitwise (`& > # > |`) and logical (`and > xor > or`) follow the Boolean-ring order (product > sum mod 2 > join; selectivity 1/4 > 2/4 > 3/4).
+3. **Sigil = Bitwise, Word = Logical:** The visual gap between `&`/`#`/`|` and `and`/`xor`/`or` reflects their six-tier altitude separation.
 4. **Four-Pillar Hardware Honesty:** `shift` = base-2 exponent; `x - y` = `x + (-y)`; bitwise ops = per-bit parallel logical ops; `~x` / `not x` = XOR with all-ones of target width ($N$ bits, or 1 bit after OR-reduce).
 5. **Tight Unary Minus (Excel / Trit Ruling):** `-3` is one signed atomic value (as in balanced ternary `{-1, 0, +1}`), so `-3^2 = (-3)^2 = 9`. Crucially, this guarantees `-a >> b` parses as `(-a) >> b` matching C, whereas additive-tier unary minus silently diverged from C on negative signed shifts. Infix `-` after a complete operand still wins (`x-3` and `x - 3` are identical, with zero whitespace sensitivity). Write `-(3^2)` or `0 - 3^2` for post-exponent negation.
 6. **No Silent Grouping Where Readers Disagree:** Standing principle — never regroup silently by lvalue-ness (unlike PARI/GP's `1 + x = 1` → `1 + (x = 1)`).

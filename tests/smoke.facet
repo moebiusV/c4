@@ -49,7 +49,7 @@ pub define parse_packet(raw []u8, limit usize) ParseResult {
     let sq i64 := -3^2;
     let mask u32 := 1 << 4 + 1;
     let flags_ok bool := mask & 0x10 = 0x10 and 0 <= limit < 65_536;
-    let xored u32 := mask &| 0xff;
+    let xored u32 := mask # 0xff;
     let ne_check bool := xored <> 0 and not (sq = 0);
 
     // Mini-fold assignment, Unicode aliases, call-arg assignment, & blocks-as-expressions

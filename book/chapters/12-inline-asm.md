@@ -58,10 +58,10 @@ pub define crc32c_u64(crc u32, word u64) u32 {
         str    w0, [crc];
     }
     else {
-        var acc u32 := crc &| (word as u32);
+        var acc u32 := crc # (word as u32);
         for (var i u32 := 0; i < 64; i += 1) {
             let lsb u32 := acc & 1;
-            acc := (acc >> 1) &| (0x82F63B78 * lsb);
+            acc := (acc >> 1) # (0x82F63B78 * lsb);
         }
         return acc;
     }
