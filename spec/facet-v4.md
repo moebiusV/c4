@@ -2,7 +2,7 @@
 
 *Explosively powerful. Give me back my portable assembler.*
 
-**Status:** Canonical unified specification (2026-12-10). **Facet** is the project; **C4** is the final language name. Consolidates `facet-design-report-v3.md`, `facet-rulings-handoff.md`, `facet-grammar.md`, `facet-state.md`, the recovered Thread 501 §13 Linkage spec, the pre-Facet genesis charter (`T213`/`T289`), and all May–December 2026 chronicle rulings into a single authoritative document. For the chapter-by-chapter narrative book, see [`../book/`](../book/); full chronological provenance lives in [`facet-chronicle-log.md`](facet-chronicle-log.md); superseded pre-v4 drafts have been removed from the working tree (preserved in git history).
+**Status:** Canonical unified specification (2026-12-10). **Facet** is the project; **C4** is the final language name. Consolidates `facet-design-report-v3.md`, `facet-rulings-handoff.md`, `facet-grammar.md`, `facet-state.md`, the recovered §13 Linkage spec, the pre-Facet genesis charter, and all May–December 2026 chronicle rulings into a single authoritative document. For the chapter-by-chapter narrative book, see [`../book/`](../book/); full chronological provenance lives in [`facet-chronicle-log.md`](facet-chronicle-log.md); superseded pre-v4 drafts have been removed from the working tree (preserved in git history).
 
 ---
 
@@ -405,7 +405,7 @@ Operationalizing §1.4 ("Debuggable, Not Preventive"), the compiler persists its
 
 ---
 
-## 13. Linkage: The Interface Travels With the Binary *(Restored from Thread 501)*
+## 13. Linkage: The Interface Travels With the Binary *(Restored)*
 
 1. **Default `extern "C"` (`pub` = ABI boundary):** `pub` exports a bare C symbol using the platform psABI (`dlsym`, `LD_PRELOAD`, `gdb`, `perf` work out of the box); private items have internal linkage owned entirely by the compiler.
 2. **Embedded + standalone interface sections:** The compiler emits a content-addressed, byte-identical interface artifact both as a standalone file (surviving distro `strip`) and in an object section: **ELF `.facet.iface`**, **Mach-O `__FACET,__abi`**, **PE `.fctabi`**.

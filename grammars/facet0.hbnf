@@ -128,7 +128,7 @@ postfix-op       = "[" expression "]"
                  / "--"
 arg-list         = simple-assign-expr *( "," simple-assign-expr )
 
-; Tier 1: Tight unary (all unaries bind tighter than '^' and '<<'/'>>', §5; prefix '!r' per T267 seq 291)
+; Tier 1: Tight unary (all unaries bind tighter than '^' and '<<'/'>>', §5; prefix '!r')
 unary-expr       = unary-op unary-expr
                  | "sizeof" "(" type-spec ")"
                  | postfix-expr
