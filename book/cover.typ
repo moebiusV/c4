@@ -24,7 +24,7 @@
 #let sc   = bd + tw + sw/2
 #let sm   = 0.55in                     // safety margin from trim edges
 
-#let blue  = rgb("#1B75B3")
+#let blue  = rgb("#648EF3")
 #let ink   = rgb("#111111")
 #let serif = ("Libertinus Sans", "Lato", "Liberation Sans")   // light humanist capitals
 
