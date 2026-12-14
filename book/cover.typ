@@ -95,7 +95,7 @@
     #set text(fill: ink, size: 10.5pt)
     #set par(first-line-indent: 0em, leading: 0.65em, justify: false)
 
-    #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and power of original C, with fifty years of lessons in safety and ergonomics built in.]
+    #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and power of the original C, with fifty years of lessons in safety and ergonomics built in.]
 
     #v(0.9em)
     C gave programmers a language close enough to the machine to be fast, and small enough to hold in the head. C4 keeps that bargain. It is a systems language evolved directly from C, and it restores what undefined behavior and heavy abstraction took away: code that does what it says, at the speed the hardware allows.
