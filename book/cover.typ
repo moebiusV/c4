@@ -26,7 +26,7 @@
 
 #let blue  = rgb("#648EF3")
 #let ink   = rgb("#111111")
-#let serif = ("URW Classico", "Libertinus Sans", "Liberation Sans")   // Optima-style capitals (Zapf)
+#let serif = ("GFS Didot", "Liberation Serif")   // high-contrast serif with prominent serifs
 
 #rect(width: 100%, height: 100%, fill: white)
 
@@ -39,12 +39,15 @@
 #let at(dy, body) = place(top + left, dx: fc-l, dy: bd + dy,
   block(width: tw, align(center, body)))
 #let rule1(dy) = place(top + left, dx: rx, dy: bd + dy, line(length: rw, stroke: 0.8pt + ink))
-#let rule2(dy) = {   // double blue rule
-  place(top + left, dx: rx, dy: bd + dy, line(length: rw, stroke: 1pt + blue))
-  place(top + left, dx: rx, dy: bd + dy + 0.055in, line(length: rw, stroke: 1pt + blue))
+// Double rule: a black and a blue line with a tiny gap between them
+#let rule2(dy, top-black: true) = {
+  let first  = if top-black { ink } else { blue }
+  let second = if top-black { blue } else { ink }
+  place(top + left, dx: rx, dy: bd + dy, line(length: rw, stroke: 0.9pt + first))
+  place(top + left, dx: rx, dy: bd + dy + 0.045in, line(length: rw, stroke: 0.9pt + second))
 }
 
-#rule2(1.05in)
+#rule2(1.05in)                       // black, blue
 
 // Title, upper part
 #at(1.3in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[THE])
@@ -57,10 +60,10 @@
 
 #at(5.22in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[PROGRAMMING \ LANGUAGE])
 
-#rule2(6.7in)
+#rule2(6.7in, top-black: false)       // blue, black
 
 // Author
-#at(7.3in, text(fill: blue, size: 17pt, tracking: 0.04em)[DAVID WALTHER])
+#at(7.3in, text(font: serif, fill: blue, size: 19pt, tracking: 0.08em)[DAVID WALTHER])
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
