@@ -104,9 +104,6 @@
     It also takes in what half a century of programming has taught about writing code that does not fail. Types say exactly how their bits are represented. Refinements are checked once and then trusted. Nothing allocates behind your back, dead code is guaranteed to disappear, and a library's interface travels inside its binary.
 
     #v(0.6em)
-    This book is the complete design: the twelve warts of C, seven founding principles, and every mechanism C4 adds, from the operator precedence ladder to cooperative inline assembly.
-
-    #v(0.6em)
     #text(fill: blue, style: "italic")[Explosively powerful. A systems language evolved from C.]
   ]
 )
