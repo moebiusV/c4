@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
+[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
 
 ---
 <!-- /web-nav-top -->
@@ -118,5 +118,5 @@ You keep full authority over the machine, and you can trace every single incomin
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
+[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
 <!-- /web-nav-bot -->

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 8](08-number-stack.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 10 →](10-comptime-fexprs.html)
+[← Chapter 8](08-number-stack.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 10 →](10-comptime-fexprs.html)
 
 ---
 <!-- /web-nav-top -->
@@ -152,5 +152,5 @@ define fsm_step(st State, input []u8, pos usize) Result {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 8](08-number-stack.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 10 →](10-comptime-fexprs.html)
+[← Chapter 8](08-number-stack.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 10 →](10-comptime-fexprs.html)
 <!-- /web-nav-bot -->

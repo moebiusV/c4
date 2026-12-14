@@ -1,8 +1,8 @@
-// The Design of C4 — HTML template for buildabook
+// The C4 Programming Language — HTML template for buildabook
 
 #import "@preview/cmarker:0.1.8": render
 
-#let book-title     = "The Design of C4"
+#let book-title     = "The C4 Programming Language"
 #let book-subtitle  = "Give Me Back My Portable Assembler"
 #let book-tagline   = "Explosively powerful. A systems language evolved from C."
 #let book-author    = "David Walther"

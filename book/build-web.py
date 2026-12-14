@@ -71,7 +71,7 @@ def main():
         if i > 0:
             parts.append(f"[← {pages[i-1][3]}]({pages[i-1][2]})")
         parts.append("[Contents](./)")
-        parts.append("[PDF](../the-design-of-c4.pdf)")
+        parts.append("[PDF](../the-c4-programming-language.pdf)")
         parts.append("[Repo Home](../../)")
         if i + 1 < len(pages):
             parts.append(f"[{pages[i+1][3]} →]({pages[i+1][2]})")
@@ -83,13 +83,13 @@ def main():
 
     # Write book/web/README.md (the GitHub Pages index of the web edition)
     toc_lines = [
-        "# The Design of C4",
+        "# The C4 Programming Language",
         "",
         "*Explosively powerful. Give me back my portable assembler.*",
         "",
         "Read the book online chapter by chapter below, or download the typeset "
-        "[**PDF (the-design-of-c4.pdf)**](../the-design-of-c4.pdf) or single-file "
-        "[**HTML**](../the-design-of-c4.html). "
+        "[**PDF (the-c4-programming-language.pdf)**](../the-c4-programming-language.pdf) or single-file "
+        "[**HTML**](../the-c4-programming-language.html). "
         "Back to [C4 Home](../../).",
         "",
         "## Chapters",

@@ -1,8 +1,8 @@
-# The Design of C4
+# The C4 Programming Language
 
 *Explosively powerful. Give me back my portable assembler.*
 
-Read the book online chapter by chapter below, or download the typeset [**PDF (the-design-of-c4.pdf)**](../the-design-of-c4.pdf) or single-file [**HTML**](../the-design-of-c4.html). Back to [C4 Home](../../).
+Read the book online chapter by chapter below, or download the typeset [**PDF (the-c4-programming-language.pdf)**](../the-c4-programming-language.pdf) or single-file [**HTML**](../the-c4-programming-language.html). Back to [C4 Home](../../).
 
 ## Chapters
 

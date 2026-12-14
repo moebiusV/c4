@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
+[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
 
 ---
 <!-- /web-nav-top -->
@@ -121,5 +121,5 @@ let res   := eval(thunk.term, thunk.env);
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
+[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
 <!-- /web-nav-bot -->

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 1](01-twelve-warts.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 3 →](03-representation.html)
+[← Chapter 1](01-twelve-warts.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 →](03-representation.html)
 
 ---
 <!-- /web-nav-top -->
@@ -75,5 +75,5 @@ Most languages wall off high-level types, low-level byte casting, and inline ass
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 1](01-twelve-warts.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 3 →](03-representation.html)
+[← Chapter 1](01-twelve-warts.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 3 →](03-representation.html)
 <!-- /web-nav-bot -->

@@ -1,4 +1,4 @@
-# outline.txt — The Design of C4
+# outline.txt — The C4 Programming Language
 # Order is the order of the book; UUIDs are pure identity, not numbers.
 
 c:label:Chapter

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 7](07-refinements-storage-strings.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 9 →](09-functional.html)
+[← Chapter 7](07-refinements-storage-strings.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 9 →](09-functional.html)
 
 ---
 <!-- /web-nav-top -->
@@ -111,5 +111,5 @@ let c matrix[4, 2](f64) col_major := a * b;              // compiles to BLAS (Ba
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 7](07-refinements-storage-strings.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 9 →](09-functional.html)
+[← Chapter 7](07-refinements-storage-strings.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 9 →](09-functional.html)
 <!-- /web-nav-bot -->

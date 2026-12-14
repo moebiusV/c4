@@ -1,8 +1,8 @@
-Title: The Design of C4
+Title: The C4 Programming Language
 Tagline: Explosively powerful. Give me back my portable assembler.
 Creation-Date: 2026-12-10
 
-*The Design of C4* is the complete architectural narrative of C4,
+*The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
 of low-level fun and power under weaponized undefined behavior and nanny-language abstractions,
 the book catalogs the twelve structural warts of C, sets out seven founding principles, and walks

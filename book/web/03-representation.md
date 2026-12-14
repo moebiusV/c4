@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
+[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
 
 ---
 <!-- /web-nav-top -->
@@ -161,5 +161,5 @@ Whenever you want to verify what defaults the compiler supplied, `--show-resolve
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
+[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
 <!-- /web-nav-bot -->

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
+[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
 
 ---
 <!-- /web-nav-top -->
@@ -193,5 +193,5 @@ loop {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
+[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
 <!-- /web-nav-bot -->

@@ -1,11 +1,11 @@
-// The Design of C4 — Typst PDF template for buildabook
+// The C4 Programming Language — Typst PDF template for buildabook
 // Contract: book-title, running-title, fm-pages, body-pages,
 //           chapter(path, token, part, toc), pgan(id), pageof(id), cmarker render.
 // buildabook appends one #chapter(...) call per outline entry below the marker.
 
 #import "@preview/cmarker:0.1.8": render
 
-#let book-title     = "The Design of C4"
+#let book-title     = "The C4 Programming Language"
 #let book-subtitle  = "Give Me Back My Portable Assembler"
 #let book-tagline   = "Explosively powerful. A systems language evolved from C."
 #let book-author    = "David Walther"
@@ -144,7 +144,7 @@
 #page(header: none, footer: none, numbering: none)[
   #v(1.9in)
   #align(center)[
-    #text(size: 26pt, weight: "bold", tracking: 0.01em, book-title)
+    #text(size: 26pt, weight: "bold", tracking: 0.01em, hyphenate: false, book-title)
     #v(0.55em)
     #text(size: 13pt, style: "italic", book-subtitle)
     #v(1.0em)

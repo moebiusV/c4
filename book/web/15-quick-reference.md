@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Afterword: From Chronicle to Compiler](14-afterword.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../)
+[← Afterword: From Chronicle to Compiler](14-afterword.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../)
 
 ---
 <!-- /web-nav-top -->
@@ -176,5 +176,5 @@ pub define inspect_packet(raw []u8) {
 <!-- web-nav-bot -->
 ---
 
-[← Afterword: From Chronicle to Compiler](14-afterword.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../)
+[← Afterword: From Chronicle to Compiler](14-afterword.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../)
 <!-- /web-nav-bot -->

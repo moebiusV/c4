@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 4](04-precedence.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 6 →](06-tunion-overlays.html)
+[← Chapter 4](04-precedence.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 6 →](06-tunion-overlays.html)
 
 ---
 <!-- /web-nav-top -->
@@ -176,5 +176,5 @@ That directive rests on a **first-class `v`-prefix semantic version type** usabl
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 4](04-precedence.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 6 →](06-tunion-overlays.html)
+[← Chapter 4](04-precedence.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 6 →](06-tunion-overlays.html)
 <!-- /web-nav-bot -->

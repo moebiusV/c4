@@ -4,7 +4,7 @@
 // white page, double blue rules, a very large blue letterform, light
 // capitals above and below, the author in blue.  No picture.
 // buildabook cover rewrites the spine width below.
-// Compile: typst compile cover.typ the-design-of-c4-cover.pdf
+// Compile: typst compile cover.typ the-c4-programming-language-cover.pdf
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
+[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
 
 ---
 <!-- /web-nav-top -->
@@ -618,5 +618,5 @@ To test the ladder against real-world code rather than opinion, the C4 project d
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
+[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
 <!-- /web-nav-bot -->

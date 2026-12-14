@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
+[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
 
 ---
 <!-- /web-nav-top -->
@@ -142,5 +142,5 @@ var owned  String           := "ready";             // allocates explicitly (`in
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
+[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
 <!-- /web-nav-bot -->

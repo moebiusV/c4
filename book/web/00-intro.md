@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 1 →](01-twelve-warts.html)
+[Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 1 →](01-twelve-warts.html)
 
 ---
 <!-- /web-nav-top -->
@@ -31,5 +31,5 @@ This book is drawn from the complete design chronicle of C4 (May 2025 through De
 <!-- web-nav-bot -->
 ---
 
-[Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 1 →](01-twelve-warts.html)
+[Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 1 →](01-twelve-warts.html)
 <!-- /web-nav-bot -->

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Introduction: Where Did the Fun and Power Go?](00-intro.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 2 →](02-principles.html)
+[← Introduction: Where Did the Fun and Power Go?](00-intro.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 2 →](02-principles.html)
 
 ---
 <!-- /web-nav-top -->
@@ -84,5 +84,5 @@ The space was still wide open for a direct evolution of C with no GC, no UB, no 
 <!-- web-nav-bot -->
 ---
 
-[← Introduction: Where Did the Fun and Power Go?](00-intro.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 2 →](02-principles.html)
+[← Introduction: Where Did the Fun and Power Go?](00-intro.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 2 →](02-principles.html)
 <!-- /web-nav-bot -->

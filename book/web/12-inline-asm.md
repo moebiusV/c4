@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 11](11-abi-linkage.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 13 →](13-modules-concurrency-debug.html)
+[← Chapter 11](11-abi-linkage.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 →](13-modules-concurrency-debug.html)
 
 ---
 <!-- /web-nav-top -->
@@ -278,5 +278,5 @@ Two strict rules protect that escape hatch:
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 11](11-abi-linkage.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 13 →](13-modules-concurrency-debug.html)
+[← Chapter 11](11-abi-linkage.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 →](13-modules-concurrency-debug.html)
 <!-- /web-nav-bot -->

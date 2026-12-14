@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 10](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 12 →](12-inline-asm.html)
+[← Chapter 10](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 →](12-inline-asm.html)
 
 ---
 <!-- /web-nav-top -->
@@ -107,5 +107,5 @@ And notice what we just built. Once the compiler knows, persists, and exposes th
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-design-of-c4.pdf) | [Repo Home](../../) | [Chapter 12 →](12-inline-asm.html)
+[← Chapter 10](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 →](12-inline-asm.html)
 <!-- /web-nav-bot -->

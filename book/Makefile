@@ -1,4 +1,4 @@
-# book/Makefile — The Design of C4
+# book/Makefile — The C4 Programming Language
 BUILDABOOK ?= buildabook
 
 all: pdf html web readme cover
@@ -25,6 +25,6 @@ check:
 	$(BUILDABOOK) check --literal-code
 
 clean:
-	rm -rf rendered web number_map.csv the-design-of-c4.pdf the-design-of-c4.html the-design-of-c4-cover.pdf
+	rm -rf rendered web number_map.csv the-c4-programming-language.pdf the-c4-programming-language.html the-c4-programming-language-cover.pdf
 
 .PHONY: all pdf html web readme cover check clean
