@@ -50,20 +50,20 @@
 #rule2(1.05in)                       // black, blue
 
 // Title, upper part
-#at(1.3in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[THE])
-#rule1(2.12in)
+#at(1.225in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[THE])
+#rule1(1.79in)
 
 // The large letterform
-#at(2.4in, text(fill: blue, size: 205pt, weight: "bold", tracking: -0.03em)[C4])
+#at(2.5in, text(fill: blue, size: 205pt, weight: "bold", tracking: -0.03em)[C4])
 
-#rule1(5.12in)
+#rule1(5.255in)
 
-#at(5.22in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[PROGRAMMING \ LANGUAGE])
+#at(5.395in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[PROGRAMMING \ LANGUAGE])
 
-#rule2(6.7in, top-black: false)       // blue, black
+#rule2(6.55in, top-black: false)       // blue, black
 
 // Author
-#at(7.3in, text(font: serif, fill: blue, size: 19pt, tracking: 0.08em)[DAVID WALTHER])
+#at(7.1in, text(font: serif, fill: blue, size: 19pt, tracking: 0.08em)[DAVID WALTHER])
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
