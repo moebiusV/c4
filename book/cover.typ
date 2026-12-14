@@ -108,9 +108,11 @@
   ]
 )
 
-// The safe: line art on white, lower left, beside the barcode zone
-#place(top + left, dx: bc-l + sm, dy: bd + 5.25in,
-  image("cover-safe.png", width: 2.85in))
+// The safe: line art on white, centred under the blurb and clear of the barcode
+// zone below it (KDP's 2 x 1.2 in box ends 0.25 in from the trim: it spans
+// y 7.55-8.75 in, so the picture stops at 7.35 in).
+#place(top + left, dx: bc-l + 1.3in, dy: bd + 4.25in,
+  image("cover-safe.png", width: 3.39in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
