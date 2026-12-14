@@ -2,7 +2,7 @@
 
 *Footgun solved: Implicit declarations, header-vs-binary drift, and opaque FFI calling conventions (Footgun #5).*
 
-In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable bond between them. Recompile a library with a reordered struct field or an extra `#define` flag, forget to update one client's header, and the linker happily stitches the mismatched pieces together into silent memory corruption. JeanHeyd Meneide put it plainly in *To Save C, We Must Save ABI*: headers lie, dynamic linkers cannot check struct layouts, and stripping removes whatever fragile debug notes were left behind.
+In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable bond between them. Recompile a library with a reordered struct field or an extra `#define` flag, forget to update one client's header, and the linker happily stitches the mismatched pieces together into silent memory corruption. JeanHeyd Meneide put it plainly in *To Save C, We Must Save ABI*: headers lie, dynamic linkers cannot check struct layouts, and stripping removes whatever debug notes were left behind.
 
 C4 solves this at the object-file level: **the interface travels with the binary.**
 
@@ -36,7 +36,7 @@ The platform C psABI is designed for compatibility, not for passing fat slices, 
 C4 solves both cleanly via **opt-in dual-body compilation**:
 - **Default:** Emit a single body following the standard C psABI.
 - **Opt-in build flag:** Whenever a `pub` function's C4 lowering hash differs from its C psABI lowering hash (aggregates, multiple returns, tagged unions), the compiler emits a **second full body** (never a thunk wrapper, a tiny trampoline function that shuffles arguments and jumps to the real body, so the C body writes directly into the caller's `sret` buffer without an extra copy).
-- **Private sections only:** Fast-path symbols live exclusively in **`.c4.symtab`**, and fast-path machine code lives exclusively in **`.text.c4.*`**. Standard `.symtab` and `.dynsym` contain **only the single C symbol**, so `nm`, `objdump`, and standard linkers see a 100% ordinary C object.
+- **Private sections only:** Fast-path symbols live exclusively in **`.c4.symtab`**, and fast-path machine code lives exclusively in **`.text.c4.*`**. Standard `.symtab` and `.dynsym` contain **only the C symbol**, so `nm`, `objdump`, and standard linkers see a 100% ordinary C object.
 - **Free garbage collection:** On a C-only link, standard `--gc-sections` automatically drops every unused `.text.c4.*` body.
 - **Preserves `LD_PRELOAD`:** Fast-path calls never cross a dynamic `.so` boundary (static/private linking only), so dynamic symbol interposition is never bypassed.
 - **Debugger visibility:** DWARF (the standard debugging-information format read by `gdb`, `addr2line`, and `perf`) `DW_TAG_subprogram` entries (`low_pc` / `high_pc`) name fast-path frames without polluting `.symtab`.
