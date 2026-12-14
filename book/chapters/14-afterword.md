@@ -4,7 +4,7 @@ Every language design starts on paper; the ones that matter survive contact with
 
 ## Track 1: Executable HyperBNF Grammars (Core C4 to Full C4)
 
-Core C4 already has an executable HyperBNF grammar evolved directly from `c99.hbnf`. It passes `hbnf --lint` with zero diagnostics, generates parsers cleanly across C, Rust, Zig, and Ada, compiles cleanly under `gcc -Wall -Wextra`, `rustc`, and `gnatmake`, parses positive test suites covering the full precedence ladder, Unicode operator aliases, and `tunion ... layout` overlays, and rejects forbidden C traps (`==`, `!=`, `&&`, `||`, `?:`, and V6 `x =- 4`).
+Core C4 already has an executable HyperBNF grammar evolved from `c99.hbnf`. It passes `hbnf --lint` with zero diagnostics, generates parsers cleanly across C, Rust, Zig, and Ada, compiles cleanly under `gcc -Wall -Wextra`, `rustc`, and `gnatmake`, parses positive test suites covering the full precedence ladder, Unicode operator aliases, and `tunion ... layout` overlays, and rejects forbidden C traps (`==`, `!=`, `&&`, `||`, `?:`, and V6 `x =- 4`).
 
 Inside HyperBNF itself, Core C4 is slated to serve as the default jet language and Tier-2 lowering AST (Abstract Syntax Tree, the compiler's structured tree representation of parsed code), so one clean grammar description compiles parsers and semantic helpers across C, Rust, Zig, Ada, and future targets.
 
