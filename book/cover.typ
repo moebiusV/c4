@@ -95,19 +95,19 @@
     #set text(fill: ink, size: 10.5pt)
     #set par(first-line-indent: 0em, leading: 0.65em, justify: false)
 
-    #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and power of the original C, without all the footguns and headaches.]
+    #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and power of the original C, without the footguns and headaches.]
 
     #v(0.9em)
     If you wrote C in the 1970s or 1980s, you remember why people fell in love with it. C was a portable assembler. You looked at a struct and knew the byte offsets. You looked at an integer and knew when, where and how it would overflow. Nothing stood between you and the CPU: no runtime nanny, no garbage collector stalling at the wrong millisecond, no forty-line wall of template errors.
 
     #v(0.6em)
-    Over the past thirty years that was hollowed out from two directions. C broke its own contract: "the machine does whatever the machine does" became "the optimizer does whatever the optimizer wants", and every 1972 footgun stayed. Its successors offered a different bargain: we will save you from yourself, provided you surrender control.
+    Over the past thirty years that was hollowed out from two directions. C broke its own contract: "the machine does what the machine does" became "the optimizer does what the optimizer wants", and the footguns stayed. Its successors offered a different bargain: we will save you from yourself, if you surrender control.
 
     #v(0.6em)
-    C4 takes a different path. Directly descended from C, it starts from a simple premise: keep the power, fix the footguns, and refuse to surrender either the machine or your ergonomics.
+    C4 takes a different path. Starting from C, it follows these principles: keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.
 
     #v(0.6em)
-    #text(fill: blue, style: "italic")[Explosively powerful. Built to give you back your portable assembler.]
+    #text(fill: blue, style: "italic")[Explosively powerful. A portable assembler for the space age.]
   ]
 )
 
