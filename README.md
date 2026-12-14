@@ -49,7 +49,6 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/facet-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.
-  - [The design chronicle](spec/facet-chronicle-log.md): complete May 2025 – September 2026 chronicle provenance log across all 22 design threads.
 - [`grammars/`](grammars/): executable HyperBNF grammars:
   - [The lexical grammar](grammars/facet0-words.hbnf): tokens (ASCII + Unicode operators, keywords, comments, numbers, strings).
   - [The Core C4 grammar](grammars/facet0.hbnf): HBNF grammar evolved from C99.
@@ -57,4 +56,4 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 
 ## Licence
 
-The book is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/; commercial publication, paper editions included, is reserved to the copyright holder. The specification and the design chronicle are freely redistributable under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The grammars and tests are software and are under the [ISC licence](LICENSE).
+The book is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/; commercial publication, paper editions included, is reserved to the copyright holder. The specification is freely redistributable under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The grammars and tests are software and are under the [ISC licence](LICENSE).
