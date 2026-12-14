@@ -92,13 +92,16 @@
     #set text(fill: ink, size: 10.5pt)
     #set par(first-line-indent: 0em, leading: 0.65em, justify: false)
 
-    #text(fill: blue, weight: "bold", size: 13pt)[Give me back my portable assembler.]
+    #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and speed of C, with fifty years of lessons in programming safely.]
 
-    #v(0.8em)
-    C4 is a systems language evolved directly from standard C. It begins where C's fun and power went missing, under weaponized undefined behavior on one side and nanny-language abstractions on the other, and it asks what it would take to get them back without giving up the machine.
+    #v(0.9em)
+    C gave programmers a language close enough to the machine to be fast, and small enough to hold in the head. C4 keeps that bargain. It is a systems language evolved directly from C, and it restores what undefined behavior and heavy abstraction took away: code that does what it says, at the speed the hardware allows.
 
     #v(0.6em)
-    The book catalogs the twelve structural warts of C, sets out seven founding principles, and walks chapter by chapter through every mechanism C4 adds to fix them: five orthogonal representation axes, a fifteen-tier monotonic operator precedence ladder, refinement types, a static number stack with decimal fixed-point and units, guaranteed dead-code elimination, cooperative inline assembly, whole-program modules, SMP concurrency, and debuggability that persists with the codebase.
+    It also takes in what half a century of programming has taught about writing code that does not fail. Types say exactly how their bits are represented. Refinements are checked once and then trusted. Nothing allocates behind your back, dead code is guaranteed to disappear, and a library's interface travels inside its binary.
+
+    #v(0.6em)
+    This book is the complete design: the twelve warts of C, seven founding principles, and every mechanism C4 adds, from the operator precedence ladder to cooperative inline assembly.
 
     #v(0.6em)
     #text(fill: blue, style: "italic")[Explosively powerful. A systems language evolved from C.]
