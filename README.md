@@ -48,10 +48,10 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 - [`book/`](book/): ***The C4 Programming Language*** (`buildabook` volume, 90 pages): source chapters, Typst templates, linked GitHub Pages chapters ([`book/web/`](book/web/)), [PDF](book/the-c4-programming-language.pdf), and [HTML](book/the-c4-programming-language.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
-  - [The specification](spec/facet-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.
+  - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.
 - [`grammars/`](grammars/): executable HyperBNF grammars:
-  - [The lexical grammar](grammars/facet0-words.hbnf): tokens (ASCII + Unicode operators, keywords, comments, numbers, strings).
-  - [The Core C4 grammar](grammars/facet0.hbnf): HBNF grammar evolved from C99.
+  - [The lexical grammar](grammars/c4-core-words.hbnf): tokens (ASCII + Unicode operators, keywords, comments, numbers, strings).
+  - [The Core C4 grammar](grammars/c4-core.hbnf): HBNF grammar evolved from C99.
 - [`tests/`](tests/): grammar verification scripts and test cases (`tests/check.sh`).
 
 ## Licence

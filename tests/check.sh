@@ -19,21 +19,21 @@ elif [ -d "$HOME/.local/share/hbnf/templates" ]; then
     TMPL_FLAG="--templates=$HOME/.local/share/hbnf/templates"
 fi
 
-echo "1. Generating C, Rust, Zig, and Ada parsers from grammars/facet0.hbnf..."
-"$HBNF" "$here/grammars/facet0.hbnf" $TMPL_FLAG --backend=c > "$out/facet0.c"
-"$HBNF" "$here/grammars/facet0.hbnf" $TMPL_FLAG --backend=rust > "$out/facet0.rs"
-"$HBNF" "$here/grammars/facet0.hbnf" $TMPL_FLAG --backend=zig > "$out/facet0.zig"
-"$HBNF" "$here/grammars/facet0.hbnf" $TMPL_FLAG --backend=ada > "$out/facet0.ada"
+echo "1. Generating C, Rust, Zig, and Ada parsers from grammars/c4-core.hbnf..."
+"$HBNF" "$here/grammars/c4-core.hbnf" $TMPL_FLAG --backend=c > "$out/c4core.c"
+"$HBNF" "$here/grammars/c4-core.hbnf" $TMPL_FLAG --backend=rust > "$out/c4core.rs"
+"$HBNF" "$here/grammars/c4-core.hbnf" $TMPL_FLAG --backend=zig > "$out/c4core.zig"
+"$HBNF" "$here/grammars/c4-core.hbnf" $TMPL_FLAG --backend=ada > "$out/c4core.ada"
 
 echo "2. Building C smoke driver..."
 cat > "$out/driver.c" <<'EOF'
 #include <stdio.h>
 #include <stdlib.h>
-#include "facet0.c"
+#include "c4core.c"
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        fprintf(stderr, "usage: %s file.facet\n", argv[0]);
+        fprintf(stderr, "usage: %s file.c4\n", argv[0]);
         return 2;
     }
     FILE *fp = fopen(argv[1], "rb");
@@ -66,11 +66,11 @@ EOF
 
 if command -v rustc >/dev/null 2>&1; then
     echo "2b. Compiling generated Rust parser with rustc..."
-    rustc --crate-type=lib -A warnings "$out/facet0.rs" -o "$out/libfacet0.rlib"
+    rustc --crate-type=lib -A warnings "$out/c4core.rs" -o "$out/libc4core.rlib"
 fi
 
 echo "3. Running positive test cases..."
-for f in "$here"/tests/*.facet; do
+for f in "$here"/tests/*.c4; do
     "$out/driver" "$f"
 done
 
@@ -83,8 +83,8 @@ for bad in \
     'fn f() { let x := a ? b : c; }' \
     'fn f() { let x := 1; x =- 4; }'
 do
-    printf '%s\n' "$bad" > "$out/bad.facet"
-    if "$out/driver" "$out/bad.facet" >/dev/null 2>&1; then
+    printf '%s\n' "$bad" > "$out/bad.c4"
+    if "$out/driver" "$out/bad.c4" >/dev/null 2>&1; then
         echo "FAIL: should have rejected: $bad" >&2
         exit 1
     fi

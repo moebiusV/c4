@@ -1,7 +1,7 @@
-; facet0.hbnf — Core Facet (Facet-0) grammar in HyperBNF.
+; c4-core.hbnf — Core Facet (Facet-0) grammar in HyperBNF.
 ;
 ; Governing rule: Standard C (evolved from HBNF's c99.hbnf), modified to fit
-; spec/facet-v4.md (canonical Facet Specification Revision 4.0).
+; spec/c4-v4.md (canonical Facet Specification Revision 4.0).
 ;
 ; Settled Facet-0 syntax choices:
 ;   - Mandatory ';' statement terminators (except trailing value expression in a block).
@@ -12,7 +12,7 @@
 ;   - Constructor literals use C compound-literal shape '(Type){ ... }' so header
 ;     expressions never collide with body braces (spec/facet-brace-ambiguity-note.md §5.2).
 prefix none
-include "facet0-words.hbnf"
+include "c4-core-words.hbnf"
 %start translation-unit
 
 ; ---- Top-level items ----
