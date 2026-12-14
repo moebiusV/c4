@@ -173,7 +173,7 @@ Struct and aggregate construction uses C's compound-literal shape `(PacketHeader
 | 12 | **Logical AND** | `and` | Left | Word-only, short-circuit, boolean product. |
 | 13 | **Logical XOR** | `xor` | Left | Word-only, evaluates both operands, boolean sum. |
 | 14 | **Logical OR** | `or` | Left | Word-only, short-circuit, boolean join. |
-| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= #=` | **Right** | Expression yielding assigned value (`while (line := read()) <> null`). `:=` is identity element; `x op= a, b, c` is `x := fold(op, x, a, b, c)`. **`x =- 4` is a hard syntax error** (V6 `=op` forbidden). |
+| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= \|= #=` | **Right** | Expression yielding assigned value (`while (line := read()) <> null`). `:=` is identity element; `x op= a, b, c` is `x := fold(op, x, a, b, c)`. **`x =- 4` is a hard syntax error** (V6 `=op` forbidden). |
 
 ### 4.1 Governing Laws of the Ladder
 1. **Pascal's Gradient Finished:** Moving shift *up* above `*` and comparison *down* below `|` dissolves both notorious C traps simultaneously: `1 << 4 + 1` = `(1 << 4) + 1`, `base + offset & MASK` = `(base + offset) & MASK`, and `x & FLAG = FLAG` = `(x & FLAG) = FLAG` — all with zero parentheses.

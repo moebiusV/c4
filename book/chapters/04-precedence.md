@@ -50,7 +50,7 @@ From tightest (Tier 1) to loosest (Tier 15):
 | 12 | **Logical AND** | `and` | Left | Word-only, short-circuit, boolean product |
 | 13 | **Logical XOR** | `xor` | Left | Word-only, evaluates both operands, boolean sum |
 | 14 | **Logical OR** | `or` | Left | Word-only, short-circuit, boolean join |
-| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= #=` | **Right** | Expression yielding value; multi-arg `x += a, b, c` |
+| 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= \|= #=` | **Right** | Expression yielding value; multi-arg `x += a, b, c` |
 
 ## {{s:id04004}} — Pascal's Gradient Finished and the Bitwise Paradox Dissolved
 
