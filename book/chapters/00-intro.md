@@ -10,13 +10,14 @@ From the other direction, the modern successors offered a different bargain: *we
 
 The language-design mainstream spent three decades optimizing for *making bad things impossible*, and paid for it by making many useful, ordinary systems patterns awkward or forbidden.
 
-This book documents a different path. The research effort behind it started from one idea: bits are a fixed crystal, and every typed view is a window onto those bits. The language that emerged from that work is **C4**: explosively powerful, based standard C, a true portable assembler for the space age.
+This book documents a different path. The research effort behind it started from one idea: bits are a fixed crystal, and every typed view is a window onto those bits. The language that emerged from that work is **C4**: explosively powerful, based on standard C, a true portable assembler for the space age.
 
 C4 follows these principles: **keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.**
 
 - Every fact about physical representation (bit width, byte order, alignment, overflow policy, rounding mode, storage location) belongs in the type, knowable on demand without forcing noise onto every line.
 - The operator precedence ladder is rebuilt from first principles so expressions like `status & READY = READY`, `1 << 4 + 1`, and `0 <= idx < len` mean what every human being thinks they mean.
 - Early C's zero-copy overlays return inside a disciplined `tunion` with optional `layout` clauses, shared headers, and linear `as` views, without bringing back silent wrong-face reads or strict-aliasing UB.
+- We pitched the preprocessor out on its ear. Textual `#include` and `#define` rewrote your source before the compiler ever saw it, one of the most annoying productivity preventers in C, and modules, compile-time evaluation, and guaranteed dead-code elimination now do their jobs inside the language {{c:id01000|cf}}.
 - The compiled binary carries its own interface metadata, and that same calling-convention and register knowledge segues straight into cooperative inline assembly where names are addresses and clobbers (the CPU registers and flags an instruction overwrites) are inferred.
 - When you want to read a global, grab the kernel clock from a signal handler, or write a log line without threading an `Io` capability through forty callers, C4 lets you do it, and hands you a compiler-persisted codebase graph showing every caller, reader, and writer across the program so nothing is ever hidden.
 
