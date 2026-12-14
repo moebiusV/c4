@@ -2,7 +2,7 @@
 
 *Explosively powerful. Give me back my portable assembler.*
 
-**Status:** Canonical unified specification (2026-12-10). **Facet** is the project; **C4** is the final language name. Consolidates `facet-design-report-v3.md`, `facet-rulings-handoff.md`, `facet-grammar.md`, `facet-state.md`, the recovered §13 Linkage spec, the pre-Facet genesis charter, and all May–December 2026 chronicle rulings into a single authoritative document. For the chapter-by-chapter narrative book, see [`../book/`](../book/); full chronological provenance lives in [`facet-chronicle-log.md`](facet-chronicle-log.md); superseded pre-v4 drafts have been removed from the working tree (preserved in git history).
+**Status:** Canonical unified specification (2026-12-10). **Facet** is the project; **C4** is the final language name. Consolidates `facet-design-report-v3.md`, `facet-rulings-handoff.md`, `facet-grammar.md`, `facet-state.md`, the recovered §13 Linkage spec, the pre-Facet genesis charter, and all May–December 2026 chronicle rulings into a single authoritative document. For the chapter-by-chapter narrative book, see [`../book/`](../book/); the full chronological provenance is kept privately; superseded pre-v4 drafts have been removed from the working tree (preserved in git history).
 
 ---
 
