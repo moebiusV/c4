@@ -11,7 +11,7 @@ C4 **forbids ad-hoc user operator overloading.** You never have to wonder whethe
 **`integer` -> `rational` -> `decimal` -> `float` -> `complex`**
 
 Four strict rules keep the tower systems-safe:
-1. **Static lattice, never runtime tag-switching:** Mixed operands join statically at compile time, and `--show-resolved` prints every single promotion. There is no hidden runtime boxing or dynamic tag dispatch.
+1. **Static lattice, never runtime tag-switching:** Mixed operands join statically at compile time, and `--show-resolved` prints every promotion. There is no hidden runtime boxing or dynamic tag dispatch.
 2. **Fixed-width integers stay fixed-width:** Two fixed-width integers join to a fixed-width integer (`a / b` truncates cleanly, keeping classic C and V7 Unix behavior untouched). Exact rational division occurs only when a rational participates in the expression.
 3. **`promote` on the semantics axis:** Alongside `wrap`, `trap`, and `sat`, `u16 promote` statically widens the result type to the next tower rank instead of wrapping or trapping.
 4. **Visible allocators and zero-cost opt-in:** Unbounded `bignum` and `rational` always require a visible allocator in the type; arbitrary fixed-width inline integers (`u256`, `u4096`) need none. An exact unbounded compile-time tower is available in every build (even freestanding kernels) for constant folding (`2^100`), while runtime tower support is opt-in per module (zero bytes in the binary if unused via guaranteed DCE). Explicit `exact` and `inexact` casts prevent silent lossy contagion.
@@ -45,7 +45,7 @@ pub struct OrderBatch {
 
 ## {{s:id08003}} — Erased Compile-Time Units of Measure
 
-Modeled on F# (not runtime unit wrappers like Frink), C4 checks physical dimensions at compile time via an exponent vector over base dimensions (`m / s * s = m`; addition requires identical vectors) and **erases the dimensions completely before codegen** for zero runtime cost.
+Modeled on F# (not runtime unit wrappers like Frink), C4 checks physical dimensions at compile time via an exponent vector over base dimensions (`m / s * s = m`; addition requires identical vectors) and **erases the dimensions before codegen** for zero runtime cost.
 
 Two C4 upgrades go beyond F#:
 - **Rational dimension exponents:** `sqrt(area) = length` works directly in the type system instead of restricting exponents to integers.
