@@ -24,7 +24,7 @@ Where the Facet specification is silent, standard C semantics win; where the Fac
 
 ## The C4 Programming Language (Book)
 
-Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 90-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
+Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 90-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)

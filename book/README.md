@@ -26,6 +26,7 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 | Format | Link | Created | Updated |
 |---|---|---|---|
 | PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-10 |
+| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-10 |
 | HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-10 |
 
 ## Contents
