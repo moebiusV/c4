@@ -111,6 +111,10 @@
   ]
 )
 
+// The safe: line art on white, lower left, beside the barcode zone
+#place(top + left, dx: bc-l + sm, dy: bd + 5.25in,
+  image("cover-safe.png", width: 2.85in))
+
 // ISBN / barcode zone
 #let isbn-x = bc-l + tw - sm - 1.8in
 #let isbn-y = bd + th - sm - 0.95in
