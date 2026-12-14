@@ -98,21 +98,24 @@
     #text(fill: blue, weight: "bold", size: 13.5pt)[The simplicity and power of the original C, without all the footguns and headaches.]
 
     #v(0.9em)
-    C gave programmers a language close enough to the machine to be fast, and small enough to hold in the head. C4 keeps that bargain. It is a systems language evolved directly from C, and it restores what undefined behavior and heavy abstraction took away: code that does what it says, at the speed the hardware allows.
+    If you wrote C in the 1970s or 1980s, you remember why people fell in love with it. C was a portable assembler. You looked at a struct and knew the byte offsets. You looked at an integer and knew when, where and how it would overflow. Nothing stood between you and the CPU: no runtime nanny, no garbage collector stalling at the wrong millisecond, no forty-line wall of template errors.
 
     #v(0.6em)
-    It also takes in what half a century of programming has taught about writing code that does not fail. Types say exactly how their bits are represented. Refinements are checked once and then trusted. Nothing allocates behind your back, dead code is guaranteed to disappear, and a library's interface travels inside its binary.
+    Over the past thirty years that was hollowed out from two directions. C broke its own contract: "the machine does whatever the machine does" became "the optimizer does whatever the optimizer wants", and every 1972 footgun stayed. Its successors offered a different bargain: we will save you from yourself, provided you surrender control.
 
     #v(0.6em)
-    #text(fill: blue, style: "italic")[Explosively powerful. A systems language evolved from C.]
+    C4 takes a different path. Directly descended from C, it starts from a simple premise: keep the power, fix the footguns, and refuse to surrender either the machine or your ergonomics.
+
+    #v(0.6em)
+    #text(fill: blue, style: "italic")[Explosively powerful. Built to give you back your portable assembler.]
   ]
 )
 
 // The safe: line art on white, centred under the blurb and clear of the barcode
 // zone below it (KDP's 2 x 1.2 in box ends 0.25 in from the trim: it spans
 // y 7.55-8.75 in, so the picture stops at 7.35 in).
-#place(top + left, dx: bc-l + 1.3in, dy: bd + 4.25in,
-  image("cover-safe.png", width: 3.39in))
+#place(top + left, dx: bc-l + 1.825in, dy: bd + 5.2in,
+  image("cover-safe.png", width: 2.35in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
