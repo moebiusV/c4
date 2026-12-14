@@ -107,4 +107,4 @@ $ c4 graph effects parse_packet
   signal_safe: true
 ```
 
-You keep full authority over the machine, and you can trace every single incoming edge of the graph in one query.
+You keep full authority over the machine, and you can trace every incoming edge of the graph in one query.
