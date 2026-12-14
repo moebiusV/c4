@@ -32,7 +32,7 @@ pub define dispatch(pkt PacketHeader) {
 
 ## {{s:id10002}} — Parse-Don't-Resolve Conditionals and Modal Notation
 
-Sometimes a dead branch genuinely references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compile_` prefix family**:
+Sometimes a dead branch references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compile_` prefix family**:
 - `compile_if` (statement scope)
 - `compile_when` (declaration scope)
 - `compile_match` (compile-time type dispatch, replacing C11 `_Generic`)
