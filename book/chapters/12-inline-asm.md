@@ -1,8 +1,8 @@
-# {{c:id01200}}
+# {{c:id01200}} — The Representation Floor: Cooperative Inline Assembly
 
 *Seguing directly from Chapter 11: once the ABI, register slots, and layouts are first-class compiler facts, inline assembly stops being a blind string literal.*
 
-## {{s:id12001}}
+## {{s:id12001}} — Crossing the Bridge From ABI to Instructions
 
 Every systems programmer who has written GCC extended inline assembly knows the misery of C's representation floor. You stuff instructions into quoted string literals that the compiler cannot parse, cannot format, and cannot analyze. Then you hand-maintain a cryptic constraint string listing every input, output, and clobbered register. Forget one register or one `"memory"` clobber, and the code passes every `-O0` test and silently corrupts state under `-O2`:
 
@@ -17,7 +17,7 @@ uint64_t cycle_count(void) {
 
 GCC built that brick wall because C treated assembly as opaque text. In Chapter 11, C4 already made the entire ABI transparent: exact struct layouts, byte offsets, register conventions, and callee effect signatures are first-class compiler data. Chapter 12 uses that exact same infrastructure to tear down the brick wall and build a **cooperative semantic assembler** straight into the language.
 
-## {{s:id12002}}
+## {{s:id12002}} — Architecture-Tagged Blocks and Mandatory Portable Fallbacks
 
 Inline assembly in C4 is architecture-tagged, accepts ISA (Instruction Set Architecture, the CPU's native instruction family) feature extensions (`avx2`, `sse4_2`, `crc`, `zbb`), and requires a portable `else` fallback when targeting multiple platforms. If no `asm (arch)` block matches the build target and no `else` fallback exists, compilation fails loudly instead of silently emitting broken code.
 
@@ -71,7 +71,7 @@ pub define crc32c_u64(crc u32, word u64) u32 {
 
 Because `asm (arch) { ... }` is a structured block rather than a string literal, code formatters, linters, and syntax highlighters understand it directly.
 
-## {{s:id12003}}
+## {{s:id12003}} — Names Are Addresses and Effects Are Inferred
 
 Inside an `asm` block, two simple rules replace GCC's entire constraint mini-language:
 
@@ -110,7 +110,7 @@ pub define add128(lo @u64, hi @u64, add_lo u64, add_hi u64) {
 
 You never hand-list `"rax", "rdx", "cc", "memory"` because the compiler already knows what `add`, `adc`, `adds`, and stores touch.
 
-## {{s:id12004}}
+## {{s:id12004}} — Scratch Registers, Comptime Immediates, and Calls Inside Assembly
 
 Three everyday mechanisms make real low-level routines comfortable to write while preserving exact instruction control:
 
@@ -184,7 +184,7 @@ pub define fast_tick(counter @u64, tag u32) u64 {
 
 Notice how cleanly Chapter 11 and Chapter 12 interlock: the hot path stays four straight instructions, and the cold path calls a normal C4 logger without a single manual clobber list or assembly-wrapper file.
 
-## {{s:id12005}}
+## {{s:id12005}} — Intrinsics as Assembly Functions and Additive Clobbers
 
 Modern C compilers split hardware programming into two messy worlds: quoted `asm` strings on one side and thousands of compiler-magic intrinsic builtins (`_mm256_fmadd_ps`, `__atomic_fetch_add`) on the other.
 

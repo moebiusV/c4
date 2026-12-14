@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
+[← Chapter 6 — Tunion, Match, and Disciplined Early-C Overlays](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras →](08-number-stack.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 7
+# Chapter 7 — Refinements, Storage, Mobility, and Honest Strings
 
 *Warts solved: Array-to-pointer decay (Wart #6), null-terminated string buffer overflows (Wart #7), and weak `typedef` without invariant enforcement (Wart #10).*
 
@@ -12,7 +12,7 @@ In C, a percentage is an `int` with a comment reading `/* 0..100 */`. A 16-byte 
 
 C4 moves all three into the type system, checks them once at the entry boundary, and compiles interior code to straight machine speed.
 
-## §7.1
+## §7.1 — Refinement Types: Checked Once, Then Trusted
 
 Any type can carry a pure boolean `where` predicate over `self`, composed with `and`, `or`, `not`, or named pure predicates:
 
@@ -55,7 +55,7 @@ let res Pct | RangeError := {
 };
 ```
 
-## §7.2
+## §7.2 — The Violation Law
 
 Every refinement failure policy obeys one strict rule, **the Violation Law**: a policy must either produce a valid inhabitant of the refined type or diverge (`never`, the bottom type of an expression that never returns, such as `exit` or an infinite loop). An `else ignore` policy is illegal because it would forge an invalid value.
 
@@ -68,7 +68,7 @@ Every refinement failure policy obeys one strict rule, **the Violation Law**: a 
 | `else fix(self)` | Calls a repair function returning a valid `T` or `never` |
 | `try raw as Pct` | Yields sum type `Pct \| RangeError`, forcing exhaustive `match` |
 
-## §7.3
+## §7.3 — One Storage Bracket and Capacity-Derived Mobility
 
 C's postfix `u8 buf[16]` splits the element type from its length and evaporates across function calls. C4 replaces it with one unified prefix bracket `[min..max]T` spanning five storage disciplines:
 
@@ -98,7 +98,7 @@ let vp @u8 := @vec[0];
 vec.push(0x42);               // COMPILE ERROR: `vec` is movable while `vp` borrows it!
 ```
 
-## §7.4
+## §7.4 — Named Allocators and Dargent Container Layouts
 
 Dynamic storage always names its allocator right in the type: `in heap`, `in static`, or `in arena(a)`. Nothing hides an allocation behind an ordinary-looking value.
 
@@ -116,7 +116,7 @@ type TinyBuf is [..16]u8 layout { len at 0: u4; data at 4 };
 
 The default layout for `[..16]u8` is `{ len: u8, data: [16]u8 }`; the override packs `len` into a 4-bit nibble while keeping the exact same container interface.
 
-## §7.5
+## §7.5 — The Honest Four-Rung String Ladder
 
 C4 kills magic `string` types that hide heap allocations or confuse bytes with characters. Character encoding is an adjective just like endianness (`byte utf8`, `byte ascii`, `char(latin1)`), and strings form a transparent four-rung ladder:
 
@@ -142,5 +142,5 @@ var owned  String           := "ready";             // allocates explicitly (`in
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 6](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 →](08-number-stack.html)
+[← Chapter 6 — Tunion, Match, and Disciplined Early-C Overlays](06-tunion-overlays.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras →](08-number-stack.html)
 <!-- /web-nav-bot -->

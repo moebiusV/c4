@@ -1,8 +1,8 @@
-# {{c:id00100}}
+# {{c:id00100}} — The Twelve Warts of C
 
 C4 did not start with a brand name or a committee charter. It started on March 29, 2026 with a blunt engineering audit: strip away matters of taste and list the actual structural warts baked into C's syntax and semantics. Twelve defects made the list. Every later chapter in this book traces straight back to fixing them while keeping C's direct grip on the hardware.
 
-## {{s:id01001}}
+## {{s:id01001}} — The Twelve Structural Defects
 
 ### 1. Weaponized Undefined Behavior
 "Undefined behavior" drifted from "the CPU does whatever this hardware does" to "the compiler may assume this state is unreachable and delete arbitrary surrounding code." Signed integer overflow, pointer provenance traps, strict aliasing, and unsequenced side effects turn clear systems code into an adversary game against the optimizer.
@@ -64,7 +64,7 @@ C invented `volatile` for memory-mapped I/O, then went thirty-eight years withou
 
 *C4's answer:* Model memory-mapped I/O (MMIO, hardware device registers accessed at special memory addresses) registers as pinned views (`mmio`), place C11 memory orderings directly in the type (`atomic u32 acquire`), add a fifth sharedness axis (`local`, `shared`, `atomic`, `mmio`), and make reentrancy and context-safety (`signal_safe`, `interrupt_safe`, `fork_safe`) checkable facts (Chapters 6 and 13).
 
-## {{s:id01002}}
+## {{s:id01002}} — Why Existing Successors Missed the Mark
 
 Before designing a new language, we checked whether an existing C successor had already solved the list.
 

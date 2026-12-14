@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
+[← Chapter 3 — Representation in the Type: The Five Axes](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 — Syntax Niceties That Pay Rent →](05-syntax-niceties.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 4
+# Chapter 4 — The Crown Jewel: The Operator Precedence Ladder
 
 *Wart solved: C's broken operator precedence (`a & b == c`, `1 << 14 + 256`, `a < b < c`, `if (x = 5)`, and `^` squandered on XOR) (Wart #11).*
 
 If C4 has a crown jewel, this precedence ladder is it.
 
-## §4.1
+## §4.1 — Fifty Years of Bitwise Confusion and Unix Compiler Forensics
 
 Every C programmer eventually writes `if (flags & MASK == MASK)` and burns an hour discovering that C parsed it as `flags & (MASK == MASK)`. Every kernel programmer eventually writes `1 << shift + 1` (a *bit shift* slides all bits left or right to multiply or divide by a power of two) and gets `1 << (shift + 1)` instead of `(1 << shift) + 1`. Dennis Ritchie himself explained why it happened: in early B and earliest C, `&` and `|` served double duty for both bitwise masking (using a bit pattern, or *mask*, to test or isolate individual bits) and logical `if` conditions (`if (a==b & c==d)`) before `&&` and `||` existed, so `&` got anchored *below* `==`. Once `&&` and `||` arrived, too much Unix kernel code already existed, and the accident hardened into fifty years of bug reports.
 
@@ -21,7 +21,7 @@ When we excavated the actual compiler source trees across Research Unix (V4, V5,
 
 C's precedence table was never a monument of mathematical necessity. It was a stack of 1970s accidents frozen in amber. C4 replaces it with a single, transparent rule anyone who has finished high school math can reconstruct from memory.
 
-## §4.2
+## §4.2 — The High-School BEDMAS Rule: From BEDMAS to BERLDMAS
 
 The first design rule of C4's precedence ladder is simple: **anyone who has taken high school math already knows the upper half of the table.**
 
@@ -36,7 +36,7 @@ From BEDMAS, the entire C4 ladder grew in three natural steps:
 
 You never have to memorize the acronym, because the shape *is* the mnemonic: **high school BEDMAS on top, carry-free bitwise product/sum/join underneath, comparison at the value-to-boolean seam, and boolean product/sum/join at the floor.**
 
-## §4.3
+## §4.3 — The Fifteen-Tier Monotonic Ladder
 
 From tightest (Tier 1) to loosest (Tier 15):
 
@@ -58,7 +58,7 @@ From tightest (Tier 1) to loosest (Tier 15):
 | 14 | **Logical OR** | `or` | Left | Word-only, short-circuit, boolean join |
 | 15 | **Assignment & Mini-Folds** | `:=`/`←`, `+= -= *= /= %= <<= >>= ^= &= |= &|=` | **Right** | Expression yielding value; multi-arg `x += a, b, c` |
 
-## §4.4
+## §4.4 — Pascal's Gradient Finished and the Bitwise Paradox Dissolved
 
 Niklaus Wirth started this gradient in Pascal (putting `and` at multiply and `or` at add); C4 finishes Pascal's gradient across all three arithmetic bands.
 
@@ -75,7 +75,7 @@ let mask    u32   := 1 << 4 + 1;               // (1 << 4) + 1 = 17
 let ok      bool  := 0 <= idx < len and ready; // ((0 <= idx) and (idx < len)) and ready
 ```
 
-## §4.5
+## §4.5 — Repeating Boolean-Ring Algebra and the Visual Wall
 
 Early drafts tried leaving bitwise `& ^ |` and logical `and xor or` as flat co-equal tiers until a single real condition (`if admin or active and verified`) proved that every reader expects `and` to bind tighter than `or`. Ordering both bands identically exposes the repeating Boolean-ring (GF(2), two-element finite-field arithmetic modulo 2) motif:
 1. **Product** (`&`, `and`): distributes over sum; true for 1 of 4 input pairs (tightest).
@@ -84,19 +84,19 @@ Early drafts tried leaving bitwise `& ^ |` and logical `and xor or` as flat co-e
 
 Bitwise operators are strictly **sigils** (`&`, `&|`, `|`, `~`); logical operators are strictly **words** (`and`, `xor`, `or`, `not`). Because `&` and `and` sit six tiers apart, they never look like one-character typos of each other (unlike C's `&` vs. `&&`). Unicode lookalikes `∧` and `∨` were deliberately excluded so `∧` can never be misread as `^`.
 
-## §4.6
+## §4.6 — Reclaiming Caret for Exponentiation and Typed Lowering
 
 C squandered `^` on bitwise XOR, breaking the notation shared by ALGOL 60, BASIC, TeX, Knuth, and Iverson's J. C4 reclaims `^` for right-associative exponentiation (`2^3^4 = 2^(3^4)`). Bitwise XOR moves to `⊕` (U+2295) with ASCII digraph `&|`, motivated directly by the Boolean identity `A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)`.
 
 Building the expression parser surfaced a critical lowering trap: **`^` must never lower to C's `pow()`.** Because `pow()` returns `double`, `flags | 2 ^ bit_pos` immediately fails to compile in C's bitwise band (the exact place powers of two are used). C4 lowers `^` to typed helpers (`c4_powi`, `c4_powu`, `c4_powf`, `c4_pow`) with `_Generic` fallback only for untyped identifiers.
 
-## §4.7
+## §4.7 — Shifts at the Exponent Tier and the Negative-Shift Caveat
 
 `x << n` is literally `x * 2^n`, base-2 exponentiation folded into a scale. Almost no mainstream language seats shift this high: Python has `**` near the top yet still drops `<<` and `>>` below `+` like C; Lua puts `^` at the top and drops shift; Go, Nim, and PARI/GP lift shift only to `*`; Algol W (which put shift above `*`) is C4's closest historical ancestor.
 
 One hardware honesty caveat belongs explicitly in the spec: on signed negative integers, arithmetic right shift (ASR, which copies the sign bit downward so negative numbers stay negative) rounds toward negative infinity (`(-7) >> 1 = -4`), whereas integer division truncates toward zero (`(-7) / 2 = -3`).
 
-## §4.8
+## §4.8 — Tight Unary Minus: The Excel and Trit Ruling
 
 What does `-3^2` mean? After testing all three alternatives (initially making `-2^2` a parse error, then briefly trying Position A with additive-tier `-` via the newLISP identity `-x = 0 - x` where `-3^2 = -9`), C4 settled decisively on **Position B (the Excel and Trit Ruling): all unary operators bind tightly at Tier 2**, including unary `-` and `+`:
 
@@ -110,7 +110,7 @@ Two proofs settled the debate permanently:
 1. **The trit (ternary digit, a base-3 digit) intuition:** In balanced ternary, the digits are literally `{-1, 0, +1}`. Negative three (`-3`) is one atomic value carrying its own sign, just as `i` in complex numbers stands atomically for `sqrt(-1)`. Excel and Google Sheets got `-3^2 = 9` right. Python, Ruby, C++, Fortran, Julia, Lua, PARI/GP, and Wolfram Alpha defended `-9` by rewriting negation as multiplication by `-1` (`-1 * 3^2`), letting multiplication's precedence drag the sign right off its operand. JavaScript refused to pick and turned `-3**2` into a `SyntaxError`.
 2. **The `-a >> b` killer bug:** During `faceparser` testing, putting unary `-` at the additive tier silently parsed `-a >> b` as `-(a >> b)`, diverging from C's `(-a) >> b` on every odd negative integer (`-(7 >> 1) = -3` vs. `(-7) >> 1 = -4`). Tight unary binding guarantees `-a >> b` matches C, while syntactic position already separates infix subtraction (after a complete operand) from prefix negation (no left operand) with zero whitespace sensitivity.
 
-## §4.9
+## §4.9 — Four-Pillar Hardware Honesty and No Silent Grouping
 
 Four hardware-honest identities unify the ladder and serve as exact semantic desugarings:
 1. `shift` is base-2 exponentiation (one rung below `^`).
@@ -140,7 +140,7 @@ flags | 2 ^ k   // desugars to:               flags | c4_powu(2, k)
 
 A companion standing principle governs any future operator addition: **no silent grouping where reasonable readers disagree.** If two readings each carry real intellectual weight and neither the gradient nor hardware identity decides between them, the parser refuses to guess silently and requires parentheses.
 
-## §4.10
+## §4.10 — Chainable Comparisons and Assignment Mini-Folds
 
 Every "sugar" operator in C4 has a simple, mechanical, zero-surprise desugaring. Two deserve full walkthroughs because their edge cases trap careless implementations: **chainable comparisons** and **assignment mini-folds**.
 
@@ -286,7 +286,7 @@ let b u32 := { let _old u32 := i; i += 1; _old; };   // yields OLD value
 
 Compound assignment is strictly `op=`, never V6 C's deprecated `=op`: **`x =- 4` is a hard syntax error.** And claiming `/=` for divide-assign is the exact structural reason not-equal moved from Ada/Haskell's `/=` to Pascal/SQL's `<>` (Unicode `≠`).
 
-## §4.11
+## §4.11 — Worked Examples: How Bad It Looks Any Other Way
 
 The fastest way to see why C4's ladder matters is to line up every single contested expression from the design sessions that breaks or looks absurd in other languages, side by side with C4.
 
@@ -609,7 +609,7 @@ Pony (ban all cross-class precedence):       a * b + c  =  COMPILE ERROR!
 
 Every single one of these twenty-four cases follows the exact same shape: a reading in C (or another mainstream language) that shocks a human reader, a C4 reading that matches high school math and hardware reality on sight, and one underlying structural rule that produces it without ad-hoc exceptions.
 
-## §4.12
+## §4.12 — External Validation: PARI/GP and The Bracketizer
 
 Across all 196 ordered binary operator pairs, exactly 61 pairs diverge between C and C4 (22 from reclaiming `^` alone). Independently, the mathematical language **PARI/GP** reached several of the same calls: lifting `<<`/`>>` above `+`, making `^` right-associative, making assignment an expression, and pairing `<>` with `/=`. C4 pushes the cleanup all the way through by forbidding GP's silent lvalue regrouping, binding unary `-` tightly, placing bitwise operators above comparison, ordering `and > xor > or`, chaining comparisons, and encoding integer overflow honestly.
 
@@ -618,5 +618,5 @@ To test the ladder against real-world code rather than opinion, the C4 project d
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 →](05-syntax-niceties.html)
+[← Chapter 3 — Representation in the Type: The Five Axes](03-representation.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 5 — Syntax Niceties That Pay Rent →](05-syntax-niceties.html)
 <!-- /web-nav-bot -->

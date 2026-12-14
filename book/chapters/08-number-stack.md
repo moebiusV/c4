@@ -1,10 +1,10 @@
-# {{c:id00800}}
+# {{c:id00800}} — The Number Stack: Tower, COBOL PIC, Units, and Algebras
 
 *Warts solved: Silent integer promotions (Wart #9) and weak `typedef` without decimal, unit, or algebraic safety (Wart #10).*
 
 Systems programmers do not live on `int` and `double` alone. Real software moves money (where binary floating-point loses pennies), drives physics and control hardware (where mixing meters and seconds crashes spacecraft), rotates 3D frames with quaternions, and solves linear systems with LAPACK (Linear Algebra Package, the standard numerical matrix library) matrices. C left all four domains to fragile macros, `typedef` comments, and manual scaling factors. C4 builds a clean, zero-overhead **Number Stack** directly into the type system.
 
-## {{s:id08001}}
+## {{s:id08001}} — No Operator Overloading and the Static Number Tower
 
 C4 **forbids ad-hoc user operator overloading.** You never have to wonder whether `a + b` allocates a socket or prints to stdout. Instead, numeric operators work cleanly over a **static compile-time Scheme-inspired number tower**:
 
@@ -18,7 +18,7 @@ Four strict rules keep the tower systems-safe:
 
 The layout axis applies across the entire tower: limb width, endianness, and sign representation for bignums; normalized vs. unnormalized positive-denominator layouts for rationals; interleaved (`re,im` or `im,re`) vs. split-array layouts for complex numbers.
 
-## {{s:id08002}}
+## {{s:id08002}} — COBOL PIC Representation and Rounding Modes
 
 COBOL solved commercial and financial representation sixty years ago, then wrapped it in punch-card syntax. C4 adopts COBOL's **five sound representation features** while discarding display-editing pictures (`Z`, `*`, `$`, `CR`/`DB`) and opaque positional PIC strings:
 
@@ -43,7 +43,7 @@ pub struct OrderBatch {
 }
 ```
 
-## {{s:id08003}}
+## {{s:id08003}} — Erased Compile-Time Units of Measure
 
 Modeled on F# (not runtime unit wrappers like Frink), C4 checks physical dimensions at compile time via an exponent vector over base dimensions (`m / s * s = m`; addition requires identical vectors) and **erases the dimensions completely before codegen** for zero runtime cost.
 
@@ -74,7 +74,7 @@ let total_raw i64 := price_raw + tax_raw; // single integer ADD; scale is compil
 let d_raw f64 := v_raw * dt_raw;          // single hardware FMUL, zero unit wrapper!
 ```
 
-## {{s:id08004}}
+## {{s:id08004}} — Parameterized Algebras and Optimizer Law Flags
 
 Complex numbers, quaternions, octonions, polynomials, vectors, and matrices unify under a single parameterized construct: **shape + product rule + element type drawn from the tower**:
 

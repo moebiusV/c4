@@ -1,10 +1,10 @@
-# {{c:id00900}}
+# {{c:id00900}} — Functional Programming Without Hidden Allocation
 
 Systems programmers want higher-order data pipelines (`map`, `filter`, `fold`, `reduce`) for the exact same reason mathematicians do: they replace off-by-one index loops with clear, composable intent. The reason C programmers distrust them in higher-level languages is simple: in most languages, pipelines secretly allocate intermediate arrays, copy accumulators quadratically, or silently reassociate floating-point sums.
 
 C4 delivers clean functional programming with **zero hidden allocation, guaranteed single-pass fusion, and bracketless generics.**
 
-## {{s:id09001}}
+## {{s:id09001}} — Bracketless Generics Bounded by Where
 
 C4's generics eliminate both `void*` casts and C++/Rust's ugly `<T: Trait>` bracket soup. A capitalized name in a function signature is a type-hole if and only if it is introduced and constrained by a trailing `where` clause:
 
@@ -26,7 +26,7 @@ define combine(a T, b U) T where T is integer and sized(4), U is pod {
 
 The compilation model combines the best of C++ and ML: functions are **monomorphized** per concrete type (generating a dedicated, unboxed machine-code copy for each concrete type used, inheriting the instantiated type's exact overflow and rounding policy), while constraints (`pod`, `integer`, `signed`, `unsigned`, `float`, `sized(n)`, `be`) are **checked at the definition site** so errors point cleanly to the offending line rather than dumping a forty-line template backtrace.
 
-## {{s:id09002}}
+## {{s:id09002}} — Core Combinators and Guaranteed Pipeline Fusion
 
 Every combinator in C4 keeps one conventional name and one crisp meaning:
 
@@ -61,7 +61,7 @@ let ieee_sum  f64 := fold(prices, 0.0, fn(a, x) => a + x); // strict left-to-rig
 let col_means []f64 := sum(matrix_m, axis: rows) / n;    // named-axis reduction
 ```
 
-## {{s:id09003}}
+## {{s:id09003}} — Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
 Many real systems loops compute three or four aggregates in one pass (min, max, sum, count) where nested `fold` tuples become unreadable. C4 adopts an Awk/Racket-inspired **`for ... fold`** accumulation loop:
 

@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
+[← Chapter 2 — The Founding Principles](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 — The Crown Jewel: The Operator Precedence Ladder →](04-precedence.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 3
+# Chapter 3 — Representation in the Type: The Five Axes
 
 *Warts solved: Weaponized integer overflow (Wart #1), silent integer promotion traps (Wart #9), and weak `typedef` aliases (Wart #10).*
 
@@ -12,7 +12,7 @@ When you parse a network header or program a disk controller in C, five real fac
 
 C4 puts every one of those physical facts straight onto the type, organized across five orthogonal axes.
 
-## §3.1
+## §3.1 — Raw Storage and Interpretation Adjectives
 
 At the floor of the type system sits raw, uninterpreted storage: `bit8`, `bit16`, `bit32`, `bit64`, and arbitrary fixed inline widths (`bitN`, `u256`, `u4096`). A bare `bit32` is thirty-two raw bits in a register or wire slot. You can shift it, mask it, or copy it without pretending those bits are already a signed integer.
 
@@ -40,7 +40,7 @@ u8  is bit8  unsigned    i32 is bit32 signed    f64 is bit64 float
 u16 is bit16 unsigned    i64 is bit64 signed    usize, isize
 ```
 
-## §3.2
+## §3.2 — The Five Orthogonal Axes
 
 Every C4 type occupies a point across five independent dimensions:
 
@@ -58,7 +58,7 @@ Two physical terms on Axes 2 and 4 shape every struct you write:
 - **Alignment and padding:** CPUs load a 4-byte `u32` fastest when its memory address is a multiple of 4 (`align(4)`), so compilers normally insert invisible **padding** gap bytes between struct fields unless `packed` forbids gaps.
 - **Stack, heap, and static storage:** `stack` memory lives inside the current function's call frame and vanishes automatically on return; `heap` memory is explicitly requested from an allocator and lives until freed; `static` memory sits at one fixed program-lifetime address.
 
-## §3.3
+## §3.3 — Byte Order in the Type: Big, Little, PDP-11, and GUIDs
 
 Endianness is a property of the data, not a comment for the reader. C4 supports little-endian (`le`), big-endian (`be`), PDP-11/VAX middle-endian (`pdp` or `me`, laying out `0x12345678` as `34 12 78 56`), and arbitrary byte permutations via `bytes(...)` (covering mixed-endian formats like Microsoft GUIDs and legacy disk superblocks). Storing the 4-byte hexadecimal number `0x12345678` at byte offsets `+0` through `+3` looks like this in memory:
 
@@ -103,7 +103,7 @@ store_raw_u16(@hdr.length, bswap16(n + 1));
 
 You cannot forget `ntohs()` because the byte order lives in the type.
 
-## §3.4
+## §3.4 — Honest Integers: Ending Overflow UB
 
 C made signed integer overflow undefined behavior so compilers could prove loop termination and hoist index arithmetic, then quietly broke decades of defensive checks like `if (a + b < a)`.
 
@@ -116,7 +116,7 @@ C4 separates honesty from optimization by putting overflow policy on Axis 3:
 
 Optimizers keep every fast-loop proof they actually need, while ordinary integer math never turns into an invisible miscompilation trap.
 
-## §3.5
+## §3.5 — Adjective Juxtaposition and Curly Aspect Escape Hatches
 
 C4 bans angle brackets `<>` outside comparisons. Instead of `be<nowrap<u16>>`, adjectives sit beside the base noun in natural English order (order-free to the parser; conventionally *noun, layout, semantics, storage*):
 
@@ -147,7 +147,7 @@ type Sensor is u16 {
 };
 ```
 
-## §3.6
+## §3.6 — Distinct Nominal Types and the Strict Triad
 
 Unlike C's `typedef`, `type Meters is u32;` creates a distinct nominal type (identified by its declared name rather than just its underlying bit width). You cannot silently add `Meters` to `Seconds`, nor pass an unvalidated `u16` where a `Port` is expected.
 
@@ -161,5 +161,5 @@ Whenever you want to verify what defaults the compiler supplied, `--show-resolve
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 2](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 →](04-precedence.html)
+[← Chapter 2 — The Founding Principles](02-principles.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 4 — The Crown Jewel: The Operator Precedence Ladder →](04-precedence.html)
 <!-- /web-nav-bot -->

@@ -1,4 +1,4 @@
-# {{c:id01100}}
+# {{c:id01100}} — The ABI: The Interface Travels With the Binary
 
 *Wart solved: Implicit declarations, header-vs-binary drift, and opaque FFI calling conventions (Wart #5).*
 
@@ -10,7 +10,7 @@ To see why that matters, compare how Unix binaries used to work with how they wo
 
 Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linkable Format). Instead of two flat blobs and 8-character names, ELF organizes an object file into arbitrarily many named, typed **sections** (`.text` for machine instructions, `.data` for mutable globals, `.rodata` for read-only constants, `.symtab` for long un-prefixed symbols with `LOCAL` vs. `GLOBAL` visibility), lets linkers discard unused code cleanly (`--gc-sections`), and crucially lets compilers attach **custom metadata sections** that linkers carry straight through to the finished library or program. C4 uses ELF's section model (and its Mach-O and PE/COFF counterparts) to bind verified interface truth directly to the compiled bits, ending header drift without breaking C compatibility.
 
-## {{s:id11001}}
+## {{s:id11001}} — Default C Linkage and Content-Addressed Interface Sections
 
 C4 is designed as a drop-in partner to C with zero surprising optimizations:
 - **Default `extern "C"` linkage:** The `pub`/private visibility line *is* the ABI boundary. Every `pub` function exports a plain C symbol using the platform's standard psABI (processor-specific Application Binary Interface, such as System V AMD64 on Linux/BSD), so C callers, `dlsym` (runtime dynamic symbol lookup), `LD_PRELOAD` (overriding shared-library functions at launch time), `gdb`, and `perf` work out of the box. Private items have internal linkage owned entirely by the compiler.
@@ -21,7 +21,7 @@ C4 is designed as a drop-in partner to C with zero surprising optimizations:
 
 Because the artifact carries exact types, field offsets, byte order, refinements, constant values, rounding modes, and calling-convention slots, a C4 compiler linking against a C4 library reads the authoritative truth straight from the artifact instead of trusting a stale hand-maintained header.
 
-## {{s:id11002}}
+## {{s:id11002}} — The Two-Hash Verification Split
 
 Every exported item in `.c4.iface` carries **two distinct content hashes**:
 1. **Source-interface hash:** Covers C4-level semantics (types, refinement predicates, linearity, effects, constant values, rounding modes). Checked at module compile time.
@@ -29,7 +29,7 @@ Every exported item in `.c4.iface` carries **two distinct content hashes**:
 
 Splitting the two hashes cleanly separates source compatibility from binary compatibility. Editing a hidden field inside a `pub opaque struct` (Chapter 13) changes the lowered-ABI hash (signaling clients to recompile) without changing the source-interface hash (requiring zero source edits).
 
-## {{s:id11003}}
+## {{s:id11003}} — Opt-In Dual-Body Compilation in Private Sections
 
 The platform C psABI is designed for compatibility, not for passing fat slices, `tunion` payloads, or multi-return tuples in registers. Yet silently replacing C's calling convention breaks C callers and pollutes standard symbol tables.
 
@@ -41,7 +41,7 @@ C4 solves both cleanly via **opt-in dual-body compilation**:
 - **Preserves `LD_PRELOAD`:** Fast-path calls never cross a dynamic `.so` boundary (static/private linking only), so dynamic symbol interposition is never bypassed.
 - **Debugger visibility:** DWARF (the standard debugging-information format read by `gdb`, `addr2line`, and `perf`) `DW_TAG_subprogram` entries (`low_pc` / `high_pc`) name fast-path frames without polluting `.symtab`.
 
-## {{s:id11004}}
+## {{s:id11004}} — Function Identity, Sidecar Mangling, and Alias Versioning
 
 Three small rules keep linking simple and predictable:
 - **Function address is always the C entry:** Taking `@aes.encrypt` in C4 and calling `dlsym(h, "aes.encrypt")` in C always produce the exact same address. Indirect calls, `dyn` dispatch, C callbacks, and `setjmp` (C's non-local jump across stack frames) use the C entry unconditionally, eliminating pointer-identity bugs with zero thunks.
@@ -61,7 +61,7 @@ pub define register_lisp_cb(cb define(i64, *u8) i64) {
 }
 ```
 
-## {{s:id11005}}
+## {{s:id11005}} — Header Emission, Inspection Tooling, and the Bridge to Assembly
 
 Because `.c4.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
 1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.c4.iface` (using `c4_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):

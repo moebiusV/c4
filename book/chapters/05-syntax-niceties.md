@@ -1,10 +1,10 @@
-# {{c:id00500}}
+# {{c:id00500}} — Syntax Niceties That Pay Rent
 
 *Warts solved: Spiral-rule declarations (Wart #2), `++`/`--` sequencing (Wart #3), implicit declarations (Wart #5), and `=`/`==`/comma traps (Wart #11).*
 
 C4 does not invent new punctuation for novelty. Every syntactic departure from standard C earns its rent by closing an ambiguity, eliminating an ancient bug class, or making everyday systems code readable on the first pass.
 
-## {{s:id05001}}
+## {{s:id05001}} — Splitting Definition, Equality, and Assignment
 
 C overloaded `=` for assignment and invented `==` for equality, then spent fifty years emitting compiler warnings for `if (x = 5)`. C4 splits three distinct concepts into three distinct tokens:
 
@@ -22,7 +22,7 @@ if (line := read_line()) <> null // explicit assign-and-test, never mistaken for
 
 There is no `==` in C4. `=` is never permitted as an assignment or initializer.
 
-## {{s:id05002}}
+## {{s:id05002}} — Inequality, Inclusive Ranges, and Membership
 
 Once compound assignment claims `/=` for divide-assign, `!` is prefix dereference, and `~` is bitwise NOT, the clean ASCII spelling for not-equal is Pascal, Modula-2, and SQL's **`<>`** (paired with Unicode **`≠`**, U+2260). The lexer rejects `!=` outright so C muscle memory never silently misparses.
 
@@ -46,7 +46,7 @@ for i in 0...buf.len { ... }
 }
 ```
 
-## {{s:id05003}}
+## {{s:id05003}} — References Without Sigil Soup: Address-Of and Prefix Dereference
 
 A *pointer* or *reference* simply holds the memory address where a value lives; *address-of* gets that memory location, and *dereferencing* follows the address to read or write the value stored there. Because `*` means multiplication and `&` means bitwise AND, C4 frees both characters from pointer duty:
 - **`@x`** takes the address of `x` (Pascal and Delphi precedent).
@@ -56,7 +56,7 @@ A *pointer* or *reference* simply holds the memory address where a value lives; 
 
 Built-in compiler intrinsics moved off `@` into the `intrinsic.` namespace (`intrinsic.typeinfo`, `intrinsic.src`, `intrinsic.config`, `intrinsic.build`, `intrinsic.source`) so `@` belongs cleanly to references.
 
-## {{s:id05004}}
+## {{s:id05004}} — Progn Blocks, No Comma Operator, and No Ternary
 
 Every braced block `{ ... }` is an expression with **Lisp `progn` semantics**: it evaluates each statement in sequence and yields the value of its final expression, whether or not a trailing semicolon is present:
 
@@ -86,7 +86,7 @@ Two C warts vanish as a direct consequence:
 1. **No comma sequence operator:** `{ a; b; c }` already sequences expressions cleanly, so `,` is purely a separator (call arguments, mini-fold arguments, `where` clauses).
 2. **No `?:` ternary operator:** `if cond then a else b` (and expression-valued block `if`) handles conditionals cleanly, leaving **`?` reserved** for future `tunion` error propagation (`f()?`).
 
-## {{s:id05005}}
+## {{s:id05005}} — Juxtaposed Initializers and Compound-Literal Constructors
 
 Historic Research Unix V4, V5, and V6 C wrote initializers without `=` (`int rflg 1;`). At bare `let`/`var`/`const` declarations (and function parameter defaults), C4 permits K&R juxtaposed initializers alongside `:=`:
 
@@ -114,7 +114,7 @@ let hdr PacketHeader := (PacketHeader){
 };
 ```
 
-## {{s:id05006}}
+## {{s:id05006}} — Go-Style Functions and the Death of the Spiral Rule
 
 C's "declaration mirrors use" principle is the sole cause of the spiral rule (`int (*(*fp)(int))[10]`). C4 drops that principle outright:
 - Functions use `define` (or `fn`), grouped same-type parameters, no `->`, and native multiple return values:
@@ -157,7 +157,7 @@ define swap(a, b @T) where T is pod {
 
 Because function types are written as types rather than mirrors of calls, the spiral rule never forms. Indirect calls gain type-precise forward-edge CFI (Control-Flow Integrity, ensuring an indirect call can only jump to a valid function with a matching signature) automatically, and forging a function pointer from an integer requires an explicit, auditable view event.
 
-## {{s:id05007}}
+## {{s:id05007}} — Per-File Editions and First-Class Semantic Versions
 
 Because C4's edition path evolves tokens cleanly under the **two-edition rule** (free a token as a hard error in edition k+1 before reassigning it in k+2), any source file may open with a per-file edition directive before its first statement (comments allowed above it):
 

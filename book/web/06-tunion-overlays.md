@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
+[← Chapter 5 — Syntax Niceties That Pay Rent](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 — Refinements, Storage, Mobility, and Honest Strings →](07-refinements-storage-strings.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 6
+# Chapter 6 — Tunion, Match, and Disciplined Early-C Overlays
 
 *Warts solved: Strict-aliasing UB (Wart #1), inverted `switch` fall-through (Wart #8), and overloaded `volatile` for MMIO (Wart #12).*
 
-## §6.1
+## §6.1 — Keeping Early C's Power Without Its Warts
 
 Before strict aliasing arrived in ANSI C, earliest C (Research Unix V4, V5, and V6) handed systems programmers a remarkable tool: you could lay multiple structured faces directly over the same bytes with zero copies, read shared header fields straight off a buffer pointer, pack tag bits inside an existing control word, or view an IEEE float as a 32-bit integer word.
 
@@ -16,7 +16,7 @@ Earliest C also brought genuine warts: flat global struct-member namespaces (whe
 
 C4 keeps **every ounce of early C's overlay power** and leaves **every single wart** behind.
 
-## §6.2
+## §6.2 — Four Aggregate Constructs
 
 C4 carries four aggregate constructs with clean, non-overlapping roles:
 1. **`struct` (Product Type + Plan 9 Anonymous Promotion):** Standard C record layout extended with Plan 9's scope-promotion rule for anonymous `struct` and `union` fields. An unnamed `struct Header;` keeps its exact bytes at its exact offset while promoting `version` and `flags` directly into the enclosing struct's scope (`pkt.version`).
@@ -24,7 +24,7 @@ C4 carries four aggregate constructs with clean, non-overlapping roles:
 3. **`tunion` (Tagged Sum + Disciplined Early-C Overlay):** Pronounced like *onion* (contracted from "tagged union"), covering both high-level algebraic sums and bit-exact wire, disk, and register overlays.
 4. **`union` (Quarantined C-ABI Overlap):** Retained strictly for C-ABI interop and untracked external layouts, with **explicitly defined raw-bit reinterpretation semantics** (writing member `a` and reading member `b` is defined bit-level access as in earliest C and C99, never C++-style active-member UB).
 
-## §6.3
+## §6.3 — Layout-Explicit Tunion Overlays and Shared Headers
 
 For ordinary application types, `tunion` works like an ML or Rust algebraic sum where the compiler chooses tag width and placement:
 
@@ -105,7 +105,7 @@ pub tunion TaggedPtr layout {
 // Desugars tag test to `(ptr_bits & 0x3)` and pointer recovery to `(ptr_bits & ~0x3) as *Cell`.
 ```
 
-## §6.4
+## §6.4 — Linear Views: Dissolving Strict Aliasing and Volatile MMIO
 
 C invented strict aliasing so optimizers could assume a `float*` and an `int*` never pointed to the same memory, then broke decades of real systems code that cast byte buffers to typed headers.
 
@@ -141,7 +141,7 @@ pub define uart_putc(base usize, ch u8) {
 }
 ```
 
-## §6.5
+## §6.5 — Two-by-Two Dispatch Symmetry: Switch and Match
 
 C4 keeps C's `switch` alongside `match` in a clean 2x2 pairing:
 
@@ -193,5 +193,5 @@ loop {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 →](07-refinements-storage-strings.html)
+[← Chapter 5 — Syntax Niceties That Pay Rent](05-syntax-niceties.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 7 — Refinements, Storage, Mobility, and Honest Strings →](07-refinements-storage-strings.html)
 <!-- /web-nav-bot -->

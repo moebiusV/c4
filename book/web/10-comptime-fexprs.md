@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The ABI: The Interface Travels With the Binary →](11-abi-linkage.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 10
+# Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
 
 *Wart solved: The scope-blind textual C preprocessor (`cpp`) (Wart #4).*
 
@@ -12,7 +12,7 @@ C's preprocessor survived fifty years not because anyone loved textual macro exp
 
 C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (with real modules handled in Chapter 13).
 
-## §10.1
+## §10.1 — Guaranteed Scheme-TCO-Grade Dead-Code Elimination
 
 Plan 9 C showed thirty years ago that most `#ifdef DEBUG` blocks do not need a preprocessor at all: an ordinary `if` testing a compile-time constant lets the compiler eliminate the dead branch cleanly. C4 elevates that observation into a **Scheme-TCO-grade language guarantee**:
 
@@ -36,7 +36,7 @@ pub define dispatch(pkt PacketHeader) {
 }
 ```
 
-## §10.2
+## §10.2 — Parse-Don't-Resolve Conditionals and Modal Notation
 
 Sometimes a dead branch genuinely references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compile_` prefix family**:
 - `compile_if` (statement scope)
@@ -68,14 +68,14 @@ define pow_typed(base T, exp T) T where T is numeric {
 
 In August 2026, the C4 project also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). Whether `□`/`◇` serve as Unicode aliases for `compile_` or replace the prefix outright is tracked in the Afterword's decision queue.
 
-## §10.3
+## §10.3 — Three-Level Inlining Policy
 
 In C, `inline` is a polite suggestion that compilers routinely ignore, forcing systems programmers back to `#define` macros whenever inlining is mandatory for performance or stack discipline. C4 turns inlining into an explicit three-level contract:
 - **`inline`:** **mandatory.** If the compiler cannot inline the call (recursion, varargs, address taken), it is a compile error. This makes `inline` functions an honest replacement for function-like macros.
 - **`inlinable`:** compiler discretion / hint.
 - **`noinline`:** strictly forbidden (essential for stack-frame isolation, profiling, and cold error paths).
 
-## §10.4
+## §10.4 — Special Forms and Hybrid Linkable Fexprs
 
 When we audited the entire Research Unix V7 kernel and userland (plus `pari.h`), roughly 96% of all `#define` macros collapsed cleanly into `const`, `is`, guaranteed-DCE `if`, and mandatory `inline`. The remaining ~3.8% fell into six small, well-understood special-form capabilities:
 1. Struct field / member aliases (`b_actf` aliasing `av_forw`).
@@ -121,5 +121,5 @@ let res   := eval(thunk.term, thunk.env);
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 →](11-abi-linkage.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The ABI: The Interface Travels With the Binary →](11-abi-linkage.html)
 <!-- /web-nav-bot -->

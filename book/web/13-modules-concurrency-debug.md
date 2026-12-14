@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
+[← Chapter 12 — The Representation Floor: Cooperative Inline Assembly](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 13
+# Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability
 
 *Warts solved: Textual `#include` and header guards (Wart #4), overloaded `volatile` and fragile reentrancy (Wart #12), and spooky action at a distance.*
 
 A systems language does not live inside one source file. Real programs span dozens of modules, link against Fortran/LAPACK and C libraries, run across multiple cores and signal handlers, and get debugged at two in the morning when an unexpected write corrupts shared state. Chapter 13 ties together C4's module system, its whole-program optimization signatures, its concurrency axis, and its compiler-persisted debuggability.
 
-## §13.1
+## §13.1 — A C-Like Module System Without Header Guards
 
 C4 replaces `#include`, header guards, and repeated header parsing with a clean **C-like module system** synthesizing the proven ideas of Modula-2, Ada, and SML (originally prototyped in our February 2026 newLISP module paper and refined in September 2026):
 
@@ -36,7 +36,7 @@ Five discipline rules keep builds fast and predictable:
 4. **No hidden module initialization (`Pure`/`Preelaborate`):** File-scope initializers must be constant or link-time expressions, eliminating C++'s static initialization order fiasco.
 5. **Headerless binary import and LSP (Language Server Protocol, powering IDE autocomplete and go-to-definition) single-pass guarantee:** Logical module names resolve along a flat search path trying standalone interface, then `.a`, then `.so` (with explicit link-name clauses on `pub` for V7 8-character `a.out` symbols or Fortran trailing underscores). Module-level `compile_if` branches must export identical interfaces, guaranteeing single-pass name resolution for language servers.
 
-## §13.2
+## §13.2 — LAPACK, Fortran, and Ada Optimization Signatures
 
 Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on specific workloads because their signatures communicate aliasing, purity, and stride facts that C's pointer model threw away. C4 exposes every one of those contracts directly in the signature and persists them inside `.c4.iface`, giving **whole-program optimization across `.a` archives without LTO (Link-Time Optimization, re-optimizing all object files together during linking)**:
 
@@ -62,7 +62,7 @@ pub pure define dgemm_kernel(
 }
 ```
 
-## §13.3
+## §13.3 — Reentrancy, Threading, and the Fifth Type Axis
 
 C waited thirty-eight years for a memory model, leaving `errno`, `strtok`, `fork`+threads, and `volatile` as permanent reentrancy hazards. C4 addresses SMP (Symmetric Multiprocessing, multi-core shared-memory CPUs) concurrency cleanly from day one via **Axis 5 (`sync` / sharedness)**:
 1. **`local` (default, thread-private), `shared` (requires synchronization), `atomic`, and `mmio`** sit explicitly on the type.
@@ -90,7 +90,7 @@ pub signal_safe define ring_try_push(r @shared Ring(u64, 1024), v u64) bool {
 }
 ```
 
-## §13.4
+## §13.4 — Reflection and Compiler-Persisted Codebase Graph Queries
 
 Finally, C4 delivers on both halves of transparency: runtime reflection and whole-codebase debuggability.
 
@@ -118,5 +118,5 @@ You keep full authority over the machine, and you can trace every single incomin
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 12](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
+[← Chapter 12 — The Representation Floor: Cooperative Inline Assembly](12-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](14-afterword.html)
 <!-- /web-nav-bot -->
