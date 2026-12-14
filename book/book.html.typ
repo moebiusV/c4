@@ -73,7 +73,7 @@
 ]
 
 #html.elem("section", attrs: (class: "copyright"))[
-  Copyright #sym.copyright #book-year #book-author. Licensed under the ISC License.
+  Copyright #sym.copyright #book-year by #book-author. This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/. It may be shared, unchanged and with credit, for non-commercial purposes. Commercial publication, including any paper edition for sale, is reserved to the copyright holder.
 ]
 
 #html.elem("h2")[Contents]

@@ -163,7 +163,7 @@
   #v(1fr)
   #set text(size: 9pt)
   #set par(first-line-indent: 0em, leading: 0.7em)
-  Copyright #sym.copyright #book-year #book-author. Licensed under the ISC License.
+  Copyright #sym.copyright #book-year by #book-author. This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/. It may be shared, unchanged and with credit, for non-commercial purposes. Commercial publication, including any paper edition for sale, is reserved to the copyright holder.
 
   Compiled with `buildabook` and typeset with Typst. Drawn from the complete May 2025 to December 2026 design chronicle of the C4 programming language.
 ]
