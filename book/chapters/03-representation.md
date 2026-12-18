@@ -27,11 +27,22 @@ If you only ever wrote Python or JavaScript, two terms here deserve concrete num
 
 1970s C had to run on ones'-complement and sign-magnitude computers (each burdened with two distinct zeros, `+0` and `-0`), which is why early C left signed overflow unspecified. Modern CPUs are universally **two's complement**, where one unique zero exists and a single hardware adder circuit handles both addition and subtraction (`x - y = x + (~y + 1)`).
 
-Familiar systems type names are exact, zero-magic aliases:
+Familiar systems type names are exact, zero-magic aliases, while C separates abstract keywords (`int`, `long`) from `<stdint.h>` width macros and has no arbitrary-width `u256` integer:
 
+```c
+// Standard C: integer sizes vary by platform without <stdint.h>
+#include <stdint.h>
+uint8_t  b = 0xff;            // `long` varies on LP64 vs LLP64
+int32_t  k = -1;
+double   d = 1.0;
+struct u256 { uint64_t limbs[4]; };   // manual multi-word math
+```
 ```c4
-u8  is bit8  unsigned    i32 is bit32 signed    f64 is bit64 float
-u16 is bit16 unsigned    i64 is bit64 signed    usize, isize
+// C4: bitN raw storage + orthogonal interpretation adjectives
+u8  is bit8  unsigned    i32 is bit32 signed   f64 is bit64 float
+u16  is bit16 unsigned    i64 is bit64 signed    usize, isize
+let raw bit32 := 0xdead_beef; // uninterpreted 32 raw wire bits
+let big u256  := 1 << 200;    // native inline 256-bit integer
 ```
 
 ## {{s:id03002}} — The Five Orthogonal Axes
@@ -46,7 +57,21 @@ Every C4 type occupies a point across five independent dimensions:
 | **4. Storage** | `[N]T`, `[..N]T`, `[1..N]T`, `[1..]T`, `[..]T`, `pinned`, `movable`, `in static \| heap \| arena(a)` | Stack / pinned when bounded |
 | **5. Sharedness / Sync** | `local`, `shared`, `atomic relaxed \| acquire \| release \| seq_cst`, `mmio` | `local` |
 
-Because the axes are orthogonal, combining them requires no combinatorial explosion of special library types. Big-endian saturating 16-bit integers aligned to 4 bytes are simply `u16 be sat align(4)`.
+Because the axes are orthogonal, combining them requires no combinatorial explosion of special library types. Big-endian saturating 16-bit integers aligned to 4 bytes are simply `u16 be sat align(4)`:
+
+```c
+// Standard C: alignment uses _Alignas; packing is non-standard;
+// byte order and saturation require manual helper functions
+_Alignas(4) uint16_t sensor_be;
+struct __attribute__((packed)) wire_rec {
+    uint8_t t; uint32_t v;
+};
+```
+```c4
+// C4: layout, semantics, and packing compose in the type
+let sensor u16 be sat align(4) := read_adc();
+packed struct WireRec { tag u8; val u32 be; }
+```
 
 Two physical terms on Axes 2 and 4 shape every struct you write:
 - **Alignment and padding:** CPUs load a 4-byte `u32` fastest when its memory address is a multiple of 4 (`align(4)`), so compilers normally insert invisible **padding** gap bytes between struct fields unless `packed` forbids gaps.
@@ -68,31 +93,35 @@ pub struct PacketHeader {
     version u8;
     flags   u8;
     length  u16 be;                 // big-endian network order
-    stamp   u32 pdp;                // PDP-11 / VAX middle-endian
-    guid0   u32 bytes(3, 4, 1, 2);  // arbitrary byte permutation
+    stamp   u32 pdp;                // PDP-11 / VAX mid-endian
+    guid0   u32 bytes(3, 4, 1, 2);  // custom byte permutation
 }
 ```
 
 On an x86-64 host, reading `hdr.length` automatically emits the byte swap at the load boundary; on a big-endian host it compiles to a plain load. Compare the C code everyone writes by hand against C4:
 
 ```c
-// C: byte order lives in a comment; forget one ntohs() and wire traffic silently corrupts
+// Standard C: byte order & shuffles live in comments + macros
 struct packet_hdr {
     uint8_t  version;
     uint8_t  flags;
-    uint16_t length;   /* WARNING: network byte order! remember ntohs() everywhere! */
+    uint16_t length;   /* network big-endian: call ntohs()! */
+    uint32_t stamp;    /* PDP-11 mid-endian: manual shuffle */
+    uint32_t guid0;    /* GUID bytes(3,4,1,2): manual mask */
 };
 uint16_t n = ntohs(hdr->length);
+uint32_t st = ((hdr->stamp >> 16) | (hdr->stamp << 16));
 ```
 ```c4
-// C4: byte order is enforced by the type; forgetting to swap is impossible
-let n u16 := hdr.length;   // host-order load; byte-swap emitted automatically on LE hosts
-hdr.length := n + 1;       // host-order store; byte-swap emitted on store boundary
+// C4: endianness is enforced by the type; load swaps on LE only
+let n u16 := hdr.length;   // auto byte-swap on LE host load
+hdr.length := n + 1;       // auto byte-swap on LE host store
+let st u32 := hdr.stamp;   // middle-endian decoded cleanly
 
-// Desugars to (on a little-endian host such as x86-64 or aarch64):
+// Desugars to (on little-endian host like x86-64 / aarch64):
 let n u16 := bswap16(load_raw_u16(@hdr.length));
 store_raw_u16(@hdr.length, bswap16(n + 1));
-// On a big-endian host, bswap16 compiles away to a direct load/store.
+// On a big-endian host, bswap16 compiles away to a direct load.
 ```
 
 You cannot forget `ntohs()` because the byte order lives in the type.
@@ -108,18 +137,38 @@ C4 separates honesty from optimization by putting overflow policy on Axis 3:
 - **`trap`**: faults deterministically on overflow in every build mode.
 - **`promote`**: result type statically widens to the next rank in the number tower (Chapter 8).
 
-Optimizers keep every fast-loop proof they need, while ordinary integer math never turns into an invisible miscompilation trap.
+Optimizers keep every fast-loop proof they need, while ordinary integer math never turns into an invisible miscompilation trap:
+
+```c
+// Standard C: signed overflow is UB; saturation needs branch
+int32_t w = a + b;            /* UB on signed overflow! */
+int32_t t;
+if (__builtin_add_overflow(a, b, &t)) { abort(); }
+uint16_t s = (x > UINT16_MAX - y) ? UINT16_MAX : x + y;
+```
+```c4
+// C4: explicit policy on Axis 3 (wrap is default and UB-free)
+let w i32         := a + b;   // wraps modulo 2^32 (zero UB)
+let t i32 trap    := a + b;   // deterministic fault on overflow
+let s u16 sat     := x + y;   // hardware/clamped to 0..65535
+let p u16 promote := x + y;   // widens statically to u32!
+```
 
 ## {{s:id03005}} — Adjective Juxtaposition and Curly Aspect Escape Hatches
 
 C4 bans angle brackets `<>` outside comparisons. Instead of `be<nowrap<u16>>`, adjectives sit beside the base noun in natural English order (order-free to the parser; conventionally *noun, layout, semantics, storage*):
 
+```c
+// Standard C: typedef carries width only; rules stay comments
+typedef uint16_t port_t;      /* big-endian, 1..65535 */
+typedef uint16_t sensor_t;    /* be, align 4, sat 0..1000 */
+```
 ```c4
 // Sugar (shorthand base + juxtaposed adjectives):
 type Port  is u16 be nowrap where self in 1..65535;
 type Frame is u32 le wrap align(4);
 
-// Desugars to (canonical five-axis descriptor / curly aspect block):
+// Desugars to (canonical five-axis curly aspect block):
 type Port is bit16 unsigned {
     order       = big,
     align       = 2,
@@ -149,5 +198,21 @@ C4 reinforces this clarity with a strict three-way split between compile-time de
 - **`is`** defines compile-time types, constants, and symbol aliases (`type Port is u16 be;`, `const BUFSZ is 4096;`).
 - **`=`** tests equality only, never assignment and never initialization.
 - **`:=`** (Unicode `←`) initializes and mutates runtime bindings (`let` immutable, `var` mutable).
+
+```c
+// Standard C: typedef aliases interchange silently; = assigns!
+typedef uint32_t meters_t;
+typedef uint32_t seconds_t;
+meters_t m = 10; seconds_t s = 5;
+meters_t bad = m + s;         /* compiles with zero errors! */
+if (m = 10) { ... }           /* assigns 10 instead of test! */
+```
+```c4
+// C4: nominal types prevent mixing; is / := / = stay separated
+type Meters is u32; type Seconds is u32;
+let m Meters := 10; let s Seconds := 5;
+let bad := m + s;             // COMPILE ERROR: distinct types!
+if (m = 10) { ... }           // equality only; never mutates
+```
 
 Whenever you want to verify what defaults the compiler supplied, `--show-resolved` prints the fully expanded five-axis type of every variable and expression.

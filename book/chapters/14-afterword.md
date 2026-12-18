@@ -18,7 +18,7 @@ Once the full C4 grammar and semantic front end (name resolution, five-axis type
 
 ## The Compact Decision Queue (Twelve Remaining Forks)
 
-Everything foundational in C4 is settled. Only twelve narrow syntax and semantic choices remain open in the C4 specification, §18 for final sign-off as the full compiler comes online:
+Everything foundational in C4 is settled. Only twelve narrow syntax and semantic choices remain open in §18 of the C4 specification for final sign-off as the full compiler comes online:
 
 1. **Comptime primary spelling:** Keep `compile_if`/`compile_when`/`compile_match` with `□`/`◇` as Unicode aliases, or make `□`/`◇` the sole spelling (and reserve `◈` + `⟦ ⟧` if multi-stage nesting is added)?
 2. **Shift associativity:** Keep `<<`/`>>` left-associative (default), or make right-associative like `^`?

@@ -8,7 +8,16 @@ C4 delivers clean functional programming with **zero hidden allocation, guarante
 
 C4's generics eliminate both `void*` casts and C++/Rust's ugly `<T: Trait>` bracket soup. A capitalized name in a function signature is a type-hole if and only if it is introduced and constrained by a trailing `where` clause:
 
+```c
+// Standard C: macro token paste (ugly errors) or void* memcpy
+#define DEFINE_SUM(T) T sum_##T(T a, T b) { return a + b; }
+void swap_bytes(void *a, void *b, size_t n) {
+    char tmp[n]; memcpy(tmp, a, n); memcpy(a, b, n);
+    memcpy(b, tmp, n);        /* untyped; no comptime check */
+}
+```
 ```c4
+// C4: bracketless `where` generics checked at definition site
 define sum(a T, b T) T where T is integer {
     return a + b;
 }
@@ -19,7 +28,9 @@ define swap(a @T, b @T) where T is pod {
     b := t;
 }
 
-define combine(a T, b U) T where T is integer and sized(4), U is pod {
+define combine(a T, b U) T
+    where T is integer and sized(4), U is pod
+{
     ...
 }
 ```
@@ -38,14 +49,22 @@ Every combinator in C4 keeps one conventional name and one crisp meaning:
 
 **Guaranteed Pipeline Fusion:** Like Scheme's tail-call promise, pure combinator pipelines (`map(filter(xs, p), f)`) are **guaranteed to fuse into a single pass with zero intermediate storage**, or emit a compile-time diagnostic. `c4 explain` reports either *"fused into one pass over xs"* or the exact rule that prevented fusion:
 
+```c
+// Standard C: hand-fuse loops or lose inlining via fn ptrs
+int64_t total = 0;
+for (size_t i = 0; i < xs_len; i++) {
+    int64_t x = xs[i];
+    if (x >= 0) { total += x * x; }
+}
+```
 ```c4
-// Sugar: fused pure combinator pipeline (zero intermediate arrays, zero heap allocation!)
+// C4: declarative pure pipeline guaranteed to fuse into 1 loop
 let total i64 := xs
     |> reject(fn(x) => x < 0)
     |> map(fn(x) => x * x)
     |> reduce(+);
 
-// Desugars to (guaranteed single-pass register loop):
+// Desugars to (guaranteed single-pass register loop, 0 alloc!):
 var total i64 := 0;
 for (var _i usize := 0; _i < xs.len; _i += 1) {
     let _x i64 := xs[_i];
@@ -54,19 +73,29 @@ for (var _i usize := 0; _i < xs.len; _i += 1) {
     }
 }
 
-// Exact integers parallelize cleanly with associative `reduce`;
-// IEEE floats stay strict left-to-right unless explicitly opted into reassociation:
-let exact_sum i64 := reduce(counts, +);                  // SIMD / tree reduction OK
-let ieee_sum  f64 := fold(prices, 0.0, fn(a, x) => a + x); // strict left-to-right
-let col_means []f64 := sum(matrix_m, axis: rows) / n;    // named-axis reduction
+// Integers parallelize with associative `reduce`;
+// IEEE floats stay strict left-to-right unless opted in:
+let exact_sum i64   := reduce(counts, +);
+let ieee_sum  f64   := fold(prices, 0.0, fn(a, x) => a + x);
+let col_means []f64 := sum(matrix_m, axis: rows) / n;
 ```
 
 ## {{s:id09003}} — Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
 Many real systems loops compute three or four aggregates in one pass (min, max, sum, count) where nested `fold` tuples become unreadable. C4 adopts an Awk/Racket-inspired **`for ... fold`** accumulation loop:
 
+```c
+// Standard C: multi-var loop (no outer-write guard)
+double lo = INFINITY, hi = -INFINITY, total = 0.0;
+size_t n = 0;
+for (size_t i = 0; i < xs_len; i++) {
+    double x = xs[i];
+    lo = x < lo ? x : lo;  hi = x > hi ? x : hi;
+    total += x;            n += 1;
+}
+```
 ```c4
-// Sugar (multi-accumulator fold loop):
+// C4 (`for ... fold`): outer bindings read-only in body!
 lo, hi, total, n := for x in xs
     fold lo := +inf, hi := -inf, total := 0, n := 0
 {
@@ -76,17 +105,13 @@ lo, hi, total, n := for x in xs
     n     := n + 1;
 };
 
-// Desugars to (compiler verifies enclosing bindings stay read-only inside body):
-var lo f64 := +inf;
-var hi f64 := -inf;
-var total f64 := 0;
-var n usize := 0;
+// Desugars to:
+var lo f64 := +inf;    var hi f64 := -inf;
+var total f64 := 0;    var n usize := 0;
 for (var _i usize := 0; _i < xs.len; _i += 1) {
     let x f64 := xs[_i];
-    lo    := min(lo, x);
-    hi    := max(hi, x);
-    total := total + x;
-    n     := n + 1;
+    lo    := min(lo, x);     hi := max(hi, x);
+    total := total + x;      n  := n + 1;
 }
 ```
 
@@ -94,8 +119,16 @@ The compiler enforces one sharp safety rule: the body may assign **only** to the
 
 The same syntax extends uniformly to list comprehensions (`for ... yield`) where reading order matches execution order:
 
+```c
+// Standard C: manual push loop with unchecked array index
+int64_t squares[N];
+size_t k = 0;
+for (size_t i = 0; i < xs_len && k < N; i++) {
+    if (xs[i] > 0) { squares[k++] = xs[i] * xs[i]; }
+}
+```
 ```c4
-// Sugar (comprehension into bounded buffer):
+// C4: comprehension checks bounded capacity cleanly
 squares := for x in xs if x > 0 yield x * x;
 
 // Desugars to:
@@ -111,8 +144,19 @@ Three final discipline rules keep costs visible:
 - **Standard C loops remain first-class:** `while`, `for`, `loop`, `break`, `continue`, `goto`, and `foreach (x in xs)` stay right where C programmers expect them.
 - **Tail calls:** Eliminated on a best-effort basis by default (`c4 explain` reports eliminated or why-not), with an opt-in call-site `tail` marker that guarantees tail-call elimination or fails compilation:
 
+```c
+// Standard C: hand-maintained state struct + next() function;
+// recursive tail call NOT guaranteed by C (stack risk!)
+struct fib_iter { uint64_t a, b; };
+uint64_t fib_next(struct fib_iter *it) {
+    uint64_t cur = it->a;
+    uint64_t nxt = it->a + it->b;
+    it->a = it->b; it->b = nxt;
+    return cur;
+}
+```
 ```c4
-// Sugar (stackless `yield` generator):
+// C4: stackless `yield` lowers to flat struct + `lazy unfold`
 lazy define fibs() yield u64 {
     var a u64 := 0;
     var b u64 := 1;
@@ -124,18 +168,19 @@ lazy define fibs() yield u64 {
     }
 }
 
-// Desugars to (`lazy unfold` over a compiler-generated state struct; zero hidden heap):
+// Desugars to (`lazy unfold` over generated struct; 0 heap):
 struct __fibs_state { a u64; b u64; }
 let fibs := lazy unfold(
     (__fibs_state){ .a: 0, .b: 1 },
-    fn(st __fibs_state) => Some((st.a, (__fibs_state){ .a: st.b, .b: st.a + st.b }))
+    fn(st __fibs_state) =>
+        Some((st.a, (__fibs_state){ .a: st.b, .b: st.a+st.b }))
 );
 
 // Materialized explicitly into a caller stack buffer:
 var out [..32]u64 := {};
 collect(take(fibs, 32), @out);
 
-// Guaranteed tail-call state machine (compile error if TCO cannot apply)
+// Guaranteed tail-call state machine (error if TCO fails!):
 define fsm_step(st State, input []u8, pos usize) Result {
     if (pos >= input.len) { return Done(st); }
     let next State := transition(st, input[pos]);

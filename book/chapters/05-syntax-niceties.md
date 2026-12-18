@@ -8,7 +8,18 @@ C4 does not invent new punctuation for novelty. Every syntactic departure from s
 
 C overloaded `=` for assignment and invented `==` for equality, then spent fifty years emitting compiler warnings for `if (x = 5)`. C4 splits three distinct concepts into three distinct tokens:
 
+```c
+// Standard C: = assigns and == compares; no distinct is keyword
+#define LIMIT 1024
+typedef uint16_t Port;
+const uint32_t x = 10;
+uint32_t y = 0;
+y = x + 1;
+if (x == 10) { ... }
+if ((line = read_line()) != NULL) { ... }
+```
 ```c4
+// C4: strict three-way split between is, :=, and =
 const LIMIT is 1024;             // compile-time definition
 type  Port  is u16 be nowrap;    // compile-time type definition
 
@@ -16,8 +27,8 @@ let x u32 := 10;                 // runtime immutable binding
 var y u32 := 0;                  // runtime mutable binding
 y := x + 1;                      // mutation (Unicode alias: ←)
 
-if (x = 10) { ... }              // equality comparison (always boolean)
-if (line := read_line()) <> null // explicit assign-and-test, never mistaken for =
+if (x = 10) { ... }              // equality check (always bool)
+if ((line := read_line()) <> null) // explicit assign-and-test
 ```
 
 There is no `==` in C4. `=` is never permitted as an assignment or initializer.
@@ -28,12 +39,20 @@ Once compound assignment claims `/=` for divide-assign, `!` is prefix dereferenc
 
 Humans read `0..255` as covering every value of a `u8`. C4 therefore makes **`..` inclusive** by default and reserves **`...`** for the rarer half-open exclusive range (`0...len`). Membership tests use the keyword **`in`** at the comparison tier:
 
+```c
+// Standard C: != for not-equal; manual bounds & index loops
+if (x != 0) { ... }
+if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) { ... }
+for (size_t i = 0; i < buf_len; i++) { ... }
+```
 ```c4
+// C4: <> / ≠ not-equal; .. inclusive & ... half-open; in range
+if (x <> 0) { ... }
 type BytePct is u8 where self in 0..100;
 if (c in 'a'..'z' or c in 'A'..'Z') { ... }
 for i in 0...buf.len { ... }
 
-// Sugar -> Desugaring for `in` range membership (subject evaluated ONCE):
+// Sugar -> Desugaring for `in` range membership (subject ONCE):
 //   next_byte() in 'a'..'z'   (inclusive ..)
 {
     let _c u8 := next_byte();
@@ -54,14 +73,35 @@ A *pointer* or *reference* simply holds the memory address where a value lives; 
 - **References auto-deref** on ordinary use, keeping pointer-heavy code free of sigil clutter.
 - **Prefix `!r`** explicitly dereferences `r` when you need to name the pointee directly (matching C's prefix `*r`, avoiding Swift's postfix force-unwrap `x!`, and intentionally inverted from FORTH's `@` fetch and `!` store).
 
+```c
+// Standard C: & overlaps bitwise AND; * overlaps multiply
+int x = 10;
+int *p = &x;
+*p = 42;
+int y = *p + 1;
+```
+```c4
+// C4: @ addr-of, @T ref (auto-deref), !r explicit deref
+var x i32 := 10;
+let p @i32 := @x;
+!p := 42;                     // explicit prefix dereference
+let y i32 := p + 1;           // references auto-deref on read
+```
+
 Built-in compiler intrinsics moved off `@` into the `intrinsic.` namespace (`intrinsic.typeinfo`, `intrinsic.src`, `intrinsic.config`, `intrinsic.build`, `intrinsic.source`) so `@` belongs cleanly to references.
 
 ## {{s:id05004}} — Progn Blocks, No Comma Operator, and No Ternary
 
 Every braced block `{ ... }` is an expression with **Lisp `progn` semantics**: it evaluates each statement in sequence and yields the value of its final expression, whether or not a trailing semicolon is present:
 
+```c
+// Standard C: comma sequences inside parens; ?: for condition
+uint32_t tmp;
+uint32_t computed = (tmp = acc * 2, tmp + 1);
+uint8_t  grade    = (score >= 90) ? 'A' : 'B';
+```
 ```c4
-// Sugar (progn block and expression-valued if ... then ... else):
+// Sugar (progn block and expression if ... then ... else):
 let computed u32 := {
     let tmp u32 := acc * 2;
     tmp + 1;
@@ -90,8 +130,14 @@ Two C footguns vanish as a direct consequence:
 
 Historic Research Unix V4, V5, and V6 C wrote initializers without `=` (`int rflg 1;`). At bare `let`/`var`/`const` declarations (and function parameter defaults), C4 permits K&R juxtaposed initializers alongside `:=`:
 
+```c
+// Standard C: = initializer; no default parameter values
+const uint32_t x = 5;
+int count = 0;
+void connect(uint16_t port, uint8_t retries); // pass all args
+```
 ```c4
-// Sugar (pre-V5 K&R juxtaposed initializers):
+// Sugar (pre-V5 K&R juxtaposed initializers & param defaults):
 let x u32 5;
 var count 0;
 define connect(port u16 be 80, retries u8 3) { ... }
@@ -106,7 +152,14 @@ Pattern-matching bindings (`if match Ok(fd) := open(path)`) always require `:=`.
 
 For aggregate construction, Rust and Go suffer from a notorious header-brace ambiguity (`if match Some(x) := Packet { v: 1 } { ... }` collides with the `if` body's `{`). C4 eliminates that ambiguity structurally by adopting **C99's compound-literal shape `(Type){ ... }`** for construction while keeping `Type { ... }` for patterns:
 
+```c
+// Standard C99: compound literal uses = inside fields
+struct PacketHeader hdr = (struct PacketHeader){
+    .version = 4, .flags = 0, .length = 64
+};
+```
 ```c4
+// C4: same (Type){ ... } shape avoids header brace clash
 let hdr PacketHeader := (PacketHeader){
     .version: 4,
     .flags:   0,
@@ -118,7 +171,15 @@ let hdr PacketHeader := (PacketHeader){
 
 C's "declaration mirrors use" principle is the sole cause of the spiral rule (`int (*(*fp)(int))[10]`). C4 drops that principle outright:
 - Functions use `define` (or `fn`), grouped same-type parameters, no `->`, and native multiple return values:
+  ```c
+  // Standard C: out-pointer needed for second return value
+  int divmod(int a, int b, int *rem) {
+      *rem = a % b;
+      return a / b;
+  }
+  ```
   ```c4
+  // C4: grouped same-type params + native multiple returns
   pub define divmod(a, b i32) (i32, i32) {
       return (a / b, a % b);
   }
@@ -130,22 +191,27 @@ C's "declaration mirrors use" principle is the sole cause of the spiral rule (`i
 Compare declaring a callback pointer that takes an `i32` and returns a pointer to an array of 10 `i32`s, plus writing a generic `swap`:
 
 ```c
-// C: the spiral rule + pointer dereference clutter at every call site
+// Standard C: spiral rule + (*fp) + typeless void * swap
 int (*(*handler)(int))[10];
 int (*arr)[10] = (*handler)(42);
+
+void swap_raw(void *a, void *b, size_t sz) {
+    char tmp[sz];
+    memcpy(tmp, a, sz); memcpy(a, b, sz); memcpy(b, tmp, sz);
+}
 ```
 ```c4
-// C4: left-to-right type; bare name is address; () is sole applicator
+// C4: left-to-right type; bare name is address; () is sole call
 let handler define(i32) *[10]i32 := get_handler();
 let arr *[10]i32 := handler(42);
 
-// Sugar: newLISP-faithful call-site reference visibility (@ points at, auto-deref reads through)
+// Call-site reference visibility (@ pts at, auto-deref reads):
 define swap(a, b @T) where T is pod {
     let t T := a;
     a := b;
     b := t;
 }
-swap(@x, @y);   // call site visibly shows x and y are passed by reference
+swap(@x, @y);   // call site visibly shows by-reference passing
 
 // Desugars to (explicit prefix ! dereference of each pointee):
 define swap(a, b @T) where T is pod {
@@ -161,8 +227,20 @@ Because function types are written as types rather than mirrors of calls, the sp
 
 Because C4's edition path evolves tokens cleanly under the **two-edition rule** (free a token as a hard error in edition k+1 before reassigning it in k+2), any source file may open with a per-file edition directive before its first statement (comments allowed above it):
 
+```c
+// Standard C: version checks via #if macros and structs
+#if __STDC_VERSION__ < 201112L
+#error "C11 or newer required"
+#endif
+struct semver { int maj, min, patch; const char *pre; };
+int semver_lt(struct semver a, struct semver b); // manual cmp
+```
 ```c4
+// C4: per-file edition directive + first-class versions
 c4ver v1.0.0
+
+let ok  bool := v1 = v1.0.0;        // zero-padded release eq
+let pre bool := v1.2-rc9 < v1.2-rc10; // numeric digit-run cmp
 ```
 
 That directive rests on a **first-class `v`-prefix semantic version type** usable directly in expressions (`v1`, `v1.2`, `v1.2.3`, with undotted pre-release suffixes like `v1.2-rc1` or `v1.2-mat3`). Versions support `<`, `<=`, `>`, `>=`, `=`, `<>` under a **PEP 440 plus natural digit-run hybrid** ordering (`dev < a/alpha < b/beta < rc/c/pre < custom tag < release < post`, zero-padded release segments so `v1 = v1.0.0`, and numeric digit-run comparison so `v1.2-rc9 < v1.2-rc10` and `v1.2-mat3 < v1.2-mat4`).

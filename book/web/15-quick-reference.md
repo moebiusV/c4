@@ -81,40 +81,44 @@ Every type carries up to five independent properties (default: native host order
 | **5. Sync** | `local`, `shared`, `atomic relaxed \| acquire \| release \| seq_cst`, `mmio` |
 
 ```c4
-u8  is bit8  unsigned;   i32 is bit32 signed;   f64 is bit64 float;
+u8 is bit8 unsigned;  i32 is bit32 signed;  f64 is bit64 float;
 type Port   is u16 be nowrap where self in 1..65535;
-type Sensor is u16 { order = big, align = 4, on_overflow = saturate, range = 0..1000 };
+type Sensor is u16 {
+    order = big, align = 4, on_overflow = saturate,
+    range = 0..1000
+};
 ```
 
 ## 4. Sugar -> Desugaring Cheat Sheet
 
 ```c4
-// 1. Comparison chaining (middle term evaluated ONCE; GOTCHA: `a <> b <> c` is NOT pairwise-distinct!):
-0 <= f() <= 100          // -> { let _t := f(); (0 <= _t) and (_t <= 100); }
-a <> b <> c              // -> { let _t := b; (a <> _t) and (_t <> c); }  // true for 1 <> 2 <> 1!
+// 1. Comparison chaining (middle evaluated ONCE):
+0 <= f() <= 100
+// -> { let _t := f(); (0 <= _t) and (_t <= 100); }
+a <> b <> c              // -> TRUE for 1<>2<>1 (not pairwise!)
 
 // 2. Range membership:
-next_byte() in 'a'..'z'  // -> { let _c u8 := next_byte(); ('a' <= _c) and (_c <= 'z'); }
+next_byte() in 'a'..'z'  // -> { let _c := next_byte(); ... }
 
-// 3. Compound assignment mini-folds & single-evaluation lvalue:
-x += a, b, c;            // -> x := fold(+, x, a, b, c)  ->  x := ((x + a) + b) + c
-crc #= b0, b1, b2;      // -> crc := fold(#, crc, b0, b1, b2)
-table[next_slot()] += 1; // -> { let _p @u32 := @table[next_slot()]; !_p := !_p + 1; }
+// 3. Compound assignment mini-folds & single-eval lvalue:
+x += a, b, c;            // -> x := ((x + a) + b) + c
+crc #= b0, b1, b2;       // -> crc := fold(#, crc, b0, b1, b2)
+table[next_slot()] += 1; // -> !_p := !_p + 1  (calls ONCE!)
 
 // 4. Hardware-honest arithmetic / bitwise identities:
-x - y                    // -> x + (-y)  =  x + (~y + 1)   (inherits + overflow rule!)
-a # b                   // -> (a & ~b) | (~a & b)
+x - y                    // -> x + (-y)  =  x + (~y + 1)
+a # b                    // -> (a & ~b) | (~a & b)
 ~x                       // -> x # (~0)
 not x                    // -> 1 # or_reduce(x)
 
 // 5. Declarations, auto-deref, and control-flow sugar:
-let n u32 5;             // -> let n u32 := 5;            (K&R juxtaposed init)
-a := b;                  // -> !a := !b;                  (explicit prefix ! on @T refs)
-if match Ok(fd) := expr { use(fd); }   // -> match expr { Ok(fd) => { use(fd); }, _ => {} }
+let n u32 5;             // -> let n u32 := 5;   (K&R init)
+a := b;                  // -> !a := !b;        (prefix ! on @T)
+if match Ok(fd) := expr { use(fd); }
 
-// 6. Zero-allocation functional pipelines & stackless generators:
-xs |> reject(p) |> map(f) |> reduce(+) // -> fused single-pass register loop (0 alloc!)
-lazy define gen() yield u64 { ... }    // -> lazy unfold(init_state, step_fn) (flat struct!)
+// 6. Zero-alloc pipelines & stackless generators:
+xs |> reject(p) |> map(f) |> reduce(+)  // fused single pass
+lazy define gen() yield u64 { ... }     // lazy unfold struct
 ```
 
 ## 5. Copy-Paste Idioms Skeleton
@@ -128,19 +132,19 @@ use io { struct PacketHeader };
 type Pct is u8 nowrap where self in 0..100 else clamp;
 
 pub tunion WireFrame layout {
-    struct PacketHeader;              // Plan 9 promotion: `frame.version` works directly
+    struct PacketHeader;       // `frame.version` works directly
     tag at bit 0..2 in flags : u8;
     Ack  when tag = 0 (u16 be);
     Data when tag = 1 { seq u16 be; body []u8; };
 }
 
 pub define inspect_packet(raw []u8) {
-    let port u16 be view := raw[0..1] as u16 be;    // checked linear view; zero strict-aliasing UB
-    let stats := for b in raw fold total := 0u64, hi := 0u8 {
+    let port u16 be view := raw[0..1] as u16 be; // zero-copy
+    total, hi := for b in raw fold total := 0u64, hi := 0u8 {
         total += b as u64;
         if (b > hi) { hi := b; }
     };
-    asm (x86_64) { rdtsc; shl rdx, 32; or rax, rdx; }
+    asm (x86_64)  { rdtsc; shl rdx, 32; or rax, rdx; }
     asm (aarch64) { mrs x0, cntvct_el0; }
     else { let _ := soft_counter(); }
 }

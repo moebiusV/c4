@@ -29,8 +29,8 @@
 }
 #let md-short-title(src) = {
   let full  = md-title(src)
-  let parts = full.split(": ")
-  if parts.len() > 1 { parts.slice(1).join(": ") } else { full }
+  let parts = full.split(" — ")
+  if parts.len() > 1 { parts.slice(1).join(" — ") } else { full }
 }
 
 #let running-title = state("running-title", "")
@@ -69,6 +69,7 @@
 
 // Chapter heading (level 1): starts a new page with a clean banner
 #show heading.where(level: 1): it => {
+  set par(justify: false)
   pagebreak(weak: true)
   v(0.35in)
   block(
@@ -79,24 +80,33 @@
     text(size: 17pt, weight: "bold", tracking: 0.01em, it.body),
   )
 }
-#show heading.where(level: 2): it => block(
-  above: 1.3em,
-  below: 0.5em,
-  sticky: true,
-  text(size: 12pt, weight: "bold", it.body),
-)
-#show heading.where(level: 3): it => block(
-  above: 1.05em,
-  below: 0.4em,
-  sticky: true,
-  text(size: 10.6pt, weight: "bold", it.body),
-)
-#show heading.where(level: 4): it => block(
-  above: 0.9em,
-  below: 0.35em,
-  sticky: true,
-  text(size: 10pt, style: "italic", weight: "bold", it.body),
-)
+#show heading.where(level: 2): it => {
+  set par(justify: false)
+  block(
+    above: 1.3em,
+    below: 0.5em,
+    sticky: true,
+    text(size: 12pt, weight: "bold", it.body),
+  )
+}
+#show heading.where(level: 3): it => {
+  set par(justify: false)
+  block(
+    above: 1.05em,
+    below: 0.4em,
+    sticky: true,
+    text(size: 10.6pt, weight: "bold", it.body),
+  )
+}
+#show heading.where(level: 4): it => {
+  set par(justify: false)
+  block(
+    above: 0.9em,
+    below: 0.35em,
+    sticky: true,
+    text(size: 10pt, style: "italic", weight: "bold", it.body),
+  )
+}
 
 #let body-pages(doc) = {
   set page(
@@ -142,6 +152,7 @@
 
 // Title page
 #page(header: none, footer: none, numbering: none)[
+  #set par(justify: false)
   #v(1.9in)
   #align(center)[
     #text(size: 26pt, weight: "bold", tracking: 0.01em, hyphenate: false, book-title)

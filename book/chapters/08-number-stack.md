@@ -18,6 +18,20 @@ Four strict rules keep the tower systems-safe:
 
 The layout axis applies across the entire tower: limb width, endianness, and sign representation for bignums; normalized vs. unnormalized positive-denominator layouts for rationals; interleaved (`re,im` or `im,re`) vs. split-array layouts for complex numbers.
 
+```c
+// Standard C: explicit cast widen; bignum needs GMP/extern
+uint16_t a = 50000, b = 50000;
+uint32_t sum = (uint32_t)a + (uint32_t)b; /* forget -> wrap! */
+mpz_t big; mpz_init(big); mpz_ui_pow_ui(big, 2, 100);
+```
+```c4
+// C4: static tower widen + visible allocator on bignum/rational
+let a u16 promote := 50000; let b u16 promote := 50000;
+let sum := a + b;             // inferred static u32 (`promote`)
+const BIG is 2^100;           // comptime exact fold (0 heap)
+var dyn_big bignum in arena(math_arena) := BIG;
+```
+
 ## {{s:id08002}} — COBOL PIC Representation and Rounding Modes
 
 COBOL solved commercial and financial representation sixty years ago, then wrapped it in punch-card syntax. C4 adopts COBOL's **five sound representation features** while discarding display-editing pictures (`Z`, `*`, `$`, `CR`/`DB`) and opaque positional PIC strings:
@@ -30,16 +44,27 @@ COBOL solved commercial and financial representation sixty years ago, then wrapp
 
 **Rounding modes live on the semantics axis**, generalizing overflow policy to *"what happens when the exact mathematical result is not representable"*, and participate in the module's source-interface hash:
 
+```c
+// Standard C: manual scaled int64 cents, macros, unchecked FAM
+#define STATUS_OPEN 1
+struct order_batch {
+    uint8_t  status;
+    uint16_t n_items_be;
+    int64_t  items_cents[];   /* n_items length unchecked! */
+};
+int64_t tax_round(int64_t raw); /* manual rounding helper */
+```
 ```c4
-type Money is decimal(18, 2) round_half_even; // bankers' rounding
-type Tax   is decimal(18, 2) round_half_up;   // jurisdiction-mandated rounding
-type Exact is decimal(18, 2) trap;            // never silently lose a cent
+type Money is decimal(18, 2) round_half_even; // bankers'
+type Tax   is decimal(18, 2) round_half_up;   // mandated
+type Exact is decimal(18, 2) trap;            // exact cents
 
-// COBOL OCCURS DEPENDING ON + 88-level condition names on a binary record:
+// COBOL OCCURS DEPENDING ON + 88-level conditions on a record:
 pub struct OrderBatch {
-    status   u8 where is_open := (self = 1), is_filled := (self = 2), is_cancel := (self = 3);
-    n_items  u16 be;
-    items    [n_items]Money;   // length tied to sibling field `n_items`!
+    status  u8 where is_open := (self = 1),
+                     is_filled := (self = 2);
+    n_items u16 be;
+    items   [n_items]Money;   // length tied to `n_items`!
 }
 ```
 
@@ -52,26 +77,23 @@ Two C4 upgrades go beyond F#:
 - **Scale kept in the type:** While dimensions erase, scale factors (`cm` = dimension `length` with scale `10^-2`) remain in the type, reusing the decimal fixed-point rescale machinery and surfacing cleanly in `--show-resolved`. Pure dimensionless cancellations pass straight into `sin`, `log`, and `exp`.
 
 ```c
-// C: typedef int meters; typedef int seconds; catches ZERO unit errors!
+// Standard C: typedef double catches ZERO unit or scale errors!
 typedef double meters;
 typedef double seconds;
-meters bad = dist + elapsed;   // compiles silently -> Mars Climate Orbiter bug!
+meters bad = dist + elapsed;   /* compiles -> Mars bug! */
+double total = dist_m + off_cm * 0.01; /* manual scale factor */
 ```
 ```c4
-// C4: dimensions checked at compile time and erased to raw f64 instructions at runtime
-let v f64 m/s := dist / elapsed;       // OK: m / s
-let d f64 m   := v * dt;               // OK: (m/s) * s cancels to m
-let err       := dist + elapsed;       // COMPILE ERROR: cannot add m and s!
+// C4: rational unit exponents & scale checked, erased cleanly
+let v     f64 m/s := dist / elapsed;     // OK: m / s
+let d     f64 m   := v * dt;             // (m/s) * s -> m
+let side  f64 m   := sqrt(area_m2);      // rational: sqrt(m^2)
+let total f64 m   := dist_m + offset_cm; // scale 10^-2 checked
+let err           := dist + elapsed;     // ERROR: m + s!
 
-// Sugar -> Desugaring (static `promote`, fixed-point decimal, and erased units):
-//   let a u16 promote := 50000; let b u16 promote := 50000; let sum := a + b;
-let sum u32 := (a as u32) + (b as u32);   // widened statically at compile time
-
-//   let total Money := price + tax;      // decimal(18, 2) scaled by 10^-2
-let total_raw i64 := price_raw + tax_raw; // single integer ADD; scale is compile-time
-
-//   let d f64 m := v * dt;               // dimensions erased completely before codegen
-let d_raw f64 := v_raw * dt_raw;          // single hardware FMUL, zero unit wrapper!
+// Sugar -> Desugaring (erased to machine ops before codegen):
+//   let d f64 m := v * dt;
+let d_raw f64 := v_raw * dt_raw;         // 1 FMUL, 0 wrapper!
 ```
 
 ## {{s:id08004}} — Parameterized Algebras and Optimizer Law Flags
@@ -81,7 +103,7 @@ Complex numbers, quaternions, octonions, polynomials, vectors, and matrices unif
 ```text
 complex    = shape [2]    product complex
 quaternion = shape [4]    product hamilton
-octonion   = shape [8]    product cayley_dickson   // 64 structure entries unrolled at comptime
+octonion   = shape [8]    product cayley_dickson
 polynomial = shape [n]    product convolution
 vector     = shape [n]    product none
 matrix     = shape [n, m] product matmul
@@ -91,13 +113,20 @@ Split-complex numbers, dual numbers (forward-mode automatic differentiation), an
 
 Crucially, every algebra carries **algebraic law flags** (`commutative`, `associative`, `alternative`, `has_inverse`, `ordered`). The optimizer consults each type's laws instead of global compiler flags, so it never illegally reorders quaternion products or reassociates octonions or IEEE floats. Division `/` is left undefined on non-commutative algebras (requiring explicit left/right inverse or a named matrix solve). Physical layout choices (`row_major`/`col_major`, `w,x,y,z` vs. `x,y,z,w`, SIMD-padded (Single Instruction, Multiple Data: CPU vector instructions operating on multiple numbers in parallel) `vec3` with 3 logical components in 16 bytes) live cleanly on the layout axis:
 
+```c
+// Standard C: hand-rolled quaternion & raw BLAS dim indices
+typedef struct { float w, x, y, z; } quat_t;
+quat_t q = quat_mul(quat_mul(q_yaw, q_pitch), q_roll);
+double c[4 * 2];              /* 4x3 * 3x2 dims unchecked! */
+cblas_dgemm(CblasColMajor, CblasNoTrans, CblasNoTrans,
+            4, 2, 3, 1.0, a, 4, b, 3, 0.0, c, 4);
+```
 ```c4
-// Quaternions: associative, NOT commutative -> optimizer preserves order, forbids q1 / q2
-let rot   quaternion(f32) := q_yaw * q_pitch * q_roll;
-let back  quaternion(f32) := rot * inv(q_roll);          // explicit right-inverse
+// C4: law flags preserve non-commutativity; static dims
+let rot  quaternion(f32) := q_yaw * q_pitch * q_roll;
+let back quaternion(f32) := rot * inv(q_roll); // right-inverse
 
-// Matrices: shape checked statically; row/col layout on Axis 2
 let a matrix[4, 3](f64) col_major := ...;
 let b matrix[3, 2](f64) col_major := ...;
-let c matrix[4, 2](f64) col_major := a * b;              // compiles to BLAS (Basic Linear Algebra Subprograms) / SIMD kernel
+let c matrix[4, 2](f64) col_major := a * b;   // shape verified!
 ```

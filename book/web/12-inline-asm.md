@@ -13,7 +13,7 @@
 Every systems programmer who has written GCC extended inline assembly knows the misery of C's representation floor. You stuff instructions into quoted string literals that the compiler cannot parse, cannot format, and cannot analyze. Then you hand-maintain a cryptic constraint string listing every input, output, and clobbered register. Forget one register or one `"memory"` clobber, and the code passes every `-O0` test and silently corrupts state under `-O2`:
 
 ```c
-// GCC C: quoted string black box + cryptic manual constraints; miss one clobber -> -O2 bug
+// GCC C: string black box + manual constraints -> -O2 trap!
 uint64_t cycle_count(void) {
     uint32_t lo, hi;
     __asm__ volatile ("rdtsc" : "=a"(lo), "=d"(hi) : : "cc");
@@ -48,8 +48,22 @@ pub define cycle_count() u64 {
 ```
 
 ### Multi-Architecture Hardware CRC32C With ISA Extension Dispatch
-Notice how ISA feature tags (`x86_64 sse4_2`, `aarch64 crc`) compose cleanly with a portable C4 table-free fallback:
+Notice how ISA feature tags (`x86_64 sse4_2`, `aarch64 crc`) compose cleanly with a portable C4 table-free fallback, replacing `#ifdef` preprocessor walls and opaque constraint strings:
 
+```c
+// GCC C: #ifdef maze + quoted asm strings + manual clobbers
+uint32_t crc32c_u64(uint32_t crc, uint64_t word) {
+#if defined(__x86_64__) && defined(__SSE4_2__)
+    __asm__ ("crc32q %1, %q0" : "+r"(crc) : "r"(word));
+    return crc;
+#elif defined(__aarch64__) && defined(__ARM_FEATURE_CRC32)
+    __asm__ ("crc32cx %w0, %w0, %x1" : "+r"(crc) : "r"(word));
+    return crc;
+#else
+    return soft_crc32c(crc, word);
+#endif
+}
+```
 ```c4
 pub define crc32c_u64(crc u32, word u64) u32 {
     asm (x86_64 sse4_2) {
@@ -58,10 +72,10 @@ pub define crc32c_u64(crc u32, word u64) u32 {
         mov   [crc], eax;
     }
     asm (aarch64 crc) {
-        ldr    w0, [crc];
-        ldr    x1, [word];
+        ldr     w0, [crc];
+        ldr     x1, [word];
         crc32cx w0, w0, x1;
-        str    w0, [crc];
+        str     w0, [crc];
     }
     else {
         var acc u32 := crc # (word as u32);
@@ -84,26 +98,33 @@ Inside an `asm` block, two rules replace GCC's constraint mini-language:
 1. **Names are addresses:** A bare C4 variable name (`crc`, `buf`, `hi`) refers directly to its address; a function name refers directly to its entry point; CPU registers are named directly (`mov [hi], edx`). There is no `%0`, `%1`, `"=r"`, or `"+m"` translation puzzle.
 2. **Effects and clobbers are inferred from opcode semantics:** Every compiler backend already carries a machine-readable instruction semantics table (the same tables LLVM TableGen or a native assembler uses for scheduling and register allocation). C4 exposes that opcode model to the `asm` front end, so the compiler automatically infers every register read, register written, CPU flag modified, memory barrier, trap, and control transfer straight from the instructions themselves.
 
-Compare swapping two 64-bit words and accumulating a carry in GCC vs. C4:
+Compare adding two 128-bit integers with carry in GCC C vs. C4:
 
+```c
+// GCC C: positional %0..%3 + manual "cc" / "+m" constraints
+void add128(uint64_t *lo, uint64_t *hi,
+            uint64_t add_lo, uint64_t add_hi) {
+    __asm__ ("addq %2, %0; adcq %3, %1"
+             : "+m"(*lo), "+m"(*hi)
+             : "r"(add_lo), "r"(add_hi)
+             : "cc");
+}
+```
 ```c4
-// C4: names are addresses; flags, rax, rdx, and memory writes are inferred automatically
+// C4: names are addresses; flags & memory writes are inferred!
 pub define add128(lo @u64, hi @u64, add_lo u64, add_hi u64) {
     asm (x86_64) {
         mov rax, [add_lo];
         mov rdx, [add_hi];
-        add [lo], rax;       // compiler sees read+write of *lo AND carry flag CF written
-        adc [hi], rdx;       // compiler sees CF read + read+write of *hi
+        add [lo], rax;       // infers *lo r/w AND carry flag CF
+        adc [hi], rdx;       // infers CF read + *hi r/w
     }
     asm (aarch64) {
-        ldr  x0, [lo];
-        ldr  x1, [hi];
-        ldr  x2, [add_lo];
-        ldr  x3, [add_hi];
+        ldr  x0, [lo];       ldr  x1, [hi];
+        ldr  x2, [add_lo];   ldr  x3, [add_hi];
         adds x0, x0, x2;     // sets NZCV carry flag
         adc  x1, x1, x3;     // consumes carry flag
-        str  x0, [lo];
-        str  x1, [hi];
+        str  x0, [lo];       str  x1, [hi];
     }
     else {
         let old u64 := !lo;
@@ -123,14 +144,21 @@ Three everyday mechanisms make real low-level routines comfortable to write whil
 ### 1. Symbolic Scratch Registers (`%scratch0`, `%scratch1`)
 You can mix explicit architectural registers with symbolic scratch registers inside the same block. The register allocator binds `%scratch0` to any free register and records it in the inferred clobber set automatically:
 
+```c
+// GCC C: early-clobber "=&r" scratch + manual "i" immediate
+uint64_t tmp;
+__asm__ ("movq %1, %0; imulq %2, %0, %0; movq %0, %3"
+         : "=&r"(tmp) : "r"(val), "i"(STRIDE*4+1), "m"(*dst));
+```
 ```c4
+// C4: named %scratch0 + implicit comptime fold (STRIDE * 4 + 1)
 const STRIDE is 8;
 
 pub define scale_store(dst @u64, val u64) {
     asm (x86_64) {
-        mov %scratch0, [val];
-        imul %scratch0, %scratch0, (STRIDE * 4 + 1);  // comptime immediate folded to 33
-        mov [dst], %scratch0;
+        mov  %scratch0, [val];
+        imul %scratch0, %scratch0, (STRIDE * 4 + 1); // = 33
+        mov  [dst], %scratch0;
     }
     asm (aarch64) {
         ldr %scratch0, [val];
@@ -150,7 +178,17 @@ Constant expressions such as `(STRIDE * 4 + 1)` fold implicitly in immediate ope
 ### 3. Calling Regular C4 or C Functions Straight From Inside `asm`
 Because Chapter 11 persists every function's exact calling convention, register slots, and effect set inside `.c4.iface`, you can call a normal C4 or C function directly from inside an `asm` block. The compiler looks up the callee's ABI record and automatically unions the callee's effects and architecture caller-saved registers into the `asm` block's clobber set:
 
+```c
+// GCC C: calling a helper inside asm requires hand-listing
+// every ABI caller-saved register + "cc" + "memory"!
+__asm__ volatile (
+    "call on_counter_wrap"
+    : : "D"(tag), "S"(val)
+    : "rax","rcx","rdx","rsi","rdi","r8","r9","r10","r11","cc"
+);
+```
 ```c4
+// C4: callee clobbers + caller-saved regs inferred via iface
 noinline define on_counter_wrap(tag u32, last_val u64) {
     log_wrap_event(tag, last_val);
 }
@@ -160,10 +198,10 @@ pub define fast_tick(counter @u64, tag u32) u64 {
         mov rax, [counter];
         add rax, 1;
         mov [counter], rax;
-        jnc .done;                  // hot path: 4 instructions, zero spills
-        mov edi, [tag];             // SysV AMD64 arg 1 from Chapter 11 ABI
-        mov rsi, rax;               // SysV AMD64 arg 2
-        call on_counter_wrap;       // compiler unions callee clobbers + caller-saved regs!
+        jnc .done;            // hot path: 4 insns, 0 spills
+        mov edi, [tag];       // SysV AMD64 arg 1 from ABI
+        mov rsi, rax;         // SysV AMD64 arg 2
+        call on_counter_wrap; // unions callee clobbers!
     .done:
     }
     asm (aarch64) {
@@ -171,17 +209,15 @@ pub define fast_tick(counter @u64, tag u32) u64 {
         adds x0, x0, #1;
         str  x0, [counter];
         b.cc .done;
-        ldr  w0, [tag];             // AAPCS64 arg 1
-        mov  x1, x0;                // AAPCS64 arg 2
-        bl   on_counter_wrap;       // compiler unions AAPCS64 caller-saved x0-x18, lr!
+        mov  x1, x0;          // AAPCS64 arg 2
+        ldr  w0, [tag];       // AAPCS64 arg 1
+        bl   on_counter_wrap; // unions x0-x18, lr cleanly!
     .done:
     }
     else {
         let next u64 := !counter + 1;
         counter := next;
-        if (next = 0) {
-            on_counter_wrap(tag, next);
-        }
+        if (next = 0) { on_counter_wrap(tag, next); }
         return next;
     }
     return !counter;
@@ -196,12 +232,23 @@ Modern C compilers split hardware programming into two messy worlds: quoted `asm
 
 C4 collapses that split. SIMD vectors and atomics are first-class types whose operations are readable standard-library `inline asm` functions that inline straight down to single instructions:
 
+```c
+// Standard / GCC C: opaque compiler builtins vs raw syscalls
+__m256 r = _mm256_fmadd_ps(a, b, c);
+uint32_t old = atomic_fetch_add_explicit(
+    ptr, delta, memory_order_seq_cst);
+/* Syscall in GCC: miss "rcx" or "r11" -> -O2 corrupts! */
+__asm__ volatile ("syscall" : "=a"(ret)
+    : "a"(1), "D"(fd), "S"(buf), "d"(len)
+    : "rcx", "r11", "memory");
+```
 ```c4
 pub inline define fmadd8(a, b, c v8xf32) v8xf32 {
     asm (x86_64 avx2 fma) {
-        vmovaps   ymm0, [a];
-        vfmadd213ps ymm0, [b], [c];
-        vmovaps   [a], ymm0;
+        vmovaps     ymm0, [a];
+        vmovaps     ymm1, [b];
+        vfmadd213ps ymm0, ymm1, [c];
+        vmovaps     [a], ymm0;
     }
     asm (aarch64 neon) {
         ld1  {v0.4s, v1.4s}, [a];
@@ -219,7 +266,9 @@ pub inline define fmadd8(a, b, c v8xf32) v8xf32 {
     return a;
 }
 
-pub inline define atomic_add_u32(ptr @atomic u32 seq_cst, delta u32) u32 {
+pub inline define atomic_add_u32(
+    ptr @atomic u32 seq_cst, delta u32
+) u32 {
     asm (x86_64) {
         mov  eax, [delta];
         lock xadd [ptr], eax;
@@ -231,9 +280,9 @@ pub inline define atomic_add_u32(ptr @atomic u32 seq_cst, delta u32) u32 {
         str     w0, [delta];
     }
     asm (riscv64) {
-        lw           t0, [delta];
+        lw            t0, [delta];
         amoadd.w.aqrl t1, t0, [ptr];
-        sw           t1, [delta];
+        sw            t1, [delta];
     }
     else {
         return soft_atomic_add(ptr, delta);
@@ -245,7 +294,7 @@ pub inline define atomic_add_u32(ptr @atomic u32 seq_cst, delta u32) u32 {
 Finally, for instructions whose side effects go beyond what the opcode table alone can see (kernel syscalls, hypercalls, DMA (Direct Memory Access, hardware devices writing directly to RAM) doorbells, or opaquely computed pointer arithmetic), C4 provides an **additive-only `clobbers` escape hatch**:
 
 ```c4
-// Syscall: kernel clobbers rcx, r11, and potentially arbitrary memory
+// Syscall: kernel clobbers rcx, r11, and potentially memory
 pub define linux_write(fd i32, buf *u8, len usize) isize {
     var ret isize := 0;
     asm (x86_64) clobbers (rcx, r11, memory) {

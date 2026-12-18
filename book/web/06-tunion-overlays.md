@@ -24,11 +24,38 @@ C4 carries four aggregate constructs with clean, non-overlapping roles:
 3. **`tunion` (Tagged Sum + Disciplined Early-C Overlay):** Pronounced like *onion* (contracted from "tagged union"), covering both high-level algebraic sums and bit-exact wire, disk, and register overlays.
 4. **`union` (Quarantined C-ABI Overlap):** Retained strictly for C-ABI interop and untracked external layouts, with **explicitly defined raw-bit reinterpretation semantics** (writing member `a` and reading member `b` is defined bit-level access as in earliest C and C99, never C++-style active-member UB).
 
+```c
+// Standard C: named inner field required; manual prefix access
+struct Packet {
+    struct Header hdr;
+    uint8_t *payload;
+};
+uint8_t v = pkt.hdr.version;
+enum Color { RED = 1, GREEN = 2, BLUE = 3 };
+```
+```c4
+// C4: Plan 9 anonymous promotion + quarantined C-ABI union
+struct Packet {
+    struct Header;        // promotes version, flags into Packet
+    payload []u8;
+}
+let v u8 := pkt.version;
+enum Color { Red := 1, Green := 2, Blue := 3 }
+```
+
 ## §6.3 — Layout-Explicit Tunion Overlays and Shared Headers
 
 For ordinary application types, `tunion` works like an ML or Rust algebraic sum where the compiler chooses tag width and placement:
 
+```c
+// Standard C: tag enum + untagged union; no compiler tag check
+struct ResultI32 {
+    int is_ok;
+    union { int32_t ok; uint32_t err; } u;
+};
+```
 ```c4
+// C4: compiler-managed tagged union (no wrong-face reads)
 pub tunion Result(T, E) {
     Ok(T);
     Err(E);
@@ -37,10 +64,22 @@ pub tunion Result(T, E) {
 
 When you are mapping a wire protocol, an on-disk filesystem block, a NaN-boxed Lisp cell (packing type tags and pointers into the unused payload bits of an IEEE floating-point Not-a-Number value), or a hardware descriptor, adding **`layout`** turns `tunion` into a bit-exact, zero-overhead early-C overlay:
 
+```c
+// Standard C: manual header + union + error-prone bit shifts
+struct wire_frame {
+    struct packet_hdr hdr;
+    union { uint16_t ack; struct { uint16_t seq; } data; } u;
+};
+uint8_t tag = frame->hdr.flags & 0x07;
+if (tag == 0) {
+    handle_ack(frame->hdr.version, ntohs(frame->u.ack));
+}
+```
 ```c4
+// C4: bit-exact overlay with Plan 9 header promotion
 pub tunion WireFrame layout {
-    struct PacketHeader;                   // shared prefix: frame.version works directly
-    tag at bit 0..2 in flags : u8;         // tag lives inside existing header bits
+    struct PacketHeader;          // frame.version works directly
+    tag at bit 0..2 in flags : u8; // tag in existing bitfield
     Ack  when tag = 0 (u16 be);
     Data when tag = 1 {
         seq  u16 be;
@@ -59,28 +98,28 @@ Four rules keep this both as expressive as V6 C and sound:
 Compare the C99/C++ way of reading an IEEE float's bit pattern (or dispatching a packet header) against C4:
 
 ```c
-// C / C++: pointer cast is strict-aliasing UB; union punning is UB in C++;
-// so you end up writing a memcpy ritual just to inspect four bytes!
+// Standard C / C++: pointer cast violates strict aliasing;
+// manual pointer tagging uses raw uintptr_t bit masking!
 uint32_t bits;
 memcpy(&bits, &val, sizeof(bits));
 
-// C manual tagged union: nothing stops reading msg.u.data when msg.kind == MSG_ACK!
-struct msg { enum msg_kind kind; union { uint16_t ack; struct data_s data; } u; };
+typedef uintptr_t tagged_ptr_t;
+Cell *as_cons(tagged_ptr_t p) {
+    return (Cell *)(p & ~(uintptr_t)3); /* tag unchecked! */
+}
 ```
 ```c4
-// C4: zero-copy checked linear view (zero UB, compiles to a single register move)
+// C4: zero-copy linear view (zero UB, compiles to 1 reg move)
 let bits u32 := val as u32;
 
-// C4: layout-explicit tunion checks the tag at compile time with zero extra tag bytes
+// C4: layout-explicit tunion checks the tag at compile time
 match frame {
     Ack(seq)           => handle_ack(frame.version, seq),
     Data { seq, body } => handle_data(frame.version, seq, body),
     Nak(seq)           => retry_from(seq)
 }
 
-// Desugars to (Plan 9 anonymous header promotion + bit-tag mask + checked overlay):
-//   frame.version   -> frame.__anon_PacketHeader.version   (offset 0)
-//   tag at bit 0..2 -> (frame.flags >> 0) & 0x07
+// Desugars to (anonymous header promotion + bit-tag mask):
 {
     let _tag u8 := (frame.flags >> 0) & 0x07;
     switch (_tag) {
@@ -93,8 +132,7 @@ match frame {
     }
 }
 
-// Pointer-tag niche: low 2 alignment bits store the tag inside a 64-bit aligned pointer!
-// Total size: exactly 8 bytes, zero hidden tag word.
+// Pointer-tag niche: low 2 alignment bits store tag in 8 bytes:
 pub tunion TaggedPtr layout {
     tag at bit 0..1 : u2;
     Null  when tag = 0;
@@ -102,7 +140,8 @@ pub tunion TaggedPtr layout {
     Cons  when tag = 2 (*Cell align(4));
     Sym   when tag = 3 (*Symbol align(4));
 }
-// Desugars tag test to `(ptr_bits & 0x3)` and pointer recovery to `(ptr_bits & ~0x3) as *Cell`.
+// Desugars tag test to `(ptr_bits & 0x3)` and payload to
+// `(ptr_bits & ~0x3) as *Cell`.
 ```
 
 ## §6.4 — Linear Views: Dissolving Strict Aliasing and Volatile MMIO
@@ -111,13 +150,21 @@ C invented strict aliasing so optimizers could assume a `float*` and an `int*` n
 
 C4 dissolves strict aliasing with **linear lexical views**:
 
+```c
+// Standard C: casting raw to uint16_t* is strict-aliasing +
+// alignment UB; safe standard C requires copying via memcpy!
+uint16_t raw_be;
+memcpy(&raw_be, raw, sizeof(raw_be));
+uint16_t port = ntohs(raw_be);
+use_port(port);
+```
 ```c4
+// C4: linear lexical view suspends raw; zero copy, zero UB
 let raw [4]u8 := read_wire_bytes();
 {
     let port u16 be view := raw[0..1] as u16 be;
     // `raw` is suspended under its prior view for this block.
-    // The compiler knows `port` has exclusive provenance
-    // (record of which variable owns access to those bytes) over those bytes.
+    // Compiler proves `port` has exclusive provenance here.
     use_port(port);
 }
 // When `port` leaves scope, `raw` resumes cleanly.
@@ -127,17 +174,27 @@ The view lattice classifies every transition statically: dominating refinements 
 
 The same mechanism fixes hardware I/O: **MMIO registers are modeled as pinned views (`mmio`) over fixed physical addresses** with declared width and byte order. Memory access ordering follows the pinning and MMIO rule directly, eliminating C's overloaded `volatile` roulette without dropping into inline assembly:
 
+```c
+// Standard C: manual offsets + volatile casts + no byte order
+void uart_putc(uintptr_t base, uint8_t ch) {
+    volatile uint32_t *status = (volatile uint32_t *)(base + 4);
+    volatile uint32_t *data   = (volatile uint32_t *)(base + 0);
+    while ((*status & (1u << 5)) != 0) { }
+    *data = (uint32_t)ch;
+}
+```
 ```c4
+// C4: pinned mmio view carries offsets, width, and endianness
 pub struct UartRegs {
     data   u32 le mmio;     // offset 0x00: TX/RX FIFO
-    status u32 le mmio;     // offset 0x04: bit 0 = RX ready, bit 5 = TX full
-    ctrl   u32 le mmio;     // offset 0x08: enable & baud divisor
+    status u32 le mmio;     // offset 0x04: bit 5 = TX full
+    ctrl   u32 le mmio;     // offset 0x08: enable & divisor
 }
 
 pub define uart_putc(base usize, ch u8) {
     let uart @UartRegs pinned := base as @UartRegs mmio;
-    while (uart.status & (1 << 5) <> 0) { }   // ordered MMIO load, never hoisted!
-    uart.data := ch as u32;                   // ordered MMIO store, zero `volatile` UB
+    while (uart.status & (1 << 5) <> 0) { }
+    uart.data := ch as u32;
 }
 ```
 
@@ -152,14 +209,29 @@ C4 keeps C's `switch` alongside `match` in a clean 2x2 pairing:
 
 `match` enforces **compile-time exhaustiveness** as a hard error, warns when a wildcard `_` hides newly added named variants, and flags unreachable arms. Adding one variant to a `tunion` immediately surfaces every dispatch site across the codebase that must handle it:
 
+```c
+// Standard C: switch falls through; tag unpack manual
+switch (op_code) {
+    case 0x01:
+        log_deprecated();     /* falls through silently! */
+    case 0x02:
+        exec_read();
+        break;                /* forget break -> silent bug! */
+    default:
+        exec_invalid();
+}
+if (res.tag == RES_OK && res.u.ok.has_val) {
+    return res.u.ok.val;
+}
+```
 ```c4
-// C-row `switch`: implicit fall-through disabled; explicit `continue` opts in
+// C-row switch: fall-through off (`continue` opts in)
 switch (op_code) {
     case 0x01:
         log_deprecated();
-        continue;              // explicit fall-through into 0x02
+        continue;             // explicit fall-through to 0x02
     case 0x02:
-        exec_read();           // stops automatically; no forgotten `break` bugs!
+        exec_read();           // stops cleanly without `break`
     default:
         exec_invalid();
 }

@@ -23,9 +23,20 @@ C4 is designed as a drop-in partner to C with zero surprising optimizations:
 - **Byte-identical standalone and embedded interface sections:** Every compilation unit emits a content-addressed interface artifact both as a standalone sidecar file (surviving Linux distro `strip`, learning from Rust's `.rmeta` experience) and inside a custom binary section:
   - **ELF** (Linux/BSD): `.c4.iface`
   - **Mach-O** (macOS): `__C4,__abi` (within Mach-O's 16-byte section name limit)
-  - **PE/COFF** (Windows): `.fctabi` (within PE's 8-byte image section limit)
+  - **PE/COFF** (Windows): `.c4abi` (within PE's 8-byte image section limit)
 
-Because the artifact carries exact types, field offsets, byte order, refinements, constant values, rounding modes, and calling-convention slots, a C4 compiler linking against a C4 library reads the authoritative truth straight from the artifact instead of trusting a stale hand-maintained header.
+Because the artifact carries exact types, field offsets, byte order, refinements, constant values, rounding modes, and calling-convention slots, a C4 compiler linking against a C4 library reads the authoritative truth straight from the artifact instead of trusting a stale hand-maintained header:
+
+```c
+// Standard C: net.h and net.c live apart and drift silently
+/* net.h: */ uint16_t parse_port(struct hdr *h); /* stale! */
+/* net.c: */ uint32_t parse_port(struct hdr *h) { ... }
+```
+```c4
+// C4: `pub` exports plain C symbol; .c4.iface binds ABI truth
+pub define parse_port(h @PacketHeader) Port { return h.length; }
+define internal_helper(x u32) u32 { ... } // ELF LOCAL only
+```
 
 ## §11.2 — The Two-Hash Verification Split
 
@@ -50,19 +61,23 @@ C4 solves both cleanly via **opt-in dual-body compilation**:
 ## §11.4 — Function Identity, Sidecar Mangling, and Alias Versioning
 
 Three small rules keep linking simple and predictable:
-- **Function address is always the C entry:** Taking `@aes.encrypt` in C4 and calling `dlsym(h, "aes.encrypt")` in C always produce the exact same address. Indirect calls, `dyn` dispatch, C callbacks, and `setjmp` (C's non-local jump across stack frames) use the C entry unconditionally, eliminating pointer-identity bugs with zero thunks.
+- **Function address is always the C entry:** Taking `aes.encrypt` (its bare function address) in C4 and calling `dlsym(h, "aes.encrypt")` in C always produce the exact same address. Indirect calls, `dyn` dispatch, C callbacks, and `setjmp` (C's non-local jump across stack frames) use the C entry unconditionally, eliminating pointer-identity bugs with zero thunks.
 - **Readable sidecar mangling:** Plain C exports have bare names. Where monomorphization or internal module paths require disambiguation, C4 uses readable fixed-width discriminators (`crypto.aes.encrypt$7f3a91c2`) demangled via sidecar lookup rather than unreadable Itanium C++ substitution tables.
 - **Per-artifact ABI, `abi(stable)`, and `is` aliases:** Lowering is per-artifact data (recompile freely and let the linker reconcile), with `abi(stable)` epochs available for drop-in `.so` upgrades. Transparent symbol aliasing uses the existing `is` keyword (`pub maxabs is __maxabs_v1`), implementing WG14 N2901 `_Alias` with zero new syntax:
 
+```c
+// Standard C: alias attr or wrapper thunk + untyped libffi FFI
+double maxabs(const double *xs, size_t n)
+    __attribute__((alias("__maxabs_v1")));
+void register_cb(ffi_cif *cif, void (*fn)(void), void *ud);
+```
 ```c4
-// Transparent ABI versioning without C++ name-mangling soup
+// C4: `is` alias versioning + direct callbacks (no libffi)
 pub abi(stable) define __maxabs_v1(xs []f64) f64 { ... }
-pub maxabs is __maxabs_v1;     // C callers link against `maxabs`; zero wrapper thunk!
+pub maxabs is __maxabs_v1;     // plain C symbol; zero thunk!
 
-// Direct newLISP FFI callback in ~15 lines with NO libffi:
-// function pointers carry real addresses and explicit calling conventions
 pub define register_lisp_cb(cb define(i64, *u8) i64) {
-    let raw_addr usize := cb as usize;   // explicit, auditable view event
+    let raw_addr usize := cb as usize; // explicit view event
     install_callback(raw_addr);
 }
 ```
@@ -72,33 +87,35 @@ pub define register_lisp_cb(cb define(i64, *u8) i64) {
 Because `.c4.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
 1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.c4.iface` (using `c4_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):
    ```c
-   /* Auto-generated from libnet.a (.c4.iface sha256:9a41e0c2): DO NOT EDIT */
+   /* Auto-generated from libnet.a (.c4.iface): DO NOT EDIT */
    typedef struct c4_packet_header {
        uint8_t  version;
        uint8_t  flags;
        uint16_t length;   /* wire: u16 be */
    } c4_packet_header;
-   _Static_assert(sizeof(c4_packet_header) == 4, "ABI size mismatch");
-   _Static_assert(offsetof(c4_packet_header, length) == 2, "ABI offset mismatch");
+   _Static_assert(sizeof(c4_packet_header) == 4, "ABI size");
+   _Static_assert(offsetof(c4_packet_header, length) == 2,
+                  "ABI offset mismatch");
    ```
 2. **`c4 explain fn foo`:** Queries the persisted artifact to print exact parameter registers, stack slots, `sret` buffers, callee-saved registers, frame offsets, explicit padding bytes, which psABI rule fired, DCE regions, and combinator fusion results:
    ```text
    $ c4 explain fn parse_packet
    symbol:    parse_packet  (extern "C", SysV AMD64 psABI)
    src-hash:  0x9a41e0c2   abi-hash: 0x3b77d410
-   params:    raw    ([]u8)  -> rdi (ptr), rsi (len)   [SysV 16-byte INTEGER pair]
+   params:    raw    ([]u8)  -> rdi (ptr), rsi (len)
               limit  (usize) -> rdx
-   return:    ParseResult    -> sret hidden pointer in rcx (size 24B, align 8B, 2B pad @ +2)
+   return:    ParseResult    -> sret in rcx (24B, 2B pad @ +2)
    clobbers:  rax rcx rdx rsi rdi r8-r11
-   dual-body: .text.c4.parse_packet (returns 24B in rax/rdx/r8; static callers only)
+   dual-body: .text.c4.parse_packet (rax/rdx/r8; static callers)
    ```
 3. **`c4 abi-diff old new`:** Diffs two compiled binaries directly from first-class ABI metadata rather than guessing from stripped DWARF:
    ```text
    $ c4 abi-diff libnet-1.0.a libnet-1.1.a
    struct inode (pub opaque):
-     src-hash: UNCHANGED (0x44c19002) -> zero client source edits required
-     abi-hash: CHANGED   (0x1102a8f0 -> 0x88ef3019): sizeof 64B -> 72B (+8B private tail)
-     action:   recompile static clients; bump SONAME for shared libraries
+     src-hash: UNCHANGED (0x44c19002) -> no client edits needed
+     abi-hash: CHANGED   (0x1102a8f0 -> 0x88ef3019)
+               sizeof 64B -> 72B (+8B private tail)
+     action:   recompile static clients; bump SONAME for .so
    ```
 4. **Inverse ABI-to-C4 tool and pluggable DWARF foreign-`.o` extractor:** Generates C4 declarations matching an unheadered C or Fortran/LAPACK library, feeding foreign object files into the exact same interface machinery.
 

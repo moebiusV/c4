@@ -8,19 +8,31 @@ A systems language does not live inside one source file. Real programs span doze
 
 C4 replaces `#include`, header guards, and repeated header parsing with a clean **C-like module system** synthesizing the proven ideas of Modula-2, Ada, and SML (originally prototyped in our February 2026 newLISP module paper and refined in September 2026):
 
+```c
+// Standard C: textual #include + header guards + pointer-only
+// opaque structs (forces heap alloc!); #define param macros
+#ifndef HT_H
+#define HT_H
+#include "buf.h"
+struct inode;                 /* callers cannot stack-alloc! */
+#define DIRSIZ 255
+#include "dir.h"
+#endif
+```
 ```c4
-module ht : bdev;                              // module decl + SML structural interface check
-import buf;                                    // static dependency -> buf.xxx
-import tty is dev.tty;                         // alias + Ada-style dotted child hierarchy
-use buf { struct buf, B_READ, B_ERROR };       // explicit unqualified list (NO wildcards)
-const NBUF is param.NBUF;                      // renaming via is
+// C4: clean binary-indexed modules; Ada opaque exports size!
+module ht : bdev;             // module + SML structural check
+import buf;                   // static dependency -> buf.xxx
+import tty is dev.tty;        // alias + dotted hierarchy
+use buf { struct buf, B_READ, B_ERROR }; // explicit list only
+const NBUF is param.NBUF;     // renaming via is
 
-pub struct buf { ... };                        // transparent: layout + fields exported
-pub opaque struct inode { ... };               // Ada private: layout exported, fields hidden
-pub struct file;                               // incomplete: pointer-only
+pub struct buf { ... };       // transparent: layout + fields
+pub opaque struct inode { ... }; // stack-alloc OK; fields hid
+pub struct file;              // incomplete: pointer-only
 
-module dir(const DIRSIZ is 14);                // parameterized module (Ada generic package)
-import bigdir is dir(DIRSIZ is 255);           // deduplicated instance with own interface hash
+module dir(const DIRSIZ is 14);      // parameterized module
+import bigdir is dir(DIRSIZ is 255); // deduplicated instance
 ```
 
 Five discipline rules keep builds fast and predictable:
@@ -42,9 +54,17 @@ Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on 
 - **Cross-module `aliased`:** Following Ada, taking `@x` on a local requires declaring it `aliased`, giving every non-escaping local free register promotion and SROA (Scalar Replacement of Aggregates, splitting a local struct's fields directly into CPU registers).
 - **Fixed-trip-count loops, Ada RM 11.6 check-reordering permission, and address representation clauses.**
 
+```c
+// Standard C: unchecked `restrict` UB; missing LDA/purity ABI;
+// taking &x implicitly prevents register promotion
+void dgemm_kernel(int m, int n, int k, double alpha,
+                  const double * restrict a, int lda,
+                  const double * restrict b, int ldb,
+                  double beta, double * restrict c, int ldc);
+int x = 1; maybe_store(&x);   /* can &x escape? must reload! */
+```
 ```c4
-// LAPACK-compatible matrix multiply: stride (LDA) distinct from extent,
-// verified `pure`, `in`/`inout` modes, and disjoint slices persisted in `.c4.iface`!
+// C4: stride (LDA), verified `pure`, disjointness in .c4.iface
 pub pure define dgemm_kernel(
     in    alpha f64,
     in    a     matrix[m, k](f64) col_major stride(lda),
@@ -54,6 +74,9 @@ pub pure define dgemm_kernel(
 ) where disjoint(a, b, c) {
     ...
 }
+
+var x aliased i32 := 1;       // Ada rule: @x requires `aliased`
+var reg_only  i32 := 2;       // non-escaping -> free register
 ```
 
 ## {{s:id13003}} — Reentrancy, Threading, and the Fifth Type Axis
@@ -66,20 +89,42 @@ C waited thirty-eight years for a memory model, leaving `errno`, `strtok`, `fork
 5. **Context-safety attributes and reentrancy-by-declaration:** Functions are reentrant by default unless their signature declares shared state; `signal_safe`, `interrupt_safe`, and `fork_safe` document and verify low-level handler safety.
 6. **Structured concurrency:** Scoped task groups require an explicit detach to outlive their lexical scope.
 
+```c
+// Standard C11: orderings repeated per call; safety in doc
+#include <stdatomic.h>
+struct ring_u64 {
+    _Atomic size_t head, tail;
+    uint64_t buf[1024];
+};
+/* Must remember explicit acquire/release on EVERY access! */
+bool ring_try_push(struct ring_u64 *r, uint64_t v) {
+    size_t t = atomic_load_explicit(&r->tail,
+                                    memory_order_relaxed);
+    size_t next = (t + 1) & 1023;
+    if (next == atomic_load_explicit(&r->head,
+                                     memory_order_acquire))
+        return false;
+    r->buf[t] = v;
+    atomic_store_explicit(&r->tail, next, memory_order_release);
+    return true;
+}
+```
 ```c4
-// Lock-free SPSC (Single-Producer, Single-Consumer) ring buffer: memory orderings live right on the types
+// C4: memory orderings & handler safety live right on the types
 pub struct Ring(T, const N is usize) where T is Send {
     head atomic usize acquire;
     tail atomic usize release;
     buf  [N]T;
 }
 
-pub signal_safe define ring_try_push(r @shared Ring(u64, 1024), v u64) bool {
+pub signal_safe define ring_try_push(
+    r @shared Ring(u64, 1024), v u64
+) bool {
     let t usize := r.tail;
     let next usize := (t + 1) & 1023;
-    if (next = r.head) { return false; }   // acquire load from r.head
+    if (next = r.head) { return false; }   // acquire load
     r.buf[t] := v;
-    r.tail   := next;                      // release store to r.tail
+    r.tail   := next;                      // release store
     return true;
 }
 ```
@@ -95,10 +140,22 @@ Finally, C4 delivers on both halves of transparency: runtime reflection and whol
   - `intrinsic.effects(fn)` for the full transitive effect closure (I/O, allocation, syscalls, shared-state writes).
   - **Warn-not-forbid annotations** that surface ambient dependencies at call sites without rejecting compilation.
 
+```c
+// Standard C: manual field tables, vtable structs, grep
+struct field_desc { const char *name; size_t off; };
+static const struct field_desc pkt_fields[] = { ... };
+/* Finding every global writer needs grep across .a libs! */
+```
+```c4
+// C4: reflection, opt-in erasure, & compiler graph index
+let ti   := intrinsic.typeinfo(PacketHeader);
+let a dyn := erase(port);
+let ws   := intrinsic.writers(global_clock_offset);
+```
 ```text
 $ c4 graph writers global_clock_offset
-  src/ntp.c4:142    ntp_slew_step()        [direct write, shared atomic]
-  src/boot.c4:38    init_timebase()        [direct write, boot-only]
+  src/ntp.c4:142    ntp_slew_step()   [direct, shared atomic]
+  src/boot.c4:38    init_timebase()   [direct, boot-only]
 
 $ c4 graph effects parse_packet
   alloc:   arena(pkt_arena)

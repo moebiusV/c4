@@ -17,14 +17,23 @@ Whenever a named `const` governs an `if`, an `and`/`or` short-circuit, or a `mat
 
 Crucially, ordinary statement-level `if (DEBUG)` **still type-checks both branches**, which stops `DEBUG` and feature-flagged code from silently rotting behind `#ifdef` walls. And because embedded module interfaces (Chapter 11) carry and hash constant values, imported constants trigger guaranteed DCE across module boundaries too. `c4 explain` reports every eliminated region:
 
+```c
+// Standard C: #ifdef hides dead branch from compiler -> rots!
+#define DEBUG 0
+void dispatch(struct PacketHeader pkt) {
+#if DEBUG
+    trace_dump("dispatch", pkt.old_missing_field); /* unparsed */
+#endif
+    process(pkt);
+}
+```
 ```c4
+// C4: if (DEBUG) always type-checks, yet emits 0 bytes at -O0
 const DEBUG is false;
 
 pub define dispatch(pkt PacketHeader) {
     if (DEBUG) {
-        // Always type-checked so it never rots, even when DEBUG is false!
-        // Guaranteed DCE: emits 0 bytes of code, 0 string literals, 0 linker refs at -O0.
-        trace_dump("dispatching packet", pkt.version, pkt.length);
+        trace_dump("dispatching", pkt.version, pkt.length);
     }
     process(pkt);
 }
@@ -40,17 +49,34 @@ Sometimes a dead branch references symbols or struct fields that do not exist on
 
 Every `compile_` construct obeys the **parse-don't-resolve rule**: the unmatched branch is fully parsed (syntax errors are always caught immediately) but skipped during name resolution, emitting an informative note (*"condition not matched, block not checked at line N"*):
 
+```c
+// Standard C11: #if for OS dispatch + _Generic type dispatch
+#if defined(__linux__)
+uint64_t monotonic_ns(void) { return linux_clock_gettime(); }
+#else
+uint64_t monotonic_ns(void) { return bsd_clock_gettime(); }
+#endif
+
+#define pow_typed(base, exp) _Generic((base), \
+    int64_t:  c4_powi, \
+    uint64_t: c4_powu, \
+    double:   c4_powf)(base, exp)
+```
 ```c4
 const target is intrinsic.config();
 
-// Declaration-scope conditional: dead branch is parsed, never name-resolved
+// Declaration-scope conditional: parsed, not name-resolved
 compile_when (target.os = .linux) {
-    pub define monotonic_ns() u64 { return linux_clock_gettime(); }
+    pub define monotonic_ns() u64 {
+        return linux_clock_gettime();
+    }
 } else {
-    pub define monotonic_ns() u64 { return bsd_clock_gettime(); }
+    pub define monotonic_ns() u64 {
+        return bsd_clock_gettime();
+    }
 }
 
-// Compile-time type dispatch (clean replacement for C11 _Generic)
+// Compile-time type dispatch (replaces C11 _Generic cleanly)
 define pow_typed(base T, exp T) T where T is numeric {
     return compile_match (T) {
         i32 | i64 => c4_powi(base, exp),
@@ -69,6 +95,21 @@ In C, `inline` is a polite suggestion that compilers routinely ignore, forcing s
 - **`inlinable`:** compiler discretion / hint.
 - **`noinline`:** strictly forbidden (essential for stack-frame isolation, profiling, and cold error paths).
 
+```c
+// Standard C: `inline` advisory; use macros or GCC attrs
+#define CLAMP_U8(x) ((x) > 100 ? 100 : (x)) /* 2x eval bug! */
+static inline int hint_fn(int x) { return x + 1; }
+__attribute__((noinline)) void cold_log(int err);
+```
+```c4
+// C4: explicit 3-level contract enforced cleanly by spec
+pub inline define clamp_u8(x u8) u8 {
+    return if x > 100 then 100 else x; // compile error if not
+}
+inlinable define hint_fn(x i32) i32 { return x + 1; }
+noinline  define cold_log(err i32)  { ... }
+```
+
 ## {{s:id10004}} — Special Forms and Hybrid Linkable Fexprs
 
 When we audited the entire Research Unix V7 kernel and userland (plus `pari.h`), roughly 96% of all `#define` macros collapsed cleanly into `const`, `is`, guaranteed-DCE `if`, and mandatory `inline`. The remaining ~3.8% fell into six small, well-understood special-form capabilities:
@@ -83,15 +124,23 @@ For general **operatives / fexprs** (June 2026, drawing on LISP 1.5, John Shutt'
 
 Parameter modes form one clean three-point axis: **evaluated `value`**, **`@T` reference**, and **unevaluated `operand<T>`**. Resolvable operatives compile via partial evaluation and binding-time contracts straight down to native machine instructions. Unresolvable dynamic operatives fall into a residual bucket handled by **`eval(term, env_record) -> value`**, where **`eval` is an ordinary library function linked in only when used** (zero bytes in binaries that never need it). Escaping operands carry an explicit first-class `env_record` with known layout (containing only referenced free variables), solving the classic upward-funarg problem (returning an unevaluated expression or closure that still references local variables after the enclosing function's stack frame has exited) with zero dynamic stack peeking:
 
+```c
+// Standard C: cpp stringification + unhygienic macro expansion
+#define ASSERT_EQ(cond) do { \
+    if (!(cond)) panic("failed: " #cond " at " __FILE__); \
+} while (0)
+#define UNLESS(c, body) do { if (!(c)) { body; } } while (0)
+```
 ```c4
-// Special form: conditional argument + source-text capture (replaces C #define ASSERT)
+// Special form: conditional argument + source-text capture
 operative assert_eq(cond operand<bool>) {
     if (not eval(cond)) {
-        panic("assertion failed: ", intrinsic.source(cond), " at ", intrinsic.src());
+        panic("failed: ", intrinsic.source(cond),
+              " at ", intrinsic.src());
     }
 }
 
-// Compile-time resolvable operative: compiles to straight machine branch, 0 eval linked!
+// Compile-time resolvable operative (0 `eval` linked!):
 operative unless(cond bool, body operand<stmt>) {
     if (not cond) { eval(body); }
 }
@@ -100,14 +149,13 @@ operative unless(cond bool, body operand<stmt>) {
 unless (cache.ready) { rebuild_cache(@cache); }
 assert_eq(hdr.version = 4);
 
-// Desugars to (partially evaluated at compile time; zero `eval` linked):
+// Desugars to (partially evaluated at compile time):
 if (not cache.ready) { rebuild_cache(@cache); }
 if (not (hdr.version = 4)) {
-    panic("assertion failed: ", "hdr.version = 4", " at ", "net.c4:42");
+    panic("failed: ", "hdr.version = 4", " at ", "net.c4:42");
 }
 
-// Dynamic operative: links `eval` only in binaries that actually invoke it
-// `thunk` packages a deferred expression together with its captured environment
+// Dynamic operative: links `eval` only when invoked at runtime
 let thunk := capture(env_record { limit, scale }, body_term);
 let res   := eval(thunk.term, thunk.env);
 ```
