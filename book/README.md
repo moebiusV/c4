@@ -1,6 +1,6 @@
 # The C4 Programming Language
 
-Explosively powerful. Give me back my portable assembler. (16 documents)
+Explosively powerful. Who needs footguns when you have C4? (16 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-10</small>
 

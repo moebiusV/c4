@@ -107,7 +107,7 @@
     C4 takes a different path. Starting from C, it follows these principles: keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.
 
     #v(0.6em)
-    #text(fill: blue, style: "italic")[Explosively powerful. A portable assembler for the space age.]
+    #text(fill: blue, style: "italic")[Who needs footguns when you have C4?]
   ]
 )
 

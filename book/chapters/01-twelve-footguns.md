@@ -1,5 +1,7 @@
 # {{c:id00100}} — The Twelve Footguns of C
 
+*Who needs footguns when you have C4?*
+
 C4 started on March 29, 2026 with an engineering audit: strip away matters of taste and find the actual problems baked into C's syntax and semantics. Twelve defects made the list. Every later chapter in this book traces straight back to fixing them while keeping C's direct grip on the hardware.
 
 ## {{s:id01001}} — The Twelve Structural Defects

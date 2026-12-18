@@ -4,7 +4,7 @@
 
 #let book-title     = "The C4 Programming Language"
 #let book-subtitle  = "Give Me Back My Portable Assembler"
-#let book-tagline   = "Explosively powerful. A systems language evolved from C."
+#let book-tagline   = "Explosively powerful. Who needs footguns when you have C4?"
 #let book-author    = "David Walther"
 #let book-year      = "2026"
 #let book-isbn      = ""

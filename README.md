@@ -1,6 +1,6 @@
 # C4
 
-*Explosively powerful. A portable assembler for the space age.*
+*Explosively powerful. Who needs footguns when you have C4?*
 
 **C4** is a systems programming language evolved from standard C, separating **physical representation** (size, layout, endianness, overflow policy, storage) from **logical constraints** (refinement types, layout-explicit `tunion` overlays, linear views), repairing C's operator precedence and preprocessor hazards, and keeping every fact about representation knowable from the type.
 
@@ -24,7 +24,7 @@ Where the C4 specification is silent, standard C semantics win; where the C4 spe
 
 ## The C4 Programming Language (Book)
 
-Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 90-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
+Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 97-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)

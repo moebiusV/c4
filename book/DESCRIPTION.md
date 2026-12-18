@@ -1,5 +1,5 @@
 Title: The C4 Programming Language
-Tagline: Explosively powerful. Give me back my portable assembler.
+Tagline: Explosively powerful. Who needs footguns when you have C4?
 Creation-Date: 2026-12-10
 
 *The C4 Programming Language* is the complete architectural narrative of C4,
