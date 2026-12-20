@@ -36,7 +36,7 @@
 | `c4 abi-diff OLD NEW` | what clients must edit or recompile |
 | `c4 translate` | turn C of any age into C4 |
 | `c4 build` | build the program |
-| `c4 fmt` | the one layout |
+| `c4 fmt` | the one layout, and lint |
 | `c4 fix` | mechanical changes to old code |
 | `c4 graph writers NAME` | every place a shared variable is changed |
 | `c4 graph effects NAME` | what a function can allocate, touch or ask of the kernel |

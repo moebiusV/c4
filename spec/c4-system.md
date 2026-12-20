@@ -403,6 +403,7 @@ Borrowed from Go's `gofmt` and `go fix`. Proposed, not yet decided.
 - **`c4 fmt` has no style options.** There is one layout, so there is nothing to argue about and a diff shows only real changes.
 - **It is generated from the grammar.** The HyperBNF grammar that parses C4 also prints it, so a new construct is formatted the day it is parsed.
 - **Comments survive.** The core grammar skips them today; it must keep them before `c4 fmt` can exist.
+- **Linting is as automatic as formatting**: `c4 build` and `c4 fmt` lint as they go, with nothing to set up, from the same HyperBNF grammar; `c4 fix` applies the findings that have one clear repair (which checks: details tbd).
 - **The formatter is checked**: formatting twice gives the same bytes, and the formatted file parses to the same tree. Both run over the whole test corpus.
 - **`c4 fix` rewrites code mechanically** when a language or library change needs it, shows the change as a diff on request, and leaves generated files alone.
 

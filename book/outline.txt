@@ -317,6 +317,7 @@ c:id22000  One Format
 s1:id22001  The Argument Nobody Wins
 s1:id22002  The Grammar Prints What It Parses
 s1:id22003  Comments Must Survive
+s1:id22005  Linting Comes With It
 s1:id22004  Changing Old Code
 
 c:id21500  Lineage: djb, skalibs, and What Changed

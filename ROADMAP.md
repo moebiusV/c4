@@ -53,6 +53,7 @@
 - [ ] `sizeof()` and `typeof()` as functions in the grammar (§12.1).
 - [ ] Recompile only the functions and static storage that changed (S9.1).
 - [ ] `c4 build`, `c4 fmt` and `c4 fix` (S9, S10; proposed).
+- [ ] Automatic linting in `c4 build` and `c4 fmt`, from the HyperBNF grammar (S10; which checks: details tbd).
 
 ---
 

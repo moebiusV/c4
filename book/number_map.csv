@@ -271,7 +271,8 @@ id22000,chapter,One Format,Chapter,Chapter,arabic,27,Chapter 27,,id90002
 id22001,section,The Argument Nobody Wins,,,arabic,1,§27.1,id22000,id90002
 id22002,section,The Grammar Prints What It Parses,,,arabic,2,§27.2,id22000,id90002
 id22003,section,Comments Must Survive,,,arabic,3,§27.3,id22000,id90002
-id22004,section,Changing Old Code,,,arabic,4,§27.4,id22000,id90002
+id22005,section,Linting Comes With It,,,arabic,4,§27.4,id22000,id90002
+id22004,section,Changing Old Code,,,arabic,5,§27.5,id22000,id90002
 id21500,chapter,"Lineage: djb, skalibs, and What Changed",Chapter,Chapter,arabic,28,Chapter 28,,id90002
 id21501,section,Bernstein's Routines,,,arabic,1,§28.1,id21500,id90002
 id21502,section,skalibs,,,arabic,2,§28.2,id21500,id90002
