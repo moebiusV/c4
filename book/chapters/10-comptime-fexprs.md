@@ -174,14 +174,12 @@ size_t where = offsetof(struct packet, length);    /* a macro too */
 
 `sizeof` is part of the language. `__typeof__` began as one compiler's extension, `offsetof` is a macro, and `_Generic` can only choose among types you listed by hand. None of them can walk the members of a structure.
 
-In C4 `sizeof` and `typeof` are ordinary words of the language, and a type is a thing you can hold and question.
+In C4 `sizeof()` and `typeof()` are functions, and you call them.
 
 ```c4
 var saved typeof(total) := total;      // a type, written where a type goes
-let bytes := sizeof(header);           // of a value or of a type
-let t := typeof(header);
-log(t.name, t.size, t.fields);         // and it can answer
+let bytes := sizeof(header);
+let t := typeof(header);               // the type itself, to ask about
 ```
 
-No macro, no underscores. Questions answered while compiling cost nothing in the program. The names of the things a type can be asked are still being settled.
-
+No macro, no underscores.
