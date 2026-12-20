@@ -20,6 +20,76 @@ match (read(fd, buf)) {
 
 A `tunion` (a value that is exactly one of several named cases, and knows which) replaces the return code. `match` must list every case, so forgetting the failure will not compile. There is no `errno`. It was one variable for the whole program, which was fine with one thing happening at a time.
 
+## {{s:id20806}} — Writing All of It
+
+The simplest case, writing some bytes, already has two ways to go wrong. `write` may write fewer bytes than asked, or be interrupted by a signal before writing any. Correct C looks like this, and every program needs it:
+
+```c
+#include <errno.h>
+#include <unistd.h>
+int write_all(int fd, const char *p, size_t n)
+{
+    while (n > 0) {
+        ssize_t w = write(fd, p, n);
+        if (w < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        p += w;
+        n -= (size_t)w;
+    }
+    return 0;
+}
+```
+
+Most programs call `write` once and hope. In libc4 the loop is written once, in the library, and the single-shot call is the one with the longer name:
+
+```c4
+match (write_all(fd, data)) {
+    Ok        => done(),
+    Failed(e) => report(e),
+}
+```
+
+## {{s:id20807}} — Copying a File
+
+Put reading and writing together and we have a file copy. A first-year exercise, done completely:
+
+```c
+#include <unistd.h>
+int copy(int in, int out)
+{
+    char buf[4096];
+    ssize_t n;
+    while ((n = read(in, buf, sizeof buf)) > 0)
+        if (write(out, buf, (size_t)n) != n)
+            return -1;
+    return (int)n;
+}
+```
+
+This treats a short write as an error and an interrupted read as an error, and reports neither which side failed nor why.
+
+```c4
+define copy(src Fd, dst Fd) Copied {
+    var buf [4096]u8 := 0;
+    loop {
+        match (read(src, @buf)) {
+            End       => { return Copied.Done; },
+            Failed(e) => { return Copied.ReadFailed(e); },
+            Data(n)   => {
+                match (write_all(dst, buf[0...n])) {
+                    Ok        => {},
+                    Failed(e) => { return Copied.WriteFailed(e); },
+                }
+            },
+        }
+    }
+}
+```
+
+It is longer. Every line of the extra length is something that happens to real files, and the caller now learns which.
+
 ## {{s:id20802}} — Borrowing From Better Libraries
 
 In the 1990s Daniel J. Bernstein, writing mail and name-server programs that had to survive attack, stopped using most of C's library and wrote small routines of his own. Laurent Bercot's **skalibs** carries them forward. Several of their parts are simply part of C4:
@@ -59,7 +129,7 @@ A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `d
 A small program often has one right answer to failure: say why and stop.
 
 ```c4
-die(111, ["serve", "cannot bind", addr_text]);
+die(111, ([3]str){ "serve", "cannot bind", addr });
 ```
 
 The program's name is passed in, not read from a global.

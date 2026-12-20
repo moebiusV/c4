@@ -16,7 +16,47 @@ Between the middle 1990s and about 2001, Daniel J. Bernstein wrote qmail (mail),
 
 Laurent Bercot's skalibs is a maintained library that rebuilds those routines on modern standard types and adds much: deadlines, `selfpipe`, safe file replacement, trees and pools, passing open files between programs, starting programs, hashes and random numbers, today's Internet addresses, and probing of the system at build time. It is free to use under the ISC licence, and documented in web pages.
 
-## §16.3 — What C4 Changes
+## §16.3 — The Same Small Job Three Ways
+
+One small job shows the difference between the three. Appending a number to a growing string shows the lineage plainly. With the C library:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+int add_num(char **s, size_t *len, unsigned long v)
+{
+    int need = snprintf(NULL, 0, "%lu", v);
+    char *p = realloc(*s, *len + (size_t)need + 1);
+    if (!p) return 0;
+    snprintf(p + *len, (size_t)need + 1, "%lu", v);
+    *s = p;
+    *len += (size_t)need;
+    return 1;
+}
+```
+
+With djb's routines, the string knows its own length and room, and the conversion is a plain function:
+
+```c
+/* needs djb's stralloc.h and fmt.h */
+int add_num(stralloc *s, unsigned long v)
+{
+    char buf[FMT_ULONG];
+    return stralloc_catb(s, buf, fmt_ulong(buf, v));
+}
+```
+
+In C4 the growable string is a type of the language and the buffer size is the compiler's business:
+
+```c4
+define add_num(s @[..]u8 in heap, v u64) Appended {
+    return s.append_u64(v);
+}
+```
+
+Read the three in order. Each step removes something the programmer had to get right by hand. The result of `stralloc_catb` may still be ignored; the C4 result may not.
+
+## §16.4 — What C4 Changes
 
 | In the originals | In libc4 |
 |---|---|
@@ -34,7 +74,7 @@ Laurent Bercot's skalibs is a maintained library that rebuilds those routines on
 
 **Fuzzing**, or random-input testing, feeds a program millions of malformed inputs and watches for crashes.
 
-## §16.4 — What the Originals Could Take
+## §16.5 — What the Originals Could Take
 
 Several improvements need no new language. skalibs could sync the directory after a rename, use unnamed files where Linux offers them, gain a 64-bit cdb, key its hashes, report overflow as its own outcome, and ship manual pages and fuzz tests.
 

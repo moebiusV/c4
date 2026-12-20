@@ -12,6 +12,65 @@ To see why that matters, compare how Unix binaries used to work with how they wo
 
 Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linkable Format). Instead of two flat blobs and 8-character names, ELF organizes an object file into arbitrarily many named, typed **sections** (`.text` for machine instructions, `.data` for mutable globals, `.rodata` for read-only constants, `.symtab` for long un-prefixed symbols with `LOCAL` vs. `GLOBAL` visibility), lets linkers discard unused code cleanly (`--gc-sections`), and crucially lets compilers attach **custom metadata sections** that linkers carry straight through to the finished library or program. C4 uses ELF's section model (and its Mach-O and PE/COFF counterparts) to bind verified interface truth directly to the compiled bits, ending header drift without breaking C compatibility.
 
+## {{s:id11007}} — What Goes Wrong Without a Recorded ABI
+
+Here is the failure in full. A library defines a structure and a function; a program uses them.
+
+```c
+/* config.h, version 1 */
+struct config { int port; int workers; };
+void load(struct config *c);
+```
+
+Version 2 adds a field at the front, and the library is rebuilt. The program is not.
+
+```c
+/* config.h, version 2 */
+struct config { long flags; int port; int workers; };
+void load(struct config *c);
+```
+
+The program still reserves 8 bytes for the structure. The library now writes 16. The extra bytes land on whatever the program kept next to it, perhaps another variable, perhaps the address the function was to return to. The linker is satisfied, because it compares names only, and the name `load` has not changed. The crash comes later and somewhere else.
+
+In C4 the size and layout of `Config` are part of what the program was compiled against, and part of what the library says it provides:
+
+```c4
+pub struct Config {
+    flags   u64;
+    port    u16;
+    workers u16;
+}
+pub define load(c @Config) {
+    c.port := 8080;
+}
+```
+
+When the two disagree, the link stops and names the structure and both sizes. **From 1979:** you avoided this by rebuilding everything, which took minutes. Nobody can rebuild every library on a modern system.
+
+## {{s:id11008}} — A Structure, Byte by Byte
+
+The mismatch is possible because a structure is more than its list of fields. Why should a structure have a layout anyone needs to record? Because the compiler adds **padding**, unused bytes that put each field at an address the processor likes.
+
+```c
+struct record {
+    char     tag;     /* offset 0, then 3 bytes of padding */
+    uint32_t length;  /* offset 4                          */
+    char     kind;    /* offset 8, then 3 bytes of padding */
+};                    /* sizeof is 12, not 6               */
+```
+
+Nothing in the source says so. Reorder the fields and the size changes to 8. Send the structure over a network and the padding goes with it, holding whatever was in memory before, which has leaked passwords. In C4 the layout can be asked for, and can be stated:
+
+```c4
+pub struct Record {
+    tag    u8;
+    kind   u8;
+    length u32 be;
+}
+```
+
+`u32 be` fixes the byte order as well. `c4 explain` prints each offset and each padding byte.
+
 ## {{s:id11001}} — Default C Linkage and Content-Addressed Interface Sections
 
 C4 is designed as a drop-in partner to C with zero surprising optimizations:

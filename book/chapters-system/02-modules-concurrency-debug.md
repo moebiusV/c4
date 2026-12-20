@@ -4,6 +4,39 @@
 
 A systems language does not live inside one source file. Real programs span dozens of modules, link against Fortran/LAPACK and C libraries, run across multiple cores and signal handlers, and get debugged at two in the morning when an unexpected write corrupts shared state. This chapter ties together C4's module system, its whole-program optimization signatures, its concurrency axis, and its compiler-persisted debuggability.
 
+## {{s:id13006}} — Modules Beside Headers
+
+A header is pasted into every file that includes it, and each file compiles the text again. A macro defined before the `#include` can change what the header means, so the same header may describe two different things in one program.
+
+```c
+/* stack.h */
+#ifndef STACK_H
+#define STACK_H
+#include <stddef.h>
+struct stack { int item[64]; size_t depth; };
+int  push(struct stack *s, int v);
+int  pop(struct stack *s, int *out);
+#endif
+```
+
+```c4
+module stack;
+
+pub opaque struct Stack {
+    item  [64]i32;
+    depth usize;
+}
+
+pub define push(s @Stack, v i32) bool {
+    if (s.depth = 64) { return false; }
+    s.item[s.depth] := v;
+    s.depth += 1;
+    return true;
+}
+```
+
+The C program may change `depth` behind the library's back, because C makes it choose between showing the fields and forbidding local variables of the type. The C4 module is compiled once; `opaque` exports the size, so a caller can declare a `Stack`, and hides the fields.
+
 ## {{s:id13001}} — A C-Like Module System Without Header Guards
 
 C4 replaces `#include`, header guards, and repeated header parsing with a clean **C-like module system** synthesizing the proven ideas of Modula-2, Ada, and SML (originally prototyped in our February 2026 newLISP module paper and refined in September 2026):
@@ -78,6 +111,33 @@ pub pure define dgemm_kernel(
 var x aliased i32 := 1;       // Ada rule: @x requires `aliased`
 var reg_only  i32 := 2;       // non-escaping -> free register
 ```
+
+## {{s:id13005}} — The Race, in Both Languages
+
+Two processors that add to one variable at the same time can lose a count. Each reads the old value, each adds one, each writes. Two additions happened and the variable rose by one. This is a **data race**.
+
+```c
+/* Standard C: compiles cleanly, and is wrong */
+static long hits;
+void serve(void) { hits = hits + 1; }
+
+/* C11: right, if every user remembers */
+#include <stdatomic.h>
+static atomic_long good_hits;
+void serve_well(void) { atomic_fetch_add(&good_hits, 1); }
+```
+
+In C4 the sharing is part of the variable's type, so it cannot be forgotten at one of the places that use it:
+
+```c4
+var hits atomic u64 relaxed := 0;
+
+define serve() {
+    hits += 1;       // one indivisible add
+}
+```
+
+**From 1979:** with one processor you protected a variable by raising the processor priority with `spl7()`, so that no interrupt could arrive. That does not stop a second processor, and there now is one, and usually many more.
 
 ## {{s:id13003}} — Reentrancy, Threading, and the Fifth Type Axis
 

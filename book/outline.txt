@@ -100,6 +100,8 @@ d:id20001  Introduction: The Other Half of the System
 
 
 c:id01100  The ABI: The Interface Travels With the Binary
+s1:id11007  What Goes Wrong Without a Recorded ABI
+s1:id11008  A Structure, Byte by Byte
 s1:id11001  Default C Linkage and Content-Addressed Interface Sections
 s1:id11002  The Two-Hash Verification Split
 s1:id11003  Opt-In Dual-Body Compilation in Private Sections
@@ -108,38 +110,50 @@ s1:id11005  Header Emission, Inspection Tooling, and the Bridge to Assembly
 s1:id11006  The ABI and the System
 
 c:id01300  Modules, Concurrency, and Whole-Program Debuggability
+s1:id13006  Modules Beside Headers
 s1:id13001  A C-Like Module System Without Header Guards
 s1:id13002  LAPACK, Fortran, and Ada Optimization Signatures
+s1:id13005  The Race, in Both Languages
 s1:id13003  Reentrancy, Threading, and the Fifth Type Axis
 s1:id13004  Reflection and Compiler-Persisted Codebase Graph Queries
 
 c:id20200  Inspecting a Binary
+s1:id20205  Why Is My Program So Big?
 s1:id20201  Asking About One Function
 s1:id20202  What Got Linked, and Why
+s1:id20206  Reading the Facts Yourself
 s1:id20203  Comparing Two Releases
 s1:id20204  Headers for C
 
 c:id20300  Debugging
 s1:id20301  Ordinary Tools Work
+s1:id20305  The Check That Vanishes
 s1:id20302  A Failed Check Says What Failed
+s1:id20306  Finding a Bad Index
 s1:id20303  The Program's Own Map
 s1:id20304  When There Is No Runtime
 
 c:id20400  What C's Runtime and Library Do Today
 s1:id20401  Before and After main
 s1:id20402  The Calls Nobody Wrote
+s1:id20405  A String Is a Promise Nobody Checks
+s1:id20406  Growing a Buffer
 s1:id20403  The Library's Habits
 s1:id20404  Why You Cannot Simply Leave It Out
 
 c:id20500  Startup: crt0
 s1:id20501  The Shape of a Program
+s1:id20507  Reading the Arguments
 s1:id20502  Nothing Before, Nothing After
 s1:id20503  What Startup Keeps
 s1:id20504  Only the Steps You Need
+s1:id20506  A Program With No C Library, by Hand
 s1:id20505  Whose _start
 
 c:id20600  c4rt: What the Compiler Calls
 s1:id20601  The List
+s1:id20606  Decimals, and Why Money Needs Them
+s1:id20607  Seeing What Was Called
 s1:id20602  The Things With a Price Tag
 s1:id20603  Notation Over Calls
 s1:id20604  Your Own Trap Handler
@@ -148,12 +162,16 @@ s1:id20605  When the Compiler Insists
 c:id20700  Runtime Profiles: From Nothing to Living With C
 s1:id20701  Four Profiles
 s1:id20702  No Runtime at All
+s1:id20706  A Device With No Room
 s1:id20703  C4 Without C's Library
 s1:id20704  Living With C
+s1:id20707  Calling C From C4
 s1:id20705  Mixing Profiles
 
 c:id20800  libc4: Errors and Buffers
 s1:id20801  Results, Not errno
+s1:id20806  Writing All of It
+s1:id20807  Copying a File
 s1:id20802  Borrowing From Better Libraries
 s1:id20803  Buffered Output Without stdio
 s1:id20804  Values You Must Finish
@@ -162,27 +180,36 @@ s1:id20805  Giving Up Politely
 c:id20900  Text In and Out: fmt and scan
 s1:id20901  Three Ways to Get It Wrong
 s1:id20902  scan Says What Happened
+s1:id20906  Reading a Port Number
 s1:id20903  fmt Knows Its Width
 s1:id20904  Every Kind of Number
+s1:id20907  Printing a Line
 s1:id20905  No Format Language
 
 c:id21000  Files and Temporary Files
 s1:id21001  What Goes Wrong
+s1:id21006  Saving Safely in C
 s1:id21002  Where skalibs Stops
 s1:id21003  The C4 Way
+s1:id21007  Look Before You Leap, and Fall
 s1:id21004  Directories You Hold Open
 s1:id21005  Where Files Belong
 
 c:id21100  Time, Events, Signals and Processes
 s1:id21101  Time That Does Not Run Backwards
+s1:id21106  Measuring an Interval
 s1:id21102  Deadlines, Not Timeouts
 s1:id21103  Waiting for Many Things
+s1:id21107  What May Be Done in a Signal Handler
+s1:id21108  Starting a Program in C
 s1:id21104  Running Programs Without a Shell
 s1:id21105  Small Sharp Tools
 
 c:id21200  Constant Databases, Trees and Random Numbers
+s1:id21206  Looking Up a Name
 s1:id21201  cdb
 s1:id21202  Trees That Use Numbers, Not Pointers
+s1:id21207  A Comparison That Lies
 s1:id21203  Hashing Under Attack
 s1:id21204  Random Numbers
 s1:id21205  Knowing the Machine
@@ -190,20 +217,26 @@ s1:id21205  Knowing the Machine
 c:id21300  The Math Library
 s1:id21301  On by Default
 s1:id21302  One Name per Function
+s1:id21307  Greatest Common Divisor, Once
+s1:id21306  The Corners of Whole Numbers
+s1:id21308  Rotating a Vector
 s1:id21303  Algebras Live in the Library
 s1:id21304  Errors and Rounding
 s1:id21305  Exact Numbers and Units
 
 c:id21400  Converting Between Numbers
 s1:id21401  One Word: as
+s1:id21406  The Comparison That Is Backwards
 s1:id21402  Widening and Narrowing
 s1:id21403  From Floating Point
 s1:id21404  Exact and Inexact
+s1:id21407  Reading Bytes as a Number
 s1:id21405  Units
 
 c:id21500  Lineage: djb, skalibs, and What Changed
 s1:id21501  Bernstein's Routines
 s1:id21502  skalibs
+s1:id21505  The Same Small Job Three Ways
 s1:id21503  What C4 Changes
 s1:id21504  What the Originals Could Take
 

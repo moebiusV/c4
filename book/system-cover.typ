@@ -8,7 +8,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.12in   // spine width (48 pp, 50# cream)
+#let sw = 0.17in   // spine width (68 pp, 50# cream)
 #let bd = 0.125in  // bleed
 
 #set page(width: tw*2 + sw + bd*2, height: th + bd*2, margin: 0pt)

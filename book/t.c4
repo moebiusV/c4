@@ -1,0 +1,3 @@
+define add_num(s @[..]u8 in heap, v u64) Appended {
+    return s.append_u64(v);
+}

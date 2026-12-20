@@ -27,6 +27,60 @@ unsigned long long ratio(unsigned long long a, unsigned long long b)
 
 On a 32-bit processor there is no instruction for this, so the compiler emits a call to `__udivdi3`. Copying a large structure emits a call to `memcpy`, even in a program that claims to use no library. You met the same thing on a PDP-11 without the multiply hardware. The difference is scale, and that nothing in your source gives a sign of it.
 
+## {{s:id20405}} — A String Is a Promise Nobody Checks
+
+The library's troubles begin with its idea of a string. A C string ends at the first zero byte. The function filling it cannot tell how much room there is unless someone tells it, and tells it correctly.
+
+```c
+#include <string.h>
+#include <stdio.h>
+void greet(const char *name)
+{
+    char buf[16];
+    strcpy(buf, "Hello, ");
+    strcat(buf, name);       /* a long name runs off the end */
+    puts(buf);
+}
+```
+
+The standard repairs have traps of their own. `strncpy` may leave the result with **no** terminating zero. `strncat`'s size argument is the room *left*, not the size of the buffer, and is very often passed wrongly. `snprintf` is safe and returns the length it *wanted*, which callers add to a pointer without looking.
+
+```c4
+define greet(name []u8) {
+    var buf [..16]u8 := "";
+    buf.append("Hello, ");
+    buf.append(name);        // does not fit: a stated failure
+}
+```
+
+A buffer that carries its capacity, and a name that carries its length, leave nothing to pass wrongly.
+
+## {{s:id20406}} — Growing a Buffer
+
+Making the buffer larger when the text does not fit brings its own troubles.
+
+```c
+#include <stdlib.h>
+int grow(char **p, size_t count, size_t size)
+{
+    *p = realloc(*p, count * size);     /* two bugs */
+    return *p != NULL;
+}
+```
+
+First, if `count * size` is larger than a `size_t` can hold it wraps to a small number, `realloc` succeeds, and the caller writes far beyond it. Second, if `realloc` fails it returns `NULL` and leaves the old block alone, but that line has just overwritten the only pointer to it.
+
+```c4
+define add(line []u8, log @[..]u8 in heap) bool {
+    match (log.append(line)) {
+        Ok        => true,
+        Failed(e) => false,      // log is unchanged
+    }
+}
+```
+
+The growable array does its own arithmetic and reports when it cannot grow. The mistake C invites is not available.
+
 ## {{s:id20403}} — The Library's Habits
 
 | Habit | What happens |

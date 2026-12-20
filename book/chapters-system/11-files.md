@@ -10,6 +10,34 @@ Writing does not put data on the disk. The kernel keeps it in memory and writes 
 
 **From 1979:** you wrote `/tmp/sortXXXXX` with the process number in it. On a machine shared with friends, that was enough.
 
+## {{s:id21006}} — Saving Safely in C
+
+Here is the careful version of saving a file in C. It is worth reading once to see how much there is to get right.
+
+```c
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+int save(int dir, const char *p, size_t n)
+{
+    char tmp[] = "config.XXXXXX";
+    int fd = mkstemp(tmp);
+    if (fd < 0) return -1;
+    if (write(fd, p, n) != (ssize_t)n) goto fail;
+    if (fsync(fd) != 0) goto fail;
+    if (close(fd) != 0) { unlink(tmp); return -1; }
+    if (rename(tmp, "config") != 0) { unlink(tmp); return -1; }
+    return fsync(dir);
+fail:
+    close(fd);
+    unlink(tmp);
+    return -1;
+}
+```
+
+And it is still not right: the temporary file is made in the current directory, which is not necessarily the directory `dir`; a short write is treated as failure; and a signal that kills the program leaves `config.a8Qk2f` behind for ever. The C4 form in {{s:id21003}} has no room for the first mistake, and with an unnamed file none for the last.
+
 ## {{s:id21002}} — Where skalibs Stops
 
 skalibs does this far better than the C library: it writes a uniquely named file beside the target and renames it into place, syncing the file if asked. It does not sync the directory, it does not use Linux's unnamed files, and syncing is an option a caller can forget.
@@ -37,6 +65,32 @@ Behind those lines:
 4. "Replace the old file" and "fail if one exists" are different calls.
 
 The temporary file is linear: a path through your function that neither commits nor discards it does not compile.
+
+## {{s:id21007}} — Look Before You Leap, and Fall
+
+A second trap concerns the name of a file rather than its contents.
+
+```c
+#include <fcntl.h>
+#include <unistd.h>
+int open_if_allowed(const char *path)
+{
+    if (access(path, R_OK) != 0)     /* check ... */
+        return -1;
+    return open(path, O_RDONLY);     /* ... then use */
+}
+```
+
+Between the two lines another user can replace the file with a link to one you may not read. The check was true of a different file. The name for this is **time of check to time of use**.
+
+```c4
+match (open_at(dir, name, Read)) {
+    Ok(f)     => use_file(f),
+    Failed(e) => report(e),
+}
+```
+
+The rule is to ask once. Open the file, then ask questions of the open file, which cannot be exchanged for another. libc4 has no call that answers a question about a name for later use in opening it.
 
 ## {{s:id21004}} — Directories You Hold Open
 

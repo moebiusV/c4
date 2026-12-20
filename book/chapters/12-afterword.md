@@ -37,12 +37,4 @@ None of these twelve forks threatens the core architecture. The twelve footguns 
 
 ## Volume 2: The C4 Programming System
 
-You have the language. You do not yet have a system, and the system is where most of the hours of a programmer's life are spent. **Volume 2, *The C4 Programming System*, is the other half of this work**, written for the same two readers as this one: the student in a first year of computer science, and the programmer who left a PDP-11 in 1979 and has just arrived.
-
-It starts where the compiler stops. How does one compiled file call another, and how can the binary itself say what it contains? How are programs built out of modules, and run safely on many processors at once? What happens between the kernel and `main`? Which routines does a compiler call behind your back, and how do you make it stop?
-
-Then it rebuilds the C library. Errors that cannot be ignored. Numbers read from text that say when they do not fit. Files saved so that a power cut cannot empty them. Time that does not run backwards. A mathematics library that is simply there, with one `sin` for every kind of number, and costs nothing until you use it. It shows what D. J. Bernstein and the author of skalibs got right, and where their work can be taken further.
-
-And it keeps this volume's promise all the way down. C4 code can live beside C's own startup code and library without a quarrel, or run with no runtime at all, not one byte you did not write. No quaternions used, none paid for.
-
-Read Volume 1 to write C4. Read Volume 2 to build with it.
+A language is not yet a system. What happens before `main`? Which routines does the compiler call that you never wrote? How is a file saved so that a power cut cannot empty it? Volume 2, *The C4 Programming System*, takes up where the compiler stops.

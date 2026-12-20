@@ -24,6 +24,94 @@ let g := gcd(a, b);            // u256 works as well as u32
 let q := div_floor(x, -3);     // the rounding is in the name
 ```
 
+## {{s:id21307}} — Greatest Common Divisor, Once
+
+A first example is one every programmer has written. C has no `gcd`, so it is written again in program after program, once for each size of number:
+
+```c
+unsigned gcd_u(unsigned a, unsigned b)
+{
+    while (b) { unsigned t = a % b; a = b; b = t; }
+    return a;
+}
+unsigned long long gcd_ull(unsigned long long a,
+                           unsigned long long b)
+{
+    while (b) { unsigned long long t = a % b; a = b; b = t; }
+    return a;
+}
+```
+
+The library's version is written once, for any whole-number type:
+
+```c4
+define gcd(a T, b T) T where T is integer {
+    var x T := a;
+    var y T := b;
+    while (y <> 0) {
+        let t T := x % y;
+        x := y;
+        y := t;
+    }
+    return x;
+}
+```
+
+`where T is integer` is a **generic** definition: the compiler makes a copy for each type you use and no other. The method is Euclid's.
+
+## {{s:id21306}} — The Corners of Whole Numbers
+
+Even without a library, whole numbers have their hazards. Some of C's least defined behavior is in its plainest arithmetic.
+
+```c
+#include <limits.h>
+#include <stdlib.h>
+int corners(int x, int y)
+{
+    int a = abs(x);        /* x == INT_MIN: undefined        */
+    int b = x / y;         /* y == 0, or INT_MIN / -1: a trap */
+    int c = (x + y) / 2;   /* the sum may overflow           */
+    return a + b + c;
+}
+```
+
+The last line is the famous bug in the textbook binary search, which stood unnoticed in widely used libraries for years, until arrays grew large enough to reach it.
+
+```c4
+define corners(x i32, y i32 nowrap where self <> 0) i32 {
+    let a u32 := abs(x);          // the result type can hold it
+    let b i32 := x / y;           // y cannot be zero
+    let c i32 := midpoint(x, y);  // never forms the sum
+    return b + c + a as i32;
+}
+```
+
+## {{s:id21308}} — Rotating a Vector
+
+A larger example has four parts to each number. A quaternion is the usual way to turn a direction in space. In C the four parts of a quaternion are a structure, and the multiplication is written out by hand, where one wrong sign is easy to make and hard to find:
+
+```c
+struct quat { double w, x, y, z; };
+struct quat qmul(struct quat a, struct quat b)
+{
+    struct quat r = {
+        a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
+        a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
+        a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
+        a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w
+    };
+    return r;
+}
+```
+
+```c4
+define rotate(q quaternion, v quaternion) quaternion {
+    return q * v * conj(q);
+}
+```
+
+The product rule lives in the library, written and tested once. The order of the factors matters, and the compiler has been told so.
+
 ## {{s:id21303}} — Algebras Live in the Library
 
 An **algebra** here means a kind of number with its own rule for multiplying. The language knows how to build one from a shape, a product rule and a list of laws (does order matter, does grouping matter). It does not know what a quaternion is. libc4 tells it:

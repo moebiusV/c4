@@ -16,7 +16,33 @@ To **debug** is to find out why a program did what it did. C4's rule is **debugg
 
 A C4 binary is an ordinary binary with extra sections, so the tools that exist today work on it: `gdb`, the usual debugger, which stops a program at a chosen line and lets you look around; `perf`, which measures where the time goes; `strace`, which prints every request the program makes of the kernel. Debuggers rely on **DWARF**, records the compiler stores beside the code saying which instruction came from which line and where each variable lives. Where C4 compiles a function twice, once for C callers and once for faster C4 callers, DWARF names both as one function, so a breakpoint on it stops in whichever ran.
 
-## §4.2 — A Failed Check Says What Failed
+## §4.2 — The Check That Vanishes
+
+Before looking for a bug we must be sure the program is the one we wrote. Debugging is hardest when the program you read is not the program that runs. C allows this, and every C programmer should see it once.
+
+```c
+#include <limits.h>
+int will_overflow(int a)
+{
+    return a + 100 < a;     /* meant: did the sum wrap? */
+}
+```
+
+Signed overflow is **undefined behavior**, so an optimizing compiler may assume it never happens, conclude that `a + 100 < a` is always false, and delete the test. The program works in the debugger, built without optimization, and fails in the field.
+
+```c4
+define will_overflow(a i32) bool {
+    return a + 100 < a;     // wraps, and the test is real
+}
+```
+
+In C4 integer arithmetic wraps unless the type says otherwise, so the test means what it says. Where overflow is a mistake, say that too, and be told when it happens:
+
+```c4
+let total u32 trap := price * count;   // stops, naming both
+```
+
+## §4.3 — A Failed Check Says What Failed
 
 A C program that follows a bad pointer prints `Segmentation fault` and nothing else. C4's checks come from its types, and a failed one reports the place, the rule and the value:
 
@@ -38,11 +64,36 @@ trap: server.c4:41 in handle
 
 A **trap** is a deliberate, immediate stop. The routine that prints this report belongs to c4rt and you may replace it. A program without one stops on a single trap instruction, and the debugger recovers the same three facts from DWARF.
 
-## §4.3 — The Program's Own Map
+## §4.4 — Finding a Bad Index
+
+The commonest failure of all has no rule written down anywhere in C.
+
+```c
+#define N 16
+int table[N];
+void record(int slot, int value)
+{
+    table[slot] = value;     /* slot 16: writes past the end */
+}
+```
+
+C writes the value wherever that happens to be. The damage shows later, in an unrelated variable. Tools exist: **AddressSanitizer**, a compiler option that surrounds arrays with trip wires, finds it, at about half the speed and much more memory, and only if you turned it on for that run.
+
+```c4
+var table [16]i32 := 0;
+
+define record(slot usize, value i32) {
+    table[slot] := value;    // slot is checked against 16
+}
+```
+
+The array's length is part of its type, so the check needs no extra tool. Where the compiler can prove the index is in range, the check costs nothing because it is not there. Where it cannot, it is one comparison, and `c4 explain` lists it.
+
+## §4.5 — The Program's Own Map
 
 The compiler also saves a **call graph** (which function calls which) and a record of who reads and writes each shared variable. Questions that cost an afternoon with `grep` become one command: who can reach `flush_log`, who changes `config`, can this signal handler end up allocating memory. The full list is in Chapter 2. The index lives on disk beside your build. It is never part of the program, so asking questions costs the program nothing.
 
-## §4.4 — When There Is No Runtime
+## §4.6 — When There Is No Runtime
 
 A program built with no runtime (Chapter 8) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
 

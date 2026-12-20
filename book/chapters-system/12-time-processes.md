@@ -13,6 +13,32 @@ let now := clock.read();
 let limit := now + seconds(30);
 ```
 
+## {{s:id21106}} — Measuring an Interval
+
+The simplest use of a clock is to measure how long something takes.
+
+```c
+#include <time.h>
+long elapsed(void (*work)(void))
+{
+    time_t start = time(NULL);
+    work();
+    return (long)(time(NULL) - start);   /* may be negative */
+}
+```
+
+`time` gives the time of day, which an administrator, or the program that synchronizes clocks over the network, may set back while `work` is running. C programmers who know this use `clock_gettime` with `CLOCK_MONOTONIC`; nothing stops them using the wrong one, because both give the same type.
+
+```c4
+define elapsed(work define()) Duration {
+    let start := clock.monotonic();
+    work();
+    return clock.monotonic() - start;
+}
+```
+
+A reading of the monotonic clock and a time of day are different types. Subtracting one from the other does not compile.
+
 ## {{s:id21102}} — Deadlines, Not Timeouts
 
 A 30-second timeout on each of ten reads lets the whole job take five minutes. A **deadline** is a moment shared by all ten:
@@ -34,12 +60,67 @@ A program often must wait for whichever happens first: a key press, a network me
 
 A **signal** is an interruption the kernel delivers to a program, such as the one your interrupt key sends. The function that catches it may run between any two instructions, so it can safely do almost nothing. The **selfpipe** trick has it write one byte into a pipe the program is also waiting on, turning an interruption into ordinary input.
 
+## {{s:id21107}} — What May Be Done in a Signal Handler
+
+The handler itself is where C programs most often go wrong.
+
+```c
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+static void on_interrupt(int sig)
+{
+    printf("stopping on %d\n", sig);   /* not allowed */
+    exit(1);                           /* not allowed */
+}
+int main(void)
+{
+    signal(SIGINT, on_interrupt);
+    for (;;) { }
+}
+```
+
+This works in every test a student will make. The handler may interrupt `printf` itself, halfway through changing its buffer, and then call it again. The result is a hang or garbage, perhaps once in a thousand times.
+
+```c4
+var stop atomic u32 release := 0;
+
+pub signal_safe define on_interrupt(sig i32) {
+    stop := 1;
+}
+```
+
+`signal_safe` is a promise the compiler checks: the function, and everything it calls, does only what may be done there. Calling the buffered writer from it is a compile error that names the path of calls.
+
+## {{s:id21108}} — Starting a Program in C
+
+Running another program is the classic pair of Unix calls.
+
+```c
+#include <sys/wait.h>
+#include <unistd.h>
+int run_sort(char *path)
+{
+    pid_t pid = fork();
+    if (pid < 0) return -1;
+    if (pid == 0) {
+        execlp("sort", "sort", "-u", path, (char *)0);
+        _exit(127);
+    }
+    int status;
+    if (waitpid(pid, &status, 0) < 0) return -1;
+    return status;
+}
+```
+
+`fork` makes a copy of the running program and `execlp` replaces the copy with another. It is an elegant pair, and you from 1979 know it well. It goes wrong when the program has several threads, since only one is copied and any lock the others held stays locked for ever; and the returned `status` is a packed number that must be taken apart with macros. libc4's `spawn` does the pair in one step and returns a `tunion`: exited with a code, or killed by a signal.
+
 ## {{s:id21104}} — Running Programs Without a Shell
 
 C's `system` hands a line to the **shell** (the command interpreter), which splits it at spaces and obeys characters such as `;`. A file name containing those becomes a command. libc4 takes a list of arguments and starts the program directly:
 
 ```c4
-match (spawn("sort", ["sort", "-u", path])) {
+match (spawn("sort", ([3]str){ "sort", "-u", path })) {
     Child(pid) => wait_for(pid),
     Failed(e)  => report(e),
 }

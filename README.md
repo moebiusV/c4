@@ -28,7 +28,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 1: The C4 Programming Language
 
-[**Web Contents**](book/web/) · 88-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
+[**Web Contents**](book/web/) · 87-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)
@@ -47,7 +47,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 2: The C4 Programming System
 
-[**Web Contents**](book/web/system/) · 48-page [**PDF**](book/the-c4-programming-system.pdf) · [**PDF with covers**](book/the-c4-programming-system-full.pdf) · [**HTML**](book/the-c4-programming-system.html)
+[**Web Contents**](book/web/system/) · 68-page [**PDF**](book/the-c4-programming-system.pdf) · [**PDF with covers**](book/the-c4-programming-system-full.pdf) · [**HTML**](book/the-c4-programming-system.html)
 
 - [Introduction: The Other Half of the System](book/web/system/00-intro.html)
 - [Chapter 1: The ABI: The Interface Travels With the Binary](book/web/system/01-abi.html)
