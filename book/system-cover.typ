@@ -104,7 +104,7 @@
     Even when the language itself is correct, you need to interact with the system around you.
 
     #v(0.6em)
-    Our work on the compiler interface, the build system, libc4 and the C4 runtime updates, corrects and eliminates a lot of flaws by construction, using best practices accumulated over the past 50 years.
+    Our work on the compiler interface, build system, system library, runtime, stands on the shoulders of giants. Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In our last book we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API, found in the system library and runtime.
 
     #v(0.6em)
     String handling and temporary files are notable examples.
