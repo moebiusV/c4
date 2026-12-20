@@ -159,3 +159,29 @@ if (not (hdr.version = 4)) {
 let thunk := capture(env_record { limit, scale }, body_term);
 let res   := eval(thunk.term, thunk.env);
 ```
+
+## {{s:id10005}} — Asking a Type About Itself
+
+C can tell you a few things about a type, each through a different door, and most doors have a strange name on them.
+
+```c
+#include <stddef.h>
+#define COUNT(a)   (sizeof(a) / sizeof((a)[0]))    /* wrong on a pointer */
+#define SWAP(a, b) do { __typeof__(a) t_ = (a); (a) = (b); (b) = t_; } while (0)
+size_t where = offsetof(struct packet, length);    /* a macro too */
+#define KIND(x)    _Generic((x), int: "int", double: "double", default: "?")
+```
+
+`sizeof` is part of the language. `__typeof__` began as one compiler's extension, `offsetof` is a macro, and `_Generic` can only choose among types you listed by hand. None of them can walk the members of a structure.
+
+In C4 `sizeof` and `typeof` are ordinary words of the language, and a type is a thing you can hold and question.
+
+```c4
+var saved typeof(total) := total;      // a type, written where a type goes
+let bytes := sizeof(header);           // of a value or of a type
+let t := typeof(header);
+log(t.name, t.size, t.fields);         // and it can answer
+```
+
+No macro, no underscores. Questions answered while compiling cost nothing in the program. The names of the things a type can be asked are still being settled.
+

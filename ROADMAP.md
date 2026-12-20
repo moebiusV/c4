@@ -45,6 +45,7 @@
 - [ ] libc4: the math library and conversions; man pages and fuzzers with each module.
 - [ ] Debugger support for the `.c4` sections: GDB and LLDB formatters generated from `.c4.iface` (S7.1; details tbd).
 - [ ] Keep comments in the core grammar (needed by `c4 fmt`, S10).
+- [ ] First-class `typeof` and `sizeof` in the grammar (§12.1): `typeof(x)` where a type is written, `sizeof` of a value.
 - [ ] Recompile only the functions and static storage that changed (S9.1).
 - [ ] `c4 build`, `c4 fmt` and `c4 fix` (S9, S10; proposed).
 

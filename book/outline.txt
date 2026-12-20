@@ -83,6 +83,7 @@ s1:id10001  Guaranteed Dead-Code Elimination
 s1:id10002  Parse-Don't-Resolve Conditionals and Modal Notation
 s1:id10003  Three-Level Inlining Policy
 s1:id10004  Special Forms and Hybrid Linkable Fexprs
+s1:id10005  Asking a Type About Itself
 
 c:id01200  The Representation Floor: Cooperative Inline Assembly
 s1:id12001  Crossing the Bridge From ABI to Instructions
