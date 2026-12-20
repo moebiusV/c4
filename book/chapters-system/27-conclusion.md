@@ -9,3 +9,5 @@ C4's answer is not to shrink the machine back. It has many processors, a network
 **If you are a student,** take a program you have written and ask these questions of it. What runs before `main`? What happens if the disk fills while you save? What does your program do with a number that is too large? You will find the answers in any system you use, and they will not all be comforting.
 
 **If you are from 1979,** welcome. The machines are beyond anything you hoped for. The habits you brought with you, of knowing what your program does and paying for nothing you did not ask for, are needed here more than they were when you left.
+
+*C4. No boilerplate. No Monad threading. The Haskell guys had their fun, but now C4 is done.*

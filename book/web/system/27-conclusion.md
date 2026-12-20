@@ -16,6 +16,8 @@ C4's answer is not to shrink the machine back. It has many processors, a network
 
 **If you are from 1979,** welcome. The machines are beyond anything you hoped for. The habits you brought with you, of knowing what your program does and paying for nothing you did not ask for, are needed here more than they were when you left.
 
+*C4. No boilerplate. No Monad threading. The Haskell guys had their fun, but now C4 is done.*
+
 <!-- web-nav-bot -->
 ---
 
