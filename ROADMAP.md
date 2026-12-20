@@ -45,6 +45,7 @@
 - [ ] libc4: the math library and conversions; man pages and fuzzers with each module.
 - [ ] Debugger support for the `.c4` sections: GDB and LLDB formatters generated from `.c4.iface` (S7.1; details tbd).
 - [ ] Keep comments in the core grammar (needed by `c4 fmt`, S10).
+- [ ] `in arena(a)` as a call argument in the core grammar (used by the books).
 - [ ] `asm (arch) { … }` in the core grammar, and `define start()` as the entry point (S1.1).
 - [ ] `sizeof()` and `typeof()` as functions in the grammar (§12.1).
 - [ ] Recompile only the functions and static storage that changed (S9.1).
