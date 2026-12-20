@@ -159,6 +159,8 @@ The counter `calls` is local, so its relocation names the start of `.bss`. `squa
 
 A C compiler takes the same road. `cc -S square.c` stops at the assembly, and you can read what it wrote.
 
+In principle every compiled language does this: it turns its source into assembly, the assembly becomes `.o` files, and everything from there on is the same for all of them: archives, shared libraries, the linker and the loader. That is why a program can be built from C, C4, Fortran and hand-written assembly together. (Some compilers write the `.o` directly, to save a step. The result is the same kind of file.) What the languages must still agree on is how to call one another, which is the ABI.
+
 ## §18.4 — What the Linker Does
 
 The linker does three things. It gathers the sections of the same kind from all the object files, all the `.text` together, all the `.data` together. It finds, for every undefined name, the one file that defines it. Then it fills in the holes, now that everything has an address.
