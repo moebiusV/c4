@@ -25,6 +25,8 @@ This volume is written for the same two readers as the first.
 
 C4 is C, brought up to date. What you know about Unix and about C is still true, and the good books about them are still good. This one goes on top of them. It says what C4 changes or adds. **Where it says nothing, do it the C way.**
 
+Nothing is taken from you. libc4 lets you do everything the C library does, with C4's own tools to keep it safe and correct. Where C already had the right method, libc4 keeps it.
+
 ## The order of the book
 
 It begins where a working program begins, with the system: errors and output, descriptors and files, terminals and users, time, signals, other programs and the network. Each chapter shows only what C4 changes; where the Unix call is already right, it is left alone and not explained again. Then it goes underneath, to the binary interface, the startup code, the runtime and the tools.

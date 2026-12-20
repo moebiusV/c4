@@ -112,20 +112,16 @@ A good sort of `n` items makes about `n log n` comparisons, and textbooks stop t
 
 In December 2026 Tomek Czajka published files of 100 megabytes that look perfectly ordinary and that the standard C++ sort takes **four hours** to put in order, where a random file of the same size takes six seconds. Rust's took over an hour. A few very long strings had been placed where the algorithm would compare them with each other over and over. A server that sorts what strangers send it can be stopped that way.
 
-libc4's `sort` makes a promise about **bytes**, not only comparisons. For keys of varying length it uses a **merge sort**, which builds sorted runs and combines them two at a time. The reason it is safe fits in three lines:
+That was C++ and Rust. C's `qsort`, in the GNU library, is already a **merge sort**: it builds sorted runs and combines them two at a time. Each comparison sends one of the two strings out, and reads no further than that string's end, so the whole sort reads at most about the size of your data times `log n`. There is nothing to reinvent. (The C standard itself promises nothing, and the GNU one drops to another method if it cannot get memory.)
 
-- each comparison is between the fronts of two runs, and sends one of them to the output;
-- a comparison reads no further than the end of the shorter string, so it costs no more than the one sent out;
-- each pass sends every string out once, and there are about `log n` passes.
-
-So the whole sort reads at most about the size of your data times `log n`, whatever a stranger puts in it. Merge sort needs room to work, and C4 takes no memory behind your back, so you say where it comes from:
+What libc4 adds is its strings. A C4 string carries its **length**, so no one hunts for a terminating zero, a comparison knows before it starts how far it may go and can take the bytes several at a time, and the size of the whole job is a simple sum. And C4 takes no memory behind your back, so you say where the merge sort's working room comes from. There is no quiet fallback:
 
 ```c4
-sort(names, in arena(a));    // strings: bounded in bytes
+sort(names, in arena(a));    // strings, with room to merge
 sort(numbers);               // fixed-size keys: in place
 ```
 
-The compiler knows from the type which case it has. The merge sort also keeps equal items in their original order, which people often want and C's `qsort` does not promise.
+The merge sort also keeps equal items in their original order, which C's `qsort` does not promise.
 
 ## {{s:id21203}} — Hashing Under Attack
 
