@@ -95,7 +95,10 @@
     #set text(fill: ink, size: 10.5pt)
     #set par(first-line-indent: 0em, leading: 0.65em, justify: false)
 
-    #text(fill: blue, weight: "bold", size: 13.5pt)[The C library and the C runtime, done right.]
+    #text(fill: blue, weight: "bold", size: 15pt)[Using the C4 Language with POSIX]
+
+    #v(0.5em)
+    #text(weight: "bold", size: 11.5pt)[The C library and the C runtime, done right.]
 
     #v(0.9em)
     You know the language. Come and meet the system that goes with it.
