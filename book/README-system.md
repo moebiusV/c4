@@ -1,6 +1,6 @@
 # Using C4 on a POSIX System
 
-Pay for what you use. Link nothing you did not ask for. (30 documents)
+Where C gets in your way, C4 makes a way. (30 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-19</small>
 

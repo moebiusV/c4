@@ -55,7 +55,7 @@ VOLUMES = [
     ("the-c4-programming-language", "chapters", "", "The C4 Programming Language",
      "*Explosively powerful. Give me back my portable assembler.*"),
     ("using-c4-on-a-posix-system", "chapters-system", "system", "Using C4 on a POSIX System",
-     "*Pay for what you use.*"),
+     "*Where C gets in your way, C4 makes a way.*"),
 ]
 
 

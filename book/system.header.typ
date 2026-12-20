@@ -7,7 +7,7 @@
 
 #let book-title     = "Using C4 on a POSIX System"
 #let book-subtitle  = "The ABI, the Runtime, the Library, and the Debugger"
-#let book-tagline   = "Pay for what you use. Link nothing you did not ask for."
+#let book-tagline   = "Where C gets in your way, C4 makes a way."
 #let book-author    = "David Walther"
 #let book-year      = "2026"
 

@@ -1,5 +1,5 @@
 Title: Using C4 on a POSIX System
-Tagline: Pay for what you use. Link nothing you did not ask for.
+Tagline: Where C gets in your way, C4 makes a way.
 Creation-Date: 2026-12-19
 
 *Using C4 on a POSIX System* is Volume 2 of two; Volume 1 is *The C4 Programming Language*. It is written

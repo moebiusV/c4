@@ -1,6 +1,6 @@
 # Using C4 on a POSIX System
 
-*Pay for what you use.*
+*Where C gets in your way, C4 makes a way.*
 
 Read online chapter by chapter below, or download the typeset [**PDF**](../../using-c4-on-a-posix-system.pdf) or single-file [**HTML**](../../using-c4-on-a-posix-system.html). Back to [C4 Home](../../../).
 
