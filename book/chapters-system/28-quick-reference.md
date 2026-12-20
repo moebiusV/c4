@@ -34,6 +34,7 @@
 | `c4 explain fn NAME` | registers, layout, and every routine the function calls |
 | `c4 explain link PROG` | why each routine is in the program |
 | `c4 abi-diff OLD NEW` | what clients must edit or recompile |
+| `c4 translate` | turn C of any age into C4 |
 | `c4 build` | build the program |
 | `c4 fmt` | the one layout |
 | `c4 fix` | mechanical changes to old code |

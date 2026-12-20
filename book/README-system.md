@@ -94,7 +94,7 @@ the library (libc4) with its debt to djb and skalibs, the math library and numbe
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 17: Porting a C Program](using-c4-on-a-posix-system.html#ch-14a-porting)**: Moving a C program to C4 one file at a time, working after every step.
+**[Chapter 17: Porting a C Program](using-c4-on-a-posix-system.html#ch-14a-porting)**: Translating C of any age into C4, then tightening it one file at a time.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 

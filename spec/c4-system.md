@@ -406,3 +406,14 @@ Borrowed from Go's `gofmt` and `go fix`. Proposed, not yet decided.
 - **The formatter is checked**: formatting twice gives the same bytes, and the formatted file parses to the same tree. Both run over the whole test corpus.
 - **`c4 fix` rewrites code mechanically** when a language or library change needs it, shows the change as a diff on request, and leaves generated files alone.
 
+## S11. Translating C to C4
+
+A translator, built from HyperBNF grammars, turns C into C4. This is what HyperBNF was made for, and its first target is Unix, Seventh Edition.
+
+- **Every C.** It reads all the dialects, from that of 1979 to the current standard, including the old compound assignments (`=+`) and old-style function definitions.
+- **The same meaning.** The output means what the input meant on the machine it was written for: the sizes of `int` and `long` and the signedness of `char` become explicit types.
+- **The text survives.** Comments stay where they were and the indentation is kept.
+- **No guessing.** It does not turn pointers and counts into slices or return codes into results; that is the programmer's next step.
+- **The preprocessor.** C4 has none, so macros and conditional compilation must become constants, inline functions and compile-time conditions (details tbd: what becomes of a macro that is none of these).
+- **The command** is `c4 translate` (proposed name).
+

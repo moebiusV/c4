@@ -24,7 +24,7 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Chapter 14 — The Rest of C's Library**](12a-c-rest.html): stdint, limits, assert, setjmp, stdarg: what replaces them.
 - [**Chapter 15 — The Math Library**](13-math.html): Math with no flags, one name per function for every kind of number, and algebras in the library.
 - [**Chapter 16 — Converting Between Numbers**](14-conversions.html): Conversions with named policies and no undefined cases.
-- [**Chapter 17 — Porting a C Program**](14a-porting.html): Moving a C program to C4 one file at a time, working after every step.
+- [**Chapter 17 — Porting a C Program**](14a-porting.html): Translating C of any age into C4, then tightening it one file at a time.
 - [**Chapter 18 — The ABI: The Interface Travels With the Binary**](15-abi.html): C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
 - [**Chapter 19 — Modules, Concurrency, and Whole-Program Debuggability**](16-modules-concurrency-debug.html): Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
 - [**Chapter 20 — What C's Runtime and Library Do Today**](17-c-today.html): C's startup, hidden helper calls and library habits, and why they cannot simply be left out.

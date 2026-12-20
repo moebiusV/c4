@@ -229,9 +229,10 @@ s1:id21410  The Byte-Order and Conversion Family
 s1:id21411  Moving Over
 
 c:id23000  Porting a C Program
+s1:id23004  The Translator
 s1:id23001  One File at a Time
-s1:id23002  What to Move First
-s1:id23003  What Changes Under Your Hands
+s1:id23002  What to Tighten First
+s1:id23003  Reading What Came Out
 
 c:id01100  The ABI: The Interface Travels With the Binary
 s1:id11007  What Goes Wrong Without a Recorded ABI

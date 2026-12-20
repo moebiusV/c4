@@ -193,9 +193,10 @@ id21405,section,Units,,,arabic,7,§16.7,id21400,id90002
 id21410,section,The Byte-Order and Conversion Family,,,arabic,8,§16.8,id21400,id90002
 id21411,section,Moving Over,,,arabic,9,§16.9,id21400,id90002
 id23000,chapter,Porting a C Program,Chapter,Chapter,arabic,17,Chapter 17,,id90002
-id23001,section,One File at a Time,,,arabic,1,§17.1,id23000,id90002
-id23002,section,What to Move First,,,arabic,2,§17.2,id23000,id90002
-id23003,section,What Changes Under Your Hands,,,arabic,3,§17.3,id23000,id90002
+id23004,section,The Translator,,,arabic,1,§17.1,id23000,id90002
+id23001,section,One File at a Time,,,arabic,2,§17.2,id23000,id90002
+id23002,section,What to Tighten First,,,arabic,3,§17.3,id23000,id90002
+id23003,section,Reading What Came Out,,,arabic,4,§17.4,id23000,id90002
 id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,18,Chapter 18,,id90002
 id11007,section,What Goes Wrong Without a Recorded ABI,,,arabic,1,§18.1,id01100,id90002
 id11008,section,"A Structure, Byte by Byte",,,arabic,2,§18.2,id01100,id90002
