@@ -108,18 +108,12 @@
 
     #v(0.6em)
     If you've ever been caught by memory corruption, parsing/encoding mismatches, and resource exhaustion from simple string operations, you know the pain.  C4 solves it.  If your system has ever been compromised through a temporary file, C4 solves it.  The solutions aren't new, and they aren't ours, but we bring them all together into one easy-to-use package.  C4 is a smorgasbord of computer science, packaged so you can use it simply and effectively.
-
-    #v(0.6em)
-    C4 is still compatible with C, and with anything that C is compatible with.  Even FORTRAN, the oldest language still in use today (since 1957).
-
-    #v(0.6em)
-    #text(fill: blue, style: "italic")[Pay for what you use, and not a clock cycle more.]
   ]
 )
 
 // The safe, as on Volume 1: centred under the blurb and clear of the barcode zone.
-#place(top + left, dx: bc-l + 0.4in, dy: bd + 6.55in,
-  image("cover-safe.png", width: 2.3in))
+#place(top + left, dx: bc-l + 0.4in, dy: bd + 5.65in,
+  image("cover-safe.png", width: 2.95in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
