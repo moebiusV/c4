@@ -182,7 +182,7 @@ Because `.c4.iface` is a persisted, machine-readable build artifact rather than 
 
 ## §1.8 — The ABI and the System
 
-Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 8), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
+Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 10), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
 
 <!-- web-nav-bot -->
 ---

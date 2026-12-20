@@ -47,7 +47,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 2: Learning C4 System Programming
 
-[**Web Contents**](book/web/system/) · 68-page [**PDF**](book/learning-c4-system-programming.pdf) · [**PDF with covers**](book/learning-c4-system-programming-full.pdf) · [**HTML**](book/learning-c4-system-programming.html)
+[**Web Contents**](book/web/system/) · 73-page [**PDF**](book/learning-c4-system-programming.pdf) · [**PDF with covers**](book/learning-c4-system-programming-full.pdf) · [**HTML**](book/learning-c4-system-programming.html)
 
 - [Introduction: The Other Half of the System](book/web/system/00-intro.html)
 - [Chapter 1: The ABI: The Interface Travels With the Binary](book/web/system/01-abi.html)
@@ -67,8 +67,8 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Chapter 15: Converting Between Numbers](book/web/system/15-conversions.html)
 - [Chapter 16: Lineage: djb, skalibs, and What Changed](book/web/system/16-lineage.html)
 - [Afterword: Open Questions](book/web/system/17-open.html)
-- [Conclusion: A System You Can See Into](book/web/system/18-conclusion.html)
-- [Quick Reference Card: C4 System Programming](book/web/system/19-quick-reference.html)
+- [Conclusion: A System You Can See Into](book/web/system/20-conclusion.html)
+- [Quick Reference Card: C4 System Programming](book/web/system/21-quick-reference.html)
 
 ## Repository Layout
 

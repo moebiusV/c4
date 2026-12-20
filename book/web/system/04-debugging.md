@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
 
 ---
 <!-- /web-nav-top -->
@@ -89,16 +89,33 @@ define record(slot usize, value i32) {
 
 The array's length is part of its type, so the check needs no extra tool. Where the compiler can prove the index is in range, the check costs nothing because it is not there. Where it cannot, it is one comparison, and `c4 explain` lists it.
 
-## §4.5 — The Program's Own Map
+## §4.5 — Teaching the Debugger Your Types
+
+A debugger knows C. Show it a decimal and it prints a whole number; show it a tagged union and it prints the tag and every variant at once, most of them nonsense.
+
+```
+(gdb) print price              (with no help)
+$1 = 1250
+(gdb) print price              (taught)
+$1 = 12.50 USD
+```
+
+The compiler already records every type in the `.c4.iface` section of the object. From that record it writes **formatters**, small programs the debugger runs to print a value: the variant of a `tunion`, the places of a decimal, the unit of a quantity, the elements of a slice. Nobody writes them by hand, so they cannot fall behind the types.
+
+Each debugger takes them its own way. **GDB** looks in a section named `.debug_gdb_scripts`, and runs what it finds only from a directory you have marked safe, because opening a program should not run its author's code. **LLDB**, the debugger of the LLVM project, reads an `.lldbformatters` section written in a tiny bytecode. **adb** and its relatives take no lessons: they show C layouts and plain symbols, and `c4 explain` tells you the rest.
+
+None of this is linked into the running program.
+
+## §4.6 — The Program's Own Map
 
 The compiler also saves a **call graph** (which function calls which) and a record of who reads and writes each shared variable. Questions that cost an afternoon with `grep` become one command: who can reach `flush_log`, who changes `config`, can this signal handler end up allocating memory. The full list is in Chapter 2. The index lives on disk beside your build. It is never part of the program, so asking questions costs the program nothing.
 
-## §4.6 — When There Is No Runtime
+## §4.7 — When There Is No Runtime
 
-A program built with no runtime (Chapter 8) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
+A program built with no runtime (Chapter 10) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
 <!-- /web-nav-bot -->

@@ -1,0 +1,58 @@
+# {{c:id21900}}
+
+*The problem: the tool that builds your program does not know what your program is made of.*
+
+## {{s:id21901}} — What make Cannot See
+
+```
+prog: main.o buf.o
+	cc -o prog main.o buf.o
+main.o: main.c buf.h
+	cc -c main.c
+buf.o: buf.c
+	cc -c buf.c
+```
+
+`buf.c` includes `buf.h`, and the last rule does not say so. Change a structure in the header and `buf.o` is not rebuilt. The program links, and two halves of it disagree about where the fields are.
+
+`make` compares **timestamps**, the times files were last written. It believes what you told it and nothing more. A file restored from an archive with an old date, or a changed compiler flag, goes unnoticed, and the cure everyone learns is `make clean`.
+
+**From 1979:** `make` was new, and a great advance on a shell script that compiled everything. Its rules are still a good way to say how one file comes from another.
+
+## {{s:id21902}} — One Command
+
+```
+c4 build
+```
+
+A C4 source file already says what it is (`module`) and what it uses (`import`). The compiler reads those lines and knows the order. An ordinary program needs no build file at all.
+
+For another machine, name it:
+
+```
+c4 build --target=aarch64-linux
+```
+
+With C4's own runtime, or none, that is the whole job: there is no second toolchain to install.
+
+## {{s:id21903}} — When You Need a Build File
+
+Generated sources, a C library to link, two programs from one tree: these need saying. The build file is written in C4 and run by the compiler, so there is no second language to learn. It describes **steps** and which steps need which; steps that do not need each other run at the same time. The names below are a sketch.
+
+```c4
+define build(b @Build) {
+    lib  := b.library("buf", "buf.c4");
+    prog := b.program("prog", "main.c4");
+    prog.needs(lib);
+}
+```
+
+## {{s:id21904}} — Remembering by Content
+
+Each result is saved under a **hash**, a short fingerprint computed from everything that went into it: the source, the interfaces imported, the flags, the target and the compiler. If the fingerprint is one already seen, the result is reused. Dates play no part, so there is nothing for `make clean` to repair. The cache may be deleted at any time.
+
+Three savings follow. A change that leaves a module's interface byte for byte the same does not recompile its users. Code that nothing refers to is not analyzed. A test whose program and inputs have not changed is not run again.
+
+When it finishes, the build says what it rebuilt and why.
+
+The ideas are borrowed from the build systems of Zig and Go. They are a plan and not yet a ruling.

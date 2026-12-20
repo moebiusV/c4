@@ -1,10 +1,4 @@
-<!-- web-nav-top -->
-[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
-
----
-<!-- /web-nav-top -->
-
-# Afterword: Open Questions
+# {{d:id21600}}
 
 The four promises of the introduction are settled, and so is the rule that notation may be sugar over functions. These questions are not.
 
@@ -24,12 +18,10 @@ The proposal is to write it in C4, following Bernstein and Bercot. Calling skali
 
 The library declares complex numbers, quaternions and matrices with the language's algebra construct. Opening that construct to every program gives your own types operator notation, a fenced form of what C4 otherwise refuses: redefining operators.
 
+## The build and format tools
+
+`c4 build`, `c4 fmt` and `c4 fix` are proposals, borrowed from Zig and Go. So is the content of the one layout.
+
 ## Details still to come
 
 The names of the library calls, which function each piece of sugar stands for, the layer you write for bare hardware under `rt(c4)`, running without C's library on the BSD systems, and what the library promises on network disks.
-
-<!-- web-nav-bot -->
----
-
-[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
-<!-- /web-nav-bot -->

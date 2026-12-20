@@ -262,6 +262,28 @@ All conversion is `as`, under the Violation Law (§6):
 - decimal to and from binary floating point is correctly rounded and crosses the `exact` / `inexact` line explicitly (§8.1);
 - a change of unit scale is a rescale with the type's rounding mode (§8.3).
 
+### S6.3 `T.scan` and `x.fmt` (proposed)
+
+Every type that has a text form carries two functions under its own name, whether it is a `u32`, an `f64`, a `struct` or a `tunion`:
+
+```c4
+u32.scan(text)         // read one
+Point.scan(text)
+p.fmt(@out)            // write one: the same call as Point.fmt(p, @out)
+```
+
+- **One law.** `T.scan` reads back what `fmt` wrote, and gets an equal value. (A NaN comes back as a NaN.)
+- **The text is C4.** `fmt` writes the literal you would write in source, so strings inside it are quoted and escaped. `Writer.put` remains the way to write raw bytes.
+- **No format arguments.** Base, width and layout belong to the type, not to the call: a `pic` or an adjective on the type, or `as` to view a value as such a type.
+- **Derived from the declaration** at compile time and linked only when used (S0.3). No run-time reflection is involved. The module that declares a type may write its own pair instead, once, under the same law; no other module may.
+- **Not every type has one.** Pointers, function pointers, `union` and overlay faces have no derived form; asking for one is a compile error that names the member at fault.
+- **Scanning is constructing.** `scan` is available only where a literal of the type could be written, so it cannot forge a value of an opaque type. A refinement is checked and its failure is a returned error, never a trap.
+- **Errors are values.** `scan` returns the value and the count consumed, or what went wrong and at which byte. A type that needs storage takes an arena, and nesting depth is bounded (details tbd).
+- **A field wins.** C structures have fields called `fmt` (`struct v4l2_format`), so `x.fmt` means the field where there is one, and `T.fmt(x, @out)` always means the function. A variant or enum constant may not be named `fmt` or `scan`.
+- **Composite types** such as `([]Point).scan(text)` need a grammar rule; the core grammar accepts only a name before the dot.
+
+Open: whether `x.f(a)` is a general spelling of `T.f(x, a)`. `out.put(name)` already reads that way and no rule yet says why.
+
 ---
 
 ## S7. Debugging

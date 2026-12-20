@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Afterword: Open Questions](17-open.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 System Programming →](19-quick-reference.html)
+[← Afterword: Open Questions](19-open.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 System Programming →](21-quick-reference.html)
 
 ---
 <!-- /web-nav-top -->
@@ -19,5 +19,5 @@ C4's answer is not to shrink the machine back. It has many processors, a network
 <!-- web-nav-bot -->
 ---
 
-[← Afterword: Open Questions](17-open.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 System Programming →](19-quick-reference.html)
+[← Afterword: Open Questions](19-open.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 System Programming →](21-quick-reference.html)
 <!-- /web-nav-bot -->
