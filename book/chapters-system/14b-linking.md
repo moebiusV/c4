@@ -1,0 +1,272 @@
+# {{c:id23100}} — Object Files and the Linker
+
+*The rule: a program is assembled from parts, and you should know what is in them.*
+
+## {{s:id23101}} — From Source to Program
+
+Here is a program in two files.
+
+```c
+/* main.c */
+int square(int x);
+int total = 0;
+
+int main(void)
+{
+    total = square(7);
+    return total != 49;
+}
+```
+
+```c
+/* square.c */
+int square(int x)
+{
+    return x * x;
+}
+```
+
+Four things happen on the way from these files to a running program. The **compiler** turns each file, alone, into assembly language. The **assembler** turns that into machine code, in an **object file** ending in `.o`. The **linker** joins the object files into one program. The **loader**, part of the operating system, puts the program in memory and starts it.
+
+```text
+$ cc -c main.c square.c      # compile and assemble: main.o, square.o
+$ cc main.o square.o -o prog # link
+$ ./prog                     # load and run
+```
+
+The command `cc` is a driver that runs the others for you.
+
+## {{s:id23102}} — Inside a .o File
+
+An object file is a few blocks of bytes, called **sections**, and some notes about them. The three that matter first:
+
+| Section | Holds |
+|---|---|
+| `.text` | machine instructions |
+| `.data` | variables that start with a value other than zero |
+| `.bss` | variables that start as zero; only their size is stored |
+
+Among the notes is the **symbol table**, the list of names. `nm` prints it:
+
+```text
+$ nm main.o
+0000000000000000 T main
+                 U square
+0000000000000000 B total
+$ nm square.o
+0000000000000000 T square
+```
+
+`T` means the name is defined here, in the code. `B` means it is defined in `.bss`. `U` means **undefined**: `main.o` uses `square` and does not have it.
+
+The compiler did not know where `square` or `total` would end up, so it left holes in the instructions and wrote down where they are. Each such note is a **relocation**:
+
+```text
+$ readelf -r main.o          # trimmed
+  Offset   Type             Name
+  000e     R_X86_64_PLT32   square - 4
+  0014     R_X86_64_PC32    total - 4
+```
+
+At byte `000e` of the code goes the way to `square`; at `0014`, the way to `total`. (The types say how to compute the number, and they differ from one processor to another.)
+
+## {{s:id23103}} — What the Linker Does
+
+The linker does three things. It gathers the sections of the same kind from all the object files, all the `.text` together, all the `.data` together. It finds, for every undefined name, the one file that defines it. Then it fills in the holes, now that everything has an address.
+
+Its two famous complaints come from the second step:
+
+```text
+$ cc main.o -o prog
+main.c:(.text+0xe): undefined reference to `square'
+
+$ cc main.o square.o dup.o -o prog    # dup.c defines square too
+multiple definition of `square'
+```
+
+The linker knows names and nothing else. It cannot tell that two files disagree about what `square` takes.
+
+## {{s:id23104}} — Archives: ar and .a Files
+
+A library of a hundred object files would be tiresome to list. **`ar`** packs them into one file, an **archive**, ending in `.a`, with an index of which member defines which name. It does not compress and does not link. It is older than most things that use it.
+
+```text
+$ ar rcs libsq.a square.o    # r: put in, c: create, s: index
+$ ar t libsq.a               # what is inside
+square.o
+$ nm -s libsq.a              # trimmed
+Archive index:
+square in square.o
+```
+
+A `.a` file is a **static library**. The linker does not take all of it. It takes only the members that define a name still wanted at that moment, and it reads the command line from left to right. So order matters:
+
+```text
+$ cc libsq.a main.o -o prog  # nothing is wanted yet when libsq.a is read
+undefined reference to `square'
+$ cc main.o libsq.a -o prog  # right: who needs comes before who supplies
+```
+
+## {{s:id23105}} — Shared Libraries: .so, and How It Differs From .o
+
+A **shared object**, ending in `.so`, is also built from object files, and it is not one of them.
+
+```text
+$ cc -fPIC -shared square.c -o libsq.so
+$ cc main.o -L. -lsq -o prog
+```
+
+| | `.o` | `.a` | `.so` |
+|---|---|---|---|
+| What it is | one compiled file | a bag of `.o` files | a finished, linked library |
+| Holes left | many | those of its members | a few, for the loader |
+| Used | by the linker | by the linker | by the linker, then again at every start |
+| In the program | copied in | the needed members copied in | not copied; only its name is recorded |
+
+A `.o` is raw material. A `.so` has already been through the linker: its sections are merged, its internal holes filled, and it has a table of the names it offers to others. You cannot take it apart into the objects it came from.
+
+## {{s:id23106}} — Libtool's .la Files
+
+Look in a library directory and you may meet files ending in `.la`. They are not binaries at all. **Libtool**, a tool that hides how different systems build libraries, writes them, and they are plain text:
+
+```text
+# libsq.la - a libtool library file
+dlname='libsq.so.0'
+library_names='libsq.so.0.0.0 libsq.so.0 libsq.so'
+old_library='libsq.a'
+dependency_libs=''
+current=0
+libdir='/usr/local/lib'
+```
+
+The file says where the real libraries are (`.so` and `.a`), what else they need, and which version this is. Only libtool reads it. The linker never does.
+
+## {{s:id23107}} — a.out, COFF and ELF
+
+Unix object files and programs have had three formats.
+
+The first was **`a.out`**, short for "assembler output", still the name a C compiler gives a program when you give it none. In 1979, on the PDP-11 under Research Unix V7, it was as plain as a format can be: code, data and a small symbol table with names of eight characters. With the underscore that C put in front, seven of them were yours.
+
+AT&T's System V replaced it with **COFF** (Common Object File Format), which allows named sections.
+
+Modern Linux and BSD systems use **ELF** (Executable and Linkable Format). Instead of two flat blobs and short names, it has as many named, typed sections as you like (`.text`, `.data`, `.rodata` for constants, `.symtab` for symbols of any length, marked local or global). A linker can throw away sections nobody uses. And a compiler can add **sections of its own**, which the linker carries through to the finished library or program. One format serves for `.o`, `.so` and the program itself.
+
+**Java** is a pun on COFF(ee), and the joke is obvious to any Unix beard from the old days. James Gosling, who made Java, was an old Unix hand at Sun. The essence of Java is not the language. Java is meant to be a universal executable with a runtime attached. The compiled **bytecode** (instructions for an imaginary processor, which every real one can carry out) *is* the format, and a Java program is that compiled bytecode. Even the **JAR** is just a Java archive, kin to what `ar` and `cpio` make. And Java and COFF have four letters each, in keeping with ELF and `a.out`: short names, a habit from the days of small machines like the PDP-11.
+
+## {{s:id23108}} — The Cousins: PE and Mach-O
+
+COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it. Windows calls its shared libraries **DLLs**.
+
+Apple's systems use **Mach-O**, named for the Mach kernel they grew from. It calls its shared libraries `.dylib`, and one file can carry code for several processors at once.
+
+The vocabulary changes and the ideas do not: sections, symbols, relocations, a linker and a loader.
+
+## {{s:id23109}} — Static and Dynamic Linking
+
+With **static linking** every routine the program needs is copied into it. With **dynamic linking** the program records the names of shared libraries, and a **dynamic loader** (`ld.so`) finds them each time the program starts.
+
+```text
+$ cc -static main.o square.o -o stat   # about 800 kilobytes
+$ cc main.o square.o -o prog           # about 16 kilobytes
+$ ldd dyn                              # dyn: linked against libsq.so
+  libsq.so => ./libsq.so
+  libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6
+  /lib64/ld-linux-x86-64.so.2
+```
+
+| | Static | Dynamic |
+|---|---|---|
+| Size on disk | larger | smaller |
+| A fix to a library | relink every program | replace one file |
+| Runs on another machine | usually, as it is | only if the libraries fit |
+| Starting | nothing to find | libraries found and patched first |
+| Replacing a function from outside | no | yes, with `LD_PRELOAD` |
+
+The loader must fill holes too, and it would be wasteful to patch the instructions of a library that many programs share. So calls go through a small table of addresses, the **GOT** (Global Offset Table), by way of short stubs, the **PLT** (Procedure Linkage Table). Only the tables are written. The address of a function may be looked up on its first call (**lazy binding**) or all at the start.
+
+`LD_PRELOAD` names a library to be searched before the others, which is how a debugging allocator is slipped under a program without rebuilding it.
+
+C4 does not choose for you. The same source links either way.
+
+## {{s:id23113}} — Why Plan 9 Has Only Static Linking
+
+**Plan 9**, the system the makers of Unix built to follow it, has no shared libraries at all. They had seen them and said no.
+
+Rob Pike recalled the first report from Sun on its shared libraries: with the X window library as the test, they made things bigger and slower and saved little disk space. Geoff Collyer added the rest. A program gets only the routines it calls, not the whole library. Copies of one program already share their instructions in memory. Memory is cheap. And dynamic libraries make a system more complex, slower and less safe.
+
+What others do with plug-ins, Plan 9 mostly does with **file servers**: a separate program that offers its service as files, which any program in any language can open, read and write. Nothing has to be loaded into anybody.
+
+It is a good answer where you control the whole system. Most of us do not.
+
+## {{s:id23110}} — Position-Independent Code and PIE
+
+A shared library cannot know where in memory it will be put. Its code must work anywhere, so it finds things by their distance from the current instruction and through the GOT. That is **position-independent code** (the `-fPIC` above).
+
+A **PIE** (Position-Independent Executable) is a whole program built the same way. The system can then load it at a different address on every run, which is **address space layout randomization**: an attacker who has found a way to jump cannot know where to. A **static PIE** has both properties, all in one file and loadable anywhere. It relocates itself as its first act.
+
+```text
+$ file prog stat spie                  # trimmed
+prog: ELF 64-bit LSB pie executable, dynamically linked
+stat: ELF 64-bit LSB executable, statically linked
+spie: ELF 64-bit LSB pie executable, static-pie linked
+```
+
+## {{s:id23111}} — Writable or Executable, Not Both
+
+The loader gives each part of a program its permissions: code may be run and not changed; data may be changed and not run. The rule is called **W^X**, "write or execute". It defeats the oldest attack, which is to write instructions into a buffer and jump to them.
+
+A **JIT** (just-in-time compiler) writes instructions while the program runs, and then runs them. It needs what W^X forbids, so it must write first and then change the permission, or ask for an exception. C4 compiles ahead of time and asks for neither. Even its `eval`, where a program needs it, is an interpreter, which reads instructions as data and writes none.
+
+## {{s:id23115}} — Why a JIT Is Hard on OpenBSD
+
+**OpenBSD** turns more of these protections on than most systems, and turns them on by default. Each one is one more thing a JIT must get past.
+
+| OpenBSD does this | So a JIT |
+|---|---|
+| Refuses memory that is writable and executable, unless the program is marked `wxneeded` **and** sits on a file system mounted `wxallowed` | needs both permissions granted before it starts, or must switch each page from writable to executable |
+| Makes most of a program's own mappings **immutable** (`mimmutable`) | cannot reopen them to patch the program's code; it must work in memory of its own |
+| On some processors, makes code **execute-only** | cannot read existing code in order to copy or patch it |
+| Requires an indirect jump to land on a marked instruction (**IBT** on x86-64, **BTI** on arm64) | must put the mark at every place its code can be jumped to |
+| Registers where every **system call** is made, and kills a program that makes one from elsewhere | cannot generate a system call; its code must call the C library |
+
+None of this makes a JIT impossible. It makes one that was written with other systems in mind fail, sometimes only when the program is moved to another disk.
+
+C4 is compiled ahead of time and meets none of these. Where a program needs `eval`, it gets an interpreter, which reads instructions as data and writes none.
+
+## {{s:id23112}} — What C4 Adds
+
+C4 makes ordinary object files. A `pub` function is an ordinary symbol, and `nm`, `ar`, `ld` and the debuggers work on C4 output as they are.
+
+```c4
+pub define square(x i32) i32 {
+    return x * x;
+}
+```
+
+What C4 adds rides in sections of its own, which the linker carries along: above all, a record of what each function takes and how each structure is laid out. That is what the linker could not check in the example above, and it is the subject of {{c:id01100}}. The tools for asking a finished program what is in it, and why, come in {{c:id20200}}.
+
+## {{s:id23114}} — Use From Other Languages
+
+A great many programs are written in languages that run inside another program: Python, Ruby, Lua, Java, the Lisps. The interpreter or virtual machine was built long before your program. It cannot link your library in. It can only load it **while running**, which is what `dlopen` and `dlsym` do: open a `.so`, then ask it for a name. That is the main reason dynamic loading is not going away.
+
+It works with a plain C library today:
+
+```text
+$ python3 -c '
+> from ctypes import CDLL
+> print(CDLL("./libsq.so").square(7))'
+49
+```
+
+The weak point is what the script does not say. It never stated what `square` takes or returns. Python guessed "whole number", and was lucky. For anything else someone writes the types out again, by hand, in the other language, and they drift from the library as headers do.
+
+A C4 library is easier to use from outside:
+
+- **Plain names.** A `pub` function is an ordinary C symbol, so anything that can call C can call it.
+- **The types are in the library.** The `.c4.iface` section, also written as a file of its own, says what each function takes and returns and how each structure is laid out. A binding can be **generated** from it and checked against the very library it is loading.
+- **More than C can say.** The record keeps units, allowed ranges and the choices of a `tunion`, so a binding can turn them into the other language's own checks and errors.
+- **A header for everyone else.** Most languages already know how to read C declarations, and the compiler writes those from the same record.
+- **Nothing to start up.** There is no garbage collector and no hidden initialisation to fight with the host's own.
+
+A language that wants to use your work should not need you to describe it twice.
+

@@ -120,80 +120,96 @@ id23004,section,The Translator,,,arabic,1,§17.1,id23000,id90002
 id23001,section,One File at a Time,,,arabic,2,§17.2,id23000,id90002
 id23002,section,What to Tighten First,,,arabic,3,§17.3,id23000,id90002
 id23003,section,Reading What Came Out,,,arabic,4,§17.4,id23000,id90002
-id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,18,Chapter 18,,id90002
-id11007,section,What Goes Wrong Without a Recorded ABI,,,arabic,1,§18.1,id01100,id90002
-id11008,section,"A Structure, Byte by Byte",,,arabic,2,§18.2,id01100,id90002
-id11009,section,When a Structure Changes,,,arabic,3,§18.3,id01100,id90002
-id11001,section,Default C Linkage and Content-Addressed Interface Sections,,,arabic,4,§18.4,id01100,id90002
-id11002,section,The Two-Hash Verification Split,,,arabic,5,§18.5,id01100,id90002
-id11003,section,Opt-In Dual-Body Compilation in Private Sections,,,arabic,6,§18.6,id01100,id90002
-id11004,section,"Function Identity, Sidecar Mangling, and Alias Versioning",,,arabic,7,§18.7,id01100,id90002
-id11005,section,"Header Emission, Inspection Tooling, and the Bridge to Assembly",,,arabic,8,§18.8,id01100,id90002
-id11006,section,The ABI and the System,,,arabic,9,§18.9,id01100,id90002
-id20400,chapter,What C's Runtime and Library Do Today,Chapter,Chapter,arabic,19,Chapter 19,,id90002
-id20401,section,Before and After main,,,arabic,1,§19.1,id20400,id90002
-id20402,section,The Calls Nobody Wrote,,,arabic,2,§19.2,id20400,id90002
-id20405,section,A String Is a Promise Nobody Checks,,,arabic,3,§19.3,id20400,id90002
-id20406,section,Growing a Buffer,,,arabic,4,§19.4,id20400,id90002
-id20403,section,The Library's Habits,,,arabic,5,§19.5,id20400,id90002
-id20404,section,Why You Cannot Simply Leave It Out,,,arabic,6,§19.6,id20400,id90002
-id20500,chapter,Startup: crt0,Chapter,Chapter,arabic,20,Chapter 20,,id90002
-id20501,section,The Shape of a Program,,,arabic,1,§20.1,id20500,id90002
-id20507,section,Reading the Arguments,,,arabic,2,§20.2,id20500,id90002
-id20502,section,"Nothing Before, Nothing After",,,arabic,3,§20.3,id20500,id90002
-id20503,section,What Startup Keeps,,,arabic,4,§20.4,id20500,id90002
-id20504,section,Only the Steps You Need,,,arabic,5,§20.5,id20500,id90002
-id20506,section,"A Program With No C Library, by Hand",,,arabic,6,§20.6,id20500,id90002
-id20508,section,Your Own First Instruction: start,,,arabic,7,§20.7,id20500,id90002
-id20505,section,Whose _start,,,arabic,8,§20.8,id20500,id90002
-id20600,chapter,c4rt: What the Compiler Calls,Chapter,Chapter,arabic,21,Chapter 21,,id90002
-id20601,section,The List,,,arabic,1,§21.1,id20600,id90002
-id20606,section,"Decimals, and Why Money Needs Them",,,arabic,2,§21.2,id20600,id90002
-id20607,section,Seeing What Was Called,,,arabic,3,§21.3,id20600,id90002
-id20602,section,The Things With a Price Tag,,,arabic,4,§21.4,id20600,id90002
-id20603,section,Notation Over Calls,,,arabic,5,§21.5,id20600,id90002
-id20604,section,Your Own Trap Handler,,,arabic,6,§21.6,id20600,id90002
-id20605,section,When the Compiler Insists,,,arabic,7,§21.7,id20600,id90002
-id20700,chapter,Runtime Profiles: From Nothing to Living With C,Chapter,Chapter,arabic,22,Chapter 22,,id90002
-id20701,section,Four Profiles,,,arabic,1,§22.1,id20700,id90002
-id20702,section,No Runtime at All,,,arabic,2,§22.2,id20700,id90002
-id20706,section,A Device With No Room,,,arabic,3,§22.3,id20700,id90002
-id20703,section,C4 Without C's Library,,,arabic,4,§22.4,id20700,id90002
-id20704,section,Living With C,,,arabic,5,§22.5,id20700,id90002
-id20707,section,Calling C From C4,,,arabic,6,§22.6,id20700,id90002
-id20705,section,Mixing Profiles,,,arabic,7,§22.7,id20700,id90002
-id20200,chapter,Inspecting a Binary,Chapter,Chapter,arabic,23,Chapter 23,,id90002
-id20205,section,Why Is My Program So Big?,,,arabic,1,§23.1,id20200,id90002
-id20201,section,Asking About One Function,,,arabic,2,§23.2,id20200,id90002
-id20202,section,"What Got Linked, and Why",,,arabic,3,§23.3,id20200,id90002
-id20206,section,Reading the Facts Yourself,,,arabic,4,§23.4,id20200,id90002
-id20203,section,Comparing Two Releases,,,arabic,5,§23.5,id20200,id90002
-id20204,section,Headers for C,,,arabic,6,§23.6,id20200,id90002
-id20300,chapter,Debugging,Chapter,Chapter,arabic,24,Chapter 24,,id90002
-id20301,section,Ordinary Tools Work,,,arabic,1,§24.1,id20300,id90002
-id20305,section,The Check That Vanishes,,,arabic,2,§24.2,id20300,id90002
-id20302,section,A Failed Check Says What Failed,,,arabic,3,§24.3,id20300,id90002
-id20306,section,Finding a Bad Index,,,arabic,4,§24.4,id20300,id90002
-id20307,section,Teaching the Debugger Your Types,,,arabic,5,§24.5,id20300,id90002
-id20303,section,The Program's Own Map,,,arabic,6,§24.6,id20300,id90002
-id20304,section,When There Is No Runtime,,,arabic,7,§24.7,id20300,id90002
-id21900,chapter,Building,Chapter,Chapter,arabic,25,Chapter 25,,id90002
-id21901,section,What make Cannot See,,,arabic,1,§25.1,id21900,id90002
-id21902,section,One Command,,,arabic,2,§25.2,id21900,id90002
-id21903,section,When You Need a Build File,,,arabic,3,§25.3,id21900,id90002
-id21905,section,Only What Changed,,,arabic,4,§25.4,id21900,id90002
-id21904,section,Remembering by Content,,,arabic,5,§25.5,id21900,id90002
-id22000,chapter,One Format,Chapter,Chapter,arabic,26,Chapter 26,,id90002
-id22001,section,The Argument Nobody Wins,,,arabic,1,§26.1,id22000,id90002
-id22002,section,The Grammar Prints What It Parses,,,arabic,2,§26.2,id22000,id90002
-id22003,section,Comments Must Survive,,,arabic,3,§26.3,id22000,id90002
-id22005,section,Linting Comes With It,,,arabic,4,§26.4,id22000,id90002
-id22004,section,Changing Old Code,,,arabic,5,§26.5,id22000,id90002
-id21500,chapter,"Lineage: djb, skalibs, and What Changed",Chapter,Chapter,arabic,27,Chapter 27,,id90002
-id21501,section,Bernstein's Routines,,,arabic,1,§27.1,id21500,id90002
-id21502,section,skalibs,,,arabic,2,§27.2,id21500,id90002
-id21505,section,The Same Small Job Three Ways,,,arabic,3,§27.3,id21500,id90002
-id21503,section,What C4 Changes,,,arabic,4,§27.4,id21500,id90002
-id21504,section,What the Originals Could Take,,,arabic,5,§27.5,id21500,id90002
+id23100,chapter,Object Files and the Linker,Chapter,Chapter,arabic,18,Chapter 18,,id90002
+id23101,section,From Source to Program,,,arabic,1,§18.1,id23100,id90002
+id23102,section,Inside a .o File,,,arabic,2,§18.2,id23100,id90002
+id23103,section,What the Linker Does,,,arabic,3,§18.3,id23100,id90002
+id23104,section,Archives: ar and .a Files,,,arabic,4,§18.4,id23100,id90002
+id23105,section,"Shared Libraries: .so, and How It Differs From .o",,,arabic,5,§18.5,id23100,id90002
+id23106,section,Libtool's .la Files,,,arabic,6,§18.6,id23100,id90002
+id23107,section,"a.out, COFF and ELF",,,arabic,7,§18.7,id23100,id90002
+id23108,section,The Cousins: PE and Mach-O,,,arabic,8,§18.8,id23100,id90002
+id23109,section,Static and Dynamic Linking,,,arabic,9,§18.9,id23100,id90002
+id23113,section,Why Plan 9 Has Only Static Linking,,,arabic,10,§18.10,id23100,id90002
+id23110,section,Position-Independent Code and PIE,,,arabic,11,§18.11,id23100,id90002
+id23111,section,"Writable or Executable, Not Both",,,arabic,12,§18.12,id23100,id90002
+id23115,section,Why a JIT Is Hard on OpenBSD,,,arabic,13,§18.13,id23100,id90002
+id23112,section,What C4 Adds,,,arabic,14,§18.14,id23100,id90002
+id23114,section,Use From Other Languages,,,arabic,15,§18.15,id23100,id90002
+id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,19,Chapter 19,,id90002
+id11007,section,What Goes Wrong Without a Recorded ABI,,,arabic,1,§19.1,id01100,id90002
+id11008,section,"A Structure, Byte by Byte",,,arabic,2,§19.2,id01100,id90002
+id11009,section,When a Structure Changes,,,arabic,3,§19.3,id01100,id90002
+id11001,section,Default C Linkage and Content-Addressed Interface Sections,,,arabic,4,§19.4,id01100,id90002
+id11002,section,The Two-Hash Verification Split,,,arabic,5,§19.5,id01100,id90002
+id11003,section,Opt-In Dual-Body Compilation in Private Sections,,,arabic,6,§19.6,id01100,id90002
+id11004,section,"Function Identity, Sidecar Mangling, and Alias Versioning",,,arabic,7,§19.7,id01100,id90002
+id11005,section,"Header Emission, Inspection Tooling, and the Bridge to Assembly",,,arabic,8,§19.8,id01100,id90002
+id11006,section,The ABI and the System,,,arabic,9,§19.9,id01100,id90002
+id20400,chapter,What C's Runtime and Library Do Today,Chapter,Chapter,arabic,20,Chapter 20,,id90002
+id20401,section,Before and After main,,,arabic,1,§20.1,id20400,id90002
+id20402,section,The Calls Nobody Wrote,,,arabic,2,§20.2,id20400,id90002
+id20405,section,A String Is a Promise Nobody Checks,,,arabic,3,§20.3,id20400,id90002
+id20406,section,Growing a Buffer,,,arabic,4,§20.4,id20400,id90002
+id20403,section,The Library's Habits,,,arabic,5,§20.5,id20400,id90002
+id20404,section,Why You Cannot Simply Leave It Out,,,arabic,6,§20.6,id20400,id90002
+id20500,chapter,Startup: crt0,Chapter,Chapter,arabic,21,Chapter 21,,id90002
+id20501,section,The Shape of a Program,,,arabic,1,§21.1,id20500,id90002
+id20507,section,Reading the Arguments,,,arabic,2,§21.2,id20500,id90002
+id20502,section,"Nothing Before, Nothing After",,,arabic,3,§21.3,id20500,id90002
+id20503,section,What Startup Keeps,,,arabic,4,§21.4,id20500,id90002
+id20504,section,Only the Steps You Need,,,arabic,5,§21.5,id20500,id90002
+id20506,section,"A Program With No C Library, by Hand",,,arabic,6,§21.6,id20500,id90002
+id20508,section,Your Own First Instruction: start,,,arabic,7,§21.7,id20500,id90002
+id20505,section,Whose _start,,,arabic,8,§21.8,id20500,id90002
+id20600,chapter,c4rt: What the Compiler Calls,Chapter,Chapter,arabic,22,Chapter 22,,id90002
+id20601,section,The List,,,arabic,1,§22.1,id20600,id90002
+id20606,section,"Decimals, and Why Money Needs Them",,,arabic,2,§22.2,id20600,id90002
+id20607,section,Seeing What Was Called,,,arabic,3,§22.3,id20600,id90002
+id20602,section,The Things With a Price Tag,,,arabic,4,§22.4,id20600,id90002
+id20603,section,Notation Over Calls,,,arabic,5,§22.5,id20600,id90002
+id20604,section,Your Own Trap Handler,,,arabic,6,§22.6,id20600,id90002
+id20605,section,When the Compiler Insists,,,arabic,7,§22.7,id20600,id90002
+id20700,chapter,Runtime Profiles: From Nothing to Living With C,Chapter,Chapter,arabic,23,Chapter 23,,id90002
+id20701,section,Four Profiles,,,arabic,1,§23.1,id20700,id90002
+id20702,section,No Runtime at All,,,arabic,2,§23.2,id20700,id90002
+id20706,section,A Device With No Room,,,arabic,3,§23.3,id20700,id90002
+id20703,section,C4 Without C's Library,,,arabic,4,§23.4,id20700,id90002
+id20704,section,Living With C,,,arabic,5,§23.5,id20700,id90002
+id20707,section,Calling C From C4,,,arabic,6,§23.6,id20700,id90002
+id20705,section,Mixing Profiles,,,arabic,7,§23.7,id20700,id90002
+id20200,chapter,Inspecting a Binary,Chapter,Chapter,arabic,24,Chapter 24,,id90002
+id20205,section,Why Is My Program So Big?,,,arabic,1,§24.1,id20200,id90002
+id20201,section,Asking About One Function,,,arabic,2,§24.2,id20200,id90002
+id20202,section,"What Got Linked, and Why",,,arabic,3,§24.3,id20200,id90002
+id20206,section,Reading the Facts Yourself,,,arabic,4,§24.4,id20200,id90002
+id20203,section,Comparing Two Releases,,,arabic,5,§24.5,id20200,id90002
+id20204,section,Headers for C,,,arabic,6,§24.6,id20200,id90002
+id20300,chapter,Debugging,Chapter,Chapter,arabic,25,Chapter 25,,id90002
+id20301,section,Ordinary Tools Work,,,arabic,1,§25.1,id20300,id90002
+id20305,section,The Check That Vanishes,,,arabic,2,§25.2,id20300,id90002
+id20302,section,A Failed Check Says What Failed,,,arabic,3,§25.3,id20300,id90002
+id20306,section,Finding a Bad Index,,,arabic,4,§25.4,id20300,id90002
+id20307,section,Teaching the Debugger Your Types,,,arabic,5,§25.5,id20300,id90002
+id20303,section,The Program's Own Map,,,arabic,6,§25.6,id20300,id90002
+id20304,section,When There Is No Runtime,,,arabic,7,§25.7,id20300,id90002
+id21900,chapter,Building,Chapter,Chapter,arabic,26,Chapter 26,,id90002
+id21901,section,What make Cannot See,,,arabic,1,§26.1,id21900,id90002
+id21902,section,One Command,,,arabic,2,§26.2,id21900,id90002
+id21903,section,When You Need a Build File,,,arabic,3,§26.3,id21900,id90002
+id21905,section,Only What Changed,,,arabic,4,§26.4,id21900,id90002
+id21904,section,Remembering by Content,,,arabic,5,§26.5,id21900,id90002
+id22000,chapter,One Format,Chapter,Chapter,arabic,27,Chapter 27,,id90002
+id22001,section,The Argument Nobody Wins,,,arabic,1,§27.1,id22000,id90002
+id22002,section,The Grammar Prints What It Parses,,,arabic,2,§27.2,id22000,id90002
+id22003,section,Comments Must Survive,,,arabic,3,§27.3,id22000,id90002
+id22005,section,Linting Comes With It,,,arabic,4,§27.4,id22000,id90002
+id22004,section,Changing Old Code,,,arabic,5,§27.5,id22000,id90002
+id21500,chapter,"Lineage: djb, skalibs, and What Changed",Chapter,Chapter,arabic,28,Chapter 28,,id90002
+id21501,section,Bernstein's Routines,,,arabic,1,§28.1,id21500,id90002
+id21502,section,skalibs,,,arabic,2,§28.2,id21500,id90002
+id21505,section,The Same Small Job Three Ways,,,arabic,3,§28.3,id21500,id90002
+id21503,section,What C4 Changes,,,arabic,4,§28.4,id21500,id90002
+id21504,section,What the Originals Could Take,,,arabic,5,§28.5,id21500,id90002
 id21800,division,Conclusion: A System You Can See Into,,,,,Conclusion: A System You Can See Into,,id90002
 id21700,division,Quick Reference Card: C4 on POSIX,,,,,Quick Reference Card: C4 on POSIX,,id90002

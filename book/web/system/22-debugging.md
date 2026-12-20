@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 23 — Inspecting a Binary](21-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Building →](23-build.html)
+[← Chapter 24 — Inspecting a Binary](21-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 26 — Building →](23-build.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 24 — Debugging
+# Chapter 25 — Debugging
 
 *The problem: the program stops, and tells you almost nothing.*
 
@@ -12,11 +12,11 @@ To **debug** is to find out why a program did what it did. C4's rule is **debugg
 
 **From 1979:** you had `adb` and a core file (the image of memory written when a program died). Both still exist. What you did not have is a compiler that keeps its notes.
 
-## §24.1 — Ordinary Tools Work
+## §25.1 — Ordinary Tools Work
 
 A C4 binary is an ordinary binary with extra sections, so the tools that exist today work on it: `gdb`, the usual debugger, which stops a program at a chosen line and lets you look around; `perf`, which measures where the time goes; `strace`, which prints every request the program makes of the kernel. Debuggers rely on **DWARF**, records the compiler stores beside the code saying which instruction came from which line and where each variable lives. Where C4 compiles a function twice, once for C callers and once for faster C4 callers, DWARF names both as one function, so a breakpoint on it stops in whichever ran.
 
-## §24.2 — The Check That Vanishes
+## §25.2 — The Check That Vanishes
 
 Before looking for a bug we must be sure the program is the one we wrote. Debugging is hardest when the program you read is not the program that runs. C allows this, and every C programmer should see it once.
 
@@ -42,7 +42,7 @@ In C4 integer arithmetic wraps unless the type says otherwise, so the test means
 let total u32 trap := price * count;   // stops, naming both
 ```
 
-## §24.3 — A Failed Check Says What Failed
+## §25.3 — A Failed Check Says What Failed
 
 A C program that follows a bad pointer prints `Segmentation fault` and nothing else. C4's checks come from its types, and a failed one reports the place, the rule and the value:
 
@@ -64,7 +64,7 @@ trap: server.c4:41 in handle
 
 A **trap** is a deliberate, immediate stop. The routine that prints this report belongs to c4rt and you may replace it. A program without one stops on a single trap instruction, and the debugger recovers the same three facts from DWARF.
 
-## §24.4 — Finding a Bad Index
+## §25.4 — Finding a Bad Index
 
 The commonest failure of all has no rule written down anywhere in C.
 
@@ -89,7 +89,7 @@ define record(slot usize, value i32) {
 
 The array's length is part of its type, so the check needs no extra tool. Where the compiler can prove the index is in range, the check costs nothing because it is not there. Where it cannot, it is one comparison, and `c4 explain` lists it.
 
-## §24.5 — Teaching the Debugger Your Types
+## §25.5 — Teaching the Debugger Your Types
 
 A debugger knows C. Show it a decimal and it prints a whole number; show it a tagged union and it prints the tag and every variant at once, most of them nonsense.
 
@@ -106,16 +106,16 @@ Each debugger takes them its own way. **GDB** looks in a section named `.debug_g
 
 None of this is linked into the running program.
 
-## §24.6 — The Program's Own Map
+## §25.6 — The Program's Own Map
 
 The compiler also saves a **call graph** (which function calls which) and a record of who reads and writes each shared variable. Questions that cost an afternoon with `grep` become one command: who can reach `flush_log`, who changes `config`, can this signal handler end up allocating memory. The full list is in Volume 1, Chapter 12. The index lives on disk beside your build. It is never part of the program, so asking questions costs the program nothing.
 
-## §24.7 — When There Is No Runtime
+## §25.7 — When There Is No Runtime
 
-A program built with no runtime (Chapter 22) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
+A program built with no runtime (Chapter 23) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 23 — Inspecting a Binary](21-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Building →](23-build.html)
+[← Chapter 24 — Inspecting a Binary](21-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 26 — Building →](23-build.html)
 <!-- /web-nav-bot -->

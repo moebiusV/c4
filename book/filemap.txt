@@ -35,6 +35,7 @@ id22900:12a-c-rest.md
 id21300:13-math.md
 id21400:14-conversions.md
 id23000:14a-porting.md
+id23100:14b-linking.md
 id01100:15-abi.md
 id20400:17-c-today.md
 id20500:18-startup.md

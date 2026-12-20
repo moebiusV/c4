@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — The ABI: The Interface Travels With the Binary →](15-abi.html)
+[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Object Files and the Linker →](14b-linking.html)
 
 ---
 <!-- /web-nav-top -->
@@ -94,5 +94,5 @@ When you replace a C library call with a libc4 one, find the chapter for its job
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — The ABI: The Interface Travels With the Binary →](15-abi.html)
+[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Object Files and the Linker →](14b-linking.html)
 <!-- /web-nav-bot -->

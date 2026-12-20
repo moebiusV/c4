@@ -42,16 +42,17 @@
 - Chapter 15 — The Math Library
 - Chapter 16 — Converting Between Numbers
 - Chapter 17 — Porting a C Program
-- Chapter 18 — The ABI: The Interface Travels With the Binary
-- Chapter 19 — What C's Runtime and Library Do Today
-- Chapter 20 — Startup: crt0
-- Chapter 21 — c4rt: What the Compiler Calls
-- Chapter 22 — Runtime Profiles: From Nothing to Living With C
-- Chapter 23 — Inspecting a Binary
-- Chapter 24 — Debugging
-- Chapter 25 — Building
-- Chapter 26 — One Format
-- Chapter 27 — Lineage: djb, skalibs, and What Changed
+- Chapter 18 — Object Files and the Linker
+- Chapter 19 — The ABI: The Interface Travels With the Binary
+- Chapter 20 — What C's Runtime and Library Do Today
+- Chapter 21 — Startup: crt0
+- Chapter 22 — c4rt: What the Compiler Calls
+- Chapter 23 — Runtime Profiles: From Nothing to Living With C
+- Chapter 24 — Inspecting a Binary
+- Chapter 25 — Debugging
+- Chapter 26 — Building
+- Chapter 27 — One Format
+- Chapter 28 — Lineage: djb, skalibs, and What Changed
 - Conclusion: A System You Can See Into
 - Quick Reference Card: C4 on POSIX
 

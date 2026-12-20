@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 18 — The ABI: The Interface Travels With the Binary](15-abi.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — Startup: crt0 →](18-startup.html)
+[← Chapter 19 — The ABI: The Interface Travels With the Binary](15-abi.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 21 — Startup: crt0 →](18-startup.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 19 — What C's Runtime and Library Do Today
+# Chapter 20 — What C's Runtime and Library Do Today
 
 *Before fixing a thing, look at it.*
 
@@ -14,7 +14,7 @@ A C program of one line is never one line. Three other things come with it, usua
 - the **compiler's helper library** (`libgcc` or `compiler-rt`): routines for things the processor cannot do in one instruction;
 - the **libc** (C library): `printf`, `malloc`, `fopen` and the rest.
 
-## §19.1 — Before and After main
+## §20.1 — Before and After main
 
 The **kernel** is the part of the operating system that is always running and owns the hardware. When you start a program, the kernel puts your arguments, your **environment** (a list of `name=value` settings) and a table of facts about the machine on the stack, and jumps to a label called `_start`. Not to `main`. The crt's code at `_start` then moves addresses to wherever the program was loaded, sets up each thread's private variables, plants a **canary** (a random value that exposes a buffer overrun), runs any **constructors** (functions a library wants run first), and only then calls `main`. When `main` returns, `exit` runs the functions registered with `atexit` and **flushes** `stdio`'s buffers, which means writes out the text it had been saving up.
 
@@ -22,7 +22,7 @@ The **kernel** is the part of the operating system that is always running and ow
 
 The cost shows when it bites. Saved-up output vanishes if the program is killed. It is printed twice if the program makes a copy of itself (`fork`) while the buffer is full.
 
-## §19.2 — The Calls Nobody Wrote
+## §20.2 — The Calls Nobody Wrote
 
 ```c
 unsigned long long ratio(unsigned long long a, unsigned long long b)
@@ -33,7 +33,7 @@ unsigned long long ratio(unsigned long long a, unsigned long long b)
 
 On a 32-bit processor there is no instruction for this, so the compiler emits a call to `__udivdi3`. Copying a large structure emits a call to `memcpy`, even in a program that claims to use no library. You met the same thing on a PDP-11 without the multiply hardware. The difference is scale, and that nothing in your source gives a sign of it.
 
-## §19.3 — A String Is a Promise Nobody Checks
+## §20.3 — A String Is a Promise Nobody Checks
 
 The library's troubles begin with its idea of a string. A C string ends at the first zero byte. The function filling it cannot tell how much room there is unless someone tells it, and tells it correctly.
 
@@ -61,7 +61,7 @@ define greet(name []u8) {
 
 A buffer that carries its capacity, and a name that carries its length, leave nothing to pass wrongly.
 
-## §19.4 — Growing a Buffer
+## §20.4 — Growing a Buffer
 
 Making the buffer larger when the text does not fit brings its own troubles.
 
@@ -87,7 +87,7 @@ define add(line []u8, log @[..]u8 in heap) bool {
 
 The growable array does its own arithmetic and reports when it cannot grow. The mistake C invites is not available.
 
-## §19.5 — The Library's Habits
+## §20.5 — The Library's Habits
 
 | Habit | What happens |
 |---|---|
@@ -101,12 +101,12 @@ The growable array does its own arithmetic and reports when it cannot grow. The 
 
 Most of these were harmless on a machine with one processor, one user at a terminal and no network. None of them is harmless now.
 
-## §19.6 — Why You Cannot Simply Leave It Out
+## §20.6 — Why You Cannot Simply Leave It Out
 
 C can be compiled **freestanding**, meaning without the usual library, as kernels are. It is a half-supported dialect: a few routines are still silently required, and there is no list of what a given line will call. The Ada language has for decades let a program state what it will not use, and have the compiler hold it to that. C4 takes that idea and early C's habit of keeping the language small.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 18 — The ABI: The Interface Travels With the Binary](15-abi.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — Startup: crt0 →](18-startup.html)
+[← Chapter 19 — The ABI: The Interface Travels With the Binary](15-abi.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 21 — Startup: crt0 →](18-startup.html)
 <!-- /web-nav-bot -->

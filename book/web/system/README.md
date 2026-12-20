@@ -25,15 +25,16 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Chapter 15 — The Math Library**](13-math.html): Math with no flags, one name per function for every kind of number, and algebras in the library.
 - [**Chapter 16 — Converting Between Numbers**](14-conversions.html): Conversions with named policies and no undefined cases.
 - [**Chapter 17 — Porting a C Program**](14a-porting.html): Translating C of any age into C4, then tightening it one file at a time.
-- [**Chapter 18 — The ABI: The Interface Travels With the Binary**](15-abi.html): C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
-- [**Chapter 19 — What C's Runtime and Library Do Today**](17-c-today.html): C's startup, hidden helper calls and library habits, and why they cannot simply be left out.
-- [**Chapter 20 — Startup: crt0**](18-startup.html): main with counted arguments, nothing before or after it, and only the startup steps a program needs.
-- [**Chapter 21 — c4rt: What the Compiler Calls**](19-c4rt.html): The compiler's helper routines, the services with a price, notation as sugar over calls, and the trap handler.
-- [**Chapter 22 — Runtime Profiles: From Nothing to Living With C**](20-profiles.html): No runtime, C4's own, or C's: four profiles and the rules that keep C4 and C from colliding.
-- [**Chapter 23 — Inspecting a Binary**](21-inspecting.html): c4 explain, why each routine was linked, differences between releases, and generated C headers.
-- [**Chapter 24 — Debugging**](22-debugging.html): Ordinary tools, trap reports that name the bad value, and debugging with no runtime.
-- [**Chapter 25 — Building**](23-build.html): What make cannot see, one build command, and results remembered by their content.
-- [**Chapter 26 — One Format**](24-format.html): One layout with no settings, printed from the grammar, and mechanical fixes.
-- [**Chapter 27 — Lineage: djb, skalibs, and What Changed**](25-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
+- [**Chapter 18 — Object Files and the Linker**](14b-linking.html): Object files, archives, shared libraries, a.out to ELF, static and dynamic linking, PIE and W^X.
+- [**Chapter 19 — The ABI: The Interface Travels With the Binary**](15-abi.html): C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
+- [**Chapter 20 — What C's Runtime and Library Do Today**](17-c-today.html): C's startup, hidden helper calls and library habits, and why they cannot simply be left out.
+- [**Chapter 21 — Startup: crt0**](18-startup.html): main with counted arguments, nothing before or after it, and only the startup steps a program needs.
+- [**Chapter 22 — c4rt: What the Compiler Calls**](19-c4rt.html): The compiler's helper routines, the services with a price, notation as sugar over calls, and the trap handler.
+- [**Chapter 23 — Runtime Profiles: From Nothing to Living With C**](20-profiles.html): No runtime, C4's own, or C's: four profiles and the rules that keep C4 and C from colliding.
+- [**Chapter 24 — Inspecting a Binary**](21-inspecting.html): c4 explain, why each routine was linked, differences between releases, and generated C headers.
+- [**Chapter 25 — Debugging**](22-debugging.html): Ordinary tools, trap reports that name the bad value, and debugging with no runtime.
+- [**Chapter 26 — Building**](23-build.html): What make cannot see, one build command, and results remembered by their content.
+- [**Chapter 27 — One Format**](24-format.html): One layout with no settings, printed from the grammar, and mechanical fixes.
+- [**Chapter 28 — Lineage: djb, skalibs, and What Changed**](25-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
 - [**Conclusion: A System You Can See Into**](27-conclusion.html): What the layers add up to, for the student and for the time traveller.
 - [**Quick Reference Card: C4 on POSIX**](28-quick-reference.html): C-to-C4 table, the profiles and the tools.

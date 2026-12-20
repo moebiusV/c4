@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — What C's Runtime and Library Do Today →](17-c-today.html)
+[← Chapter 18 — Object Files and the Linker](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 18 — The ABI: The Interface Travels With the Binary
+# Chapter 19 — The ABI: The Interface Travels With the Binary
 
 *The problem: header files and binaries drift apart, and nothing checks them.*
 
@@ -14,15 +14,9 @@ In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable 
 
 C4 solves this at the object-file level: **the interface travels with the binary.**
 
-To see why that matters, compare how Unix binaries used to work with how they work today. In 1979 Research Unix V7 on the PDP-11, compiled `.o` files used the flat `a.out` format: just raw code, raw data, and a tiny symbol table of 8-character names. The C compiler prepended a leading underscore `_` to every C function and library symbol (`printf` became `_printf`, leaving just 7 characters for your name) so C identifiers could not collide with assembly labels; callers pushed arguments right-to-left onto the stack, `r0` held the return value, and `r5` held the frame pointer (marking the current function's *stack frame*, the slice of stack memory holding its local variables and return address). Nothing in an `a.out` file recorded parameter types, struct layouts, or byte order, so one stale header silently corrupted the stack at runtime.
+Unix has carried its binaries in three formats, `a.out`, COFF and ELF (Chapter 18). None of them records, by itself, what a function takes or how a structure is laid out. In 1979 the V7 C compiler put an underscore before every name, pushed arguments onto the stack from right to left, returned the result in `r0` and kept the **frame pointer** (which marks the running function's slice of the stack) in `r5`. Nothing in the `a.out` file said so, and one stale header silently corrupted the stack. ELF's named sections give C4 a place to put the missing truth, in ELF and in its Mach-O and PE counterparts, without breaking C compatibility.
 
-Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linkable Format). Instead of two flat blobs and 8-character names, ELF organizes an object file into arbitrarily many named, typed **sections** (`.text` for machine instructions, `.data` for mutable globals, `.rodata` for read-only constants, `.symtab` for long un-prefixed symbols with `LOCAL` vs. `GLOBAL` visibility), lets linkers discard unused code cleanly (`--gc-sections`), and crucially lets compilers attach **custom metadata sections** that linkers carry straight through to the finished library or program. C4 uses ELF's section model (and its Mach-O and PE/COFF counterparts) to bind verified interface truth directly to the compiled bits, ending header drift without breaking C compatibility.
-
-Between the two, AT&T's System V replaced `a.out` with **COFF** (Common Object File Format). COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it.
-
-**Java** is a pun on COFF(ee), and the joke is obvious to any Unix beard from the old days. James Gosling, who made Java, was an old Unix hand at Sun. The essence of Java is not the language. Java is meant to be a universal executable with a runtime attached. The compiled **bytecode** (instructions for an imaginary processor, which every real one can carry out) *is* the format, and a Java program is that compiled bytecode. Even the **JAR** is just a Java archive, kin to what `ar` and `cpio` make. And Java and COFF have four letters each, in keeping with ELF and `a.out`: short names, a habit from the days of small machines like the PDP-11.
-
-## §18.1 — What Goes Wrong Without a Recorded ABI
+## §19.1 — What Goes Wrong Without a Recorded ABI
 
 Here is the failure in full. A library defines a structure and a function; a program uses them.
 
@@ -57,7 +51,7 @@ pub define load(c @Config) {
 
 When the two disagree, the link stops and names the structure and both sizes. **From 1979:** you avoided this by rebuilding everything, which took minutes. Nobody can rebuild every library on a modern system.
 
-## §18.2 — A Structure, Byte by Byte
+## §19.2 — A Structure, Byte by Byte
 
 The mismatch is possible because a structure is more than its list of fields. Why should a structure have a layout anyone needs to record? Because the compiler adds **padding**, unused bytes that put each field at an address the processor likes.
 
@@ -81,7 +75,7 @@ pub struct Record {
 
 `u32 be` fixes the byte order as well. `c4 explain` prints each offset and each padding byte.
 
-## §18.3 — When a Structure Changes
+## §19.3 — When a Structure Changes
 
 The commonest way to break a binary interface is the smallest edit: add one member.
 
@@ -106,9 +100,9 @@ struct Conn {
 var table [64]Conn := zeroed;
 ```
 
-No rule was written and none can be forgotten. A program built by someone else is beyond your graph; for that there is the recorded interface below, which refuses the mismatch instead of running it. Chapter 25 tells the rest of the story.
+No rule was written and none can be forgotten. A program built by someone else is beyond your graph; for that there is the recorded interface below, which refuses the mismatch instead of running it. Chapter 26 tells the rest of the story.
 
-## §18.4 — Default C Linkage and Content-Addressed Interface Sections
+## §19.4 — Default C Linkage and Content-Addressed Interface Sections
 
 C4 is designed as a drop-in partner to C with zero surprising optimizations:
 - **Default `extern "C"` linkage:** The `pub`/private visibility line *is* the ABI boundary. Every `pub` function exports a plain C symbol using the platform's standard psABI (processor-specific Application Binary Interface, such as System V AMD64 on Linux/BSD), so C callers, `dlsym` (runtime dynamic symbol lookup), `LD_PRELOAD` (overriding shared-library functions at launch time), `gdb`, and `perf` work out of the box. Private items have internal linkage owned entirely by the compiler.
@@ -130,7 +124,7 @@ pub define parse_port(h @PacketHeader) Port { return h.length; }
 define internal_helper(x u32) u32 { ... } // ELF LOCAL only
 ```
 
-## §18.5 — The Two-Hash Verification Split
+## §19.5 — The Two-Hash Verification Split
 
 Every exported item in `.c4.iface` carries **two distinct content hashes**:
 1. **Source-interface hash:** Covers C4-level semantics (types, refinement predicates, linearity, effects, constant values, rounding modes). Checked at module compile time.
@@ -138,7 +132,7 @@ Every exported item in `.c4.iface` carries **two distinct content hashes**:
 
 Splitting the two hashes cleanly separates source compatibility from binary compatibility. Editing a hidden field inside a `pub opaque struct` (Volume 1) changes the lowered-ABI hash (signaling clients to recompile) without changing the source-interface hash (requiring zero source edits).
 
-## §18.6 — Opt-In Dual-Body Compilation in Private Sections
+## §19.6 — Opt-In Dual-Body Compilation in Private Sections
 
 The platform C psABI is designed for compatibility, not for passing fat slices, `tunion` payloads, or multi-return tuples in registers. Yet silently replacing C's calling convention breaks C callers and pollutes standard symbol tables.
 
@@ -150,7 +144,7 @@ C4 solves both cleanly via **opt-in dual-body compilation**:
 - **Preserves `LD_PRELOAD`:** Fast-path calls never cross a dynamic `.so` boundary (static/private linking only), so dynamic symbol interposition is never bypassed.
 - **Debugger visibility:** DWARF (the standard debugging-information format read by `gdb`, `addr2line`, and `perf`) `DW_TAG_subprogram` entries (`low_pc` / `high_pc`) name fast-path frames without polluting `.symtab`.
 
-## §18.7 — Function Identity, Sidecar Mangling, and Alias Versioning
+## §19.7 — Function Identity, Sidecar Mangling, and Alias Versioning
 
 Three small rules keep linking simple and predictable:
 - **Function address is always the C entry:** Taking `aes.encrypt` (its bare function address) in C4 and calling `dlsym(h, "aes.encrypt")` in C always produce the exact same address. Indirect calls, `dyn` dispatch, C callbacks, and `setjmp` (C's non-local jump across stack frames) use the C entry unconditionally, eliminating pointer-identity bugs with zero thunks.
@@ -174,7 +168,7 @@ pub define register_lisp_cb(cb define(i64, *u8) i64) {
 }
 ```
 
-## §18.8 — Header Emission, Inspection Tooling, and the Bridge to Assembly
+## §19.8 — Header Emission, Inspection Tooling, and the Bridge to Assembly
 
 Because `.c4.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
 1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.c4.iface` (using `c4_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):
@@ -211,12 +205,12 @@ Because `.c4.iface` is a persisted, machine-readable build artifact rather than 
    ```
 4. **Inverse ABI-to-C4 tool and pluggable DWARF foreign-`.o` extractor:** Generates C4 declarations matching an unheadered C or Fortran/LAPACK library, feeding foreign object files into the exact same interface machinery.
 
-## §18.9 — The ABI and the System
+## §19.9 — The ABI and the System
 
-Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 22), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
+Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 23), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — What C's Runtime and Library Do Today →](17-c-today.html)
+[← Chapter 18 — Object Files and the Linker](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
 <!-- /web-nav-bot -->
