@@ -104,7 +104,7 @@
     C4 keeps the language small and puts the rest where you can see it and leave it out. No quaternions used, none linked. No library wanted, none linked. No runtime at all, if you ask for none, as Ada can.
 
     #v(0.6em)
-    And it links beside C's own startup code and library without a fight.
+    It still links with C's own startup code and runtime, if you want it to.
 
     #v(0.6em)
     #text(fill: blue, style: "italic")[Pay for what you use.]
