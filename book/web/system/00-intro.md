@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — libc4: Errors and Buffers →](01-errors-buffers.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 2 — libc4: Errors and Buffers →](01-errors-buffers.html)
 
 ---
 <!-- /web-nav-top -->
@@ -37,14 +37,14 @@ Nothing is taken from you. libc4 lets you do everything the C library does, with
 
 ## The order of the book
 
-It begins where a working program begins, with the system: errors and output, descriptors and files, terminals and users, time, signals, other programs and the network. Each chapter shows only what C4 changes; where the Unix call is already right, it is left alone and not explained again. Then it goes underneath, to object files and the linker, the binary interface, the startup code, the runtime and the tools.
+It begins with one question, how source code becomes a running program, and the answer is the thread the rest hangs on. Then comes the system, where a working program lives: errors and output, descriptors and files, terminals and users, time, signals, other programs and the network. Each chapter shows only what C4 changes; where the Unix call is already right, it is left alone and not explained again. Then it goes underneath again, to the binary interface, the startup code, the runtime and the tools.
 
 The main functions of the C library and `libm` are all here. A chapter that answers for some of them has a table headed **From C's Library**: the C name, what you write in C4, and what the types change. To find a function, find its job.
 
-This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and Chapter 17 shows how to translate a whole program, C of any age, and improve it without ever breaking it.
+This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and Chapter 18 shows how to translate a whole program, C of any age, and improve it without ever breaking it.
 
 <!-- web-nav-bot -->
 ---
 
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — libc4: Errors and Buffers →](01-errors-buffers.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 2 — libc4: Errors and Buffers →](01-errors-buffers.html)
 <!-- /web-nav-bot -->

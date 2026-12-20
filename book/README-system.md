@@ -30,75 +30,75 @@ the library (libc4) with its debt to djb and skalibs, the math library and numbe
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 1: libc4: Errors and Buffers](using-c4-on-a-posix-system.html#ch-01-errors-buffers)**: Results in place of errno, buffered output without stdio, and values you must finish.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 2: Text In and Out: fmt and scan](using-c4-on-a-posix-system.html#ch-02-fmt-scan)**: Scanning that reports overflow, formatting that knows its width, and no locale or format strings.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 3: Strings, Memory and Characters](using-c4-on-a-posix-system.html#ch-02a-strings-memory)**: string.h, ctype.h and malloc, with lengths that are known.
+**[Chapter 1: How Source Code Becomes a Running Program](using-c4-on-a-posix-system.html#ch-14b-linking)**: How does source code become a program that runs? Assembly, object files, libraries, the ABI, a.out to ELF, DWARF and the loader.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 
-**[Chapter 4: Descriptors](using-c4-on-a-posix-system.html#ch-03-descriptors)**: A file descriptor that cannot be closed twice, leaked or read short by accident.
+**[Chapter 2: libc4: Errors and Buffers](using-c4-on-a-posix-system.html#ch-01-errors-buffers)**: Results in place of errno, buffered output without stdio, and values you must finish.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 5: Files and Temporary Files](using-c4-on-a-posix-system.html#ch-04-files)**: Saving a file so that it survives, temporary files that cannot leak, and directories held open.
+**[Chapter 3: Text In and Out: fmt and scan](using-c4-on-a-posix-system.html#ch-02-fmt-scan)**: Scanning that reports overflow, formatting that knows its width, and no locale or format strings.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 6: Terminals and Devices](using-c4-on-a-posix-system.html#ch-05-terminals)**: A terminal mode you cannot forget to restore, and device requests with types.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 7: Users and Privilege](using-c4-on-a-posix-system.html#ch-06-users)**: Account lookups you own, and giving up privilege in one call that cannot be ignored.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 8: Time and Waiting](using-c4-on-a-posix-system.html#ch-07-time)**: Time that does not repeat, deadlines, and waiting for many things.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 9: Signals](using-c4-on-a-posix-system.html#ch-08-signals)**: What a handler may do, checked by the compiler.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 10: Running Programs and Jobs](using-c4-on-a-posix-system.html#ch-09-programs-jobs)**: Starting programs without a shell, and endings you cannot misread.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 11: Talking Between Processes](using-c4-on-a-posix-system.html#ch-10-ipc)**: Broken pipes as errors, socket paths that are never cut short, and passing descriptors.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 12: The Network](using-c4-on-a-posix-system.html#ch-11-network)**: Byte order held by the type, name lookup you own, and deadlines on every call.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 13: Constant Databases, Trees and Random Numbers](using-c4-on-a-posix-system.html#ch-12-cdb-trees-random)**: The constant database, index-based trees, keyed hashing and random numbers.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Chapter 14: The Rest of C's Library](using-c4-on-a-posix-system.html#ch-12a-c-rest)**: stdint, limits, assert, setjmp, stdarg: what replaces them.
+**[Chapter 4: Strings, Memory and Characters](using-c4-on-a-posix-system.html#ch-02a-strings-memory)**: string.h, ctype.h and malloc, with lengths that are known.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 
-**[Chapter 15: The Math Library](using-c4-on-a-posix-system.html#ch-13-math)**: Math with no flags, one name per function for every kind of number, and algebras in the library.
+**[Chapter 5: Descriptors](using-c4-on-a-posix-system.html#ch-03-descriptors)**: A file descriptor that cannot be closed twice, leaked or read short by accident.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 16: Converting Between Numbers](using-c4-on-a-posix-system.html#ch-14-conversions)**: Conversions with named policies and no undefined cases.
+**[Chapter 6: Files and Temporary Files](using-c4-on-a-posix-system.html#ch-04-files)**: Saving a file so that it survives, temporary files that cannot leak, and directories held open.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 17: Porting a C Program](using-c4-on-a-posix-system.html#ch-14a-porting)**: Translating C of any age into C4, then tightening it one file at a time.
+**[Chapter 7: Terminals and Devices](using-c4-on-a-posix-system.html#ch-05-terminals)**: A terminal mode you cannot forget to restore, and device requests with types.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 8: Users and Privilege](using-c4-on-a-posix-system.html#ch-06-users)**: Account lookups you own, and giving up privilege in one call that cannot be ignored.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 9: Time and Waiting](using-c4-on-a-posix-system.html#ch-07-time)**: Time that does not repeat, deadlines, and waiting for many things.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 10: Signals](using-c4-on-a-posix-system.html#ch-08-signals)**: What a handler may do, checked by the compiler.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 11: Running Programs and Jobs](using-c4-on-a-posix-system.html#ch-09-programs-jobs)**: Starting programs without a shell, and endings you cannot misread.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 12: Talking Between Processes](using-c4-on-a-posix-system.html#ch-10-ipc)**: Broken pipes as errors, socket paths that are never cut short, and passing descriptors.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 13: The Network](using-c4-on-a-posix-system.html#ch-11-network)**: Byte order held by the type, name lookup you own, and deadlines on every call.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 14: Constant Databases, Trees and Random Numbers](using-c4-on-a-posix-system.html#ch-12-cdb-trees-random)**: The constant database, index-based trees, keyed hashing and random numbers.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 15: The Rest of C's Library](using-c4-on-a-posix-system.html#ch-12a-c-rest)**: stdint, limits, assert, setjmp, stdarg: what replaces them.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 
-**[Chapter 18: Object Files and the Linker](using-c4-on-a-posix-system.html#ch-14b-linking)**: Object files, archives, shared libraries, a.out to ELF, static and dynamic linking, PIE and W^X.
+**[Chapter 16: The Math Library](using-c4-on-a-posix-system.html#ch-13-math)**: Math with no flags, one name per function for every kind of number, and algebras in the library.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 17: Converting Between Numbers](using-c4-on-a-posix-system.html#ch-14-conversions)**: Conversions with named policies and no undefined cases.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Chapter 18: Porting a C Program](using-c4-on-a-posix-system.html#ch-14a-porting)**: Translating C of any age into C4, then tightening it one file at a time.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 
@@ -126,7 +126,7 @@ the library (libc4) with its debt to djb and skalibs, the math library and numbe
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 25: Debugging](using-c4-on-a-posix-system.html#ch-22-debugging)**: Ordinary tools, trap reports that name the bad value, and debugging with no runtime.
+**[Chapter 25: Debugging](using-c4-on-a-posix-system.html#ch-22-debugging)**: Either preventable, or debuggable.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 

@@ -28,7 +28,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 1: The C4 Programming Language
 
-[**Web Contents**](book/web/) · 96-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
+[**Web Contents**](book/web/) · 97-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1 — The Twelve Footguns of C](book/web/01-twelve-footguns.html)
@@ -84,7 +84,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ## Repository Layout
 
-- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (96 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (108 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
+- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (97 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (112 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.

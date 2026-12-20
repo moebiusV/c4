@@ -25,24 +25,24 @@
 
 ### Volume 2 — Using C4 on a POSIX System
 - Introduction: The Other Half of the System
-- Chapter 1 — libc4: Errors and Buffers
-- Chapter 2 — Text In and Out: fmt and scan
-- Chapter 3 — Strings, Memory and Characters
-- Chapter 4 — Descriptors
-- Chapter 5 — Files and Temporary Files
-- Chapter 6 — Terminals and Devices
-- Chapter 7 — Users and Privilege
-- Chapter 8 — Time and Waiting
-- Chapter 9 — Signals
-- Chapter 10 — Running Programs and Jobs
-- Chapter 11 — Talking Between Processes
-- Chapter 12 — The Network
-- Chapter 13 — Constant Databases, Trees and Random Numbers
-- Chapter 14 — The Rest of C's Library
-- Chapter 15 — The Math Library
-- Chapter 16 — Converting Between Numbers
-- Chapter 17 — Porting a C Program
-- Chapter 18 — Object Files and the Linker
+- Chapter 1 — How Source Code Becomes a Running Program
+- Chapter 2 — libc4: Errors and Buffers
+- Chapter 3 — Text In and Out: fmt and scan
+- Chapter 4 — Strings, Memory and Characters
+- Chapter 5 — Descriptors
+- Chapter 6 — Files and Temporary Files
+- Chapter 7 — Terminals and Devices
+- Chapter 8 — Users and Privilege
+- Chapter 9 — Time and Waiting
+- Chapter 10 — Signals
+- Chapter 11 — Running Programs and Jobs
+- Chapter 12 — Talking Between Processes
+- Chapter 13 — The Network
+- Chapter 14 — Constant Databases, Trees and Random Numbers
+- Chapter 15 — The Rest of C's Library
+- Chapter 16 — The Math Library
+- Chapter 17 — Converting Between Numbers
+- Chapter 18 — Porting a C Program
 - Chapter 19 — The ABI: The Interface Travels With the Binary
 - Chapter 20 — What C's Runtime and Library Do Today
 - Chapter 21 — Startup: crt0

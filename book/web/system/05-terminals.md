@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 5 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Users and Privilege →](06-users.html)
+[← Chapter 6 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Users and Privilege →](06-users.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 6 — Terminals and Devices
+# Chapter 7 — Terminals and Devices
 
 *The problem: a program changes your terminal and dies before changing it back.*
 
-## §6.1 — The Shell That Stops Echoing
+## §7.1 — The Shell That Stops Echoing
 
 ```c
 #include <termios.h>
@@ -41,7 +41,7 @@ match (tty.echo_off()) {
 
 A program killed outright restores nothing, in any language. The check covers the paths your code can take.
 
-## §6.2 — ioctl Takes Anything
+## §7.2 — ioctl Takes Anything
 
 `ioctl` is the trapdoor for everything a device can do that reading and writing cannot. Its third argument may be any pointer, or an integer, and nothing checks that it suits the request.
 
@@ -68,5 +68,5 @@ match (tty.window_size()) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Users and Privilege →](06-users.html)
+[← Chapter 6 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Users and Privilege →](06-users.html)
 <!-- /web-nav-bot -->

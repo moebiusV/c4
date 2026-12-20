@@ -138,7 +138,7 @@ C made signed integer overflow undefined behavior so compilers could prove loop 
 
 C4 separates honesty from optimization by putting overflow policy on Axis 3:
 - **`wrap`** (default): arithmetic wraps modulo 2^N, defined everywhere with zero UB. Like a car odometer rolling past `999999` back to `000000`, on an 8-bit `u8`, `255 + 1` wraps cleanly to `0`, and on a signed `i8`, `127 + 1` wraps to `-128`.
-- **`nowrap`**: the programmer explicitly promises overflow will not occur. Debug builds trap on violation; release builds may optimize using the promise.
+- **`nowrap`**: the programmer declares that overflow never occurs, and the compiler enforces it in every build. An operation is either proved not to overflow or checked when it runs, and a violation traps. The optimizer may rely on the range because it is enforced.
 - **`sat`**: saturating arithmetic clamping at the type's minimum and maximum (indispensable for DSP (digital signal processing), audio, and control systems).
 - **`trap`**: faults deterministically on overflow in every build mode.
 - **`promote`**: result type statically widens to the next rank in the number tower (Chapter 8).

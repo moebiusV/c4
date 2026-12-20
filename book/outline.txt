@@ -107,6 +107,27 @@ v:id90002  Using C4 on a POSIX System
 n:id90012  The Two Volumes
 d:id20001  Introduction: The Other Half of the System
 
+c:id23100  How Source Code Becomes a Running Program
+s1:id23101  From Source to Program
+s1:id23102  Inside a .o File
+s1:id23116  From a .S File to a .o File
+s1:id23103  What the Linker Does
+s1:id23104  Archives: ar and .a Files
+s1:id23105  Shared Libraries: .so, and How It Differs From .o
+s1:id23106  Libtool's .la Files
+s1:id23117  Why the Pieces Fit: The ABI
+s1:id23107  a.out, COFF and ELF
+s1:id23108  The Cousins: PE and Mach-O
+s1:id23118  DWARF: The Map Back to the Source
+s1:id23119  Running It
+s1:id23109  Static and Dynamic Linking
+s1:id23113  Why Plan 9 Has Only Static Linking
+s1:id23110  Position-Independent Code and PIE
+s1:id23111  Writable or Executable, Not Both
+s1:id23115  Why a JIT Is Hard on OpenBSD
+s1:id23112  What C4 Adds
+s1:id23114  Use From Other Languages
+
 c:id20800  libc4: Errors and Buffers
 s1:id20801  Results, Not errno
 s1:id20806  Writing All of It
@@ -242,24 +263,6 @@ s1:id23004  The Translator
 s1:id23001  One File at a Time
 s1:id23002  What to Tighten First
 s1:id23003  Reading What Came Out
-
-c:id23100  Object Files and the Linker
-s1:id23101  From Source to Program
-s1:id23102  Inside a .o File
-s1:id23116  From a .S File to a .o File
-s1:id23103  What the Linker Does
-s1:id23104  Archives: ar and .a Files
-s1:id23105  Shared Libraries: .so, and How It Differs From .o
-s1:id23106  Libtool's .la Files
-s1:id23107  a.out, COFF and ELF
-s1:id23108  The Cousins: PE and Mach-O
-s1:id23109  Static and Dynamic Linking
-s1:id23113  Why Plan 9 Has Only Static Linking
-s1:id23110  Position-Independent Code and PIE
-s1:id23111  Writable or Executable, Not Both
-s1:id23115  Why a JIT Is Hard on OpenBSD
-s1:id23112  What C4 Adds
-s1:id23114  Use From Other Languages
 
 c:id01100  The ABI: The Interface Travels With the Binary
 s1:id11007  What Goes Wrong Without a Recorded ABI

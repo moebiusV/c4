@@ -2,142 +2,145 @@ uuid,kind,title,label,short,style,n,rendered,parent,volume
 id90002,volume,Using C4 on a POSIX System,Volume,Vol,arabic,2,Volume 2,,id90002
 id90012,front-matter,The Two Volumes,,,,,The Two Volumes,,id90002
 id20001,division,Introduction: The Other Half of the System,,,,,Introduction: The Other Half of the System,,id90002
-id20800,chapter,libc4: Errors and Buffers,Chapter,Chapter,arabic,1,Chapter 1,,id90002
-id20801,section,"Results, Not errno",,,arabic,1,§1.1,id20800,id90002
-id20806,section,Writing All of It,,,arabic,2,§1.2,id20800,id90002
-id20807,section,Copying a File,,,arabic,3,§1.3,id20800,id90002
-id20802,section,Borrowing From Better Libraries,,,arabic,4,§1.4,id20800,id90002
-id20803,section,Buffered Output Without stdio,,,arabic,5,§1.5,id20800,id90002
-id20804,section,Values You Must Finish,,,arabic,6,§1.6,id20800,id90002
-id20805,section,Giving Up Politely,,,arabic,7,§1.7,id20800,id90002
-id20810,section,The stdio Family,,,arabic,8,§1.8,id20800,id90002
-id20811,section,Moving Over,,,arabic,9,§1.9,id20800,id90002
-id20900,chapter,Text In and Out: fmt and scan,Chapter,Chapter,arabic,2,Chapter 2,,id90002
-id20901,section,Three Ways to Get It Wrong,,,arabic,1,§2.1,id20900,id90002
-id20902,section,scan Says What Happened,,,arabic,2,§2.2,id20900,id90002
-id20906,section,Reading a Port Number,,,arabic,3,§2.3,id20900,id90002
-id20903,section,fmt Knows Its Width,,,arabic,4,§2.4,id20900,id90002
-id20904,section,Every Kind of Number,,,arabic,5,§2.5,id20900,id90002
-id20907,section,Printing a Line,,,arabic,6,§2.6,id20900,id90002
-id20905,section,No Format Language,,,arabic,7,§2.7,id20900,id90002
-id20910,section,The printf and scanf Families,,,arabic,8,§2.8,id20900,id90002
-id20911,section,Moving Over,,,arabic,9,§2.9,id20900,id90002
-id22800,chapter,"Strings, Memory and Characters",Chapter,Chapter,arabic,3,Chapter 3,,id90002
-id22801,section,Where the Zero Byte Leads,,,arabic,1,§3.1,id22800,id90002
-id22802,section,The str and mem Families,,,arabic,2,§3.2,id22800,id90002
-id22803,section,The malloc Family,,,arabic,3,§3.3,id22800,id90002
-id22804,section,The ctype and wide-character Families,,,arabic,4,§3.4,id22800,id90002
-id22805,section,Moving Over,,,arabic,5,§3.5,id22800,id90002
-id22100,chapter,Descriptors,Chapter,Chapter,arabic,4,Chapter 4,,id90002
-id22101,section,The Number That Gets Reused,,,arabic,1,§4.1,id22100,id90002
-id22102,section,Short Is Normal,,,arabic,2,§4.2,id22100,id90002
-id22110,section,The Descriptor Family,,,arabic,3,§4.3,id22100,id90002
-id22111,section,Moving Over,,,arabic,4,§4.4,id22100,id90002
-id21000,chapter,Files and Temporary Files,Chapter,Chapter,arabic,5,Chapter 5,,id90002
-id21001,section,What Goes Wrong,,,arabic,1,§5.1,id21000,id90002
-id21006,section,Saving Safely in C,,,arabic,2,§5.2,id21000,id90002
-id21002,section,Where skalibs Stops,,,arabic,3,§5.3,id21000,id90002
-id21003,section,The C4 Way,,,arabic,4,§5.4,id21000,id90002
-id21007,section,"Look Before You Leap, and Fall",,,arabic,5,§5.5,id21000,id90002
-id21004,section,Directories You Hold Open,,,arabic,6,§5.6,id21000,id90002
-id21005,section,Where Files Belong,,,arabic,7,§5.7,id21000,id90002
-id21010,section,The File and Directory Family,,,arabic,8,§5.8,id21000,id90002
-id21011,section,Moving Over,,,arabic,9,§5.9,id21000,id90002
-id22200,chapter,Terminals and Devices,Chapter,Chapter,arabic,6,Chapter 6,,id90002
-id22201,section,The Shell That Stops Echoing,,,arabic,1,§6.1,id22200,id90002
-id22202,section,ioctl Takes Anything,,,arabic,2,§6.2,id22200,id90002
-id22300,chapter,Users and Privilege,Chapter,Chapter,arabic,7,Chapter 7,,id90002
-id22301,section,The Answer That Changes Under You,,,arabic,1,§7.1,id22300,id90002
-id22302,section,Stepping Down,,,arabic,2,§7.2,id22300,id90002
-id22303,section,Giving Up What You No Longer Need,,,arabic,3,§7.3,id22300,id90002
-id21100,chapter,Time and Waiting,Chapter,Chapter,arabic,8,Chapter 8,,id90002
-id21101,section,Time That Does Not Run Backwards,,,arabic,1,§8.1,id21100,id90002
-id21106,section,Measuring an Interval,,,arabic,2,§8.2,id21100,id90002
-id21102,section,"Deadlines, Not Timeouts",,,arabic,3,§8.3,id21100,id90002
-id21103,section,Waiting for Many Things,,,arabic,4,§8.4,id21100,id90002
-id21110,section,The Time Family,,,arabic,5,§8.5,id21100,id90002
-id21111,section,Moving Over,,,arabic,6,§8.6,id21100,id90002
-id22400,chapter,Signals,Chapter,Chapter,arabic,9,Chapter 9,,id90002
-id21107,section,What May Be Done in a Signal Handler,,,arabic,1,§9.1,id22400,id90002
-id22410,section,The Signal Family,,,arabic,2,§9.2,id22400,id90002
-id22411,section,Moving Over,,,arabic,3,§9.3,id22400,id90002
-id22500,chapter,Running Programs and Jobs,Chapter,Chapter,arabic,10,Chapter 10,,id90002
-id21108,section,Starting a Program in C,,,arabic,1,§10.1,id22500,id90002
-id21104,section,Running Programs Without a Shell,,,arabic,2,§10.2,id22500,id90002
-id22501,section,Stopped Is Not Finished,,,arabic,3,§10.3,id22500,id90002
-id21105,section,Small Sharp Tools,,,arabic,4,§10.4,id22500,id90002
-id22510,section,The Process Family,,,arabic,5,§10.5,id22500,id90002
-id22511,section,Moving Over,,,arabic,6,§10.6,id22500,id90002
-id22600,chapter,Talking Between Processes,Chapter,Chapter,arabic,11,Chapter 11,,id90002
-id22601,section,Writing to Nobody,,,arabic,1,§11.1,id22600,id90002
-id22602,section,The Path That Was Cut,,,arabic,2,§11.2,id22600,id90002
-id22603,section,Handing Over an Open File,,,arabic,3,§11.3,id22600,id90002
-id22700,chapter,The Network,Chapter,Chapter,arabic,12,Chapter 12,,id90002
-id22701,section,Port 20480,,,arabic,1,§12.1,id22700,id90002
-id22702,section,Names to Addresses,,,arabic,2,§12.2,id22700,id90002
-id22703,section,Nothing Waits for Ever,,,arabic,3,§12.3,id22700,id90002
-id21200,chapter,"Constant Databases, Trees and Random Numbers",Chapter,Chapter,arabic,13,Chapter 13,,id90002
-id21206,section,Looking Up a Name,,,arabic,1,§13.1,id21200,id90002
-id21201,section,cdb,,,arabic,2,§13.2,id21200,id90002
-id21202,section,"Red-Black Trees, for Data That Changes",,,arabic,3,§13.3,id21200,id90002
-id21207,section,A Comparison That Lies,,,arabic,4,§13.4,id21200,id90002
-id21208,section,A Sort That Cannot Be Stalled,,,arabic,5,§13.5,id21200,id90002
-id21203,section,Hashing Under Attack,,,arabic,6,§13.6,id21200,id90002
-id21204,section,Random Numbers,,,arabic,7,§13.7,id21200,id90002
-id21205,section,Knowing the Machine,,,arabic,8,§13.8,id21200,id90002
-id21210,section,"The Searching, Sorting and Chance Families",,,arabic,9,§13.9,id21200,id90002
-id21211,section,Moving Over,,,arabic,10,§13.10,id21200,id90002
-id22900,chapter,The Rest of C's Library,Chapter,Chapter,arabic,14,Chapter 14,,id90002
-id22901,section,Headers That Became the Language,,,arabic,1,§14.1,id22900,id90002
-id22902,section,"Checks, Jumps and Variable Arguments",,,arabic,2,§14.2,id22900,id90002
-id22903,section,Moving Over,,,arabic,3,§14.3,id22900,id90002
-id21300,chapter,The Math Library,Chapter,Chapter,arabic,15,Chapter 15,,id90002
-id21301,section,On by Default,,,arabic,1,§15.1,id21300,id90002
-id21302,section,One Name per Function,,,arabic,2,§15.2,id21300,id90002
-id21307,section,"Greatest Common Divisor, Once",,,arabic,3,§15.3,id21300,id90002
-id21306,section,The Corners of Whole Numbers,,,arabic,4,§15.4,id21300,id90002
-id21308,section,Rotating a Vector,,,arabic,5,§15.5,id21300,id90002
-id21303,section,Algebras Live in the Library,,,arabic,6,§15.6,id21300,id90002
-id21304,section,Errors and Rounding,,,arabic,7,§15.7,id21300,id90002
-id21305,section,Exact Numbers and Units,,,arabic,8,§15.8,id21300,id90002
-id21310,section,The Rounding and Remainder Family,,,arabic,9,§15.9,id21300,id90002
-id21311,section,The Power and Logarithm Family,,,arabic,10,§15.10,id21300,id90002
-id21312,section,The Trigonometric Family,,,arabic,11,§15.11,id21300,id90002
-id21313,section,The Floating-Point Workshop,,,arabic,12,§15.12,id21300,id90002
-id21314,section,The Complex Family and Bit Arithmetic,,,arabic,13,§15.13,id21300,id90002
-id21315,section,Moving Over,,,arabic,14,§15.14,id21300,id90002
-id21400,chapter,Converting Between Numbers,Chapter,Chapter,arabic,16,Chapter 16,,id90002
-id21401,section,One Word: as,,,arabic,1,§16.1,id21400,id90002
-id21406,section,The Comparison That Is Backwards,,,arabic,2,§16.2,id21400,id90002
-id21402,section,Widening and Narrowing,,,arabic,3,§16.3,id21400,id90002
-id21403,section,From Floating Point,,,arabic,4,§16.4,id21400,id90002
-id21404,section,Exact and Inexact,,,arabic,5,§16.5,id21400,id90002
-id21407,section,Reading Bytes as a Number,,,arabic,6,§16.6,id21400,id90002
-id21405,section,Units,,,arabic,7,§16.7,id21400,id90002
-id21410,section,The Byte-Order and Conversion Family,,,arabic,8,§16.8,id21400,id90002
-id21411,section,Moving Over,,,arabic,9,§16.9,id21400,id90002
-id23000,chapter,Porting a C Program,Chapter,Chapter,arabic,17,Chapter 17,,id90002
-id23004,section,The Translator,,,arabic,1,§17.1,id23000,id90002
-id23001,section,One File at a Time,,,arabic,2,§17.2,id23000,id90002
-id23002,section,What to Tighten First,,,arabic,3,§17.3,id23000,id90002
-id23003,section,Reading What Came Out,,,arabic,4,§17.4,id23000,id90002
-id23100,chapter,Object Files and the Linker,Chapter,Chapter,arabic,18,Chapter 18,,id90002
-id23101,section,From Source to Program,,,arabic,1,§18.1,id23100,id90002
-id23102,section,Inside a .o File,,,arabic,2,§18.2,id23100,id90002
-id23116,section,From a .S File to a .o File,,,arabic,3,§18.3,id23100,id90002
-id23103,section,What the Linker Does,,,arabic,4,§18.4,id23100,id90002
-id23104,section,Archives: ar and .a Files,,,arabic,5,§18.5,id23100,id90002
-id23105,section,"Shared Libraries: .so, and How It Differs From .o",,,arabic,6,§18.6,id23100,id90002
-id23106,section,Libtool's .la Files,,,arabic,7,§18.7,id23100,id90002
-id23107,section,"a.out, COFF and ELF",,,arabic,8,§18.8,id23100,id90002
-id23108,section,The Cousins: PE and Mach-O,,,arabic,9,§18.9,id23100,id90002
-id23109,section,Static and Dynamic Linking,,,arabic,10,§18.10,id23100,id90002
-id23113,section,Why Plan 9 Has Only Static Linking,,,arabic,11,§18.11,id23100,id90002
-id23110,section,Position-Independent Code and PIE,,,arabic,12,§18.12,id23100,id90002
-id23111,section,"Writable or Executable, Not Both",,,arabic,13,§18.13,id23100,id90002
-id23115,section,Why a JIT Is Hard on OpenBSD,,,arabic,14,§18.14,id23100,id90002
-id23112,section,What C4 Adds,,,arabic,15,§18.15,id23100,id90002
-id23114,section,Use From Other Languages,,,arabic,16,§18.16,id23100,id90002
+id23100,chapter,How Source Code Becomes a Running Program,Chapter,Chapter,arabic,1,Chapter 1,,id90002
+id23101,section,From Source to Program,,,arabic,1,§1.1,id23100,id90002
+id23102,section,Inside a .o File,,,arabic,2,§1.2,id23100,id90002
+id23116,section,From a .S File to a .o File,,,arabic,3,§1.3,id23100,id90002
+id23103,section,What the Linker Does,,,arabic,4,§1.4,id23100,id90002
+id23104,section,Archives: ar and .a Files,,,arabic,5,§1.5,id23100,id90002
+id23105,section,"Shared Libraries: .so, and How It Differs From .o",,,arabic,6,§1.6,id23100,id90002
+id23106,section,Libtool's .la Files,,,arabic,7,§1.7,id23100,id90002
+id23117,section,Why the Pieces Fit: The ABI,,,arabic,8,§1.8,id23100,id90002
+id23107,section,"a.out, COFF and ELF",,,arabic,9,§1.9,id23100,id90002
+id23108,section,The Cousins: PE and Mach-O,,,arabic,10,§1.10,id23100,id90002
+id23118,section,DWARF: The Map Back to the Source,,,arabic,11,§1.11,id23100,id90002
+id23119,section,Running It,,,arabic,12,§1.12,id23100,id90002
+id23109,section,Static and Dynamic Linking,,,arabic,13,§1.13,id23100,id90002
+id23113,section,Why Plan 9 Has Only Static Linking,,,arabic,14,§1.14,id23100,id90002
+id23110,section,Position-Independent Code and PIE,,,arabic,15,§1.15,id23100,id90002
+id23111,section,"Writable or Executable, Not Both",,,arabic,16,§1.16,id23100,id90002
+id23115,section,Why a JIT Is Hard on OpenBSD,,,arabic,17,§1.17,id23100,id90002
+id23112,section,What C4 Adds,,,arabic,18,§1.18,id23100,id90002
+id23114,section,Use From Other Languages,,,arabic,19,§1.19,id23100,id90002
+id20800,chapter,libc4: Errors and Buffers,Chapter,Chapter,arabic,2,Chapter 2,,id90002
+id20801,section,"Results, Not errno",,,arabic,1,§2.1,id20800,id90002
+id20806,section,Writing All of It,,,arabic,2,§2.2,id20800,id90002
+id20807,section,Copying a File,,,arabic,3,§2.3,id20800,id90002
+id20802,section,Borrowing From Better Libraries,,,arabic,4,§2.4,id20800,id90002
+id20803,section,Buffered Output Without stdio,,,arabic,5,§2.5,id20800,id90002
+id20804,section,Values You Must Finish,,,arabic,6,§2.6,id20800,id90002
+id20805,section,Giving Up Politely,,,arabic,7,§2.7,id20800,id90002
+id20810,section,The stdio Family,,,arabic,8,§2.8,id20800,id90002
+id20811,section,Moving Over,,,arabic,9,§2.9,id20800,id90002
+id20900,chapter,Text In and Out: fmt and scan,Chapter,Chapter,arabic,3,Chapter 3,,id90002
+id20901,section,Three Ways to Get It Wrong,,,arabic,1,§3.1,id20900,id90002
+id20902,section,scan Says What Happened,,,arabic,2,§3.2,id20900,id90002
+id20906,section,Reading a Port Number,,,arabic,3,§3.3,id20900,id90002
+id20903,section,fmt Knows Its Width,,,arabic,4,§3.4,id20900,id90002
+id20904,section,Every Kind of Number,,,arabic,5,§3.5,id20900,id90002
+id20907,section,Printing a Line,,,arabic,6,§3.6,id20900,id90002
+id20905,section,No Format Language,,,arabic,7,§3.7,id20900,id90002
+id20910,section,The printf and scanf Families,,,arabic,8,§3.8,id20900,id90002
+id20911,section,Moving Over,,,arabic,9,§3.9,id20900,id90002
+id22800,chapter,"Strings, Memory and Characters",Chapter,Chapter,arabic,4,Chapter 4,,id90002
+id22801,section,Where the Zero Byte Leads,,,arabic,1,§4.1,id22800,id90002
+id22802,section,The str and mem Families,,,arabic,2,§4.2,id22800,id90002
+id22803,section,The malloc Family,,,arabic,3,§4.3,id22800,id90002
+id22804,section,The ctype and wide-character Families,,,arabic,4,§4.4,id22800,id90002
+id22805,section,Moving Over,,,arabic,5,§4.5,id22800,id90002
+id22100,chapter,Descriptors,Chapter,Chapter,arabic,5,Chapter 5,,id90002
+id22101,section,The Number That Gets Reused,,,arabic,1,§5.1,id22100,id90002
+id22102,section,Short Is Normal,,,arabic,2,§5.2,id22100,id90002
+id22110,section,The Descriptor Family,,,arabic,3,§5.3,id22100,id90002
+id22111,section,Moving Over,,,arabic,4,§5.4,id22100,id90002
+id21000,chapter,Files and Temporary Files,Chapter,Chapter,arabic,6,Chapter 6,,id90002
+id21001,section,What Goes Wrong,,,arabic,1,§6.1,id21000,id90002
+id21006,section,Saving Safely in C,,,arabic,2,§6.2,id21000,id90002
+id21002,section,Where skalibs Stops,,,arabic,3,§6.3,id21000,id90002
+id21003,section,The C4 Way,,,arabic,4,§6.4,id21000,id90002
+id21007,section,"Look Before You Leap, and Fall",,,arabic,5,§6.5,id21000,id90002
+id21004,section,Directories You Hold Open,,,arabic,6,§6.6,id21000,id90002
+id21005,section,Where Files Belong,,,arabic,7,§6.7,id21000,id90002
+id21010,section,The File and Directory Family,,,arabic,8,§6.8,id21000,id90002
+id21011,section,Moving Over,,,arabic,9,§6.9,id21000,id90002
+id22200,chapter,Terminals and Devices,Chapter,Chapter,arabic,7,Chapter 7,,id90002
+id22201,section,The Shell That Stops Echoing,,,arabic,1,§7.1,id22200,id90002
+id22202,section,ioctl Takes Anything,,,arabic,2,§7.2,id22200,id90002
+id22300,chapter,Users and Privilege,Chapter,Chapter,arabic,8,Chapter 8,,id90002
+id22301,section,The Answer That Changes Under You,,,arabic,1,§8.1,id22300,id90002
+id22302,section,Stepping Down,,,arabic,2,§8.2,id22300,id90002
+id22303,section,Giving Up What You No Longer Need,,,arabic,3,§8.3,id22300,id90002
+id21100,chapter,Time and Waiting,Chapter,Chapter,arabic,9,Chapter 9,,id90002
+id21101,section,Time That Does Not Run Backwards,,,arabic,1,§9.1,id21100,id90002
+id21106,section,Measuring an Interval,,,arabic,2,§9.2,id21100,id90002
+id21102,section,"Deadlines, Not Timeouts",,,arabic,3,§9.3,id21100,id90002
+id21103,section,Waiting for Many Things,,,arabic,4,§9.4,id21100,id90002
+id21110,section,The Time Family,,,arabic,5,§9.5,id21100,id90002
+id21111,section,Moving Over,,,arabic,6,§9.6,id21100,id90002
+id22400,chapter,Signals,Chapter,Chapter,arabic,10,Chapter 10,,id90002
+id21107,section,What May Be Done in a Signal Handler,,,arabic,1,§10.1,id22400,id90002
+id22410,section,The Signal Family,,,arabic,2,§10.2,id22400,id90002
+id22411,section,Moving Over,,,arabic,3,§10.3,id22400,id90002
+id22500,chapter,Running Programs and Jobs,Chapter,Chapter,arabic,11,Chapter 11,,id90002
+id21108,section,Starting a Program in C,,,arabic,1,§11.1,id22500,id90002
+id21104,section,Running Programs Without a Shell,,,arabic,2,§11.2,id22500,id90002
+id22501,section,Stopped Is Not Finished,,,arabic,3,§11.3,id22500,id90002
+id21105,section,Small Sharp Tools,,,arabic,4,§11.4,id22500,id90002
+id22510,section,The Process Family,,,arabic,5,§11.5,id22500,id90002
+id22511,section,Moving Over,,,arabic,6,§11.6,id22500,id90002
+id22600,chapter,Talking Between Processes,Chapter,Chapter,arabic,12,Chapter 12,,id90002
+id22601,section,Writing to Nobody,,,arabic,1,§12.1,id22600,id90002
+id22602,section,The Path That Was Cut,,,arabic,2,§12.2,id22600,id90002
+id22603,section,Handing Over an Open File,,,arabic,3,§12.3,id22600,id90002
+id22700,chapter,The Network,Chapter,Chapter,arabic,13,Chapter 13,,id90002
+id22701,section,Port 20480,,,arabic,1,§13.1,id22700,id90002
+id22702,section,Names to Addresses,,,arabic,2,§13.2,id22700,id90002
+id22703,section,Nothing Waits for Ever,,,arabic,3,§13.3,id22700,id90002
+id21200,chapter,"Constant Databases, Trees and Random Numbers",Chapter,Chapter,arabic,14,Chapter 14,,id90002
+id21206,section,Looking Up a Name,,,arabic,1,§14.1,id21200,id90002
+id21201,section,cdb,,,arabic,2,§14.2,id21200,id90002
+id21202,section,"Red-Black Trees, for Data That Changes",,,arabic,3,§14.3,id21200,id90002
+id21207,section,A Comparison That Lies,,,arabic,4,§14.4,id21200,id90002
+id21208,section,A Sort That Cannot Be Stalled,,,arabic,5,§14.5,id21200,id90002
+id21203,section,Hashing Under Attack,,,arabic,6,§14.6,id21200,id90002
+id21204,section,Random Numbers,,,arabic,7,§14.7,id21200,id90002
+id21205,section,Knowing the Machine,,,arabic,8,§14.8,id21200,id90002
+id21210,section,"The Searching, Sorting and Chance Families",,,arabic,9,§14.9,id21200,id90002
+id21211,section,Moving Over,,,arabic,10,§14.10,id21200,id90002
+id22900,chapter,The Rest of C's Library,Chapter,Chapter,arabic,15,Chapter 15,,id90002
+id22901,section,Headers That Became the Language,,,arabic,1,§15.1,id22900,id90002
+id22902,section,"Checks, Jumps and Variable Arguments",,,arabic,2,§15.2,id22900,id90002
+id22903,section,Moving Over,,,arabic,3,§15.3,id22900,id90002
+id21300,chapter,The Math Library,Chapter,Chapter,arabic,16,Chapter 16,,id90002
+id21301,section,On by Default,,,arabic,1,§16.1,id21300,id90002
+id21302,section,One Name per Function,,,arabic,2,§16.2,id21300,id90002
+id21307,section,"Greatest Common Divisor, Once",,,arabic,3,§16.3,id21300,id90002
+id21306,section,The Corners of Whole Numbers,,,arabic,4,§16.4,id21300,id90002
+id21308,section,Rotating a Vector,,,arabic,5,§16.5,id21300,id90002
+id21303,section,Algebras Live in the Library,,,arabic,6,§16.6,id21300,id90002
+id21304,section,Errors and Rounding,,,arabic,7,§16.7,id21300,id90002
+id21305,section,Exact Numbers and Units,,,arabic,8,§16.8,id21300,id90002
+id21310,section,The Rounding and Remainder Family,,,arabic,9,§16.9,id21300,id90002
+id21311,section,The Power and Logarithm Family,,,arabic,10,§16.10,id21300,id90002
+id21312,section,The Trigonometric Family,,,arabic,11,§16.11,id21300,id90002
+id21313,section,The Floating-Point Workshop,,,arabic,12,§16.12,id21300,id90002
+id21314,section,The Complex Family and Bit Arithmetic,,,arabic,13,§16.13,id21300,id90002
+id21315,section,Moving Over,,,arabic,14,§16.14,id21300,id90002
+id21400,chapter,Converting Between Numbers,Chapter,Chapter,arabic,17,Chapter 17,,id90002
+id21401,section,One Word: as,,,arabic,1,§17.1,id21400,id90002
+id21406,section,The Comparison That Is Backwards,,,arabic,2,§17.2,id21400,id90002
+id21402,section,Widening and Narrowing,,,arabic,3,§17.3,id21400,id90002
+id21403,section,From Floating Point,,,arabic,4,§17.4,id21400,id90002
+id21404,section,Exact and Inexact,,,arabic,5,§17.5,id21400,id90002
+id21407,section,Reading Bytes as a Number,,,arabic,6,§17.6,id21400,id90002
+id21405,section,Units,,,arabic,7,§17.7,id21400,id90002
+id21410,section,The Byte-Order and Conversion Family,,,arabic,8,§17.8,id21400,id90002
+id21411,section,Moving Over,,,arabic,9,§17.9,id21400,id90002
+id23000,chapter,Porting a C Program,Chapter,Chapter,arabic,18,Chapter 18,,id90002
+id23004,section,The Translator,,,arabic,1,§18.1,id23000,id90002
+id23001,section,One File at a Time,,,arabic,2,§18.2,id23000,id90002
+id23002,section,What to Tighten First,,,arabic,3,§18.3,id23000,id90002
+id23003,section,Reading What Came Out,,,arabic,4,§18.4,id23000,id90002
 id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,19,Chapter 19,,id90002
 id11007,section,What Goes Wrong Without a Recorded ABI,,,arabic,1,§19.1,id01100,id90002
 id11008,section,"A Structure, Byte by Byte",,,arabic,2,§19.2,id01100,id90002

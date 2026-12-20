@@ -68,10 +68,33 @@ for i in 0...buf.len { ... }
 ## {{s:id05003}} — References Without Sigil Soup: Address-Of and Prefix Dereference
 
 A *pointer* or *reference* simply holds the memory address where a value lives; *address-of* gets that memory location, and *dereferencing* follows the address to read or write the value stored there. Because `*` means multiplication and `&` means bitwise AND, C4 frees both characters from pointer duty:
-- **`@x`** takes the address of `x` (Pascal and Delphi precedent).
+- **`@x`** takes the address of `x` (BCPL's spelling, and Pascal's and Delphi's).
 - **`@T`** is the reference type (`define swap(a @T, b @T) where T is pod`, where `pod` means Plain Old Data: raw copyable bytes with no hidden destructors).
 - **References auto-deref** on ordinary use, keeping pointer-heavy code free of sigil clutter.
-- **Prefix `!r`** explicitly dereferences `r` when you need to name the pointee directly (matching C's prefix `*r`, avoiding Swift's postfix force-unwrap `x!`, and intentionally inverted from FORTH's `@` fetch and `!` store).
+- **Prefix `!r`** explicitly dereferences `r` when you need to name the pointee directly: C's prefix `*r`, not Swift's postfix force-unwrap `x!`.
+
+**Both sigils come home.** C descends from BCPL by way of B. In BCPL, `@E` is the address of a location and `!E` is the contents of the word that `E` points to, an operator first spelled `rv` and later `!`. B replaced it with the unary `*`, and C inherited that. C4's `@x` and `!r` return to the spelling of C's own grandparent. (Sources: Dennis Ritchie, *The Development of the C Language*; Martin Richards, *The BCPL Cintsys and Cintpos User Guide*, "Prefixed Expression Operators".)
+
+FORTH uses the same two characters differently:
+
+| Sigil | FORTH | BCPL and C4 |
+|---|---|---|
+| `@` | fetch: from an address to its value | address-of: from a variable to its address |
+| `!` | store a value at an address | dereference: the thing at an address, read or written |
+
+For `@` the inversion is complete. For `!` it is only half: `!p := 42` stores, as FORTH's `!` does, but `x := !p` fetches, which is FORTH's `@`. In C4, as in BCPL, the side of `:=` decides; in FORTH the word does. ML, in both its Standard ML and OCaml forms, sides with BCPL on loading: `!r` returns the value held in the reference cell `r`, and `r := v` stores `v` there, with no sigil.
+
+The two characters turn up around memory in other places too:
+
+| Where | Sigil | What it does there |
+|---|---|---|
+| PDP-11 assembly, on the machine where C grew up | `@` | "deferred" addressing: go through the address to reach the operand, as in `@(R1)+` |
+| BBC BASIC | `!` | read or write the four-byte word at an address |
+| Pascal (Turbo Pascal, Delphi, Free Pascal) | `@` | address-of |
+| MUMPS | `@` | indirection: use a variable's contents as the name |
+| Clojure | `@` | read the value held by a reference |
+| Haskell arrays | `!` | read the element at an index |
+| Scheme and Clojure | `!` | a name ending in it (`set!`, `swap!`) changes something, which is a store |
 
 ```c
 // Standard C: & overlaps bitwise AND; * overlaps multiply

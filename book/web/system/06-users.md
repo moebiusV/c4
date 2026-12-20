@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 6 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Time and Waiting →](07-time.html)
+[← Chapter 7 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Time and Waiting →](07-time.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 7 — Users and Privilege
+# Chapter 8 — Users and Privilege
 
 *The problem: a program that thinks it gave up its powers, and did not.*
 
-## §7.1 — The Answer That Changes Under You
+## §8.1 — The Answer That Changes Under You
 
 ```c
 #include <pwd.h>
@@ -33,7 +33,7 @@ match (user.lookup(name, in arena(a))) {
 
 `Missing` and `Failed` are different answers. In C both are a null pointer unless you remembered to clear `errno` first.
 
-## §7.2 — Stepping Down
+## §8.2 — Stepping Down
 
 A server starts with the administrator's powers to open a protected port, then gives them up.
 
@@ -56,7 +56,7 @@ match (user.drop_to(account)) {
 
 One call, the right order, and the compiler will not let the result go unread.
 
-## §7.3 — Giving Up What You No Longer Need
+## §8.3 — Giving Up What You No Longer Need
 
 Changing user is one way to step down. A program can also give up **kinds of work**. A web server that only reads files has no business starting other programs, and if a stranger takes control of it, the kernel should still refuse.
 
@@ -110,5 +110,5 @@ compile_when (defined(pledge) and defined(unveil)) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 6 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Time and Waiting →](07-time.html)
+[← Chapter 7 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Time and Waiting →](07-time.html)
 <!-- /web-nav-bot -->

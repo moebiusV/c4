@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 2 — Text In and Out: fmt and scan →](02-fmt-scan.html)
+[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Text In and Out: fmt and scan →](02-fmt-scan.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 1 — libc4: Errors and Buffers
+# Chapter 2 — libc4: Errors and Buffers
 
 *The problem: in C, the easiest thing to write is code that ignores failure.*
 
-## §1.1 — Results, Not errno
+## §2.1 — Results, Not errno
 
 ```c
 /* Standard C: V7 style, still current */
@@ -26,7 +26,7 @@ match (read(fd, buf)) {
 
 A `tunion` (a value that is exactly one of several named cases, and knows which) replaces the return code. `match` must list every case, so forgetting the failure will not compile. There is no `errno`. It was one variable for the whole program, which was fine with one thing happening at a time.
 
-## §1.2 — Writing All of It
+## §2.2 — Writing All of It
 
 The simplest case, writing some bytes, already has two ways to go wrong. `write` may write fewer bytes than asked, or be interrupted by a signal before writing any. Correct C looks like this, and every program needs it:
 
@@ -57,7 +57,7 @@ match (write_all(fd, data)) {
 }
 ```
 
-## §1.3 — Copying a File
+## §2.3 — Copying a File
 
 Put reading and writing together and we have a file copy. A first-year exercise, done completely:
 
@@ -96,7 +96,7 @@ define copy(src Fd, dst Fd) Copied {
 
 It is longer. Every line of the extra length is something that happens to real files, and the caller now learns which.
 
-## §1.4 — Borrowing From Better Libraries
+## §2.4 — Borrowing From Better Libraries
 
 In the 1990s Daniel J. Bernstein, writing mail and name-server programs that had to survive attack, stopped using most of C's library and wrote small routines of his own. Laurent Bercot's **skalibs** carries them forward. Several of their parts are simply part of C4:
 
@@ -109,7 +109,7 @@ In the 1990s Daniel J. Bernstein, writing mail and name-server programs that had
 
 High or low byte first matters because machines differ. Your PDP-11 has an order of its own for 32-bit numbers, and C4 can name that too.
 
-## §1.5 — Buffered Output Without stdio
+## §2.5 — Buffered Output Without stdio
 
 Asking the kernel to write one character at a time is slow, so programs collect output in a **buffer** and write it in one go.
 
@@ -126,11 +126,11 @@ match (out.flush()) {
 
 You supply the buffer (`space`), so nothing is allocated and you can see its size. There is no format string. `put_u64` brings in the code that prints a whole number and nothing else.
 
-## §1.6 — Values You Must Finish
+## §2.6 — Values You Must Finish
 
-A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files (Chapter 5). "Remember to clean up" stops being a habit and becomes a check.
+A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files (Chapter 6). "Remember to clean up" stops being a habit and becomes a check.
 
-## §1.7 — Giving Up Politely
+## §2.7 — Giving Up Politely
 
 A small program often has one right answer to failure: say why and stop.
 
@@ -140,7 +140,7 @@ die(111, ([3]str){ "serve", "cannot bind", addr });
 
 The program's name is passed in, not read from a global.
 
-## §1.8 — The stdio Family
+## §2.8 — The stdio Family
 
 `stdio.h` is the family most C programs meet first: open a stream, read or write it, close it. A `FILE *` is a descriptor with a buffer in front of it, which saves a great many trips to the kernel.
 
@@ -161,7 +161,7 @@ C4 keeps the idea, a buffer in front of a descriptor, and takes the habits out. 
 | `ferror`, `feof`, `clearerr`, `perror`, `strerror` | the result of each call | no flag to remember to ask about, no `errno` |
 | `stdin`, `stdout`, `stderr` | `stdin_fd` and friends | descriptors, not hidden streams |
 
-## §1.9 — Moving Over
+## §2.9 — Moving Over
 
 ```c
 FILE *f = fopen(path, "r");
@@ -197,5 +197,5 @@ match (open_at(dir, name, Read)) {
 <!-- web-nav-bot -->
 ---
 
-[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 2 — Text In and Out: fmt and scan →](02-fmt-scan.html)
+[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Text In and Out: fmt and scan →](02-fmt-scan.html)
 <!-- /web-nav-bot -->

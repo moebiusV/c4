@@ -118,6 +118,10 @@ define start() {
 
 A failed check reports the source place, the predicate's text and the offending value, then stops the program. The handler is replaceable under one documented name. With no handler linked, a trap is a single machine trap instruction, and the source place is recovered from debug information.
 
+**Restarts (decided; details tbd).** Trapping learns from Common Lisp's restarts. There, signalling a fault does not unwind the stack: a handler runs while the failing frame is still live, and chooses among the ways of going on that the code there has offered.
+
+*Proposed:* a failed check offers named restarts, such as using another value, retrying, or abandoning the enclosing operation; the handler picks one or lets the program stop. A value supplied to a restart passes the same check, so no restart can carry a bad value forward. With no handler linked, the single trap instruction remains, at no added cost. To settle: how a restart is declared, how handlers are established and nested, whether an unhandled overflow offers any restart, and what is allowed inside a signal or interrupt handler.
+
 ### S2.2 Things with a price
 
 The default `heap` allocator, the reflection tree, task groups and the residual `eval` are each a separate archive member, linked only when referenced:

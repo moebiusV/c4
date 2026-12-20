@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Object Files and the Linker →](14b-linking.html)
+[← Chapter 17 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — How Source Code Becomes a Running Program →](14b-linking.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 17 — Porting a C Program
+# Chapter 18 — Porting a C Program
 
 *The rule: the program keeps working while it moves.*
 
-## §17.1 — The Translator
+## §18.1 — The Translator
 
 You do not retype a C program. `c4 translate` reads C of every age, from the dialect of 1979 to today's, and writes it as C4. Your comments stay where you put them, and so does your indentation.
 
@@ -44,7 +44,7 @@ It translates what you wrote and does not guess what you meant. A pointer and a 
 
 Each dialect of C has a HyperBNF grammar, and a version of that grammar with **rewrite rules** (for each piece of C it recognises, what C4 to write) is the translator. The compiler comes from the same tool: the C4 grammar, wired to LLVM (the toolkit that turns it into machine code). The translator's first job was Unix, Seventh Edition.
 
-## §17.2 — One File at a Time
+## §18.2 — One File at a Time
 
 Do not rewrite a working program. Move it. C4 and C call each other and link together, so the program can run, and pass its tests, after every step.
 
@@ -62,7 +62,7 @@ pub extern "c" define legacy_log(msg *u8) i32;     // still in C
 
 You can also translate the whole tree at once and tighten at leisure. Either way there is no day on which the program does not work.
 
-## §17.3 — What to Tighten First
+## §18.3 — What to Tighten First
 
 | Order | Tighten | Why first |
 |---|---|---|
@@ -75,7 +75,7 @@ You can also translate the whole tree at once and tighten at leisure. Either way
 
 At the border between the two halves, C's promises are only promises. Check lengths and pointers as they cross into C4, once, and trust them afterwards.
 
-## §17.4 — Reading What Came Out
+## §18.4 — Reading What Came Out
 
 Most of it reads like the C you know. The translator handles these differences; know them before you edit.
 
@@ -94,5 +94,5 @@ When you replace a C library call with a libc4 one, find the chapter for its job
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 16 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Object Files and the Linker →](14b-linking.html)
+[← Chapter 17 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — How Source Code Becomes a Running Program →](14b-linking.html)
 <!-- /web-nav-bot -->

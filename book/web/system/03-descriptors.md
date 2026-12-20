@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 3 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Files and Temporary Files →](04-files.html)
+[← Chapter 4 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Files and Temporary Files →](04-files.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 4 — Descriptors
+# Chapter 5 — Descriptors
 
 *The problem: a file descriptor is a small integer, and C will do arithmetic with it.*
 
-## §4.1 — The Number That Gets Reused
+## §5.1 — The Number That Gets Reused
 
 ```c
 #include <unistd.h>
@@ -34,7 +34,7 @@ define done(log Fd, data Fd) {
 
 A new `Fd` is not passed to programs you start unless you say so.
 
-## §4.2 — Short Is Normal
+## §5.2 — Short Is Normal
 
 `read` and `write` may move fewer bytes than you asked, on a pipe, a socket or an interrupted call. C programs that assume otherwise work until the day the data is large.
 
@@ -55,7 +55,7 @@ int write_all(int fd, const char *p, size_t n)
 
 Everyone writes this loop, and some write it wrong. libc4 has it once, as `write_all` and `read_full`; the single transfer is still there under its own name when you want it.
 
-## §4.3 — The Descriptor Family
+## §5.3 — The Descriptor Family
 
 Below `stdio` are the Unix calls themselves. A **descriptor** is a small number standing for an open file, pipe, terminal or connection, and one set of calls serves them all. It is the best idea in the system and C4 does not touch it.
 
@@ -70,7 +70,7 @@ What is weak is the number. It is an `int`, so the compiler will add to it, stor
 | `dup`, `dup2`, `dup3` | `dup`, or the list given to `spawn` | who holds which descriptor is written down |
 | `fcntl` | one function per request | no untyped third argument |
 
-## §4.4 — Moving Over
+## §5.4 — Moving Over
 
 ```c
 while ((n = read(fd, buf, sizeof buf)) < 0 && errno == EINTR)
@@ -95,5 +95,5 @@ match (read(fd, @buf)) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Files and Temporary Files →](04-files.html)
+[← Chapter 4 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Files and Temporary Files →](04-files.html)
 <!-- /web-nav-bot -->

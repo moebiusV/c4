@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 18 — Object Files and the Linker](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
+[← Chapter 1 — How Source Code Becomes a Running Program](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
 
 ---
 <!-- /web-nav-top -->
@@ -14,7 +14,7 @@ In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable 
 
 C4 solves this at the object-file level: **the interface travels with the binary.**
 
-Unix has carried its binaries in three formats, `a.out`, COFF and ELF (Chapter 18). None of them records, by itself, what a function takes or how a structure is laid out. In 1979 the V7 C compiler put an underscore before every name, pushed arguments onto the stack from right to left, returned the result in `r0` and kept the **frame pointer** (which marks the running function's slice of the stack) in `r5`. Nothing in the `a.out` file said so, and one stale header silently corrupted the stack. ELF's named sections give C4 a place to put the missing truth, in ELF and in its Mach-O and PE counterparts, without breaking C compatibility.
+Unix has carried its binaries in three formats, `a.out`, COFF and ELF (Chapter 1). None of them records, by itself, what a function takes or how a structure is laid out. In 1979 the V7 C compiler put an underscore before every name, pushed arguments onto the stack from right to left, returned the result in `r0` and kept the **frame pointer** (which marks the running function's slice of the stack) in `r5`. Nothing in the `a.out` file said so, and one stale header silently corrupted the stack. ELF's named sections give C4 a place to put the missing truth, in ELF and in its Mach-O and PE counterparts, without breaking C compatibility.
 
 ## §19.1 — What Goes Wrong Without a Recorded ABI
 
@@ -212,5 +212,5 @@ Two facts from the later chapters belong in the interface artifact. Each artifac
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 18 — Object Files and the Linker](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
+[← Chapter 1 — How Source Code Becomes a Running Program](14b-linking.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 20 — What C's Runtime and Library Do Today →](17-c-today.html)
 <!-- /web-nav-bot -->

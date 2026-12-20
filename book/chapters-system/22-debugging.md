@@ -1,5 +1,7 @@
 # {{c:id20300}} — Debugging
 
+**Either preventable, or debuggable.**
+
 *The problem: the program stops, and tells you almost nothing.*
 
 To **debug** is to find out why a program did what it did. C4's rule is **debuggable, not preventive**: the language lets you do the direct thing, and then makes sure you can find out what happened.

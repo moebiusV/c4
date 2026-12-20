@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 8 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Running Programs and Jobs →](09-programs-jobs.html)
+[← Chapter 9 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — Running Programs and Jobs →](09-programs-jobs.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 9 — Signals
+# Chapter 10 — Signals
 
 *The problem: a signal handler runs in the middle of whatever you were doing, and C lets it do anything.*
 
-## §9.1 — What May Be Done in a Signal Handler
+## §10.1 — What May Be Done in a Signal Handler
 
 The handler itself is where C programs most often go wrong.
 
@@ -40,7 +40,7 @@ pub signal_safe define on_interrupt(sig i32) {
 
 `signal_safe` is a promise the compiler checks: the function, and everything it calls, does only what may be done there. Calling the buffered writer from it is a compile error that names the path of calls.
 
-## §9.2 — The Signal Family
+## §10.2 — The Signal Family
 
 A signal interrupts a program between any two instructions and runs a function you named. The family installs that function, sends signals, and holds them off for a while.
 
@@ -53,7 +53,7 @@ The difficulty is what the function may safely do, which is very little, and C g
 | `sigprocmask`, `sigsuspend` | `selfpipe` | a signal arrives as bytes you wait for like any other |
 | `abort` | `trap` | says what failed and where |
 
-## §9.3 — Moving Over
+## §10.3 — Moving Over
 
 ```c
 volatile sig_atomic_t stop;
@@ -76,5 +76,5 @@ pub signal_safe define on_interrupt(sig i32) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 8 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Running Programs and Jobs →](09-programs-jobs.html)
+[← Chapter 9 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — Running Programs and Jobs →](09-programs-jobs.html)
 <!-- /web-nav-bot -->

@@ -1,12 +1,12 @@
 <!-- web-nav-top -->
-[← Chapter 7 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Signals →](08-signals.html)
+[← Chapter 8 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Signals →](08-signals.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 8 — Time and Waiting
+# Chapter 9 — Time and Waiting
 
-## §8.1 — Time That Does Not Run Backwards
+## §9.1 — Time That Does Not Run Backwards
 
 Unix counts seconds since 1970. Every few years the astronomers have added a **leap second** to keep clocks in step with the Earth, and the Unix count then repeats itself. **TAI** (International Atomic Time) is a plain count of seconds that never repeats. Bernstein's code used it; skalibs keeps the idea but holds TAI, everyday clock time and lengths of time in look-alike structures, with "now" in a global variable.
 
@@ -19,7 +19,7 @@ let now := clock.read();
 let limit := now + seconds(30);
 ```
 
-## §8.2 — Measuring an Interval
+## §9.2 — Measuring an Interval
 
 The simplest use of a clock is to measure how long something takes.
 
@@ -45,7 +45,7 @@ define elapsed(work define()) Duration {
 
 A reading of the monotonic clock and a time of day are different types. Subtracting one from the other does not compile.
 
-## §8.3 — Deadlines, Not Timeouts
+## §9.3 — Deadlines, Not Timeouts
 
 A 30-second timeout on each of ten reads lets the whole job take five minutes. A **deadline** is a moment shared by all ten:
 
@@ -60,13 +60,13 @@ match (conn.read_until(buf, limit)) {
 
 Every call in libc4 that can wait takes one.
 
-## §8.4 — Waiting for Many Things
+## §9.4 — Waiting for Many Things
 
 A program often must wait for whichever happens first: a key press, a network message, a timer. `iopause`, from Bernstein, waits on a set of open files until a deadline.
 
 A **signal** is an interruption the kernel delivers to a program, such as the one your interrupt key sends. The function that catches it may run between any two instructions, so it can safely do almost nothing. The **selfpipe** trick has it write one byte into a pipe the program is also waiting on, turning an interruption into ordinary input.
 
-## §8.5 — The Time Family
+## §9.5 — The Time Family
 
 `time.h` has a count of seconds (`time_t`), a broken-down date (`struct tm`), and routines to turn one into the other and either into text. Unix added finer clocks, and calls for sleeping and waiting that each take time in a different shape.
 
@@ -82,7 +82,7 @@ The trouble is that moments, spans and dates all look like numbers or bare struc
 | `sleep`, `usleep`, `nanosleep`, `alarm` | `sleep_until` | takes a deadline, so an interruption does not lengthen the wait |
 | `select`, `poll` | `iopause` | one call, absolute deadline, any number of descriptors |
 
-## §8.6 — Moving Over
+## §9.6 — Moving Over
 
 ```c
 time_t start = time(NULL);
@@ -106,5 +106,5 @@ while (not ready() and clock.monotonic() < limit) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 7 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Signals →](08-signals.html)
+[← Chapter 8 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Signals →](08-signals.html)
 <!-- /web-nav-bot -->

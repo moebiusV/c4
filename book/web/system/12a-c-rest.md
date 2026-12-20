@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 13 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 15 — The Math Library →](13-math.html)
+[← Chapter 14 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](13-math.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 14 — The Rest of C's Library
+# Chapter 15 — The Rest of C's Library
 
 *The rule: what the language can do, the library need not.*
 
-## §14.1 — Headers That Became the Language
+## §15.1 — Headers That Became the Language
 
 Several of C's headers exist to patch over something the language lacks. When the language has it, the header has nothing left to do.
 
@@ -21,7 +21,7 @@ Several of C's headers exist to patch over something the language lacks. When th
 | `stdalign.h`, `stdnoreturn.h` | `align(N)`, `never` | part of the type |
 | `errno.h` | `tunion` results | see the first chapter |
 
-## §14.2 — Checks, Jumps and Variable Arguments
+## §15.2 — Checks, Jumps and Variable Arguments
 
 Three small facilities get round things C's functions cannot say. `assert` states a condition the types cannot. `setjmp` and `longjmp` return through many callers at once. `stdarg.h` lets one function take arguments of any number and kind, which it must then guess.
 
@@ -37,7 +37,7 @@ C4 can say all three directly: a condition in a type, a result that callers pass
 
 `longjmp` leaps out of the middle of a call chain, past every `free` and `close` on the way. Returning a result takes a line more in each caller, and nothing is left behind.
 
-## §14.3 — Moving Over
+## §15.3 — Moving Over
 
 ```c
 if (setjmp(env)) { cleanup(); return -1; }
@@ -59,5 +59,5 @@ match (parse(s)) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 13 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 15 — The Math Library →](13-math.html)
+[← Chapter 14 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](13-math.html)
 <!-- /web-nav-bot -->

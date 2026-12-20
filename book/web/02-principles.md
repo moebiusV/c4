@@ -24,7 +24,7 @@ You never have to lie about the bits to get static safety, and you never have to
 
 > Every fact about physical representation and runtime cost is knowable from the type.
 
-Nothing expensive looks free. If a string allocates on the heap, `in heap` is written in its type (`type String is [..]byte utf8 in heap`). If an integer addition is permitted to assume no overflow, `nowrap` is written in its type.
+Nothing expensive looks free. If a string allocates on the heap, `in heap` is written in its type (`type String is [..]byte utf8 in heap`). If an integer addition must never overflow, `nowrap` is written in its type, and the compiler enforces it.
 
 An equally important corollary emerged during the design chronicle: **the One Law is a discoverability law, not a verbosity tax.** Nobody wants to type `bit32 unsigned le wrap local` on every loop index. Defaults are fixed by the specification so code reads cleanly, while `--show-resolved` and `c4 explain` report every resolved width, byte order, padding byte, register slot, promotion, allocation, and loop-fusion choice on demand.
 

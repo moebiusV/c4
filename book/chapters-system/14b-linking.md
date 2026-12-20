@@ -1,6 +1,28 @@
-# {{c:id23100}} — Object Files and the Linker
+# {{c:id23100}} — How Source Code Becomes a Running Program
 
-*The rule: a program is assembled from parts, and you should know what is in them.*
+*The question: how does the text I typed become a program that runs?*
+
+You type a text file, you give one command, and something runs. Between the two lies the most useful story in the trade, and it is the thread this book hangs on. Here **a program that runs** means an **executable binary**: a file of machine instructions that the processor runs directly. The other way is to keep your text as it is and have another program, an **interpreter**, read it and carry it out as it goes, which is how the shell runs a script. There the processor is running the interpreter, never your code. A compiled program has been translated once, in advance, and needs no translator standing by.
+
+A nod to the other way. Nothing in a language settles which way it must be run, and an interpreted C4 is possible. C is the witness: **TCC**, the Tiny C Compiler, translates so fast that `tcc -run hello.c` runs a C file as if it were a script, and a first line of `#!/usr/bin/tcc -run` makes it one. Underneath it is still compiling, to machine code held in memory and never written to a file, so it is an interpreter in how it feels and a compiler in what it does. A true interpreter for C also exists: Robert Swierczek's **c4**, "C in four functions", about 500 lines that compile a small part of C into instructions for an imaginary processor and carry them out, and it can run its own source; despite the name, it is unrelated to the C4 of this book. This chapter takes the road that leaves a binary behind.
+
+Here is the whole road:
+
+```text
+source  main.c, square.c, fast.S
+   |    compiler
+assembly  main.s, square.s
+   |    assembler
+object files  main.o, square.o, fast.o ----> ar ----> archive  libx.a
+   |                                                     |
+   |    linker  <----------------------------------------+
+   |       |  `---> shared library  libx.so
+executable  prog  (an "executable binary")
+   |    kernel, then the dynamic loader, then crt0
+your main() is running
+```
+
+Every step leaves a file you can look inside, and every tool in this chapter is for looking. The pieces fit because they obey one agreement about names, registers and memory, the **ABI**.
 
 ## {{s:id23101}} — From Source to Program
 
@@ -226,9 +248,53 @@ libdir='/usr/local/lib'
 
 The file says where the real libraries are (`.so` and `.a`), what else they need, and which version this is. Only libtool reads it. The linker never does.
 
+## {{s:id23117}} — Why the Pieces Fit: The ABI
+
+`main.o` and `square.o` were compiled separately. Neither compiler run saw the other file. Yet `main` puts 7 where `square` looks for it, and finds 49 where `square` left it. Nothing in the linker arranged that. Both obeyed the same **ABI** (Application Binary Interface): the rules for how compiled code meets compiled code. Its heart is the **calling convention**, which says where the arguments go, where the result comes back, and which **registers** (the processor's own few, fast storage cells) a function must hand back unchanged.
+
+Ask the compiler for seven arguments and you can see it decide:
+
+```c
+long seven(long a, long b, long c, long d, long e, long f, long g);
+
+long call(void)
+{
+    return seven(1, 2, 3, 4, 5, 6, 7);
+}
+```
+
+```text
+$ gcc -O2 -S seven.c        # x86-64 Linux; directives trimmed
+call:
+        subq    $16, %rsp
+        movl    $6, %r9d
+        movl    $5, %r8d
+        movl    $4, %ecx
+        pushq   $7
+        movl    $3, %edx
+        movl    $2, %esi
+        movl    $1, %edi
+        call    seven@PLT
+        addq    $24, %rsp
+        ret
+```
+
+Six arguments go in registers, in a fixed order, and the seventh goes on the **stack** (the region of memory where each running function keeps its own things). Compile the same file for Windows on the same processor and the answer changes: four go in registers, `rcx`, `rdx`, `r8` and `r9`, and three on the stack. The processor did not change. The agreement did.
+
+| System | First arguments in | Result in | A function must preserve |
+|---|---|---|---|
+| PDP-11, V7 | none: all on the stack | `r0` | `r2` to `r5` |
+| 32-bit x86, Unix | none: all on the stack | `eax` | `ebx`, `esi`, `edi`, `ebp` |
+| x86-64, Linux and BSD | `rdi` `rsi` `rdx` `rcx` `r8` `r9` | `rax` | `rbx`, `rbp`, `r12` to `r15` |
+| x86-64, Windows | `rcx` `rdx` `r8` `r9` | `rax` | `rbx`, `rbp`, `rdi`, `rsi`, `r12` to `r15` |
+| 64-bit Arm | `x0` to `x7` | `x0` | `x19` to `x29` |
+| RISC-V | `a0` to `a7` | `a0` | `s0` to `s11` |
+
+The ABI says more than this: the size and alignment of every type, how a structure is laid out, how a large result is returned, how names are spelled in the symbol table, and how to ask the kernel for service. It is why a program can be built from several languages at once, and why an object file from one system is useless on another with the same processor. When the two sides disagree, the linker does not notice. What C4 does about that is {{c:id01100}}.
+
 ## {{s:id23107}} — a.out, COFF and ELF
 
-Unix object files and programs have had three formats.
+The bytes need a shape that the assembler, the linker and the kernel all understand. **`a.out` begat COFF, and COFF begat ELF** and, on the Windows side of the family, PE. Unix object files and programs have had three formats.
 
 The first was **`a.out`**, short for "assembler output", still the name a C compiler gives a program when you give it none. In 1979, on the PDP-11 under Research Unix V7, it was as plain as a format can be: code, data and a small symbol table with names of eight characters. With the underscore that C put in front, seven of them were yours.
 
@@ -245,6 +311,44 @@ COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with
 Apple's systems use **Mach-O**, named for the Mach kernel they grew from. It calls its shared libraries `.dylib`, and one file can carry code for several processors at once.
 
 The vocabulary changes and the ideas do not: sections, symbols, relocations, a linker and a loader.
+
+## {{s:id23118}} — DWARF: The Map Back to the Source
+
+Machine code has forgotten your line numbers, your variable names and your types. A debugger needs them back. Compile with `-g` and the compiler writes them down, in a format called **DWARF** (the name is a joke at ELF's expense), in sections of their own:
+
+```text
+$ gcc -g -c square.c
+$ readelf -S square.o | grep -o '\.debug[a-z_]*' | sort -u
+.debug_abbrev
+.debug_aranges
+.debug_info
+.debug_line
+.debug_line_str
+.debug_str
+$ objdump --dwarf=decodedline square.o      # trimmed
+File name     Line number    Starting address
+square.c                2                   0
+square.c                3                 0xb
+square.c                4                0x11
+```
+
+`.debug_line` says which instructions came from which line. `.debug_info` describes functions, variables and types, and where each variable lives while the program runs. None of it is executed, and `strip` removes it. On Linux and the BSDs it rides inside the ELF file or beside it; Apple's tools keep it in a separate `.dSYM` bundle; Microsoft's compiler uses a format of its own, in a `.pdb` file, while GCC on Windows puts DWARF into PE. {{c:id20300}} puts it to work.
+
+## {{s:id23119}} — Running It
+
+The linker's output is an **executable**, a file the kernel knows how to start. When the shell asks for it (the `execve` call), the kernel reads the headers at the front of the file, maps the code and data into a new memory image, and jumps to the **entry point** named there. For a dynamically linked program, the file also names a **dynamic loader**, which the kernel starts first; the loader brings in the shared libraries and fills the last holes.
+
+The entry point is not `main`. It is `_start`, in the startup code called **crt0**, which was linked in without your asking. It collects the arguments and the environment from the stack, sets up the library, calls `main`, and hands the result to `exit`.
+
+```text
+$ readelf -h prog | grep Entry
+  Entry point address:               0x1040
+$ nm prog | grep -w '_start\|main'
+0000000000001129 T main
+0000000000001040 T _start
+```
+
+That is the road from source to running program. The startup code has a chapter of its own, {{c:id20500}}, and the rest of this chapter is about the choices made on the way: what to link in, and when, and what the memory is allowed to do.
 
 ## {{s:id23109}} — Static and Dynamic Linking
 

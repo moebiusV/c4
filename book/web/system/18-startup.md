@@ -62,7 +62,7 @@ pub define main(args [][]u8) Status {
 
 No C4 function runs before `main`. Global values are constants, filled in when the program is built. (Constructors inside C libraries you link still run, because those libraries depend on them.)
 
-No C4 function runs after `main` either. There is no `atexit` list and no hidden flush. A buffered writer is a value your program holds, and the compiler refuses a program that can forget it (Chapter 1). The lost output and the doubled output both disappear.
+No C4 function runs after `main` either. There is no `atexit` list and no hidden flush. A buffered writer is a value your program holds, and the compiler refuses a program that can forget it (Chapter 2). The lost output and the doubled output both disappear.
 
 ## §21.4 — What Startup Keeps
 
