@@ -32,16 +32,12 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  FRONT COVER  (right panel)
 // ═══════════════════════════════════════════════════════════════════════════
-// The layout of an early systems-programming handbook: cream stock, three red
+// The layout of an early systems-programming handbook: three red
 // bars, an italic strapline, the title broken round one very large letterform.
 // Measures are from the top left corner of the trimmed front panel.
 
-#let cream = rgb("#DBD8CB")
 #let red   = rgb("#D6004C")
 #let roman = ("Nimbus Roman", "TeX Gyre Termes", "Liberation Serif")
-
-// cream runs under the spine too, so a fold that wanders shows no white sliver
-#place(top + left, dx: bd + tw, rect(width: sw + tw + bd, height: th + bd*2, fill: cream))
 
 #let bar(dy) = place(top + left, dx: fc-l + 0.36in, dy: bd + dy,
   rect(width: 5.20in, height: 0.09in, fill: red))
