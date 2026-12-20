@@ -85,5 +85,21 @@ define lock_down() {
 }
 ```
 
-Call them early: after the program has opened what it needs, and before it reads anything a stranger sent. Other systems have their own ways of doing this, and they differ enough that code using these two is OpenBSD code.
+Call them early: after the program has opened what it needs, and before it reads anything a stranger sent. libc4 provides these two where the system has them. Where it does not, using them is an error when you build, so nobody ships a program that only seems to be confined.
+
+A program meant for several systems says what to do on each. `compile_when` reads both branches and looks up the names in only the one that applies, so the other can use calls that do not exist here. The dropped branch leaves nothing in the program.
+
+```c4
+const target is intrinsic.config();
+
+compile_when (target.os = .openbsd) {
+    define confine() {
+        lock_down();                 // unveil and pledge, as above
+    }
+} else {
+    define confine() {
+        warn("running unconfined");  // or this system's own means
+    }
+}
+```
 
