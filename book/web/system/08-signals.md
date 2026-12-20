@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 7](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 →](09-programs-jobs.html)
+[← Chapter 7 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Running Programs and Jobs →](09-programs-jobs.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 8
+# Chapter 8 — Signals
 
 *The problem: a signal handler runs in the middle of whatever you were doing, and C lets it do anything.*
 
@@ -43,5 +43,5 @@ pub signal_safe define on_interrupt(sig i32) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 7](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 →](09-programs-jobs.html)
+[← Chapter 7 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Running Programs and Jobs →](09-programs-jobs.html)
 <!-- /web-nav-bot -->

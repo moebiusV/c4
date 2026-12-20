@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 11](11-network.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — The Math Library →](13-math.html)
+[← Chapter 11 — The Network](11-network.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — The Math Library →](13-math.html)
 
 ---
 <!-- /web-nav-top -->
@@ -101,5 +101,5 @@ skalibs discovers, when it is built, what the system it is on can do. In C4 thos
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 11](11-network.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — The Math Library →](13-math.html)
+[← Chapter 11 — The Network](11-network.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — The Math Library →](13-math.html)
 <!-- /web-nav-bot -->

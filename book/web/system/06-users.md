@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 5](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 →](07-time.html)
+[← Chapter 5 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Time and Waiting →](07-time.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 6
+# Chapter 6 — Users and Privilege
 
 *The problem: a program that thinks it gave up its powers, and did not.*
 
@@ -59,5 +59,5 @@ One call, the right order, and the compiler will not let the result go unread.
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 →](07-time.html)
+[← Chapter 5 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Time and Waiting →](07-time.html)
 <!-- /web-nav-bot -->

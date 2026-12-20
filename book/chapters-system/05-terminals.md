@@ -1,4 +1,4 @@
-# {{c:id22200}}
+# {{c:id22200}} — Terminals and Devices
 
 *The problem: a program changes your terminal and dies before changing it back.*
 

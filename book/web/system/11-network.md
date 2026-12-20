@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 10](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
+[← Chapter 10 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 11
+# Chapter 11 — The Network
 
 *The problem: the network agrees on a byte order, and your machine may not share it.*
 
@@ -52,5 +52,5 @@ A plain `connect` or `read` may wait longer than your user will. In libc4 every 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
+[← Chapter 10 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
 <!-- /web-nav-bot -->

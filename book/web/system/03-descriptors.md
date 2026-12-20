@@ -4,7 +4,7 @@
 ---
 <!-- /web-nav-top -->
 
-# Chapter 3
+# Chapter 3 — Descriptors
 
 *The problem: a file descriptor is a small integer, and C will do arithmetic with it.*
 

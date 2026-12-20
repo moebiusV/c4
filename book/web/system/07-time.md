@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 6](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 →](08-signals.html)
+[← Chapter 6 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Signals →](08-signals.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 7
+# Chapter 7 — Time and Waiting
 
 ## §7.1 — Time That Does Not Run Backwards
 
@@ -69,5 +69,5 @@ A **signal** is an interruption the kernel delivers to a program, such as the on
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 6](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 →](08-signals.html)
+[← Chapter 6 — Users and Privilege](06-users.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Signals →](08-signals.html)
 <!-- /web-nav-bot -->

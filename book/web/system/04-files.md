@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 3](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-terminals.html)
+[← Chapter 3 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Terminals and Devices →](05-terminals.html)
 
 ---
 <!-- /web-nav-top -->
@@ -111,5 +111,5 @@ Disks shared over a network keep weaker promises about renaming and syncing. How
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-terminals.html)
+[← Chapter 3 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Terminals and Devices →](05-terminals.html)
 <!-- /web-nav-bot -->

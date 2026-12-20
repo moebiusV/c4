@@ -10,15 +10,15 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Introduction: The Other Half of the System**](00-intro.html): Who this volume is for, the four promises, and the three names crt0, c4rt and libc4.
 - [**Chapter 1 — libc4: Errors and Buffers**](01-errors-buffers.html): Results in place of errno, buffered output without stdio, and values you must finish.
 - [**Chapter 2 — Text In and Out: fmt and scan**](02-fmt-scan.html): Scanning that reports overflow, formatting that knows its width, and no locale or format strings.
-- [**Chapter 3**](03-descriptors.html): A file descriptor that cannot be closed twice, leaked or read short by accident.
+- [**Chapter 3 — Descriptors**](03-descriptors.html): A file descriptor that cannot be closed twice, leaked or read short by accident.
 - [**Chapter 4 — Files and Temporary Files**](04-files.html): Saving a file so that it survives, temporary files that cannot leak, and directories held open.
-- [**Chapter 5**](05-terminals.html): A terminal mode you cannot forget to restore, and device requests with types.
-- [**Chapter 6**](06-users.html): Account lookups you own, and giving up privilege in one call that cannot be ignored.
-- [**Chapter 7**](07-time.html): Time that does not repeat, deadlines, and waiting for many things.
-- [**Chapter 8**](08-signals.html): What a handler may do, checked by the compiler.
-- [**Chapter 9**](09-programs-jobs.html): Starting programs without a shell, and endings you cannot misread.
-- [**Chapter 10**](10-ipc.html): Broken pipes as errors, socket paths that are never cut short, and passing descriptors.
-- [**Chapter 11**](11-network.html): Byte order held by the type, name lookup you own, and deadlines on every call.
+- [**Chapter 5 — Terminals and Devices**](05-terminals.html): A terminal mode you cannot forget to restore, and device requests with types.
+- [**Chapter 6 — Users and Privilege**](06-users.html): Account lookups you own, and giving up privilege in one call that cannot be ignored.
+- [**Chapter 7 — Time and Waiting**](07-time.html): Time that does not repeat, deadlines, and waiting for many things.
+- [**Chapter 8 — Signals**](08-signals.html): What a handler may do, checked by the compiler.
+- [**Chapter 9 — Running Programs and Jobs**](09-programs-jobs.html): Starting programs without a shell, and endings you cannot misread.
+- [**Chapter 10 — Talking Between Processes**](10-ipc.html): Broken pipes as errors, socket paths that are never cut short, and passing descriptors.
+- [**Chapter 11 — The Network**](11-network.html): Byte order held by the type, name lookup you own, and deadlines on every call.
 - [**Chapter 12 — Constant Databases, Trees and Random Numbers**](12-cdb-trees-random.html): The constant database, index-based trees, keyed hashing and random numbers.
 - [**Chapter 13 — The Math Library**](13-math.html): Math with no flags, one name per function for every kind of number, and algebras in the library.
 - [**Chapter 14 — Converting Between Numbers**](14-conversions.html): Conversions with named policies and no undefined cases.
@@ -28,8 +28,8 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Chapter 20 — Runtime Profiles: From Nothing to Living With C**](20-profiles.html): No runtime, C4's own, or C's: four profiles and the rules that keep C4 and C from colliding.
 - [**Chapter 21 — Inspecting a Binary**](21-inspecting.html): c4 explain, why each routine was linked, differences between releases, and generated C headers.
 - [**Chapter 22 — Debugging**](22-debugging.html): Ordinary tools, trap reports that name the bad value, and debugging with no runtime.
-- [**Chapter 23**](23-build.html): What make cannot see, one build command, and results remembered by their content.
-- [**Chapter 24**](24-format.html): One layout with no settings, printed from the grammar, and mechanical fixes.
+- [**Chapter 23 — Building**](23-build.html): What make cannot see, one build command, and results remembered by their content.
+- [**Chapter 24 — One Format**](24-format.html): One layout with no settings, printed from the grammar, and mechanical fixes.
 - [**Chapter 25 — Lineage: djb, skalibs, and What Changed**](25-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
 - [**Afterword: Open Questions**](26-open.html): The questions still to be decided.
 - [**Conclusion: A System You Can See Into**](27-conclusion.html): What the layers add up to, for the student and for the time traveller.

@@ -1,4 +1,4 @@
-# {{c:id22100}}
+# {{c:id22100}} — Descriptors
 
 *The problem: a file descriptor is a small integer, and C will do arithmetic with it.*
 

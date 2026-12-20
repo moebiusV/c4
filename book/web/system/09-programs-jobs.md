@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 8](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 →](10-ipc.html)
+[← Chapter 8 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Talking Between Processes →](10-ipc.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 9
+# Chapter 9 — Running Programs and Jobs
 
 *The problem: starting a program passes on more than you meant to, and its ending comes back as a packed number.*
 
@@ -75,5 +75,5 @@ Bernstein's and Bercot's programs each prepare one thing (a setting, a limit, a 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 8](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 →](10-ipc.html)
+[← Chapter 8 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Talking Between Processes →](10-ipc.html)
 <!-- /web-nav-bot -->

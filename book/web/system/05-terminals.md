@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 4 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-users.html)
+[← Chapter 4 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Users and Privilege →](06-users.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 5
+# Chapter 5 — Terminals and Devices
 
 *The problem: a program changes your terminal and dies before changing it back.*
 
@@ -68,5 +68,5 @@ match (tty.window_size()) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 4 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-users.html)
+[← Chapter 4 — Files and Temporary Files](04-files.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Users and Privilege →](06-users.html)
 <!-- /web-nav-bot -->

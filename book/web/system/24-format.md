@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 23](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
+[← Chapter 23 — Building](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 24
+# Chapter 24 — One Format
 
 *The problem: every team argues about where the braces go, and every change carries the argument with it.*
 
@@ -69,5 +69,5 @@ It leaves generated files alone; there the thing to fix is the generator. Like t
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 23](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
+[← Chapter 23 — Building](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
 <!-- /web-nav-bot -->

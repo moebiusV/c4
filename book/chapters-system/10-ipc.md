@@ -1,4 +1,4 @@
-# {{c:id22600}}
+# {{c:id22600}} — Talking Between Processes
 
 *The problem: two programs talking, and one of them leaves.*
 

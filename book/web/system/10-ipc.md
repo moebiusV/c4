@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 9](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 →](11-network.html)
+[← Chapter 9 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — The Network →](11-network.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 10
+# Chapter 10 — Talking Between Processes
 
 *The problem: two programs talking, and one of them leaves.*
 
@@ -54,5 +54,5 @@ match (peer.send_fd(log)) {       // log is gone from here
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 →](11-network.html)
+[← Chapter 9 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — The Network →](11-network.html)
 <!-- /web-nav-bot -->

@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 →](24-format.html)
+[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — One Format →](24-format.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 23
+# Chapter 23 — Building
 
 *The problem: the tool that builds your program does not know what your program is made of.*
 
@@ -82,5 +82,5 @@ The ideas are borrowed from the build systems of Zig and Go. Apart from recompil
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 →](24-format.html)
+[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — One Format →](24-format.html)
 <!-- /web-nav-bot -->

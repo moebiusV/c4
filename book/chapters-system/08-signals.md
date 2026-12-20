@@ -1,4 +1,4 @@
-# {{c:id22400}}
+# {{c:id22400}} — Signals
 
 *The problem: a signal handler runs in the middle of whatever you were doing, and C lets it do anything.*
 

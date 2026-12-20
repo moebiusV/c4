@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 →](03-descriptors.html)
+[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Descriptors →](03-descriptors.html)
 
 ---
 <!-- /web-nav-top -->
@@ -131,5 +131,5 @@ There is no place for the type and the conversion to disagree.
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 →](03-descriptors.html)
+[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Descriptors →](03-descriptors.html)
 <!-- /web-nav-bot -->
