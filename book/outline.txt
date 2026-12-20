@@ -102,6 +102,7 @@ d:id20001  Introduction: The Other Half of the System
 c:id01100  The ABI: The Interface Travels With the Binary
 s1:id11007  What Goes Wrong Without a Recorded ABI
 s1:id11008  A Structure, Byte by Byte
+s1:id11009  When a Structure Changes
 s1:id11001  Default C Linkage and Content-Addressed Interface Sections
 s1:id11002  The Two-Hash Verification Split
 s1:id11003  Opt-In Dual-Body Compilation in Private Sections

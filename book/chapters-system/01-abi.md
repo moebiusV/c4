@@ -71,6 +71,33 @@ pub struct Record {
 
 `u32 be` fixes the byte order as well. `c4 explain` prints each offset and each padding byte.
 
+## {{s:id11009}} — When a Structure Changes
+
+The commonest way to break a binary interface is the smallest edit: add one member.
+
+```c
+struct conn {
+    int  fd;
+    long bytes;          /* new: int flags; goes above this line */
+};
+extern struct conn table[64];
+```
+
+Every object file that reads `bytes` has its **offset**, its distance in bytes from the start of the structure, written into the instructions. `table` changes size too. Rebuild one of those files and not another, and the program links without complaint and reads the wrong bytes. `make` rebuilds what your rules mention, and the rules are written by hand.
+
+C4 keeps a **dependency graph**, a record on disk of which declaration uses which: who reads this member, who takes the size of that type, who refers to this variable, who copied that function's body into its own. Redefine a `struct` or a variable and the compiler follows the arrows and recompiles everything at the far end of them, and nothing else.
+
+```c4
+struct Conn {
+    fd    i32;
+    flags u32;           // new
+    bytes u64;
+}
+var table [64]Conn := zeroed;
+```
+
+No rule was written and none can be forgotten. A program built by someone else is beyond your graph; for that there is the recorded interface below, which refuses the mismatch instead of running it. {{c:id21900}} tells the rest of the story.
+
 ## {{s:id11001}} — Default C Linkage and Content-Addressed Interface Sections
 
 C4 is designed as a drop-in partner to C with zero surprising optimizations:

@@ -322,7 +322,8 @@ Borrowed from Zig and Go.
 
 Decided; details tbd. The unit of recompilation is the single function or piece of static storage, not the file or the module, as in Zig's incremental compilation.
 
-- The compiler records, for each declaration, what it depends on: the types, signatures, constants and inlined bodies it used.
+- The compiler records, for each declaration, what it depends on: the types, signatures, constants, variables and inlined bodies it used. The record is the complete dependency graph, kept on disk with the codebase graph (§12.2).
+- Redefine a `struct`, a `tunion`, a variable or a constant, and everything that depends on it is recompiled, however far along the graph. A change of layout reaches every declaration that used a size or an offset.
 - After an edit, only the declarations that changed, and those whose recorded dependencies changed, are compiled again. A new function body with the same signature touches its callers only where they inlined it.
 - The linker replaces the changed pieces in the existing output rather than writing it all again.
 - The result must behave exactly as a build from nothing does, and a test makes random edits and compares the two.
