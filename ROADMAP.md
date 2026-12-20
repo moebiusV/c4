@@ -37,6 +37,7 @@
 
 - [x] Specify the runtime, library, math, conversions and debugging ([`spec/c4-system.md`](spec/c4-system.md)).
 - [x] *Using C4 on a POSIX System*, Volume 2 of the books in [`book/`](book/), first draft.
+- [ ] Volume 2: reorder, loosely, on the topic order of a classic UNIX systems-programming text: standard I/O, low-level I/O, files and directories, device control, users, time, signals, running programs, job control, interprocess communication, networking, the file system, the rest; then what lies under them (ABI, startup, c4rt, profiles) and the tools. Details tbd.
 - [ ] c4rt and the `rt(none)` profile, with the symbol-table test (needs the Phase 3 backend).
 - [ ] crt0 and the `rt(c)` and `rt(c4)` profiles, with the mixed C/C4 link tests.
 - [ ] libc4: errors, buffers, `fmt`/`scan`, files and temporary files.
