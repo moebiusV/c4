@@ -72,4 +72,4 @@ Read the three in order. Each step removes something the programmer had to get r
 
 Several improvements need no new language. skalibs could sync the directory after a rename, use unnamed files where Linux offers them, gain a 64-bit cdb, key its hashes, report overflow as its own outcome, and ship manual pages and fuzz tests.
 
-Whether libc4 should be written afresh in C4 from these designs, which is the proposal, or call skalibs, is still to be decided.
+libc4 is written afresh in C4 from these designs.

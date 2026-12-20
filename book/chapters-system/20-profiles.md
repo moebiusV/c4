@@ -13,7 +13,7 @@ A **runtime profile** is a statement of which supporting code a program may use.
 | `rt(c4)` | C4's | yes | yes | no |
 | `rt(c)` | C's | yes | yes | yes |
 
-The profile is recorded inside the compiled file. (The four spellings, and which one an everyday program gets, are still to be decided.)
+The profile is recorded inside the compiled file.
 
 ## {{s:id20702}} — No Runtime at All
 

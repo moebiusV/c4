@@ -15,7 +15,11 @@ Several of C's headers exist to patch over something the language lacks. When th
 | `stdalign.h`, `stdnoreturn.h` | `align(N)`, `never` | part of the type |
 | `errno.h` | `tunion` results | see the first chapter |
 
-## {{s:id22902}} — From C's Library: assert, setjmp and stdarg
+## {{s:id22902}} — Checks, Jumps and Variable Arguments
+
+Three small facilities get round things C's functions cannot say. `assert` states a condition the types cannot. `setjmp` and `longjmp` return through many callers at once. `stdarg.h` lets one function take arguments of any number and kind, which it must then guess.
+
+C4 can say all three directly: a condition in a type, a result that callers pass up, and a slice or tuple whose types are known.
 
 | C | C4 | What the types change |
 |---|---|---|

@@ -47,7 +47,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 2: Using C4 on a POSIX System
 
-[**Web Contents**](book/web/system/) · 106-page [**PDF**](book/using-c4-on-a-posix-system.pdf) · [**PDF with covers**](book/using-c4-on-a-posix-system-full.pdf) · [**HTML**](book/using-c4-on-a-posix-system.html)
+[**Web Contents**](book/web/system/) · 105-page [**PDF**](book/using-c4-on-a-posix-system.pdf) · [**PDF with covers**](book/using-c4-on-a-posix-system-full.pdf) · [**HTML**](book/using-c4-on-a-posix-system.html)
 
 - [Introduction: The Other Half of the System](book/web/system/00-intro.html)
 - [Chapter 1 — libc4: Errors and Buffers](book/web/system/01-errors-buffers.html)
@@ -78,13 +78,12 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Chapter 26 — Building](book/web/system/23-build.html)
 - [Chapter 27 — One Format](book/web/system/24-format.html)
 - [Chapter 28 — Lineage: djb, skalibs, and What Changed](book/web/system/25-lineage.html)
-- [Afterword: Open Questions](book/web/system/26-open.html)
 - [Conclusion: A System You Can See Into](book/web/system/27-conclusion.html)
 - [Quick Reference Card: C4 on POSIX](book/web/system/28-quick-reference.html)
 
 ## Repository Layout
 
-- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (88 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (106 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
+- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (88 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (105 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.

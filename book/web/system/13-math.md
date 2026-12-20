@@ -126,7 +126,7 @@ An **algebra** here means a kind of number with its own rule for multiplying. Th
 quaternion : shape [4] product hamilton
 ```
 
-So `z * w` is sugar for a library function, the optimizer (the part of the compiler that rearranges code to run faster) still knows it may not swap the two, and a program without quaternions carries no quaternion code. Whether your own programs may declare algebras is still to be decided.
+So `z * w` is sugar for a library function, the optimizer (the part of the compiler that rearranges code to run faster) still knows it may not swap the two, and a program without quaternions carries no quaternion code.
 
 ## §15.7 — Errors and Rounding
 
@@ -138,11 +138,13 @@ What is the square root of minus one, in ordinary floating point? C answers with
 
 The square root of an exact 2 is not exact, so you must say which approximate type you want. **Units** follow the arithmetic: the square root of an area is a length, and `sin` accepts an angle or a plain number, not metres.
 
-The proposal, not yet decided, is that floating-point results are correctly rounded and therefore identical on every machine, with a named `fast` form for those who prefer speed.
+Floating-point results are correctly rounded and therefore identical on every machine, with a named `fast` form for those who prefer speed.
 
-## §15.9 — libm: Signs, Remainders and Rounding
+## §15.9 — The Rounding and Remainder Family
 
-Now the whole of `math.h`, family by family. C4 keeps the familiar names and drops the suffixes: there is no `fabsf` or `fabsl`.
+Now `math.h`, family by family. It names every function three times, once for each size of floating point, and reports trouble through `errno`, a floating-point flag, a special value, or some of these, depending on the system. C4 keeps the familiar names, once each.
+
+This first family takes a number to a nearby one: drop the sign, drop the fraction, find what is left over after dividing. C's integer versions live in `stdlib.h` under other names, and its many ways of rounding differ in ways few people can recite. C4 has one name for each job and takes the rounding from the name or the type.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -154,9 +156,9 @@ Now the whole of `math.h`, family by family. C4 keeps the familiar names and dro
 | `floor`, `ceil`, `trunc`, `round` | the same | exact on `decimal` and `rational` |
 | `rint`, `nearbyint` | `quantize` | rounds by the type's rule, not by a hidden setting |
 
-## §15.10 — libm: Powers, Roots and Logarithms
+## §15.10 — The Power and Logarithm Family
 
-A logarithm of a length means nothing, and C4 says so.
+Roots, powers, exponentials and logarithms are where `math.h` meets numbers it has no answer for: the root of a negative, the logarithm of zero, a result too large to hold. C answers with NaN or infinity and lets the program carry on. C4 lets you state the condition where the number arrives, and checks units besides.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -177,9 +179,9 @@ define side(area Area) f64 {
 
 Where C would hand back NaN and carry on, the condition is checked once, at the door.
 
-## §15.11 — libm: Angles and Special Functions
+## §15.11 — The Trigonometric Family
 
-Trigonometry takes an angle or a plain number, never metres.
+The circular and hyperbolic functions, their inverses, and a few special functions from statistics and physics. In C every angle is a `double` in radians by convention, and nothing stops you passing degrees. In C4 an angle has a unit, so the convention is checked.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -189,9 +191,9 @@ Trigonometry takes an angle or a plain number, never metres.
 | `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh` | the same | domain is a checked condition |
 | `erf`, `erfc`, `tgamma`, `lgamma` | the same | the sign of the gamma function is returned, not left in a global |
 
-## §15.12 — libm: Inside a Floating-Point Number
+## §15.12 — The Floating-Point Workshop
 
-For those who take numbers apart.
+A floating-point number is a sign, a fraction and a power of two. One family of routines takes it apart, puts it together and asks what sort it is. Another, `fenv.h`, changes how all arithmetic behaves and records what went wrong, in settings that every part of the program shares. C4 keeps the first and replaces the second with types.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -202,9 +204,9 @@ For those who take numbers apart.
 | `isnan`, `isinf`, `isfinite`, `isnormal`, `fpclassify` | `match (classify(x))` | the cases are listed and all must be handled |
 | `fesetround`, `fegetround`, `feclearexcept`, `fetestexcept` | none | rounding is part of the type; failure is part of the result |
 
-## §15.13 — libm: Complex Numbers and Beyond
+## §15.13 — The Complex Family and Bit Arithmetic
 
-`complex.h` repeats the math library under new names. Here the old names serve.
+`complex.h` repeats much of `math.h` with a `c` in front. The newest C adds headers for counting bits and for arithmetic that reports overflow. All are cases of one name per type of number, which C4 does not need: the argument's type picks the code.
 
 | C | C4 | What the types change |
 |---|---|---|

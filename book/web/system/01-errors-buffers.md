@@ -140,9 +140,13 @@ die(111, ([3]str){ "serve", "cannot bind", addr });
 
 The program's name is passed in, not read from a global.
 
-## §1.8 — From C's Library: stdio.h
+## §1.8 — The stdio Family
 
-C's standard input and output, and what stands in for each. The names on the C4 side are working names.
+`stdio.h` is the family most C programs meet first: open a stream, read or write it, close it. A `FILE *` is a descriptor with a buffer in front of it, which saves a great many trips to the kernel.
+
+Its members share three habits. They report trouble quietly, through a special value and a flag you must remember to ask about. They keep the buffer out of sight, so output can sit unwritten when a program dies, or be written twice after a `fork`. And they trust you about lengths.
+
+C4 keeps the idea, a buffer in front of a descriptor, and takes the habits out. The buffer is yours and you can see it. Every call says what happened. A writer must be finished before it goes away.
 
 | C | C4 | What the types change |
 |---|---|---|

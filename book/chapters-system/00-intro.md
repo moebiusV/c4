@@ -34,5 +34,3 @@ It begins where a working program begins, with the system: errors and output, de
 The main functions of the C library and `libm` are all here. A chapter that answers for some of them has a table headed **From C's Library**: the C name, what you write in C4, and what the types change. To find a function, find its job.
 
 This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and {{c:id23000}} shows how to move a whole program without ever breaking it.
-
-This is a design book, written ahead of the implementation. The names of the library calls in it are working names.

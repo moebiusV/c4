@@ -34,9 +34,9 @@
 | `c4 explain fn NAME` | registers, layout, and every routine the function calls |
 | `c4 explain link PROG` | why each routine is in the program |
 | `c4 abi-diff OLD NEW` | what clients must edit or recompile |
-| `c4 build` | build the program (planned) |
-| `c4 fmt` | the one layout (planned) |
-| `c4 fix` | mechanical changes to old code (planned) |
+| `c4 build` | build the program |
+| `c4 fmt` | the one layout |
+| `c4 fix` | mechanical changes to old code |
 | `c4 graph writers NAME` | every place a shared variable is changed |
 | `c4 graph effects NAME` | what a function can allocate, touch or ask of the kernel |
 | `--show-resolved` | the call behind each piece of sugar |

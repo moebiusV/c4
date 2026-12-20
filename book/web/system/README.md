@@ -36,6 +36,5 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Chapter 26 — Building**](23-build.html): What make cannot see, one build command, and results remembered by their content.
 - [**Chapter 27 — One Format**](24-format.html): One layout with no settings, printed from the grammar, and mechanical fixes.
 - [**Chapter 28 — Lineage: djb, skalibs, and What Changed**](25-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
-- [**Afterword: Open Questions**](26-open.html): The questions still to be decided.
 - [**Conclusion: A System You Can See Into**](27-conclusion.html): What the layers add up to, for the student and for the time traveller.
 - [**Quick Reference Card: C4 on POSIX**](28-quick-reference.html): C-to-C4 table, the profiles and the tools.

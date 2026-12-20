@@ -66,9 +66,11 @@ Leave out an arm and it does not compile. The process groups and the terminal ha
 
 Bernstein's and Bercot's programs each prepare one thing (a setting, a limit, a lock) and then turn into the next program in the chain. You will recognise the spirit. The library keeps the calls that make it easy.
 
-## {{s:id22510}} — From C's Library: Processes and Environment
+## {{s:id22510}} — The Process Family
 
-Starting programs and leaving them.
+Unix starts a program in two steps: `fork` makes a copy of the running one, `exec` replaces the copy with another. `wait` collects the result. `system` and `popen` are shortcuts that ask a shell to do it, and the environment is a global list that all of them pass along.
+
+The two steps are powerful and easy to get wrong between them. The shortcuts are easy and let your data be read as commands. `spawn` is meant to be as short as `system` and as safe as doing it by hand.
 
 | C | C4 | What the types change |
 |---|---|---|

@@ -64,7 +64,7 @@ c4 fix --diff      # show the changes
 c4 fix             # make them
 ```
 
-It leaves generated files alone; there the thing to fix is the generator. Like the build command, `c4 fmt` and `c4 fix` are a plan and not yet a ruling.
+It leaves generated files alone; there the thing to fix is the generator.
 
 <!-- web-nav-bot -->
 ---

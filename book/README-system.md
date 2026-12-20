@@ -1,6 +1,6 @@
 # Using C4 on a POSIX System
 
-Where C gets in your way, C4 makes a way. (33 documents)
+Where C gets in your way, C4 makes a way. (32 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-20</small>
 
@@ -9,8 +9,6 @@ for the first-year computer science student and for the PDP-11 programmer arrivi
 everything around the language: the binary interface, modules and concurrency, inspection and debugging tools, the startup code (crt0),
 the compiler's helper routines (c4rt), the runtime profiles from none at all to living beside C,
 the library (libc4) with its debt to djb and skalibs, the math library and number conversions.
-
-It is a design book, written ahead of the implementation; library call names are working names.
 
 ---
 
@@ -141,10 +139,6 @@ It is a design book, written ahead of the implementation; library call names are
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
 **[Chapter 28: Lineage: djb, skalibs, and What Changed](using-c4-on-a-posix-system.html#ch-25-lineage)**: What Bernstein wrote, what skalibs added, and what libc4 changes.
-
-<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
-
-**[Afterword: Open Questions](using-c4-on-a-posix-system.html#ch-26-open)**: The questions still to be decided.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 

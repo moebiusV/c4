@@ -60,9 +60,11 @@ A program often must wait for whichever happens first: a key press, a network me
 
 A **signal** is an interruption the kernel delivers to a program, such as the one your interrupt key sends. The function that catches it may run between any two instructions, so it can safely do almost nothing. The **selfpipe** trick has it write one byte into a pipe the program is also waiting on, turning an interruption into ordinary input.
 
-## {{s:id21110}} — From C's Library: time.h and Waiting
+## {{s:id21110}} — The Time Family
 
-In C a time, an interval and a calendar year are all integers. Here they are not.
+`time.h` has a count of seconds (`time_t`), a broken-down date (`struct tm`), and routines to turn one into the other and either into text. Unix added finer clocks, and calls for sleeping and waiting that each take time in a different shape.
+
+The trouble is that moments, spans and dates all look like numbers or bare structures, and several routines return a pointer to one shared static answer. C4 gives each its own type and hands you your own copy.
 
 | C | C4 | What the types change |
 |---|---|---|

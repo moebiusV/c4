@@ -52,7 +52,6 @@
 - Chapter 26 — Building
 - Chapter 27 — One Format
 - Chapter 28 — Lineage: djb, skalibs, and What Changed
-- Afterword: Open Questions
 - Conclusion: A System You Can See Into
 - Quick Reference Card: C4 on POSIX
 

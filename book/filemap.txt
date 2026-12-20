@@ -45,6 +45,5 @@ id20300:22-debugging.md
 id21900:23-build.md
 id22000:24-format.md
 id21500:25-lineage.md
-id21600:26-open.md
 id21800:27-conclusion.md
 id21700:28-quick-reference.md

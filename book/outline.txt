@@ -107,7 +107,7 @@ s1:id20802  Borrowing From Better Libraries
 s1:id20803  Buffered Output Without stdio
 s1:id20804  Values You Must Finish
 s1:id20805  Giving Up Politely
-s1:id20810  From C's Library: stdio.h
+s1:id20810  The stdio Family
 s1:id20811  Moving Over
 
 c:id20900  Text In and Out: fmt and scan
@@ -118,20 +118,20 @@ s1:id20903  fmt Knows Its Width
 s1:id20904  Every Kind of Number
 s1:id20907  Printing a Line
 s1:id20905  No Format Language
-s1:id20910  From C's Library: printf, scanf and atoi
+s1:id20910  The printf and scanf Families
 s1:id20911  Moving Over
 
 c:id22800  Strings, Memory and Characters
 s1:id22801  Where the Zero Byte Leads
-s1:id22802  From C's Library: string.h
-s1:id22803  From C's Library: malloc and free
-s1:id22804  From C's Library: ctype.h and Characters
+s1:id22802  The str and mem Families
+s1:id22803  The malloc Family
+s1:id22804  The ctype and wide-character Families
 s1:id22805  Moving Over
 
 c:id22100  Descriptors
 s1:id22101  The Number That Gets Reused
 s1:id22102  Short Is Normal
-s1:id22110  From C's Library: Descriptor Calls
+s1:id22110  The Descriptor Family
 s1:id22111  Moving Over
 
 c:id21000  Files and Temporary Files
@@ -142,7 +142,7 @@ s1:id21003  The C4 Way
 s1:id21007  Look Before You Leap, and Fall
 s1:id21004  Directories You Hold Open
 s1:id21005  Where Files Belong
-s1:id21010  From C's Library: Files and Directories
+s1:id21010  The File and Directory Family
 s1:id21011  Moving Over
 
 c:id22200  Terminals and Devices
@@ -158,12 +158,12 @@ s1:id21101  Time That Does Not Run Backwards
 s1:id21106  Measuring an Interval
 s1:id21102  Deadlines, Not Timeouts
 s1:id21103  Waiting for Many Things
-s1:id21110  From C's Library: time.h and Waiting
+s1:id21110  The Time Family
 s1:id21111  Moving Over
 
 c:id22400  Signals
 s1:id21107  What May Be Done in a Signal Handler
-s1:id22410  From C's Library: signal.h
+s1:id22410  The Signal Family
 s1:id22411  Moving Over
 
 c:id22500  Running Programs and Jobs
@@ -171,7 +171,7 @@ s1:id21108  Starting a Program in C
 s1:id21104  Running Programs Without a Shell
 s1:id22501  Stopped Is Not Finished
 s1:id21105  Small Sharp Tools
-s1:id22510  From C's Library: Processes and Environment
+s1:id22510  The Process Family
 s1:id22511  Moving Over
 
 c:id22600  Talking Between Processes
@@ -193,12 +193,12 @@ s1:id21208  A Sort That Cannot Be Stalled
 s1:id21203  Hashing Under Attack
 s1:id21204  Random Numbers
 s1:id21205  Knowing the Machine
-s1:id21210  From C's Library: Searching, Sorting and Chance
+s1:id21210  The Searching, Sorting and Chance Families
 s1:id21211  Moving Over
 
 c:id22900  The Rest of C's Library
 s1:id22901  Headers That Became the Language
-s1:id22902  From C's Library: assert, setjmp and stdarg
+s1:id22902  Checks, Jumps and Variable Arguments
 s1:id22903  Moving Over
 
 c:id21300  The Math Library
@@ -210,11 +210,11 @@ s1:id21308  Rotating a Vector
 s1:id21303  Algebras Live in the Library
 s1:id21304  Errors and Rounding
 s1:id21305  Exact Numbers and Units
-s1:id21310  libm: Signs, Remainders and Rounding
-s1:id21311  libm: Powers, Roots and Logarithms
-s1:id21312  libm: Angles and Special Functions
-s1:id21313  libm: Inside a Floating-Point Number
-s1:id21314  libm: Complex Numbers and Beyond
+s1:id21310  The Rounding and Remainder Family
+s1:id21311  The Power and Logarithm Family
+s1:id21312  The Trigonometric Family
+s1:id21313  The Floating-Point Workshop
+s1:id21314  The Complex Family and Bit Arithmetic
 s1:id21315  Moving Over
 
 c:id21400  Converting Between Numbers
@@ -225,7 +225,7 @@ s1:id21403  From Floating Point
 s1:id21404  Exact and Inexact
 s1:id21407  Reading Bytes as a Number
 s1:id21405  Units
-s1:id21410  From C's Library: Byte Order and Rounding Calls
+s1:id21410  The Byte-Order and Conversion Family
 s1:id21411  Moving Over
 
 c:id23000  Porting a C Program
@@ -325,7 +325,6 @@ s1:id21505  The Same Small Job Three Ways
 s1:id21503  What C4 Changes
 s1:id21504  What the Originals Could Take
 
-d:id21600  Afterword: Open Questions
 
 d:id21800  Conclusion: A System You Can See Into
 

@@ -128,9 +128,13 @@ There is no place for the type and the conversion to disagree.
 
 `printf` reads a little program, the format string, while your program runs, and trusts that the arguments match. C4 writes typed values one after another. It takes a few more keystrokes, it cannot mismatch, and only the conversions you use are linked.
 
-## §2.8 — From C's Library: printf, scanf and atoi
+## §2.8 — The printf and scanf Families
 
-The formatted family, all of it.
+These are two families and one design: a string of codes that says what types the other arguments are. `printf` writes by the codes, `scanf` reads by them, and each has members that work on a stream, on a string, or on an argument list. The `ato` and `strto` routines do the reading for a single number.
+
+The design's weakness is that the codes and the arguments can disagree, and then the program reads whatever happens to be there. Every member of both families inherits that. Compilers warn when the string is written out in the call, and cannot when it arrives at run time.
+
+C4 has no codes. The type of a value chooses how it is written, and the type you ask for chooses how text is read.
 
 | C | C4 | What the types change |
 |---|---|---|

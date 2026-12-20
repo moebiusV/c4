@@ -106,11 +106,13 @@ Every call takes an open directory and a name inside it. A full path such as `/h
 
 Short-lived files with no target go in the directory named by `XDG_RUNTIME_DIR`, private to one user and emptied at logout. Settings, data and caches go where the **XDG** rules (the Linux desktop's agreement about which directory holds what) put them, and the library hands you those directories already open.
 
-Disks shared over a network keep weaker promises about renaming and syncing. How the library reports that is still being worked out.
+Disks shared over a network keep weaker promises about renaming and syncing.
 
-## §5.8 — From C's Library: Files and Directories
+## §5.8 — The File and Directory Family
 
-Every path is taken relative to a directory you hold open.
+A second set of calls works on names rather than open files: rename, remove, make a directory, ask about a file, list what is in one. Each takes a path, and the system looks the path up afresh every time. Between one call and the next the thing behind a name can change, which is where most file attacks come from.
+
+C4 holds the directory open and works relative to it, and treats a half-made file as something you must finish.
 
 | C | C4 | What the types change |
 |---|---|---|

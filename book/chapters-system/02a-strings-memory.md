@@ -28,9 +28,11 @@ define greet(name Text) {
 }
 ```
 
-The names here and in the tables are working names.
+## {{s:id22802}} — The str and mem Families
 
-## {{s:id22802}} — From C's Library: string.h
+The `str` routines work on text ending in a zero byte: measure it, copy it, join it, compare it, search it, cut it up. The `mem` routines do the same to plain bytes, with a length you supply. The `n` variants, such as `strncpy`, were added to set limits, and each sets them its own way: `strncpy` may leave no terminating zero, while `strncat` counts only what it adds.
+
+With slices the two families become one. Text is bytes that happen to be UTF-8, and both carry their length. There is nothing left for the `n` variants to do.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -46,7 +48,11 @@ The names here and in the tables are working names.
 | `memset`, `explicit_bzero` | `fill`, `wipe` | `wipe` may not be optimized away |
 | `memcmp`, `memchr` | `a = b`, `find` | lengths included |
 
-## {{s:id22803}} — From C's Library: malloc and free
+## {{s:id22803}} — The malloc Family
+
+Four or five routines hand out memory and take it back. `malloc` takes a count of bytes and returns a pointer of no particular type; the program must compute the count, check the result, remember who owns the block, and free it exactly once. Each of those duties has its own well-known bug.
+
+In C4 the duties belong to types. A value says where it lives, its owner frees it, and an **arena** lets many values be freed in one stroke, which is how much C code wanted to work all along.
 
 | C | C4 | What the types change |
 |---|---|---|
@@ -58,9 +64,11 @@ The names here and in the tables are working names.
 
 A **growable** list may move when it grows, so C4 will not let you keep an address into it across a change. Keep the index.
 
-## {{s:id22804}} — From C's Library: ctype.h and Characters
+## {{s:id22804}} — The ctype and wide-character Families
 
-`isalpha(c)` takes an `int`. Hand it a `char` holding an accented letter, which on many machines is negative, and the behavior is undefined.
+`ctype.h` asks what kind of character this is and changes its case. It was designed when a character was seven bits of ASCII. **Locales** came later, a program-wide setting that changes what these routines and the comparing routines mean, and `wchar_t` added a second kind of string beside the first, of a size that differs between systems.
+
+`isalpha(c)` takes an `int`. Hand it a `char` holding an accented letter, which on many machines is negative, and the behavior is undefined. C4 has one kind of text, UTF-8, and one type for a single character.
 
 | C | C4 | What the types change |
 |---|---|---|

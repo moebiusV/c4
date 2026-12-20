@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 27 — One Format](24-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](26-open.html)
+[← Chapter 27 — One Format](24-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](27-conclusion.html)
 
 ---
 <!-- /web-nav-top -->
@@ -78,10 +78,10 @@ Read the three in order. Each step removes something the programmer had to get r
 
 Several improvements need no new language. skalibs could sync the directory after a rename, use unnamed files where Linux offers them, gain a 64-bit cdb, key its hashes, report overflow as its own outcome, and ship manual pages and fuzz tests.
 
-Whether libc4 should be written afresh in C4 from these designs, which is the proposal, or call skalibs, is still to be decided.
+libc4 is written afresh in C4 from these designs.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 27 — One Format](24-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](26-open.html)
+[← Chapter 27 — One Format](24-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](27-conclusion.html)
 <!-- /web-nav-bot -->

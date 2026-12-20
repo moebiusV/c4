@@ -34,9 +34,11 @@ pub signal_safe define on_interrupt(sig i32) {
 
 `signal_safe` is a promise the compiler checks: the function, and everything it calls, does only what may be done there. Calling the buffered writer from it is a compile error that names the path of calls.
 
-## {{s:id22410}} — From C's Library: signal.h
+## {{s:id22410}} — The Signal Family
 
-The compiler checks what a handler may do.
+A signal interrupts a program between any two instructions and runs a function you named. The family installs that function, sends signals, and holds them off for a while.
+
+The difficulty is what the function may safely do, which is very little, and C gives no help in knowing it. The C4 versions make the compiler the one who knows.
 
 | C | C4 | What the types change |
 |---|---|---|

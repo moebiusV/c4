@@ -91,9 +91,9 @@ The order is in the type. On a machine where it matches, the compiler loads four
 
 Centimetres to metres is a change of scale, done with the type's rounding rule. Metres to seconds is not a conversion at all and does not compile. The units exist only while compiling and leave no trace in the program.
 
-## §16.8 — From C's Library: Byte Order and Rounding Calls
+## §16.8 — The Byte-Order and Conversion Family
 
-Functions that exist only to convert, and the one word that replaces them.
+C gathers its conversions in odd corners: `htonl` and its kin with the networking headers, `lround` in `math.h`, the widest-integer routines in `inttypes.h`. They are one job, turning a value of one type into another, and in C4 they are one word, `as`.
 
 | C | C4 | What the types change |
 |---|---|---|

@@ -55,9 +55,11 @@ int write_all(int fd, const char *p, size_t n)
 
 Everyone writes this loop, and some write it wrong. libc4 has it once, as `write_all` and `read_full`; the single transfer is still there under its own name when you want it.
 
-## §4.3 — From C's Library: Descriptor Calls
+## §4.3 — The Descriptor Family
 
-These are POSIX calls, the floor that `stdio` stands on.
+Below `stdio` are the Unix calls themselves. A **descriptor** is a small number standing for an open file, pipe, terminal or connection, and one set of calls serves them all. It is the best idea in the system and C4 does not touch it.
+
+What is weak is the number. It is an `int`, so the compiler will add to it, store it where a length belongs, close it twice, or use it after closing, when it may already name another file.
 
 | C | C4 | What the types change |
 |---|---|---|

@@ -147,9 +147,11 @@ var sim Rng := rng_seeded(7);  // repeatable, never for secrets
 
 skalibs discovers, when it is built, what the system it is on can do. In C4 those answers are constants known while compiling, so code for a facility your system lacks is removed entirely.
 
-## §13.9 — From C's Library: Searching, Sorting and Chance
+## §13.9 — The Searching, Sorting and Chance Families
 
-What `stdlib.h` and `search.h` offer here.
+`stdlib.h` and `search.h` hold a small set of general tools: sort an array, search it, keep a table or a tree, make up numbers. Being general in C means being passed `void *`, an element size and a comparison function, and trusting that all three agree.
+
+With generics the element type is known, so the agreement is checked. Some of these routines also keep one hidden table or one hidden seed for the whole program; in C4 each is a value you hold.
 
 | C | C4 | What the types change |
 |---|---|---|

@@ -67,7 +67,7 @@ define limit(n usize) usize {
 
 The signature is the same, so a caller is compiled again only if it had taken this body into its own. A build made this way must behave exactly like one made from nothing.
 
-Zig does this today, and C4 will too. The details are still to be worked out.
+Zig does this, and so does C4.
 
 ## §26.5 — Remembering by Content
 
@@ -77,7 +77,7 @@ Three savings follow. A change that leaves a module's interface byte for byte th
 
 When it finishes, the build says what it rebuilt and why.
 
-The ideas are borrowed from the build systems of Zig and Go. Apart from recompiling only what changed, they are a plan and not yet a ruling.
+The ideas are borrowed from the build systems of Zig and Go.
 
 <!-- web-nav-bot -->
 ---
