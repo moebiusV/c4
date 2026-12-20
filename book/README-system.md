@@ -19,6 +19,7 @@ It is a design book, written ahead of the implementation; library call names are
 | Format | Link | Created | Updated |
 |---|---|---|---|
 | PDF | [using-c4-on-a-posix-system.pdf](using-c4-on-a-posix-system.pdf) | 2026-12-19 | 2026-12-19 |
+| PDF with covers | [using-c4-on-a-posix-system-full.pdf](using-c4-on-a-posix-system-full.pdf) | 2026-12-19 | 2026-12-19 |
 | HTML | [using-c4-on-a-posix-system.html](using-c4-on-a-posix-system.html) | 2026-12-19 | 2026-12-19 |
 
 ## Contents

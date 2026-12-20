@@ -1,8 +1,7 @@
 // Print cover — Using C4 on a POSIX System
 // 6x9 in trade paperback, single integrated spread (KDP / Lulu compatible).
-// Typographic cover in the manner of a classic programming-language text:
-// white page, double blue rules, a very large blue letterform, light
-// capitals above and below, the author in blue.  No picture.
+// Typographic front in the manner of an early systems-programming handbook;
+// the back is the blurb and the safe on white.
 // buildabook cover rewrites the spine width below.
 // Compile: typst compile cover.typ using-c4-on-a-posix-system-cover.pdf
 
@@ -33,39 +32,38 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  FRONT COVER  (right panel)
 // ═══════════════════════════════════════════════════════════════════════════
+// The layout of an early systems-programming handbook: cream stock, three red
+// bars, an italic strapline, the title broken round one very large letterform.
+// Measures are from the top left corner of the trimmed front panel.
 
-#let rw = 4.1in                                  // width of the rules
-#let rx = fc-l + (tw - rw)/2
-#let at(dy, body) = place(top + left, dx: fc-l, dy: bd + dy,
-  block(width: tw, align(center, body)))
-#let rule1(dy) = place(top + left, dx: rx, dy: bd + dy, line(length: rw, stroke: 0.8pt + ink))
-// Double rule: a black and a blue line with a tiny gap between them
-#let rule2(dy, top-black: true) = {
-  let first  = if top-black { ink } else { blue }
-  let second = if top-black { blue } else { ink }
-  place(top + left, dx: rx, dy: bd + dy, line(length: rw, stroke: 0.9pt + first))
-  place(top + left, dx: rx, dy: bd + dy + 0.045in, line(length: rw, stroke: 0.9pt + second))
-}
+#let cream = rgb("#DBD8CB")
+#let red   = rgb("#D6004C")
+#let roman = ("Nimbus Roman", "TeX Gyre Termes", "Liberation Serif")
 
-#rule2(1.05in)                       // black, blue
+// cream runs under the spine too, so a fold that wanders shows no white sliver
+#place(top + left, dx: bd + tw, rect(width: sw + tw + bd, height: th + bd*2, fill: cream))
 
-// Title, upper part
-#at(1.225in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[USING])
-#rule1(1.79in)
+#let bar(dy) = place(top + left, dx: fc-l + 0.36in, dy: bd + dy,
+  rect(width: 5.20in, height: 0.09in, fill: red))
+#let line-at(dy, side, body) = place(top + left, dx: fc-l + 0.38in, dy: bd + dy,
+  block(width: 5.15in, align(side, body)))
+#let it(size, body) = text(font: roman, style: "italic", fill: ink, size: size)[#body]
 
-// The large letterform
-#at(2.5in, text(fill: blue, size: 205pt, weight: "bold", tracking: -0.03em)[C4])
+#bar(0.12in)
+#line-at(0.34in, center, it(21pt)[POSIX Systems Programming])
 
-#rule1(5.255in)
+#line-at(1.62in, left, it(34pt)[Using])
+#bar(2.06in)
 
-#at(5.395in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[ON A \ POSIX SYSTEM])
+#place(top + left, dx: fc-l, dy: bd + 2.15in,
+  block(width: tw, height: 4.15in, align(center + horizon,
+    text(font: roman, fill: ink, size: 325pt, top-edge: "cap-height", bottom-edge: "baseline", tracking: -0.02em)[C4])))
 
-#rule2(6.55in, top-black: false)       // blue, black
+#bar(6.30in)
+#line-at(6.52in, right, it(34pt)[on a POSIX System])
 
-#at(6.75in, text(font: serif, fill: ink, size: 12pt, tracking: 0.2em)[VOLUME TWO])
-
-// Author
-#at(7.1in, text(font: serif, fill: blue, size: 19pt, tracking: 0.08em)[DAVID WALTHER])
+#line-at(8.00in, right, it(17pt)[David Walther])
+#line-at(8.46in, right, text(font: roman, fill: ink, size: 22pt)[Volume Two])
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
@@ -85,8 +83,8 @@
   )
 }
 
-#spine-text("Using C4 on a POSIX System", size: 12pt, dy: 3.3in)
-#spine-text("DAVID WALTHER", size: 8.5pt, dy: 7.35in, tracking: 0.18em, weight: "regular")
+#spine-text("Using C4 on a POSIX System", size: 12pt, fill: ink, dy: 3.3in)
+#spine-text("DAVID WALTHER", size: 8.5pt, fill: ink, dy: 7.35in, tracking: 0.18em, weight: "regular")
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  BACK COVER  (left panel)
