@@ -70,6 +70,89 @@ $ readelf -r main.o          # trimmed
 
 At byte `000e` of the code goes the way to `square`; at `0014`, the way to `total`. (The types say how to compute the number, and they differ from one processor to another.)
 
+## {{s:id23116}} — From a .S File to a .o File
+
+Assembly language is where the mapping can be seen with nothing in between. Each **directive** (a line beginning with a dot) says where the following bytes go, each instruction becomes bytes, and each label becomes a name for a place. A file ending in `.S` is passed through C's preprocessor first; one ending in `.s` goes straight to the assembler.
+
+```text
+        .text
+        .globl  square
+square:
+        movl    %edi, %eax
+        imull   %edi, %eax
+        incl    calls(%rip)
+        ret
+
+        .globl  cube
+cube:
+        pushq   %rbx
+        movl    %edi, %ebx
+        call    square
+        imull   %ebx, %eax
+        popq    %rbx
+        ret
+
+        .data
+        .globl  limit
+limit:
+        .long   100
+
+        .bss
+calls:
+        .zero   4
+```
+
+| In the source | In the object file |
+|---|---|
+| `.text`, `.data`, `.bss` | the section that receives what follows |
+| an instruction | its bytes, appended to `.text` |
+| `.long 100` | four bytes in `.data` |
+| `.zero 4` | four bytes of `.bss`: only the size is recorded |
+| a label, `square:` | a symbol: a name, a section and a distance from its start |
+| `.globl square` | other files may use the name |
+| a label without `.globl` | a local symbol, seen only in this file |
+
+```text
+$ cc -c demo.S
+$ nm demo.o
+0000000000000000 b calls
+000000000000000c T cube
+0000000000000000 D limit
+0000000000000000 T square
+```
+
+The capital letters are the global names and the small `b` is the local one. Now the instructions, read back out of the object file:
+
+```text
+$ objdump -d demo.o          # trimmed
+0000000000000000 <square>:
+   0:	89 f8                	mov    %edi,%eax
+   2:	0f af c7             	imul   %edi,%eax
+   5:	ff 05 00 00 00 00    	incl   0x0(%rip)        # b <square+0xb>
+   b:	c3                   	ret
+
+000000000000000c <cube>:
+   c:	53                   	push   %rbx
+   d:	89 fb                	mov    %edi,%ebx
+   f:	e8 00 00 00 00       	call   14 <cube+0x8>
+  14:	0f af c3             	imul   %ebx,%eax
+  17:	5b                   	pop    %rbx
+  18:	c3                   	ret
+```
+
+Look at the zeros in `incl` and in `call`. Those are the holes, and each has its relocation:
+
+```text
+$ readelf -r demo.o          # trimmed
+  Offset   Type             Name
+  0007     R_X86_64_PC32    .bss - 4
+  0010     R_X86_64_PLT32   square - 4
+```
+
+The counter `calls` is local, so its relocation names the start of `.bss`. `square` is global, so the call is left for the linker even though the function is in the same file: a shared library might have to let another `square` take its place.
+
+A C compiler takes the same road. `cc -S square.c` stops at the assembly, and you can read what it wrote.
+
 ## {{s:id23103}} — What the Linker Does
 
 The linker does three things. It gathers the sections of the same kind from all the object files, all the `.text` together, all the `.data` together. It finds, for every undefined name, the one file that defines it. Then it fills in the holes, now that everything has an address.

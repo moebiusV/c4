@@ -245,6 +245,7 @@ s1:id23003  Reading What Came Out
 c:id23100  Object Files and the Linker
 s1:id23101  From Source to Program
 s1:id23102  Inside a .o File
+s1:id23116  From a .S File to a .o File
 s1:id23103  What the Linker Does
 s1:id23104  Archives: ar and .a Files
 s1:id23105  Shared Libraries: .so, and How It Differs From .o

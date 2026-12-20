@@ -123,19 +123,20 @@ id23003,section,Reading What Came Out,,,arabic,4,§17.4,id23000,id90002
 id23100,chapter,Object Files and the Linker,Chapter,Chapter,arabic,18,Chapter 18,,id90002
 id23101,section,From Source to Program,,,arabic,1,§18.1,id23100,id90002
 id23102,section,Inside a .o File,,,arabic,2,§18.2,id23100,id90002
-id23103,section,What the Linker Does,,,arabic,3,§18.3,id23100,id90002
-id23104,section,Archives: ar and .a Files,,,arabic,4,§18.4,id23100,id90002
-id23105,section,"Shared Libraries: .so, and How It Differs From .o",,,arabic,5,§18.5,id23100,id90002
-id23106,section,Libtool's .la Files,,,arabic,6,§18.6,id23100,id90002
-id23107,section,"a.out, COFF and ELF",,,arabic,7,§18.7,id23100,id90002
-id23108,section,The Cousins: PE and Mach-O,,,arabic,8,§18.8,id23100,id90002
-id23109,section,Static and Dynamic Linking,,,arabic,9,§18.9,id23100,id90002
-id23113,section,Why Plan 9 Has Only Static Linking,,,arabic,10,§18.10,id23100,id90002
-id23110,section,Position-Independent Code and PIE,,,arabic,11,§18.11,id23100,id90002
-id23111,section,"Writable or Executable, Not Both",,,arabic,12,§18.12,id23100,id90002
-id23115,section,Why a JIT Is Hard on OpenBSD,,,arabic,13,§18.13,id23100,id90002
-id23112,section,What C4 Adds,,,arabic,14,§18.14,id23100,id90002
-id23114,section,Use From Other Languages,,,arabic,15,§18.15,id23100,id90002
+id23116,section,From a .S File to a .o File,,,arabic,3,§18.3,id23100,id90002
+id23103,section,What the Linker Does,,,arabic,4,§18.4,id23100,id90002
+id23104,section,Archives: ar and .a Files,,,arabic,5,§18.5,id23100,id90002
+id23105,section,"Shared Libraries: .so, and How It Differs From .o",,,arabic,6,§18.6,id23100,id90002
+id23106,section,Libtool's .la Files,,,arabic,7,§18.7,id23100,id90002
+id23107,section,"a.out, COFF and ELF",,,arabic,8,§18.8,id23100,id90002
+id23108,section,The Cousins: PE and Mach-O,,,arabic,9,§18.9,id23100,id90002
+id23109,section,Static and Dynamic Linking,,,arabic,10,§18.10,id23100,id90002
+id23113,section,Why Plan 9 Has Only Static Linking,,,arabic,11,§18.11,id23100,id90002
+id23110,section,Position-Independent Code and PIE,,,arabic,12,§18.12,id23100,id90002
+id23111,section,"Writable or Executable, Not Both",,,arabic,13,§18.13,id23100,id90002
+id23115,section,Why a JIT Is Hard on OpenBSD,,,arabic,14,§18.14,id23100,id90002
+id23112,section,What C4 Adds,,,arabic,15,§18.15,id23100,id90002
+id23114,section,Use From Other Languages,,,arabic,16,§18.16,id23100,id90002
 id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,19,Chapter 19,,id90002
 id11007,section,What Goes Wrong Without a Recorded ABI,,,arabic,1,§19.1,id01100,id90002
 id11008,section,"A Structure, Byte by Byte",,,arabic,2,§19.2,id01100,id90002

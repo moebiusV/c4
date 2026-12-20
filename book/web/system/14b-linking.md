@@ -76,7 +76,90 @@ $ readelf -r main.o          # trimmed
 
 At byte `000e` of the code goes the way to `square`; at `0014`, the way to `total`. (The types say how to compute the number, and they differ from one processor to another.)
 
-## §18.3 — What the Linker Does
+## §18.3 — From a .S File to a .o File
+
+Assembly language is where the mapping can be seen with nothing in between. Each **directive** (a line beginning with a dot) says where the following bytes go, each instruction becomes bytes, and each label becomes a name for a place. A file ending in `.S` is passed through C's preprocessor first; one ending in `.s` goes straight to the assembler.
+
+```text
+        .text
+        .globl  square
+square:
+        movl    %edi, %eax
+        imull   %edi, %eax
+        incl    calls(%rip)
+        ret
+
+        .globl  cube
+cube:
+        pushq   %rbx
+        movl    %edi, %ebx
+        call    square
+        imull   %ebx, %eax
+        popq    %rbx
+        ret
+
+        .data
+        .globl  limit
+limit:
+        .long   100
+
+        .bss
+calls:
+        .zero   4
+```
+
+| In the source | In the object file |
+|---|---|
+| `.text`, `.data`, `.bss` | the section that receives what follows |
+| an instruction | its bytes, appended to `.text` |
+| `.long 100` | four bytes in `.data` |
+| `.zero 4` | four bytes of `.bss`: only the size is recorded |
+| a label, `square:` | a symbol: a name, a section and a distance from its start |
+| `.globl square` | other files may use the name |
+| a label without `.globl` | a local symbol, seen only in this file |
+
+```text
+$ cc -c demo.S
+$ nm demo.o
+0000000000000000 b calls
+000000000000000c T cube
+0000000000000000 D limit
+0000000000000000 T square
+```
+
+The capital letters are the global names and the small `b` is the local one. Now the instructions, read back out of the object file:
+
+```text
+$ objdump -d demo.o          # trimmed
+0000000000000000 <square>:
+   0:	89 f8                	mov    %edi,%eax
+   2:	0f af c7             	imul   %edi,%eax
+   5:	ff 05 00 00 00 00    	incl   0x0(%rip)        # b <square+0xb>
+   b:	c3                   	ret
+
+000000000000000c <cube>:
+   c:	53                   	push   %rbx
+   d:	89 fb                	mov    %edi,%ebx
+   f:	e8 00 00 00 00       	call   14 <cube+0x8>
+  14:	0f af c3             	imul   %ebx,%eax
+  17:	5b                   	pop    %rbx
+  18:	c3                   	ret
+```
+
+Look at the zeros in `incl` and in `call`. Those are the holes, and each has its relocation:
+
+```text
+$ readelf -r demo.o          # trimmed
+  Offset   Type             Name
+  0007     R_X86_64_PC32    .bss - 4
+  0010     R_X86_64_PLT32   square - 4
+```
+
+The counter `calls` is local, so its relocation names the start of `.bss`. `square` is global, so the call is left for the linker even though the function is in the same file: a shared library might have to let another `square` take its place.
+
+A C compiler takes the same road. `cc -S square.c` stops at the assembly, and you can read what it wrote.
+
+## §18.4 — What the Linker Does
 
 The linker does three things. It gathers the sections of the same kind from all the object files, all the `.text` together, all the `.data` together. It finds, for every undefined name, the one file that defines it. Then it fills in the holes, now that everything has an address.
 
@@ -92,7 +175,7 @@ multiple definition of `square'
 
 The linker knows names and nothing else. It cannot tell that two files disagree about what `square` takes.
 
-## §18.4 — Archives: ar and .a Files
+## §18.5 — Archives: ar and .a Files
 
 A library of a hundred object files would be tiresome to list. **`ar`** packs them into one file, an **archive**, ending in `.a`, with an index of which member defines which name. It does not compress and does not link. It is older than most things that use it.
 
@@ -113,7 +196,7 @@ undefined reference to `square'
 $ cc main.o libsq.a -o prog  # right: who needs comes before who supplies
 ```
 
-## §18.5 — Shared Libraries: .so, and How It Differs From .o
+## §18.6 — Shared Libraries: .so, and How It Differs From .o
 
 A **shared object**, ending in `.so`, is also built from object files, and it is not one of them.
 
@@ -131,7 +214,7 @@ $ cc main.o -L. -lsq -o prog
 
 A `.o` is raw material. A `.so` has already been through the linker: its sections are merged, its internal holes filled, and it has a table of the names it offers to others. You cannot take it apart into the objects it came from.
 
-## §18.6 — Libtool's .la Files
+## §18.7 — Libtool's .la Files
 
 Look in a library directory and you may meet files ending in `.la`. They are not binaries at all. **Libtool**, a tool that hides how different systems build libraries, writes them, and they are plain text:
 
@@ -147,7 +230,7 @@ libdir='/usr/local/lib'
 
 The file says where the real libraries are (`.so` and `.a`), what else they need, and which version this is. Only libtool reads it. The linker never does.
 
-## §18.7 — a.out, COFF and ELF
+## §18.8 — a.out, COFF and ELF
 
 Unix object files and programs have had three formats.
 
@@ -159,7 +242,7 @@ Modern Linux and BSD systems use **ELF** (Executable and Linkable Format). Inste
 
 **Java** is a pun on COFF(ee), and the joke is obvious to any Unix beard from the old days. James Gosling, who made Java, was an old Unix hand at Sun. The essence of Java is not the language. Java is meant to be a universal executable with a runtime attached. The compiled **bytecode** (instructions for an imaginary processor, which every real one can carry out) *is* the format, and a Java program is that compiled bytecode. Even the **JAR** is just a Java archive, kin to what `ar` and `cpio` make. And Java and COFF have four letters each, in keeping with ELF and `a.out`: short names, a habit from the days of small machines like the PDP-11.
 
-## §18.8 — The Cousins: PE and Mach-O
+## §18.9 — The Cousins: PE and Mach-O
 
 COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it. Windows calls its shared libraries **DLLs**.
 
@@ -167,7 +250,7 @@ Apple's systems use **Mach-O**, named for the Mach kernel they grew from. It cal
 
 The vocabulary changes and the ideas do not: sections, symbols, relocations, a linker and a loader.
 
-## §18.9 — Static and Dynamic Linking
+## §18.10 — Static and Dynamic Linking
 
 With **static linking** every routine the program needs is copied into it. With **dynamic linking** the program records the names of shared libraries, and a **dynamic loader** (`ld.so`) finds them each time the program starts.
 
@@ -194,7 +277,7 @@ The loader must fill holes too, and it would be wasteful to patch the instructio
 
 C4 does not choose for you. The same source links either way.
 
-## §18.10 — Why Plan 9 Has Only Static Linking
+## §18.11 — Why Plan 9 Has Only Static Linking
 
 **Plan 9**, the system the makers of Unix built to follow it, has no shared libraries at all. They had seen them and said no.
 
@@ -204,7 +287,7 @@ What others do with plug-ins, Plan 9 mostly does with **file servers**: a separa
 
 It is a good answer where you control the whole system. Most of us do not.
 
-## §18.11 — Position-Independent Code and PIE
+## §18.12 — Position-Independent Code and PIE
 
 A shared library cannot know where in memory it will be put. Its code must work anywhere, so it finds things by their distance from the current instruction and through the GOT. That is **position-independent code** (the `-fPIC` above).
 
@@ -217,13 +300,13 @@ stat: ELF 64-bit LSB executable, statically linked
 spie: ELF 64-bit LSB pie executable, static-pie linked
 ```
 
-## §18.12 — Writable or Executable, Not Both
+## §18.13 — Writable or Executable, Not Both
 
 The loader gives each part of a program its permissions: code may be run and not changed; data may be changed and not run. The rule is called **W^X**, "write or execute". It defeats the oldest attack, which is to write instructions into a buffer and jump to them.
 
 A **JIT** (just-in-time compiler) writes instructions while the program runs, and then runs them. It needs what W^X forbids, so it must write first and then change the permission, or ask for an exception. C4 compiles ahead of time and asks for neither. Even its `eval`, where a program needs it, is an interpreter, which reads instructions as data and writes none.
 
-## §18.13 — Why a JIT Is Hard on OpenBSD
+## §18.14 — Why a JIT Is Hard on OpenBSD
 
 **OpenBSD** turns more of these protections on than most systems, and turns them on by default. Each one is one more thing a JIT must get past.
 
@@ -239,7 +322,7 @@ None of this makes a JIT impossible. It makes one that was written with other sy
 
 C4 is compiled ahead of time and meets none of these. Where a program needs `eval`, it gets an interpreter, which reads instructions as data and writes none.
 
-## §18.14 — What C4 Adds
+## §18.15 — What C4 Adds
 
 C4 makes ordinary object files. A `pub` function is an ordinary symbol, and `nm`, `ar`, `ld` and the debuggers work on C4 output as they are.
 
@@ -251,7 +334,7 @@ pub define square(x i32) i32 {
 
 What C4 adds rides in sections of its own, which the linker carries along: above all, a record of what each function takes and how each structure is laid out. That is what the linker could not check in the example above, and it is the subject of Chapter 19. The tools for asking a finished program what is in it, and why, come in Chapter 24.
 
-## §18.15 — Use From Other Languages
+## §18.16 — Use From Other Languages
 
 A great many programs are written in languages that run inside another program: Python, Ruby, Lua, Java, the Lisps. The interpreter or virtual machine was built long before your program. It cannot link your library in. It can only load it **while running**, which is what `dlopen` and `dlsym` do: open a `.so`, then ask it for a name. That is the main reason dynamic loading is not going away.
 
