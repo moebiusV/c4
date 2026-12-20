@@ -6,6 +6,8 @@
 
 ## S0. Governing Requirements
 
+This document holds only what C4 changes or adds. The language specification's rule applies to the system too: where this document is silent, C and POSIX stand, and the books about them still apply.
+
 1. **The C library done right and the C runtime done right.** libc4, crt0 and c4rt are what C's library and runtime should have been. They are not wrappers around them.
 2. **No conflict with C.** A C4 program or library links together with the platform's crt and libc, and with C code that uses them, and nothing collides.
 3. **No runtime at all, when asked.** A C4 program compiles and runs with no runtime linked in, as an Ada program can.
@@ -197,6 +199,18 @@ Buffered input and output without stdio; `fmt` and `scan`; TAI time with absolut
 - Replacing and not replacing an existing file are different calls (`RENAME_NOREPLACE` where available).
 - Scratch files with no target go in `$XDG_RUNTIME_DIR`; other files are placed by the XDG Base Directory rules.
 - Network file systems weaken these guarantees; which calls report that is *tbd*.
+
+### S4.6 System interfaces (proposed)
+
+Only what differs from C is listed. A call not mentioned is the POSIX call with a `tunion` result. Names are sketches.
+
+- **Descriptors** are a distinct, linear type, not an `int`: closed or passed on exactly once, close-on-exec unless asked otherwise. Reading and writing have whole-buffer forms that finish short transfers and resume after an interruption.
+- **Terminals and devices:** changing the terminal mode returns the old mode as a linear value that must be restored. Device requests are typed, one function per request; there is no `ioctl` taking any pointer.
+- **Users and privilege:** account lookups return values the caller owns, never static storage. Giving up privilege is one call that sets the supplementary groups, the group and the user in that order, and its failure must be handled.
+- **Signals:** handlers are `signal_safe`, checked by the compiler.
+- **Programs and jobs:** `spawn` takes a list of arguments and names every descriptor the child inherits. Exit status is a `tunion`: exited, killed or stopped.
+- **Pipes and local sockets:** a broken pipe is a returned error. libc4 does not change a signal's disposition by itself. A socket path that does not fit is an error, never truncated.
+- **Networking:** ports and addresses are `be` types, so byte order cannot be forgotten. Name lookup returns a list in the caller's arena. Every call that can wait takes a deadline.
 
 ---
 

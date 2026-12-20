@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 18 — Lineage: djb, skalibs, and What Changed](18-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](20-conclusion.html)
+[← Chapter 25 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](27-conclusion.html)
 
 ---
 <!-- /web-nav-top -->
@@ -35,5 +35,5 @@ The names of the library calls, which function each piece of sugar stands for, t
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 18 — Lineage: djb, skalibs, and What Changed](18-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](20-conclusion.html)
+[← Chapter 25 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](27-conclusion.html)
 <!-- /web-nav-bot -->

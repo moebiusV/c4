@@ -24,24 +24,31 @@
 
 ### Volume 2 — Using C4 on a POSIX System
 - Introduction: The Other Half of the System
-- Chapter 1 — The ABI: The Interface Travels With the Binary
-- Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability
-- Chapter 3 — Inspecting a Binary
-- Chapter 4 — Debugging
-- Chapter 5 — Building
-- Chapter 6 — One Format
-- Chapter 7 — What C's Runtime and Library Do Today
-- Chapter 8 — Startup: crt0
-- Chapter 9 — c4rt: What the Compiler Calls
-- Chapter 10 — Runtime Profiles: From Nothing to Living With C
-- Chapter 11 — libc4: Errors and Buffers
-- Chapter 12 — Text In and Out: fmt and scan
-- Chapter 13 — Files and Temporary Files
-- Chapter 14 — Time, Events, Signals and Processes
-- Chapter 15 — Constant Databases, Trees and Random Numbers
-- Chapter 16 — The Math Library
-- Chapter 17 — Converting Between Numbers
-- Chapter 18 — Lineage: djb, skalibs, and What Changed
+- Chapter 1 — libc4: Errors and Buffers
+- Chapter 2 — Text In and Out: fmt and scan
+- Chapter 3 — Descriptors
+- Chapter 4 — Files and Temporary Files
+- Chapter 5 — Terminals and Devices
+- Chapter 6 — Users and Privilege
+- Chapter 7 — Time and Waiting
+- Chapter 8 — Signals
+- Chapter 9 — Running Programs and Jobs
+- Chapter 10 — Talking Between Processes
+- Chapter 11 — The Network
+- Chapter 12 — Constant Databases, Trees and Random Numbers
+- Chapter 13 — The Math Library
+- Chapter 14 — Converting Between Numbers
+- Chapter 15 — The ABI: The Interface Travels With the Binary
+- Chapter 16 — Modules, Concurrency, and Whole-Program Debuggability
+- Chapter 17 — What C's Runtime and Library Do Today
+- Chapter 18 — Startup: crt0
+- Chapter 19 — c4rt: What the Compiler Calls
+- Chapter 20 — Runtime Profiles: From Nothing to Living With C
+- Chapter 21 — Inspecting a Binary
+- Chapter 22 — Debugging
+- Chapter 23 — Building
+- Chapter 24 — One Format
+- Chapter 25 — Lineage: djb, skalibs, and What Changed
 - Afterword: Open Questions
 - Conclusion: A System You Can See Into
 - Quick Reference Card: C4 on POSIX

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — libc4: Errors and Buffers →](01-errors-buffers.html)
 
 ---
 <!-- /web-nav-top -->
@@ -27,10 +27,18 @@ This volume is written for the same two readers as the first.
 
 **crt0** (C runtime, object zero: an old Unix name) is the startup code, from the moment the kernel hands over control to your `main`, and back out again. **c4rt** is the set of helper routines that the compiler calls on your behalf, the ones you never wrote a call to. **libc4** is the library you call on purpose.
 
+## Your C books still apply
+
+C4 is C, brought up to date. What you know about Unix and about C is still true, and the good books about them are still good. This one goes on top of them. It says what C4 changes or adds. **Where it says nothing, do it the C way.**
+
+## The order of the book
+
+It begins where a working program begins, with the system: errors and output, descriptors and files, terminals and users, time, signals, other programs and the network. Each chapter shows only what C4 changes; where the Unix call is already right, it is left alone and not explained again. Then it goes underneath, to the binary interface, the startup code, the runtime and the tools.
+
 This is a design book, written ahead of the implementation. The names of the library calls in it are working names.
 
 <!-- web-nav-bot -->
 ---
 
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 1 — libc4: Errors and Buffers →](01-errors-buffers.html)
 <!-- /web-nav-bot -->

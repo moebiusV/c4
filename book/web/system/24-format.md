@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
+[← Chapter 23](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 6
+# Chapter 24
 
 *The problem: every team argues about where the braces go, and every change carries the argument with it.*
 
-## §6.1 — The Argument Nobody Wins
+## §24.1 — The Argument Nobody Wins
 
 ```c
 int sum(int *v,int n){int s=0;
@@ -37,13 +37,13 @@ c4 fmt
 
 There is one layout. A difference between two versions is a difference in the program.
 
-## §6.2 — The Grammar Prints What It Parses
+## §24.2 — The Grammar Prints What It Parses
 
 The C4 compiler reads source with a parser generated from a **grammar**, a short description of which sequences of words make a program. The same description can be run the other way, from the parsed tree back to text. A new construct is formatted the day it can be parsed, because there is no second program to teach.
 
 Two tests keep it honest. Formatting twice must give the same bytes as formatting once. The formatted file must parse to the same tree as the file you started with.
 
-## §6.3 — Comments Must Survive
+## §24.3 — Comments Must Survive
 
 ```c4
 define sum(v []i32) i64 {
@@ -55,7 +55,7 @@ define sum(v []i32) i64 {
 
 A compiler throws comments away; they mean nothing to the machine. A formatter must not. The grammar therefore has to carry each comment along with the line it belongs to. Today's core grammar skips them, so this comes first.
 
-## §6.4 — Changing Old Code
+## §24.4 — Changing Old Code
 
 Languages change. Once a tool can read a program and write it back without disturbing the rest, it can also make a repeated change for you: rename a library call, replace an old form with a new one.
 
@@ -69,5 +69,5 @@ It leaves generated files alone; there the thing to fix is the generator. Like t
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
+[← Chapter 23](23-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Lineage: djb, skalibs, and What Changed →](25-lineage.html)
 <!-- /web-nav-bot -->

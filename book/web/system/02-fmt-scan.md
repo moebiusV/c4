@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
+[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 →](03-descriptors.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 12 — Text In and Out: fmt and scan
+# Chapter 2 — Text In and Out: fmt and scan
 
 *The problem: C cannot reliably tell you whether a string was a number.*
 
 A computer holds a number as bits. People read and type digits. Going from digits to bits is **scanning** (or parsing); going from bits to digits is **formatting**.
 
-## §12.1 — Three Ways to Get It Wrong
+## §2.1 — Three Ways to Get It Wrong
 
 ```c
 int n = atoi("99999999999");     /* undefined behavior */
@@ -22,7 +22,7 @@ long v = strtol(s, &end, 10);    /* set errno = 0 first, then
 
 **From 1979:** V7's `atoi` had the same gap. In a room full of colleagues typing at terminals that was tolerable. Today the digits may come from a stranger who is trying numbers until one breaks you.
 
-## §12.2 — scan Says What Happened
+## §2.2 — scan Says What Happened
 
 ```c4
 pub tunion Scanned {
@@ -41,7 +41,7 @@ match (scan_u64(text)) {
 
 `used` is how many bytes were read. One form hands you the rest of the line; another treats leftovers as an error. You choose by which you call.
 
-## §12.3 — Reading a Port Number
+## §2.3 — Reading a Port Number
 
 A complete example shows how much C leaves to the caller. The whole job: a string from a configuration file must become a number from 1 to 65535.
 
@@ -80,7 +80,7 @@ define parse_port(s []u8) Parsed {
 
 The range is stated once, in the type, and the three ways to fail are three names.
 
-## §12.4 — fmt Knows Its Width
+## §2.4 — fmt Knows Its Width
 
 How long can a printed number be? In C this is folklore. C4 computes it from the type:
 
@@ -91,13 +91,13 @@ fmt(@text, count);        // a u64 needs at most 20 digits
 
 A buffer too small for the type does not compile.
 
-## §12.5 — Every Kind of Number
+## §2.5 — Every Kind of Number
 
 `fmt` and `scan` handle whole numbers of any width in any base from 2 to 36 (your octal included), floating point, decimals, fractions, version numbers and quantities with units.
 
 **Floating point** is the computer's approximate form for numbers with a fractional part. C4 prints the *shortest* text that reads back as the same value, so `0.1` prints as `0.1`, and reading it back gives the *nearest* value the machine can hold. A decimal keeps its places: `12.50` stays `12.50`. There is no locale: a decimal point is a point on every machine.
 
-## §12.6 — Printing a Line
+## §2.6 — Printing a Line
 
 Going the other way, from numbers to text, C's usual tool is printf.
 
@@ -124,12 +124,12 @@ define report(out @Writer, name []u8, n usize, secs f64) {
 
 There is no place for the type and the conversion to disagree.
 
-## §12.7 — No Format Language
+## §2.7 — No Format Language
 
 `printf` reads a little program, the format string, while your program runs, and trusts that the arguments match. C4 writes typed values one after another. It takes a few more keystrokes, it cannot mismatch, and only the conversions you use are linked.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
+[← Chapter 1 — libc4: Errors and Buffers](01-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 3 →](03-descriptors.html)
 <!-- /web-nav-bot -->
