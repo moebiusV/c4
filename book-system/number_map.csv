@@ -1,0 +1,92 @@
+uuid,kind,title,label,short,style,n,rendered,parent
+id00001,division,Introduction: The Other Half of the System,,,,,Introduction: The Other Half of the System,
+id00100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,1,Chapter 1,
+id01001,section,Default C Linkage and Content-Addressed Interface Sections,,,arabic,1,§1.1,id00100
+id01002,section,The Two-Hash Verification Split,,,arabic,2,§1.2,id00100
+id01003,section,Opt-In Dual-Body Compilation in Private Sections,,,arabic,3,§1.3,id00100
+id01004,section,"Function Identity, Sidecar Mangling, and Alias Versioning",,,arabic,4,§1.4,id00100
+id01005,section,"Header Emission, Inspection Tooling, and the Bridge to Assembly",,,arabic,5,§1.5,id00100
+id01006,section,The ABI and the System,,,arabic,6,§1.6,id00100
+id00200,chapter,Inspecting a Binary,Chapter,Chapter,arabic,2,Chapter 2,
+id02001,section,Asking About One Function,,,arabic,1,§2.1,id00200
+id02002,section,"What Got Linked, and Why",,,arabic,2,§2.2,id00200
+id02003,section,Comparing Two Releases,,,arabic,3,§2.3,id00200
+id02004,section,Headers for C,,,arabic,4,§2.4,id00200
+id00300,chapter,Debugging,Chapter,Chapter,arabic,3,Chapter 3,
+id03001,section,Ordinary Tools Work,,,arabic,1,§3.1,id00300
+id03002,section,A Failed Check Says What Failed,,,arabic,2,§3.2,id00300
+id03003,section,The Codebase Knows Itself,,,arabic,3,§3.3,id00300
+id03004,section,Looking at Types While It Runs,,,arabic,4,§3.4,id00300
+id03005,section,When There Is No Runtime,,,arabic,5,§3.5,id00300
+id00400,chapter,What C's Runtime and Library Do Today,Chapter,Chapter,arabic,4,Chapter 4,
+id04001,section,Before and After main,,,arabic,1,§4.1,id00400
+id04002,section,The Calls Nobody Wrote,,,arabic,2,§4.2,id00400
+id04003,section,The Library's Habits,,,arabic,3,§4.3,id00400
+id04004,section,Why It Cannot Be Left Out,,,arabic,4,§4.4,id00400
+id00500,chapter,Startup: crt0,Chapter,Chapter,arabic,5,Chapter 5,
+id05001,section,The Shape of a Program,,,arabic,1,§5.1,id00500
+id05002,section,"Nothing Before, Nothing After",,,arabic,2,§5.2,id00500
+id05003,section,What Startup Keeps,,,arabic,3,§5.3,id00500
+id05004,section,Only the Parts That Are Needed,,,arabic,4,§5.4,id00500
+id05005,section,Whose _start,,,arabic,5,§5.5,id00500
+id00600,chapter,c4rt: What the Compiler Calls,Chapter,Chapter,arabic,6,Chapter 6,
+id06001,section,The List,,,arabic,1,§6.1,id00600
+id06002,section,The Things With a Price Tag,,,arabic,2,§6.2,id00600
+id06003,section,Sugar Over Calls,,,arabic,3,§6.3,id00600
+id06004,section,The Trap Handler,,,arabic,4,§6.4,id00600
+id06005,section,When the Backend Insists,,,arabic,5,§6.5,id00600
+id00700,chapter,Runtime Profiles: From Nothing to Living With C,Chapter,Chapter,arabic,7,Chapter 7,
+id07001,section,Four Profiles,,,arabic,1,§7.1,id00700
+id07002,section,No Runtime at All,,,arabic,2,§7.2,id00700
+id07003,section,C4 Without a C Library,,,arabic,3,§7.3,id00700
+id07004,section,Living With C,,,arabic,4,§7.4,id00700
+id07005,section,Mixing Profiles,,,arabic,5,§7.5,id00700
+id00800,chapter,libc4: Errors and Buffers,Chapter,Chapter,arabic,8,Chapter 8,
+id08001,section,"Results, Not errno",,,arabic,1,§8.1,id00800
+id08002,section,What the Language Already Gives,,,arabic,2,§8.2,id00800
+id08003,section,Buffered I/O Without stdio,,,arabic,3,§8.3,id00800
+id08004,section,Linear Values,,,arabic,4,§8.4,id00800
+id08005,section,Fatal Errors,,,arabic,5,§8.5,id00800
+id00900,chapter,Text In and Out: fmt and scan,Chapter,Chapter,arabic,9,Chapter 9,
+id09001,section,Three Ways to Get It Wrong,,,arabic,1,§9.1,id00900
+id09002,section,scan Returns What Happened,,,arabic,2,§9.2,id00900
+id09003,section,fmt Knows Its Own Width,,,arabic,3,§9.3,id00900
+id09004,section,Every Number Type,,,arabic,4,§9.4,id00900
+id09005,section,No Format Language,,,arabic,5,§9.5,id00900
+id01000,chapter,Files and Temporary Files,Chapter,Chapter,arabic,10,Chapter 10,
+id10001,section,What Goes Wrong,,,arabic,1,§10.1,id01000
+id10002,section,Where skalibs Stops,,,arabic,2,§10.2,id01000
+id10003,section,The C4 Way,,,arabic,3,§10.3,id01000
+id10004,section,Directory Descriptors,,,arabic,4,§10.4,id01000
+id10005,section,Where Files Belong,,,arabic,5,§10.5,id01000
+id01100,chapter,"Time, Events, Signals and Processes",Chapter,Chapter,arabic,11,Chapter 11,
+id11001,section,Time That Does Not Run Backwards,,,arabic,1,§11.1,id01100
+id11002,section,"Deadlines, Not Timeouts",,,arabic,2,§11.2,id01100
+id11003,section,Waiting for Many Things,,,arabic,3,§11.3,id01100
+id11004,section,Running Programs Without a Shell,,,arabic,4,§11.4,id01100
+id11005,section,Small Sharp Tools,,,arabic,5,§11.5,id01100
+id01200,chapter,"Constant Databases, Trees and Random Numbers",Chapter,Chapter,arabic,12,Chapter 12,
+id12001,section,cdb,,,arabic,1,§12.1,id01200
+id12002,section,Trees and Sets That Use Indices,,,arabic,2,§12.2,id01200
+id12003,section,Hashing Under Attack,,,arabic,3,§12.3,id01200
+id12004,section,Random Numbers,,,arabic,4,§12.4,id01200
+id12005,section,Knowing the Platform,,,arabic,5,§12.5,id01200
+id01300,chapter,The Math Library,Chapter,Chapter,arabic,13,Chapter 13,
+id13001,section,On by Default,,,arabic,1,§13.1,id01300
+id13002,section,One Name per Function,,,arabic,2,§13.2,id01300
+id13003,section,Algebras Live in the Library,,,arabic,3,§13.3,id01300
+id13004,section,Errors and Rounding,,,arabic,4,§13.4,id01300
+id13005,section,Exact Types and Units,,,arabic,5,§13.5,id01300
+id01400,chapter,Converting Between Numbers,Chapter,Chapter,arabic,14,Chapter 14,
+id14001,section,One Word: as,,,arabic,1,§14.1,id01400
+id14002,section,Widening and Narrowing,,,arabic,2,§14.2,id01400
+id14003,section,From Floating Point,,,arabic,3,§14.3,id01400
+id14004,section,Exact and Inexact,,,arabic,4,§14.4,id01400
+id14005,section,Units,,,arabic,5,§14.5,id01400
+id01500,chapter,"Lineage: djb, skalibs, and What Changed",Chapter,Chapter,arabic,15,Chapter 15,
+id15001,section,djb's Code,,,arabic,1,§15.1,id01500
+id15002,section,skalibs,,,arabic,2,§15.2,id01500
+id15003,section,What C4 Changes,,,arabic,3,§15.3,id01500
+id15004,section,Improvements the Originals Could Take,,,arabic,4,§15.4,id01500
+id01600,division,Afterword: Open Questions,,,,,Afterword: Open Questions,
+id01700,division,Quick Reference Card: The C4 Programming System,,,,,Quick Reference Card: The C4 Programming System,

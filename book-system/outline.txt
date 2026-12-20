@@ -1,0 +1,114 @@
+# outline.txt — The C4 Programming System
+# Order is the order of the book; UUIDs are pure identity, not numbers.
+
+c:label:Chapter
+s:root:unit
+
+d:id00001  Introduction: The Other Half of the System
+
+
+c:id00100  The ABI: The Interface Travels With the Binary
+s1:id01001  Default C Linkage and Content-Addressed Interface Sections
+s1:id01002  The Two-Hash Verification Split
+s1:id01003  Opt-In Dual-Body Compilation in Private Sections
+s1:id01004  Function Identity, Sidecar Mangling, and Alias Versioning
+s1:id01005  Header Emission, Inspection Tooling, and the Bridge to Assembly
+s1:id01006  The ABI and the System
+
+c:id00200  Inspecting a Binary
+s1:id02001  Asking About One Function
+s1:id02002  What Got Linked, and Why
+s1:id02003  Comparing Two Releases
+s1:id02004  Headers for C
+
+c:id00300  Debugging
+s1:id03001  Ordinary Tools Work
+s1:id03002  A Failed Check Says What Failed
+s1:id03003  The Codebase Knows Itself
+s1:id03004  Looking at Types While It Runs
+s1:id03005  When There Is No Runtime
+
+c:id00400  What C's Runtime and Library Do Today
+s1:id04001  Before and After main
+s1:id04002  The Calls Nobody Wrote
+s1:id04003  The Library's Habits
+s1:id04004  Why It Cannot Be Left Out
+
+c:id00500  Startup: crt0
+s1:id05001  The Shape of a Program
+s1:id05002  Nothing Before, Nothing After
+s1:id05003  What Startup Keeps
+s1:id05004  Only the Parts That Are Needed
+s1:id05005  Whose _start
+
+c:id00600  c4rt: What the Compiler Calls
+s1:id06001  The List
+s1:id06002  The Things With a Price Tag
+s1:id06003  Sugar Over Calls
+s1:id06004  The Trap Handler
+s1:id06005  When the Backend Insists
+
+c:id00700  Runtime Profiles: From Nothing to Living With C
+s1:id07001  Four Profiles
+s1:id07002  No Runtime at All
+s1:id07003  C4 Without a C Library
+s1:id07004  Living With C
+s1:id07005  Mixing Profiles
+
+c:id00800  libc4: Errors and Buffers
+s1:id08001  Results, Not errno
+s1:id08002  What the Language Already Gives
+s1:id08003  Buffered I/O Without stdio
+s1:id08004  Linear Values
+s1:id08005  Fatal Errors
+
+c:id00900  Text In and Out: fmt and scan
+s1:id09001  Three Ways to Get It Wrong
+s1:id09002  scan Returns What Happened
+s1:id09003  fmt Knows Its Own Width
+s1:id09004  Every Number Type
+s1:id09005  No Format Language
+
+c:id01000  Files and Temporary Files
+s1:id10001  What Goes Wrong
+s1:id10002  Where skalibs Stops
+s1:id10003  The C4 Way
+s1:id10004  Directory Descriptors
+s1:id10005  Where Files Belong
+
+c:id01100  Time, Events, Signals and Processes
+s1:id11001  Time That Does Not Run Backwards
+s1:id11002  Deadlines, Not Timeouts
+s1:id11003  Waiting for Many Things
+s1:id11004  Running Programs Without a Shell
+s1:id11005  Small Sharp Tools
+
+c:id01200  Constant Databases, Trees and Random Numbers
+s1:id12001  cdb
+s1:id12002  Trees and Sets That Use Indices
+s1:id12003  Hashing Under Attack
+s1:id12004  Random Numbers
+s1:id12005  Knowing the Platform
+
+c:id01300  The Math Library
+s1:id13001  On by Default
+s1:id13002  One Name per Function
+s1:id13003  Algebras Live in the Library
+s1:id13004  Errors and Rounding
+s1:id13005  Exact Types and Units
+
+c:id01400  Converting Between Numbers
+s1:id14001  One Word: as
+s1:id14002  Widening and Narrowing
+s1:id14003  From Floating Point
+s1:id14004  Exact and Inexact
+s1:id14005  Units
+
+c:id01500  Lineage: djb, skalibs, and What Changed
+s1:id15001  djb's Code
+s1:id15002  skalibs
+s1:id15003  What C4 Changes
+s1:id15004  Improvements the Originals Could Take
+
+d:id01600  Afterword: Open Questions
+d:id01700  Quick Reference Card: The C4 Programming System

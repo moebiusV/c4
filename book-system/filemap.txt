@@ -1,0 +1,20 @@
+# filemap.txt — authoritative UUID:filename mapping (relative to chapters/)
+
+id00001:00-intro.md
+id00100:01-abi.md
+id00200:02-inspecting.md
+id00300:03-debugging.md
+id00400:04-c-today.md
+id00500:05-startup.md
+id00600:06-c4rt.md
+id00700:07-profiles.md
+id00800:08-errors-buffers.md
+id00900:09-fmt-scan.md
+id01000:10-files.md
+id01100:11-time-processes.md
+id01200:12-cdb-trees-random.md
+id01300:13-math.md
+id01400:14-conversions.md
+id01500:15-lineage.md
+id01600:16-open.md
+id01700:17-quick-reference.md

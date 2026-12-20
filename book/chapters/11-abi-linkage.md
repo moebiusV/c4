@@ -10,107 +10,18 @@ To see why that matters, compare how Unix binaries used to work with how they wo
 
 Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linkable Format). Instead of two flat blobs and 8-character names, ELF organizes an object file into arbitrarily many named, typed **sections** (`.text` for machine instructions, `.data` for mutable globals, `.rodata` for read-only constants, `.symtab` for long un-prefixed symbols with `LOCAL` vs. `GLOBAL` visibility), lets linkers discard unused code cleanly (`--gc-sections`), and crucially lets compilers attach **custom metadata sections** that linkers carry straight through to the finished library or program. C4 uses ELF's section model (and its Mach-O and PE/COFF counterparts) to bind verified interface truth directly to the compiled bits, ending header drift without breaking C compatibility.
 
-## {{s:id11001}} — Default C Linkage and Content-Addressed Interface Sections
+## {{s:id11001}} — What the Language Promises
 
-C4 is designed as a drop-in partner to C with zero surprising optimizations:
-- **Default `extern "C"` linkage:** The `pub`/private visibility line *is* the ABI boundary. Every `pub` function exports a plain C symbol using the platform's standard psABI (processor-specific Application Binary Interface, such as System V AMD64 on Linux/BSD), so C callers, `dlsym` (runtime dynamic symbol lookup), `LD_PRELOAD` (overriding shared-library functions at launch time), `gdb`, and `perf` work out of the box. Private items have internal linkage owned entirely by the compiler.
-- **Byte-identical standalone and embedded interface sections:** Every compilation unit emits a content-addressed interface artifact both as a standalone sidecar file (surviving Linux distro `strip`, learning from Rust's `.rmeta` experience) and inside a custom binary section:
-  - **ELF** (Linux/BSD): `.c4.iface`
-  - **Mach-O** (macOS): `__C4,__abi` (within Mach-O's 16-byte section name limit)
-  - **PE/COFF** (Windows): `.c4abi` (within PE's 8-byte image section limit)
+- **`pub` is the ABI boundary.** A `pub` function exports a plain C symbol under the platform's standard calling convention, so C callers, `dlsym`, `gdb`, `perf` and `LD_PRELOAD` work. Private items are the compiler's to arrange.
+- **The interface travels with the binary.** Types, offsets, byte order, refinements and calling-convention slots are stored in a `.c4.iface` section and a matching sidecar file, with one hash for source compatibility and one for binary compatibility. A client reads the truth from the artifact, not from a header that may be stale.
+- **A function's address is always its C entry**, even where an optional second body serves C4 callers.
+- **The facts are queryable.** `c4 explain` prints registers, stack layout and padding, and C headers are generated from the same data.
 
-Because the artifact carries exact types, field offsets, byte order, refinements, constant values, rounding modes, and calling-convention slots, a C4 compiler linking against a C4 library reads the authoritative truth straight from the artifact instead of trusting a stale hand-maintained header:
-
-```c
-// Standard C: net.h and net.c live apart and drift silently
-/* net.h: */ uint16_t parse_port(struct hdr *h); /* stale! */
-/* net.c: */ uint32_t parse_port(struct hdr *h) { ... }
-```
 ```c4
-// C4: `pub` exports plain C symbol; .c4.iface binds ABI truth
 pub define parse_port(h @PacketHeader) Port { return h.length; }
-define internal_helper(x u32) u32 { ... } // ELF LOCAL only
+define internal_helper(x u32) u32 { return x + 1; }   // local symbol only
 ```
 
-## {{s:id11002}} — The Two-Hash Verification Split
-
-Every exported item in `.c4.iface` carries **two distinct content hashes**:
-1. **Source-interface hash:** Covers C4-level semantics (types, refinement predicates, linearity, effects, constant values, rounding modes). Checked at module compile time.
-2. **Lowered-ABI hash:** Covers machine-level lowering (exact register assignments, stack frame offsets, alignment, `sret` hidden pointers, the extra pointer argument compilers secretly pass when a returned struct is too large for CPU registers, and psABI rules). Checked at link time.
-
-Splitting the two hashes cleanly separates source compatibility from binary compatibility. Editing a hidden field inside a `pub opaque struct` (Chapter 13) changes the lowered-ABI hash (signaling clients to recompile) without changing the source-interface hash (requiring zero source edits).
-
-## {{s:id11003}} — Opt-In Dual-Body Compilation in Private Sections
-
-The platform C psABI is designed for compatibility, not for passing fat slices, `tunion` payloads, or multi-return tuples in registers. Yet silently replacing C's calling convention breaks C callers and pollutes standard symbol tables.
-
-C4 solves both cleanly via **opt-in dual-body compilation**:
-- **Default:** Emit a single body following the standard C psABI.
-- **Opt-in build flag:** Whenever a `pub` function's C4 lowering hash differs from its C psABI lowering hash (aggregates, multiple returns, tagged unions), the compiler emits a **second full body** (never a thunk wrapper, a tiny trampoline function that shuffles arguments and jumps to the real body, so the C body writes directly into the caller's `sret` buffer without an extra copy).
-- **Private sections only:** Fast-path symbols live exclusively in **`.c4.symtab`**, and fast-path machine code lives exclusively in **`.text.c4.*`**. Standard `.symtab` and `.dynsym` contain **only the C symbol**, so `nm`, `objdump`, and standard linkers see a 100% ordinary C object.
-- **Free garbage collection:** On a C-only link, standard `--gc-sections` automatically drops every unused `.text.c4.*` body.
-- **Preserves `LD_PRELOAD`:** Fast-path calls never cross a dynamic `.so` boundary (static/private linking only), so dynamic symbol interposition is never bypassed.
-- **Debugger visibility:** DWARF (the standard debugging-information format read by `gdb`, `addr2line`, and `perf`) `DW_TAG_subprogram` entries (`low_pc` / `high_pc`) name fast-path frames without polluting `.symtab`.
-
-## {{s:id11004}} — Function Identity, Sidecar Mangling, and Alias Versioning
-
-Three small rules keep linking simple and predictable:
-- **Function address is always the C entry:** Taking `aes.encrypt` (its bare function address) in C4 and calling `dlsym(h, "aes.encrypt")` in C always produce the exact same address. Indirect calls, `dyn` dispatch, C callbacks, and `setjmp` (C's non-local jump across stack frames) use the C entry unconditionally, eliminating pointer-identity bugs with zero thunks.
-- **Readable sidecar mangling:** Plain C exports have bare names. Where monomorphization or internal module paths require disambiguation, C4 uses readable fixed-width discriminators (`crypto.aes.encrypt$7f3a91c2`) demangled via sidecar lookup rather than unreadable Itanium C++ substitution tables.
-- **Per-artifact ABI, `abi(stable)`, and `is` aliases:** Lowering is per-artifact data (recompile freely and let the linker reconcile), with `abi(stable)` epochs available for drop-in `.so` upgrades. Transparent symbol aliasing uses the existing `is` keyword (`pub maxabs is __maxabs_v1`), implementing WG14 N2901 `_Alias` with zero new syntax:
-
-```c
-// Standard C: alias attr or wrapper thunk + untyped libffi FFI
-double maxabs(const double *xs, size_t n)
-    __attribute__((alias("__maxabs_v1")));
-void register_cb(ffi_cif *cif, void (*fn)(void), void *ud);
-```
-```c4
-// C4: `is` alias versioning + direct callbacks (no libffi)
-pub abi(stable) define __maxabs_v1(xs []f64) f64 { ... }
-pub maxabs is __maxabs_v1;     // plain C symbol; zero thunk!
-
-pub define register_lisp_cb(cb define(i64, *u8) i64) {
-    let raw_addr usize := cb as usize; // explicit view event
-    install_callback(raw_addr);
-}
-```
-
-## {{s:id11005}} — Header Emission, Inspection Tooling, and the Bridge to Assembly
-
-Because `.c4.iface` is a persisted, machine-readable build artifact rather than a transient compiler pass, four tools fall straight out of it:
-1. **C header emission:** The compiler generates `.h` headers for C consumers directly from `.c4.iface` (using `c4_*` prefixes to avoid POSIX `*_t` collisions, emitting `_Static_assert` checks on `sizeof` and `offsetof` for every struct, unit comments, and rescale/rounding C helpers):
-   ```c
-   /* Auto-generated from libnet.a (.c4.iface): DO NOT EDIT */
-   typedef struct c4_packet_header {
-       uint8_t  version;
-       uint8_t  flags;
-       uint16_t length;   /* wire: u16 be */
-   } c4_packet_header;
-   _Static_assert(sizeof(c4_packet_header) == 4, "ABI size");
-   _Static_assert(offsetof(c4_packet_header, length) == 2,
-                  "ABI offset mismatch");
-   ```
-2. **`c4 explain fn foo`:** Queries the persisted artifact to print exact parameter registers, stack slots, `sret` buffers, callee-saved registers, frame offsets, explicit padding bytes, which psABI rule fired, DCE regions, and combinator fusion results:
-   ```text
-   $ c4 explain fn parse_packet
-   symbol:    parse_packet  (extern "C", SysV AMD64 psABI)
-   src-hash:  0x9a41e0c2   abi-hash: 0x3b77d410
-   params:    raw    ([]u8)  -> rdi (ptr), rsi (len)
-              limit  (usize) -> rdx
-   return:    ParseResult    -> sret in rcx (24B, 2B pad @ +2)
-   clobbers:  rax rcx rdx rsi rdi r8-r11
-   dual-body: .text.c4.parse_packet (rax/rdx/r8; static callers)
-   ```
-3. **`c4 abi-diff old new`:** Diffs two compiled binaries directly from first-class ABI metadata rather than guessing from stripped DWARF:
-   ```text
-   $ c4 abi-diff libnet-1.0.a libnet-1.1.a
-   struct inode (pub opaque):
-     src-hash: UNCHANGED (0x44c19002) -> no client edits needed
-     abi-hash: CHANGED   (0x1102a8f0 -> 0x88ef3019)
-               sizeof 64B -> 72B (+8B private tail)
-     action:   recompile static clients; bump SONAME for .so
-   ```
-4. **Inverse ABI-to-C4 tool and pluggable DWARF foreign-`.o` extractor:** Generates C4 declarations matching an unheadered C or Fortran/LAPACK library, feeding foreign object files into the exact same interface machinery.
+The full account (the two hashes, the dual body, mangling and versioning, the inspection tools) is the opening part of the companion book, *The C4 Programming System*, together with the runtime, the library and the debugger.
 
 And notice what we just built. Once the compiler knows, persists, and exposes the exact memory address, byte layout, register assignment, calling convention, and callee-saved set of every variable and function in the program, **crossing from C4 down to raw CPU instructions stops being a blind leap over a brick wall.** The ABI metadata of this chapter is the exact foundation that makes Chapter 12's cooperative inline assembly possible.

@@ -165,3 +165,5 @@ $ c4 graph effects parse_packet
 ```
 
 You keep full authority over the machine, and you can trace every incoming edge of the graph in one query.
+
+Debugging in practice (trap reports, the inspection tools, what remains with no runtime) is covered in the companion book, *The C4 Programming System*.

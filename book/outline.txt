@@ -82,11 +82,7 @@ s1:id10003  Three-Level Inlining Policy
 s1:id10004  Special Forms and Hybrid Linkable Fexprs
 
 c:id01100  The ABI: The Interface Travels With the Binary
-s1:id11001  Default C Linkage and Content-Addressed Interface Sections
-s1:id11002  The Two-Hash Verification Split
-s1:id11003  Opt-In Dual-Body Compilation in Private Sections
-s1:id11004  Function Identity, Sidecar Mangling, and Alias Versioning
-s1:id11005  Header Emission, Inspection Tooling, and the Bridge to Assembly
+s1:id11001  What the Language Promises
 
 c:id01200  The Representation Floor: Cooperative Inline Assembly
 s1:id12001  Crossing the Bridge From ABI to Instructions

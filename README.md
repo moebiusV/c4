@@ -24,7 +24,7 @@ Where the C4 specification is silent, standard C semantics win; where the C4 spe
 
 ## The C4 Programming Language (Book)
 
-Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 97-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
+Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 94-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)
@@ -42,6 +42,29 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 - [Chapter 13: Modules, Concurrency, and Whole-Program Debuggability](book/web/13-modules-concurrency-debug.html)
 - [Afterword: From Chronicle to Compiler](book/web/14-afterword.html)
 - [Quick Reference Card: C4 for C Programmers](book/web/15-quick-reference.html)
+
+## The C4 Programming System (Book)
+
+The companion book: the ABI, debugging, the C runtime and library done right (crt0, c4rt, libc4), runtime profiles down to none at all, the math library and conversions. Its specification is [`spec/c4-system.md`](spec/c4-system.md). Read it online ([**Web Contents**](book-system/web/)) or download the [**PDF**](book-system/the-c4-programming-system.pdf) / [**PDF with covers**](book-system/the-c4-programming-system-full.pdf) / [**HTML**](book-system/the-c4-programming-system.html):
+
+- [Introduction: The Other Half of the System](book-system/web/00-intro.html)
+- [Chapter 1: The ABI: The Interface Travels With the Binary](book-system/web/01-abi.html)
+- [Chapter 2: Inspecting a Binary](book-system/web/02-inspecting.html)
+- [Chapter 3: Debugging](book-system/web/03-debugging.html)
+- [Chapter 4: What C's Runtime and Library Do Today](book-system/web/04-c-today.html)
+- [Chapter 5: Startup: crt0](book-system/web/05-startup.html)
+- [Chapter 6: c4rt: What the Compiler Calls](book-system/web/06-c4rt.html)
+- [Chapter 7: Runtime Profiles: From Nothing to Living With C](book-system/web/07-profiles.html)
+- [Chapter 8: libc4: Errors and Buffers](book-system/web/08-errors-buffers.html)
+- [Chapter 9: Text In and Out: fmt and scan](book-system/web/09-fmt-scan.html)
+- [Chapter 10: Files and Temporary Files](book-system/web/10-files.html)
+- [Chapter 11: Time, Events, Signals and Processes](book-system/web/11-time-processes.html)
+- [Chapter 12: Constant Databases, Trees and Random Numbers](book-system/web/12-cdb-trees-random.html)
+- [Chapter 13: The Math Library](book-system/web/13-math.html)
+- [Chapter 14: Converting Between Numbers](book-system/web/14-conversions.html)
+- [Chapter 15: Lineage: djb, skalibs, and What Changed](book-system/web/15-lineage.html)
+- [Afterword: Open Questions](book-system/web/16-open.html)
+- [Quick Reference Card: The C4 Programming System](book-system/web/17-quick-reference.html)
 
 ## Repository Layout
 

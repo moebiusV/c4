@@ -36,7 +36,7 @@
 ## Phase 2a — The C4 System: Runtime and Library
 
 - [x] Specify the runtime, library, math, conversions and debugging ([`spec/c4-system.md`](spec/c4-system.md)).
-- [ ] *The C4 Programming System* ([`book-system/`](book-system/)).
+- [x] *The C4 Programming System* ([`book-system/`](book-system/)), first draft.
 - [ ] c4rt and the `rt(none)` profile, with the symbol-table test (needs the Phase 3 backend).
 - [ ] crt0 and the `rt(c)` and `rt(c4)` profiles, with the mixed C/C4 link tests.
 - [ ] libc4: errors, buffers, `fmt`/`scan`, files and temporary files.

@@ -66,11 +66,7 @@ id10002,section,Parse-Don't-Resolve Conditionals and Modal Notation,,,arabic,2,�
 id10003,section,Three-Level Inlining Policy,,,arabic,3,§10.3,id01000
 id10004,section,Special Forms and Hybrid Linkable Fexprs,,,arabic,4,§10.4,id01000
 id01100,chapter,The ABI: The Interface Travels With the Binary,Chapter,Chapter,arabic,11,Chapter 11,
-id11001,section,Default C Linkage and Content-Addressed Interface Sections,,,arabic,1,§11.1,id01100
-id11002,section,The Two-Hash Verification Split,,,arabic,2,§11.2,id01100
-id11003,section,Opt-In Dual-Body Compilation in Private Sections,,,arabic,3,§11.3,id01100
-id11004,section,"Function Identity, Sidecar Mangling, and Alias Versioning",,,arabic,4,§11.4,id01100
-id11005,section,"Header Emission, Inspection Tooling, and the Bridge to Assembly",,,arabic,5,§11.5,id01100
+id11001,section,What the Language Promises,,,arabic,1,§11.1,id01100
 id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,12,Chapter 12,
 id12001,section,Crossing the Bridge From ABI to Instructions,,,arabic,1,§12.1,id01200
 id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§12.2,id01200
