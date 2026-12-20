@@ -183,3 +183,13 @@ let t := typeof(header);               // the type itself, to ask about
 ```
 
 No macro, no underscores.
+
+Beside them stands `defined()`, which says whether a name exists. It is answered while compiling, so in a `compile_when` it chooses code by what is really there, not by guessing from the name of the system.
+
+```c4
+compile_when (defined(O_TMPFILE)) {
+    define scratch() { open_nameless(); }
+} else {
+    define scratch() { open_random_name(); }
+}
+```

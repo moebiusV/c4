@@ -50,7 +50,7 @@
 - [ ] `in arena(a)` as a call argument in the core grammar (used by the books).
 - [ ] Core grammar forms the books use and it does not yet accept: `for x in v`, `extern "c"`, `else clamp`, `atomic` with a memory order, `if` as an expression, `const x is …`, `compile_when` and the other `compile_` forms.
 - [ ] `asm (arch) { … }` in the core grammar, and `define start()` as the entry point (S1.1).
-- [ ] `sizeof()` and `typeof()` as functions in the grammar (§12.1).
+- [ ] `sizeof()`, `typeof()` and `defined()` as functions in the grammar (§12.1).
 - [ ] Recompile only the functions and static storage that changed (S9.1).
 - [ ] `c4 build`, `c4 fmt` and `c4 fix` (S9, S10; proposed).
 - [ ] Automatic linting in `c4 build` and `c4 fmt`, from the HyperBNF grammar (S10; which checks: details tbd).
