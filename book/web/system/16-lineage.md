@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 15 — Converting Between Numbers](15-conversions.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](17-open.html)
+[← Chapter 15 — Converting Between Numbers](15-conversions.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](17-open.html)
 
 ---
 <!-- /web-nav-top -->
@@ -83,5 +83,5 @@ Whether libc4 should be written afresh in C4 from these designs, which is the pr
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 15 — Converting Between Numbers](15-conversions.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](17-open.html)
+[← Chapter 15 — Converting Between Numbers](15-conversions.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Afterword: Open Questions →](17-open.html)
 <!-- /web-nav-bot -->

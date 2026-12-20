@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
 
 ---
 <!-- /web-nav-top -->
@@ -100,5 +100,5 @@ A program built with no runtime (Chapter 8) is debugged the same way: trap instr
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 — What C's Runtime and Library Do Today →](05-c-today.html)
 <!-- /web-nav-bot -->

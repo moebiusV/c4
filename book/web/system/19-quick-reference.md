@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../)
+[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../)
 
 ---
 <!-- /web-nav-top -->
 
-# Quick Reference Card: The C4 Programming System
+# Quick Reference Card: C4 System Programming
 
 ## From C to C4
 
@@ -47,5 +47,5 @@
 <!-- web-nav-bot -->
 ---
 
-[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../)
+[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../)
 <!-- /web-nav-bot -->

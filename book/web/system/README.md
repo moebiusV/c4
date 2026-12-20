@@ -1,8 +1,8 @@
-# The C4 Programming System
+# Learning C4 System Programming
 
 *Pay for what you use.*
 
-Read online chapter by chapter below, or download the typeset [**PDF**](../../the-c4-programming-system.pdf) or single-file [**HTML**](../../the-c4-programming-system.html). Back to [C4 Home](../../../).
+Read online chapter by chapter below, or download the typeset [**PDF**](../../learning-c4-system-programming.pdf) or single-file [**HTML**](../../learning-c4-system-programming.html). Back to [C4 Home](../../../).
 
 ## Chapters
 
@@ -26,4 +26,4 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../th
 - [**Chapter 16 — Lineage: djb, skalibs, and What Changed**](16-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
 - [**Afterword: Open Questions**](17-open.html): The questions still to be decided.
 - [**Conclusion: A System You Can See Into**](18-conclusion.html): What the layers add up to, for the student and for the time traveller.
-- [**Quick Reference Card: The C4 Programming System**](19-quick-reference.html): C-to-C4 table, the profiles and the tools.
+- [**Quick Reference Card: C4 System Programming**](19-quick-reference.html): C-to-C4 table, the profiles and the tools.

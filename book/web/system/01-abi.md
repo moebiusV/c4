@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability →](02-modules-concurrency-debug.html)
+[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability →](02-modules-concurrency-debug.html)
 
 ---
 <!-- /web-nav-top -->
@@ -187,5 +187,5 @@ Two facts from the later chapters belong in the interface artifact. Each artifac
 <!-- web-nav-bot -->
 ---
 
-[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability →](02-modules-concurrency-debug.html)
+[← Introduction: The Other Half of the System](00-intro.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability →](02-modules-concurrency-debug.html)
 <!-- /web-nav-bot -->

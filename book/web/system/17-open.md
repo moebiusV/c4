@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
+[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
 
 ---
 <!-- /web-nav-top -->
@@ -31,5 +31,5 @@ The names of the library calls, which function each piece of sugar stands for, t
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
+[← Chapter 16 — Lineage: djb, skalibs, and What Changed](16-lineage.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Conclusion: A System You Can See Into →](18-conclusion.html)
 <!-- /web-nav-bot -->

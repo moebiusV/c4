@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 14 — The Math Library](14-math.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 16 — Lineage: djb, skalibs, and What Changed →](16-lineage.html)
+[← Chapter 14 — The Math Library](14-math.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 16 — Lineage: djb, skalibs, and What Changed →](16-lineage.html)
 
 ---
 <!-- /web-nav-top -->
@@ -94,5 +94,5 @@ Centimetres to metres is a change of scale, done with the type's rounding rule. 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 14 — The Math Library](14-math.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 16 — Lineage: djb, skalibs, and What Changed →](16-lineage.html)
+[← Chapter 14 — The Math Library](14-math.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 16 — Lineage: djb, skalibs, and What Changed →](16-lineage.html)
 <!-- /web-nav-bot -->

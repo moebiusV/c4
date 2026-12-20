@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
 
 ---
 <!-- /web-nav-top -->
@@ -32,5 +32,5 @@ This is a design book, written ahead of the implementation. The names of the lib
 <!-- web-nav-bot -->
 ---
 
-[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
+[← The Two Volumes](contents.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 1 — The ABI: The Interface Travels With the Binary →](01-abi.html)
 <!-- /web-nav-bot -->

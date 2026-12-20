@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 1 — The ABI: The Interface Travels With the Binary](01-abi.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Inspecting a Binary →](03-inspecting.html)
+[← Chapter 1 — The ABI: The Interface Travels With the Binary](01-abi.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 3 — Inspecting a Binary →](03-inspecting.html)
 
 ---
 <!-- /web-nav-top -->
@@ -235,5 +235,5 @@ You keep full authority over the machine, and you can trace every incoming edge 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 1 — The ABI: The Interface Travels With the Binary](01-abi.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 3 — Inspecting a Binary →](03-inspecting.html)
+[← Chapter 1 — The ABI: The Interface Travels With the Binary](01-abi.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 3 — Inspecting a Binary →](03-inspecting.html)
 <!-- /web-nav-bot -->

@@ -28,6 +28,6 @@ check:
 	$(BUILDABOOK) check --literal-code
 
 clean:
-	rm -rf rendered web *number_map.csv the-c4-programming-*.pdf the-c4-programming-*.html
+	rm -rf rendered web *number_map.csv the-c4-programming-*.pdf the-c4-programming-*.html learning-c4-*.pdf learning-c4-*.html
 
 .PHONY: all pdf html web readme cover full check clean

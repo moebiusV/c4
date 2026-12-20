@@ -45,9 +45,9 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Afterword: From Chronicle to Compiler](book/web/12-afterword.html)
 - [Quick Reference Card: C4 for C Programmers](book/web/13-quick-reference.html)
 
-### Volume 2: The C4 Programming System
+### Volume 2: Learning C4 System Programming
 
-[**Web Contents**](book/web/system/) · 68-page [**PDF**](book/the-c4-programming-system.pdf) · [**PDF with covers**](book/the-c4-programming-system-full.pdf) · [**HTML**](book/the-c4-programming-system.html)
+[**Web Contents**](book/web/system/) · 68-page [**PDF**](book/learning-c4-system-programming.pdf) · [**PDF with covers**](book/learning-c4-system-programming-full.pdf) · [**HTML**](book/learning-c4-system-programming.html)
 
 - [Introduction: The Other Half of the System](book/web/system/00-intro.html)
 - [Chapter 1: The ABI: The Interface Travels With the Binary](book/web/system/01-abi.html)
@@ -68,7 +68,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Chapter 16: Lineage: djb, skalibs, and What Changed](book/web/system/16-lineage.html)
 - [Afterword: Open Questions](book/web/system/17-open.html)
 - [Conclusion: A System You Can See Into](book/web/system/18-conclusion.html)
-- [Quick Reference Card: The C4 Programming System](book/web/system/19-quick-reference.html)
+- [Quick Reference Card: C4 System Programming](book/web/system/19-quick-reference.html)
 
 ## Repository Layout
 

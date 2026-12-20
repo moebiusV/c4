@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
+[Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
 
 ---
 <!-- /web-nav-top -->
@@ -22,7 +22,7 @@
 - Afterword: From Chronicle to Compiler
 - Quick Reference Card: C4 for C Programmers
 
-### Volume 2 — The C4 Programming System
+### Volume 2 — Learning C4 System Programming
 - Introduction: The Other Half of the System
 - Chapter 1 — The ABI: The Interface Travels With the Binary
 - Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability
@@ -42,10 +42,10 @@
 - Chapter 16 — Lineage: djb, skalibs, and What Changed
 - Afterword: Open Questions
 - Conclusion: A System You Can See Into
-- Quick Reference Card: The C4 Programming System
+- Quick Reference Card: C4 System Programming
 
 <!-- web-nav-bot -->
 ---
 
-[Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
+[Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
 <!-- /web-nav-bot -->

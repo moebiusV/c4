@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Startup: crt0 →](06-startup.html)
+[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 6 — Startup: crt0 →](06-startup.html)
 
 ---
 <!-- /web-nav-top -->
@@ -108,5 +108,5 @@ C can be compiled **freestanding**, meaning without the usual library, as kernel
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Startup: crt0 →](06-startup.html)
+[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 6 — Startup: crt0 →](06-startup.html)
 <!-- /web-nav-bot -->

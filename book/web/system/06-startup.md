@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 5 — What C's Runtime and Library Do Today](05-c-today.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 7 — c4rt: What the Compiler Calls →](07-c4rt.html)
+[← Chapter 5 — What C's Runtime and Library Do Today](05-c-today.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 7 — c4rt: What the Compiler Calls →](07-c4rt.html)
 
 ---
 <!-- /web-nav-top -->
@@ -128,5 +128,5 @@ There can be only one `_start`. In a program made wholly of C4 it is C4's. In a 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5 — What C's Runtime and Library Do Today](05-c-today.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 7 — c4rt: What the Compiler Calls →](07-c4rt.html)
+[← Chapter 5 — What C's Runtime and Library Do Today](05-c-today.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 7 — c4rt: What the Compiler Calls →](07-c4rt.html)
 <!-- /web-nav-bot -->

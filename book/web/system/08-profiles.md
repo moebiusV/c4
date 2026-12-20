@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 7 — c4rt: What the Compiler Calls](07-c4rt.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 9 — libc4: Errors and Buffers →](09-errors-buffers.html)
+[← Chapter 7 — c4rt: What the Compiler Calls](07-c4rt.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 9 — libc4: Errors and Buffers →](09-errors-buffers.html)
 
 ---
 <!-- /web-nav-top -->
@@ -118,5 +118,5 @@ A library built `rt(none)` fits into any program. One built `rt(c4)` cannot join
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 7 — c4rt: What the Compiler Calls](07-c4rt.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../) | [Chapter 9 — libc4: Errors and Buffers →](09-errors-buffers.html)
+[← Chapter 7 — c4rt: What the Compiler Calls](07-c4rt.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 9 — libc4: Errors and Buffers →](09-errors-buffers.html)
 <!-- /web-nav-bot -->
