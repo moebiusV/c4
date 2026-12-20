@@ -1,0 +1,282 @@
+# The C4 System Specification: ABI, Runtime, Library, Debugging
+
+**Status:** first edition, 2026-12-19. This is the companion of the language specification [`c4-v4.md`](c4-v4.md). Section numbers here are written **S0** to **S8**; a bare **§** means a section of the language specification. The narrative book is [`../book-system/`](../book-system/). Where a detail is marked *tbd* the decision stands and the detail is still to be worked out; what is still a question is listed in §18 of the language specification.
+
+---
+
+## S0. Governing Requirements
+
+1. **The C library done right and the C runtime done right.** libc4, crt0 and c4rt are what C's library and runtime should have been. They are not wrappers around them.
+2. **No conflict with C.** A C4 program or library links together with the platform's crt and libc, and with C code that uses them, and nothing collides.
+3. **No runtime at all, when asked.** A C4 program compiles and runs with no runtime linked in, as an Ada program can.
+4. **Small language, large library.** As in early C, everything that can be a library routine or a runtime routine is one, not a part of the language. A program pays for what it uses: no quaternions used, no quaternion code linked.
+
+### S0.1 The words used
+
+| Term | What it is |
+|---|---|
+| **language** | What the compiler must understand: syntax, types, layout, checking, code generation |
+| **crt0** | Startup code: from the kernel's entry point to the program's `main`, and back out |
+| **c4rt** | Helper routines the *compiler* calls on the program's behalf (wide division, decimal rescale, a failed check) |
+| **libc4** | Routines the *program* calls on purpose (files, time, text, numbers) |
+
+### S0.2 What stays in the language
+
+A thing belongs in the language only if the compiler cannot check it or generate it from a library declaration.
+
+| In the language | In c4rt or libc4 |
+|---|---|
+| The five type axes, layouts, views | Text conversion of every type (`fmt`, `scan`) |
+| `tunion`, `match`, refinements, linearity | Allocators, including the default `heap` |
+| The number lattice and its promotion rules | Decimal, rational and bignum arithmetic beyond what the machine does |
+| The algebra construct (shape, product rule, laws; §8.4) | Complex, quaternion, octonion, polynomial, vector, matrix |
+| Units (checked, then erased) | Every math function |
+| Compile-time evaluation and guaranteed dead-code elimination | The residual `eval` for fexprs, the runtime reflection tree |
+| Inline assembly, the ABI, linkage | Task groups, I/O, files, processes, time |
+| Operator and other notation (sugar, S0.4) | The function each sugared form calls |
+| `atomic` types (single instructions) | Locks, queues, condition variables |
+
+The parameterized algebras of §8.4 are declared **in libc4** with the language's algebra construct. The compiler knows how to apply a product rule and its law flags; it has no built-in knowledge of quaternions. *Whether user code may declare new algebras of its own is open (§18).*
+
+### S0.3 Pay only for what you use
+
+- libc4's names are **in scope by default** (a prelude, as Ada's `Standard` is visible). Visibility costs nothing: an unreferenced declaration emits no code, no data and no symbol (§10.1).
+- Every function and table is emitted in its own section, so the linker drops the unreferenced ones.
+- No routine references another "just in case". `fmt` of an integer must not pull in the float formatter; opening a file must not pull in the allocator; `main` returning must not pull in buffered output.
+- The compiler never inserts a call that `c4 explain` cannot name.
+- **Test:** for each libc4 module, a program that does not use it has a symbol table without it.
+
+---
+
+### S0.4 Syntax may be sugar over functions
+
+Keeping the work in the library does not mean giving up the notation. A piece of C4 syntax may be **sugar**: another way of writing a call to a function in libc4 or c4rt. `z * w` on two quaternions, a `/` on two decimals, and appending to a growable array are all calls.
+
+- The sugar is defined by the call it stands for, and the specification names that function.
+- It is resolved at compile time from the static types. There is no run-time dispatch, and §8.1's ban on ad-hoc overloading stands.
+- It costs what the call costs: inlined where the function is small, linked only when used (S0.3).
+- `--show-resolved` shows the call, and `c4 explain` shows the routine linked for it.
+- In `rt(none)` the rules of S3.1 apply to the function behind the sugar.
+
+*Which function each sugared form names is tbd, form by form.*
+
+---
+
+## S1. Startup (crt0)
+
+```c4
+pub define main(args [][]u8, env [][]u8) Status {
+    return 0;
+}
+```
+
+- **Arguments are counted byte strings.** The kernel does not promise UTF-8, so neither does `args`; reading one as text is a checked narrowing (§7.2).
+- **`Status`** is a refined `u8`, so an exit status that the system would truncate cannot be written. `exit` has type `never`.
+- **Nothing runs before `main`** in C4 code (§14.1). The `.init_array` of linked C libraries is still honoured.
+- **Nothing runs after `main`.** There is no `atexit` registry and no implicit flush; a buffered writer is a linear value that the program flushes itself (S4.2).
+- **`runtime.auxv`** gives typed access to what C's startup throws away: page size, hardware capability bits, the kernel's random bytes (`AT_RANDOM`), the vDSO.
+- Startup does only what the artifact needs: self-relocation for a static position-independent executable, thread-local storage only if thread-local data exists, a stack-protector canary seeded from `AT_RANDOM` only if stack protection is on.
+
+---
+
+## S2. Compiler Support (c4rt)
+
+| Routine group | Linked when |
+|---|---|
+| Wide multiply and divide | the target lacks the instruction and the program divides at that width |
+| Decimal rescale and rounding | a `decimal` is rescaled or divided |
+| Software floating point | the target has no FPU and floats are used |
+| Block copy and fill | the backend cannot expand a copy inline |
+| Stack probes | a frame exceeds the guard page |
+| Trap report | a check with the `trap` policy can fail |
+
+### S2.1 The trap
+
+A failed check reports the source place, the predicate's text and the offending value, then stops the program. The handler is replaceable under one documented name. With no handler linked, a trap is a single machine trap instruction, and the source place is recovered from debug information.
+
+### S2.2 Things with a price
+
+The default `heap` allocator, the reflection tree, task groups and the residual `eval` are each a separate archive member, linked only when referenced:
+
+- **Reflection (§12.1)** stays available by default. The tree is linked only when the program looks a type up at run time; compile-time `intrinsic.typeinfo(T)` never links anything, and a debugger reads DWARF, not the tree.
+- **`eval` (§10.3)** is linked only when a dynamic operative survives compilation.
+- **`heap`** is linked only when a type names `in heap`.
+
+---
+
+## S3. Runtime Profiles and Coexistence
+
+A profile is chosen per artifact and recorded in `.c4.iface`. *The spellings of the four profiles and which is the default for a hosted program are open (§18).*
+
+| Profile | crt0 | c4rt | libc4 | C's crt and libc |
+|---|---|---|---|---|
+| `rt(none)` | no | no | no | no |
+| `rt(c4rt)` | no | yes | no | no |
+| `rt(c4)` | C4's | yes | yes | no |
+| `rt(c)` | C's | yes | yes | yes |
+
+### S3.1 `rt(none)`: no runtime
+
+The models are Ada's `No_Run_Time`, zero-footprint runtimes and `pragma Restrictions`.
+
+Every construct that would need a routine is, in this profile, one of three things:
+
+1. compiled inline;
+2. supplied by the program under a documented name, as Ada's last-chance handler is;
+3. a compile error that names the construct and the routine it would have needed.
+
+Nothing is linked silently. Declarations from libc4 that need no runtime (pure math on machine types, for instance) may still be used, since their code is compiled into the artifact like the program's own.
+
+### S3.2 `rt(c4)`: C4 without a C library
+
+C4's own `_start` and raw system calls. It exists for Linux, whose system-call interface is stable, and for freestanding targets. OpenBSD, macOS and illumos require system calls to go through their libc, so on those systems the hosted profile is `rt(c)`.
+
+| Platform | `rt(none)` | `rt(c4rt)` | `rt(c4)` | `rt(c)` |
+|---|---|---|---|---|
+| Freestanding | yes | yes | yes, with a supplied system layer | no |
+| Linux | yes | yes | yes | yes |
+| FreeBSD, NetBSD | yes | yes | tbd | yes |
+| OpenBSD, macOS, illumos, Windows | yes | yes | no | yes |
+
+### S3.3 Coexistence rules
+
+- **Own names.** libc4 and c4rt export symbols only in C4's namespace: no `malloc`, `printf`, `errno` or `environ`.
+- **One exception, fenced.** A compiler backend may emit calls under the platform's names (`memcpy`, `memset`, `__udivdi3`). When no C runtime is linked, c4rt supplies these as weak symbols from a separate archive. In `rt(c)` that archive is not linked, and the platform's own routines are used.
+- **One owner of `_start`.** crt0 defines it only in `rt(c4)`. In `rt(c)` C's startup owns it and calls a plain C `main`, which the C4 compiler emits to build `args` and `env` and call the C4 `main`.
+- **No interposing.** In `rt(c)`, libc4 gets memory from libc's allocator and enters the kernel through libc's wrappers, so `LD_PRELOAD`, the sanitizers and replacement allocators keep working.
+- **No shared hidden state.** libc4 has no `errno`, no locale and no stdio buffers. A file descriptor shared with C's stdio is the program's to flush.
+- **C's obligations are met.** `.init_array`, thread-local storage and `atexit` handlers of C libraries are honoured in every profile that links them.
+
+**Required tests:** a mixed C and C4 program linked under glibc, under musl as a static PIE, and under OpenBSD; an `rt(none)` program whose symbol table holds nothing but its own symbols.
+
+---
+
+## S4. libc4
+
+### S4.1 Errors
+
+Every call that can fail returns a `tunion` that the caller must `match` (§3.2). There is no `errno`.
+
+### S4.2 What the language already supplies
+
+| djb / skalibs | In C4 |
+|---|---|
+| `stralloc` | `[..]u8 in heap` (§7.1) |
+| counted strings | slices (§7.2) |
+| `uint16_pack`, `uint32_unpack_big` | `u16 le`, `u32 be` (§2) |
+| `alloc` | `in arena(a)` (§7.1) |
+| `genalloc`, `strerr_dieN` macro layers | generics (§9.2), slices of strings |
+
+### S4.3 What is taken from djb and skalibs
+
+Buffered input and output without stdio; `fmt` and `scan`; TAI time with absolute deadlines; `iopause`; `selfpipe`; execution and spawning without a shell; cdb, with 64-bit offsets; AVL trees and `genset` (index-based, which suits §7.1); descriptor passing; the kernel random source; `strerr`-style fatal messages; `sysdeps` probing as compile-time facts.
+
+*Whether libc4 is written in C4 from these designs or binds to skalibs is open (§18).*
+
+### S4.4 What changes
+
+| Problem in the originals | libc4 rule |
+|---|---|
+| An error return can be ignored | the result must be matched |
+| Unflushed buffer, abandoned temporary file | linear values: flush or commit, or discard; anything else is a compile error |
+| Global time stamp and program name | no global state; the clock reading and the name are values |
+| Macros standing in for generics | generics |
+| Caller sizes `fmt` buffers from constants | the maximum width is a compile-time fact of the type |
+| A number scanner that stops or wraps quietly | typed errors (S6.1) |
+| 4 GB limit in cdb | 64-bit offsets; the 32-bit format stays readable |
+| TAI, UTC and durations are look-alike integers | distinct types |
+| Close-on-exec is opt-in | it is the default; inheritance is what is asked for |
+| Unkeyed hashing | keyed hashing for tables fed by untrusted input |
+| Documentation and tests | a man page for every call, fuzzers on every parser, from the first release |
+
+### S4.5 Files and temporary files
+
+- Every path call is relative to a directory descriptor.
+- A temporary file is created **in the target's own directory**. Where the system has `O_TMPFILE` and `linkat`, it has no name until it is complete; elsewhere its name comes from the kernel's random source and it is opened exclusively.
+- A temporary file is a linear value. `commit` synchronizes the file, renames it into place and synchronizes the directory. `discard` removes it. A path that does neither does not compile.
+- Replacing and not replacing an existing file are different calls (`RENAME_NOREPLACE` where available).
+- Scratch files with no target go in `$XDG_RUNTIME_DIR`; other files are placed by the XDG Base Directory rules.
+- Network file systems weaken these guarantees; which calls report that is *tbd*.
+
+---
+
+## S5. The Math Library
+
+### S5.1 On by default
+
+The math functions need no import and no link flag. They are declared in libc4's prelude and cost nothing until called (S0.3). Unbounded `bignum` and `rational` results still name their allocator (§8.1).
+
+### S5.2 One name per function
+
+There is no `sinf`, `sinl` or `csin`: one generic name serves every type that the function makes sense for (§9.2).
+
+| Type | Functions |
+|---|---|
+| Integers, any width, and `bignum` | `gcd`, `lcm`, `isqrt`, `iroot`, `ilog`, `powmod`, the five division roundings (truncate, floor, ceiling, Euclidean, nearest-even), bit counts, widening multiply |
+| Rational | `floor`, `ceil`, `round`, `frac`, `rationalize` |
+| Decimal | `quantize`, `sqrt`, `exp`, `ln`, `log10`, `pow` |
+| Floating point | the C23 set |
+| Complex, quaternion | `norm`, `arg`, `conj`, `exp`, `log`, `sqrt`, `pow`, `slerp` |
+| Matrix, polynomial | `det`, `solve`, `inverse`, `eval` |
+
+### S5.3 Rules
+
+- **A domain error is a refinement failure** under the Violation Law (§6), not a NaN plus `errno`.
+- **Rounding comes from the type** (§8.2). There is no `fesetround` and no floating-point environment.
+- **Units:** `sqrt` halves the unit exponents (§8.3); transcendental functions take dimensionless or angle arguments.
+- **An irrational function of an exact type** needs an explicit `inexact` target.
+- **Accuracy:** *proposed, open in §18:* `f32` and `f64` results are correctly rounded and therefore identical on every platform, with a named `fast` adjective for looser and faster versions.
+
+---
+
+## S6. Conversions
+
+### S6.1 To and from text
+
+`fmt` and `scan` exist for every numeric type, for `version`, and for values with units. Together they replace `printf`, `scanf`, `atoi`, `strtol` and `strtod`.
+
+- No locale.
+- Any base from 2 to 36 for integers.
+- Floating-point output is the shortest text that reads back as the same value; input is correctly rounded.
+- `fmt` writes into a `[..N]byte` whose `N` the compiler computes from the type.
+- `scan` returns the value and the count consumed, or a typed error:
+
+```c4
+pub tunion Scanned {
+    Value(u64, usize);
+    Overflow(usize);
+    NoDigits;
+}
+```
+
+  Whether trailing text is an error is the caller's choice: a whole-string form rejects it, a prefix form reports the count.
+- There is no format-string language. A line of output is a sequence of typed writes.
+
+### S6.2 Between number types
+
+All conversion is `as`, under the Violation Law (§6):
+
+- widening is silent where every value survives;
+- narrowing names a policy (`trap`, `clamp`, a fallback, or `try`);
+- floating point to integer also names its rounding and what a NaN becomes (C leaves the out-of-range case undefined);
+- decimal to and from binary floating point is correctly rounded and crosses the `exact` / `inexact` line explicitly (§8.1);
+- a change of unit scale is a rescale with the type's rounding mode (§8.3).
+
+---
+
+## S7. Debugging
+
+- **Ordinary tools work.** `gdb`, `perf`, `addr2line`, `nm` and `LD_PRELOAD` see a C object (§13).
+- **Both bodies are described.** Where a function has a C body and a C4 body, DWARF names both as the same function.
+- **Trap reports** are as in S2.1, with the same fields whether printed or read by a debugger.
+- **`c4 explain`** reports registers, frame, padding, the psABI rule that fired, eliminated regions, fusion, and each runtime routine a function calls with the construct that caused it.
+- **The codebase graph** (§12.2) is written by the compiler to an on-disk index; the debugger, the editor and the REPL query it. It is a build product and is never linked into the program.
+
+---
+
+## S8. The ABI
+
+The linkage rules are §13 of the language specification and are not repeated here. Two additions follow from this document:
+
+- the artifact's runtime profile (S3) is recorded in `.c4.iface`, and linking artifacts with incompatible profiles is a link-time error that names both;
+- every libc4 and c4rt entry point follows §13: a plain C symbol, callable from C, with a generated header.

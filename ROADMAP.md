@@ -33,6 +33,18 @@
   - **"Debuggable, not preventive" codebase graph queries** (`intrinsic.callers`/`callees`/`readers`/`writers`/`effects` backed by persisted compiler graph index).
 - [ ] Write a formal conformance test suite paired with the specification.
 
+## Phase 2a — The C4 System: Runtime and Library
+
+- [x] Specify the runtime, library, math, conversions and debugging ([`spec/c4-system.md`](spec/c4-system.md)).
+- [ ] *The C4 Programming System* ([`book-system/`](book-system/)).
+- [ ] c4rt and the `rt(none)` profile, with the symbol-table test (needs the Phase 3 backend).
+- [ ] crt0 and the `rt(c)` and `rt(c4)` profiles, with the mixed C/C4 link tests.
+- [ ] libc4: errors, buffers, `fmt`/`scan`, files and temporary files.
+- [ ] libc4: time, events, signals, processes, cdb, trees, random.
+- [ ] libc4: the math library and conversions; man pages and fuzzers with each module.
+
+---
+
 ## Phase 3 — Semantic Front End & LLVM Backend
 
 - [ ] Implement name resolution, type checking (separating physical representation adjectives from logical refinement constraints), exhaustiveness checking on `tunion`/`match`, and `□` compile-time evaluation.
