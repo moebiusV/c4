@@ -97,23 +97,17 @@
 
     #text(fill: blue, weight: "bold", size: 15pt)[Using the C4 Language with POSIX]
 
-    #v(0.5em)
-    #text(weight: "bold", size: 11.5pt)[The system library and runtime, done right.]
-
     #v(0.9em)
-    Even when the language itself is correct, you need to interact with the system around you.
+    If a language is a UI (user interface), the system library and runtime are the API (application programming interface).  The API lets you interact with real systems, and with the real world.  In Volume 1, we documented the UI.  Here we document the API.
 
     #v(0.6em)
-    Our work on the compiler interface, build system, system library, runtime, stands on the shoulders of giants. Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In our last book we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API, found in the system library and runtime.
+    Our work on the compiler interface, build system, system library, runtime, and application binary interface (ABI) stands on the shoulders of giants. Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In Volume 1 we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API.
 
     #v(0.6em)
-    String handling and temporary files are notable examples.
+    If you've ever been caught by memory corruption, parsing/encoding mismatches, and resource exhaustion from simple string operations, you know the pain.  C4 solves it.  If your system has ever been compromised through a temporary file, C4 solves it.  The solutions aren't new, and they aren't ours, but we bring them all together into one easy-to-use package.  C4 is a smorgasbord of computer science, packaged so you can use it simply and effectively.
 
     #v(0.6em)
-    No runtime at all, if you ask for none, as Ada can.
-
-    #v(0.6em)
-    It still links with C's own startup code and runtime, if you want it to. And it can still link to any other language that C can. Even FORTRAN.
+    C4 is still compatible with C, and with anything that C is compatible with.  Even FORTRAN, the oldest language still in use today (since 1957).
 
     #v(0.6em)
     #text(fill: blue, style: "italic")[Pay for what you use, and not a clock cycle more.]
@@ -121,8 +115,8 @@
 )
 
 // The safe, as on Volume 1: centred under the blurb and clear of the barcode zone.
-#place(top + left, dx: bc-l + 0.4in, dy: bd + 5.2in,
-  image("cover-safe.png", width: 2.95in))
+#place(top + left, dx: bc-l + 0.4in, dy: bd + 6.4in,
+  image("cover-safe.png", width: 2.3in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
