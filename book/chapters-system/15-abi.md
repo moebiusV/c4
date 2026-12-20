@@ -12,6 +12,10 @@ To see why that matters, compare how Unix binaries used to work with how they wo
 
 Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linkable Format). Instead of two flat blobs and 8-character names, ELF organizes an object file into arbitrarily many named, typed **sections** (`.text` for machine instructions, `.data` for mutable globals, `.rodata` for read-only constants, `.symtab` for long un-prefixed symbols with `LOCAL` vs. `GLOBAL` visibility), lets linkers discard unused code cleanly (`--gc-sections`), and crucially lets compilers attach **custom metadata sections** that linkers carry straight through to the finished library or program. C4 uses ELF's section model (and its Mach-O and PE/COFF counterparts) to bind verified interface truth directly to the compiled bits, ending header drift without breaking C compatibility.
 
+Between the two, AT&T's System V replaced `a.out` with **COFF** (Common Object File Format). COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it.
+
+The story goes that **Java** is a pun on COFF(ee). The joke fits, because the essence of Java is not the language. It is the **bytecode** machine (an imaginary processor whose instructions every real one can carry out) and an executable format of its own: class files, bundled in a JAR.
+
 ## {{s:id11007}} — What Goes Wrong Without a Recorded ABI
 
 Here is the failure in full. A library defines a structure and a function; a program uses them.
