@@ -408,7 +408,7 @@ Borrowed from Go's `gofmt` and `go fix`. Proposed, not yet decided.
 
 ## S11. Translating C to C4
 
-A translator, built from HyperBNF grammars, turns C into C4. This is what HyperBNF was made for, and its first target is Unix, Seventh Edition.
+A translator turns C into C4: each dialect of C has a HyperBNF grammar, and a rewrite-rules version of it emits C4. (Compilation is the other use of the same tool: the C4 grammar is wired to LLVM.) This is what HyperBNF was made for, and its first target is Unix, Seventh Edition.
 
 - **Every C.** It reads all the dialects, from that of 1979 to the current standard, including the old compound assignments (`=+`) and old-style function definitions.
 - **The same meaning.** The output means what the input meant on the machine it was written for: the sizes of `int` and `long` and the signedness of `char` become explicit types.

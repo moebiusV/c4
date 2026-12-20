@@ -36,7 +36,7 @@ The result means what the original meant on the machine it was written for. Here
 
 It translates what you wrote and does not guess what you meant. A pointer and a count stay a pointer and a count until you make them a slice. That second step is yours, and the rest of this chapter is about taking it.
 
-The translator is built from HyperBNF grammars, one for each dialect of C. Its first job was Unix, Seventh Edition.
+Each dialect of C has a HyperBNF grammar, and a version of that grammar with **rewrite rules** (for each piece of C it recognises, what C4 to write) is the translator. The compiler comes from the same tool: the C4 grammar, wired to LLVM (the toolkit that turns it into machine code). The translator's first job was Unix, Seventh Edition.
 
 ## {{s:id23001}} — One File at a Time
 

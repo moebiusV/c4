@@ -22,7 +22,7 @@
 - [ ] Build Core C4 → C99/C++ lowering (near-identity by design) and verify against `hbnf`'s C test suite.
 - [ ] Once HBNF's `layouts/` and `languages/` are built over the Parser IR, insert Core C4 cleanly between layout-shaped Parser IR and target languages as HBNF's Tier-2 AST and default portable jet language (`%emit`, `%where`, `%bind`, `%action`, `%scan`).
 
-- [ ] C to C4 translator built from HyperBNF grammars (`spec/c4-system.md` S11): every C dialect back to 1979, comments and indentation kept; Unix V7 first. Needs the grammar to keep comments. Preprocessor handling: details tbd.
+- [ ] C to C4 translator (`spec/c4-system.md` S11): a rewrite-rules version of each C grammar that emits C4, for every dialect back to 1979, comments and indentation kept; Unix V7 first. Needs the grammar to keep comments. Preprocessor handling: details tbd.
 
 ## Phase 2 — Full C4 Specification (`c4.hbnf`)
 
