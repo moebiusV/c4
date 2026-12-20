@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 14 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Startup: crt0 →](18-startup.html)
+[← Chapter 16 — Modules, Concurrency, and Whole-Program Debuggability](16-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Startup: crt0 →](18-startup.html)
 
 ---
 <!-- /web-nav-top -->
@@ -108,5 +108,5 @@ C can be compiled **freestanding**, meaning without the usual library, as kernel
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 14 — Converting Between Numbers](14-conversions.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Startup: crt0 →](18-startup.html)
+[← Chapter 16 — Modules, Concurrency, and Whole-Program Debuggability](16-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 18 — Startup: crt0 →](18-startup.html)
 <!-- /web-nav-bot -->

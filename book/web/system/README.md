@@ -22,6 +22,8 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../us
 - [**Chapter 12 — Constant Databases, Trees and Random Numbers**](12-cdb-trees-random.html): The constant database, index-based trees, keyed hashing and random numbers.
 - [**Chapter 13 — The Math Library**](13-math.html): Math with no flags, one name per function for every kind of number, and algebras in the library.
 - [**Chapter 14 — Converting Between Numbers**](14-conversions.html): Conversions with named policies and no undefined cases.
+- [**Chapter 15 — The ABI: The Interface Travels With the Binary**](15-abi.html): C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
+- [**Chapter 16 — Modules, Concurrency, and Whole-Program Debuggability**](16-modules-concurrency-debug.html): Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
 - [**Chapter 17 — What C's Runtime and Library Do Today**](17-c-today.html): C's startup, hidden helper calls and library habits, and why they cannot simply be left out.
 - [**Chapter 18 — Startup: crt0**](18-startup.html): main with counted arguments, nothing before or after it, and only the startup steps a program needs.
 - [**Chapter 19 — c4rt: What the Compiler Calls**](19-c4rt.html): The compiler's helper routines, the services with a price, notation as sugar over calls, and the trap handler.

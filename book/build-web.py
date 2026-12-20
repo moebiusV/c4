@@ -5,6 +5,7 @@ Adds Prev / Contents / PDF / Next navigation bars to every chapter page and buil
 book/web/README.md so GitHub Pages renders each chapter as its own linked HTML page.
 """
 import os
+import re
 import shutil
 import sys
 
@@ -17,6 +18,15 @@ def read_order(chapters_dir):
     here = set(os.listdir(chapters_dir))
     entries = []
     seen = set()
+    second = set()      # the entries the outline puts in Volume 2
+    volume = 0
+    with open(os.path.join(BOOK_DIR, "outline.txt")) as f:
+        for line in f:
+            if line.startswith("v:"):
+                volume += 1
+            m = re.match(r"[a-z]\d?:(id\d+)", line)
+            if m and volume == 2:
+                second.add(m[1])
     with open(FILEMAP) as f:
         for line in f:
             line = line.strip()
@@ -24,8 +34,7 @@ def read_order(chapters_dir):
                 continue
             uid, fname = line.split(":", 1)
             fname = fname.strip()
-            number = int(uid.strip()[2:])
-            volume2 = 20000 <= number < 90000 or number in (90012,) or fname.startswith(("01-abi", "02-modules"))
+            volume2 = uid.strip() in second
             if fname in here and fname not in seen and volume2 == chapters_dir.endswith("-system"):
                 seen.add(fname)
                 entries.append((uid.strip(), fname))
