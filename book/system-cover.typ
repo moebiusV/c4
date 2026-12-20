@@ -101,16 +101,13 @@
     #text(weight: "bold", size: 11.5pt)[The C library and the C runtime, done right.]
 
     #v(0.9em)
-    You know the language. Come and meet the system that goes with it.
+    Even when the language is right, your program still has to deal with the system around it. That is where so much goes wrong.
 
     #v(0.6em)
-    We fixed decades of string handling and temporary file errors, taking best practices proven by time and making them easy, no-brainer choices.
+    So we went to work there: on the compiler's interface, the build system, the libc4 library and the C4 runtime. Drawing on the best practices of the past fifty years, we have brought them up to date, put them right, and ruled out whole families of flaws by construction.
 
     #v(0.6em)
-    Terminals and users, programs and networks: old traps cleared away, and what was already good left just as you know it.
-
-    #v(0.6em)
-    Take as much as you like. Take none at all.
+    String handling and temporary files are two you may already know too well.
 
     #v(0.6em)
     It still links with C's own startup code and runtime, if you want it to.
