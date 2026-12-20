@@ -98,7 +98,7 @@
     #text(fill: blue, weight: "bold", size: 15pt)[Using the C4 Language with POSIX]
 
     #v(0.5em)
-    #text(weight: "bold", size: 11.5pt)[The C library and the C runtime, done right.]
+    #text(weight: "bold", size: 11.5pt)[The system library and runtime, done right.]
 
     #v(0.9em)
     Even when the language itself is correct, you need to interact with the system around you.
