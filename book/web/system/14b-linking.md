@@ -157,9 +157,9 @@ $ readelf -r demo.o          # trimmed
 
 The counter `calls` is local, so its relocation names the start of `.bss`. `square` is global, so the call is left for the linker even though the function is in the same file: a shared library might have to let another `square` take its place.
 
-A C compiler takes the same road. `cc -S square.c` stops at the assembly, and you can read what it wrote.
+A C compiler can show you the same road. `cc -S square.c` stops at the assembly, and you can read what it wrote, which is a great help in debugging.
 
-In principle every compiled language does this: it turns its source into assembly, the assembly becomes `.o` files, and everything from there on is the same for all of them: archives, shared libraries, the linker and the loader. That is why a program can be built from C, C4, Fortran and hand-written assembly together. (Some compilers write the `.o` directly, to save a step. The result is the same kind of file.) What the languages must still agree on is how to call one another, which is the ABI.
+In principle every compiled language does this: it turns its source into assembly, the assembly becomes `.o` files, and everything from there on is the same for all of them: archives, shared libraries, the linker and the loader. That is why a program can be built from C, C4, Fortran and hand-written assembly together. (Modern compilers skip the assembly file and write the `.o` directly. The result is the same kind of file, and the assembly is still there for the asking, with `-S`, when you need to see what the compiler did.) What the languages must still agree on is how to call one another, which is the ABI.
 
 ## §18.4 — What the Linker Does
 
