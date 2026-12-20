@@ -56,6 +56,43 @@ match (user.drop_to(account)) {
 
 One call, the right order, and the compiler will not let the result go unread.
 
+## §7.3 — Giving Up What You No Longer Need
+
+Changing user is one way to step down. A program can also give up **kinds of work**. A web server that only reads files has no business starting other programs, and if a stranger takes control of it, the kernel should still refuse.
+
+**OpenBSD** has two calls for this. `unveil` names the parts of the file system the program may see; the rest might as well not exist. `pledge` lists the kinds of work it will still do, such as `stdio` or `rpath` (reading files by name). A promise can be given up and never taken back. A program that breaks one is killed, with a signal it cannot catch.
+
+```c
+#include <unistd.h>
+void lock_down(void)
+{
+    unveil("/var/www", "r");         /* unchecked */
+    unveil(NULL, NULL);              /* no more changes */
+    pledge("stdio rpath", NULL);     /* unchecked: did it happen? */
+}
+```
+
+A misspelled path or promise makes the call fail, and a program that does not look carries on with everything it had. libc4 returns a result, which must be matched.
+
+```c4
+define lock_down() {
+    match (unveil("/var/www", "r")) {
+        Ok        => {},
+        Failed(e) => die(e),
+    }
+    match (unveil_done()) {
+        Ok        => {},
+        Failed(e) => die(e),
+    }
+    match (pledge("stdio rpath")) {
+        Ok        => {},
+        Failed(e) => die(e),
+    }
+}
+```
+
+Call them early: after the program has opened what it needs, and before it reads anything a stranger sent. Other systems have their own ways of doing this, and they differ enough that code using these two is OpenBSD code.
+
 <!-- web-nav-bot -->
 ---
 

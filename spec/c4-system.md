@@ -232,7 +232,7 @@ Only what differs from C is listed. A call not mentioned is the POSIX call with 
 
 - **Descriptors** are a distinct, linear type, not an `int`: closed or passed on exactly once, close-on-exec unless asked otherwise. Reading and writing have whole-buffer forms that finish short transfers and resume after an interruption.
 - **Terminals and devices:** changing the terminal mode returns the old mode as a linear value that must be restored. Device requests are typed, one function per request; there is no `ioctl` taking any pointer.
-- **Users and privilege:** account lookups return values the caller owns, never static storage. Giving up privilege is one call that sets the supplementary groups, the group and the user in that order, and its failure must be handled.
+- **Users and privilege:** account lookups return values the caller owns, never static storage. Giving up privilege is one call that sets the supplementary groups, the group and the user in that order, and its failure must be handled. On OpenBSD, `pledge` and `unveil` are calls whose results must be matched.
 - **Signals:** handlers are `signal_safe`, checked by the compiler.
 - **Programs and jobs:** `spawn` takes a list of arguments and names every descriptor the child inherits. Exit status is a `tunion`: exited, killed or stopped.
 - **Pipes and local sockets:** a broken pipe is a returned error. libc4 does not change a signal's disposition by itself. A socket path that does not fit is an error, never truncated.
