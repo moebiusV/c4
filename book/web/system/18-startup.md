@@ -121,7 +121,83 @@ pub define main() Status {
 
 **From 1979:** the first listing is your `trap` instruction with its arguments following it, in new clothes.
 
-## §18.7 — Whose _start
+## §18.7 — Your Own First Instruction: start
+
+Sometimes you want the very first instruction. Define `start`:
+
+```c4
+define start() {
+    asm (x86_64) {
+        mov eax, 231;     // the exit_group system call
+        xor edi, edi;     // status 0
+        syscall;
+    }
+}
+```
+
+This is a whole program. The kernel enters `start` where it would have entered `_start`, and the compiler puts **nothing** in front of what you wrote: no **prologue** (the instructions a function normally begins with, to make its stack frame), no copying of arguments, no pushes, no pops. Your first instruction is the machine's first instruction.
+
+The price of "nothing" is that there is nothing to stand on. The body holds assembly only. There is no caller, so you cannot return. Run off the end and the processor carries on into whatever bytes come next.
+
+**Does C do this?** Not in the standard. GCC and Clang offer `__attribute__((naked))`, a function with no prologue, whose body may safely hold only basic assembly. It is an extension, it is not available on every processor, and it may not be quite naked: the GCC on our desk still opens it with an `endbr64` instruction of its own.
+
+### What you take over
+
+| crt0 does this | Without it |
+|---|---|
+| Lines up the stack | code using wide registers crashes |
+| Finds the arguments and environment | you have none |
+| Calls `exit` when `main` returns | the program runs into the weeds |
+| Runs C's constructors and `atexit`, sets up thread storage | none of it happens |
+| Clears `.bss`, copies `.data` (bare metal only) | your globals hold garbage |
+
+Under Linux the kernel has already cleared `.bss` (the globals that start at zero). On bare metal nobody has.
+
+### Arguments and a clean exit
+
+On 64-bit Intel Linux the kernel enters with the argument count at the top of the stack, the argument pointers above it, then a zero, then the environment.
+
+```c4
+pub define run(argc usize, argv usize, envp usize) u8 {
+    return 0;
+}
+
+define start() {
+    asm (x86_64) {
+        xor  ebp, ebp;              // marks the outermost frame, for debuggers
+        mov  rdi, [rsp];            // argc
+        lea  rsi, [rsp+8];          // argv
+        lea  rdx, [rsi+rdi*8+8];    // envp
+        and  rsp, -16;              // line up the stack
+        call run;
+        mov  edi, eax;              // its result is the exit status
+        mov  eax, 231;
+        syscall;
+    }
+}
+```
+
+Note the `call`. A function expects to be entered by one, which pushes eight bytes of return address onto a stack that was a multiple of sixteen. Use `jmp` instead and `run` finds the stack eight bytes out. For the same reason it is not safe to tell the linker to start at `main` (`gcc -nostdlib -e main`): it may seem to work, and then crash the day the compiler uses a wide register. Nor can such a program end with `_exit` or `syscall()`, which live in the C library you just left out.
+
+### Bare metal
+
+With no kernel there is not even a stack. Make one before you do anything else.
+
+```c4
+define start() {
+    asm (arm)     { ldr sp, =_stack_top;  b run; }
+    asm (aarch64) { ldr x0, =_stack_top;  mov sp, x0;  b run; }
+    asm (riscv64) { la  sp, _stack_top;   j run; }
+}
+```
+
+`_stack_top` is a name your linker script gives. Here `run` must never return, and before it reads a global it must copy `.data` into memory and clear `.bss`.
+
+`start` belongs to programs that bring their own startup. Link with C's runtime and the entry point is C's. Some systems, OpenBSD among them, refuse system calls that do not come from their own C library, so the examples above that call the kernel are for Linux.
+
+**From 1979:** this is `crt0.s`, with the assembler moved inside the language.
+
+## §18.8 — Whose _start
 
 There can be only one `_start`. In a program made wholly of C4 it is C4's. In a program linked with C's runtime it is C's, and C4 steps aside: the compiler writes an ordinary C `main` that builds `args` and `env` and calls yours. Chapter 20 gives the rules.
 

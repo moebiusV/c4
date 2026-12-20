@@ -79,6 +79,28 @@ pub define main(args [][]u8, env [][]u8) Status {
 - **`runtime.auxv`** gives typed access to what C's startup throws away: page size, hardware capability bits, the kernel's random bytes (`AT_RANDOM`), the vDSO.
 - Startup does only what the artifact needs: self-relocation for a static position-independent executable, thread-local storage only if thread-local data exists, a stack-protector canary seeded from `AT_RANDOM` only if stack protection is on.
 
+### S1.1 `define start()`: your own entry point (details tbd)
+
+A program may supply the code the machine enters first, in place of crt0.
+
+```c4
+define start() {
+    asm (x86_64) {
+        mov eax, 231;     // exit_group
+        xor edi, edi;
+        syscall;
+    }
+}
+```
+
+- **It is the entry point**, linked where `_start` would be. It is entered, not called: there is no caller and nothing to return to.
+- **The compiler adds nothing.** No prologue or epilogue, no argument marshalling, no pushes or pops, no stack adjustment, no canary, and no sanitizer, profiling or coverage hook. The first instruction written is the first instruction run.
+- **The body is `asm` blocks only.** There is no stack frame for C4 statements or locals to live in, so there is no `else` fallback: a target with no matching block is a compile error.
+- **Nothing follows the last instruction.** The program must not run off the end.
+- **What crt0 did is now the program's job**, wherever it needs it: stack alignment before a call, `args` and `env`, relocation of a position-independent executable, thread-local storage, constructors, exit. On bare metal also the stack pointer, `.data` and `.bss`.
+- **Profiles.** `rt(none)`, `rt(c4rt)` and `rt(c4)`. In `rt(c)` C's startup owns the entry point, and `start` is a compile error. A system that accepts system calls only from its libc (S3.2) cannot use raw ones here either.
+- *tbd:* how a program that already has an ordinary function named `start` is told apart; whether the compiler rejects a body that can run off its end.
+
 ---
 
 ## S2. Compiler Support (c4rt)

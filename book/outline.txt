@@ -225,6 +225,7 @@ s1:id20502  Nothing Before, Nothing After
 s1:id20503  What Startup Keeps
 s1:id20504  Only the Steps You Need
 s1:id20506  A Program With No C Library, by Hand
+s1:id20508  Your Own First Instruction: start
 s1:id20505  Whose _start
 
 c:id20600  c4rt: What the Compiler Calls

@@ -188,7 +188,8 @@ id20502,section,"Nothing Before, Nothing After",,,arabic,3,§18.3,id20500,id9000
 id20503,section,What Startup Keeps,,,arabic,4,§18.4,id20500,id90002
 id20504,section,Only the Steps You Need,,,arabic,5,§18.5,id20500,id90002
 id20506,section,"A Program With No C Library, by Hand",,,arabic,6,§18.6,id20500,id90002
-id20505,section,Whose _start,,,arabic,7,§18.7,id20500,id90002
+id20508,section,Your Own First Instruction: start,,,arabic,7,§18.7,id20500,id90002
+id20505,section,Whose _start,,,arabic,8,§18.8,id20500,id90002
 id20600,chapter,c4rt: What the Compiler Calls,Chapter,Chapter,arabic,19,Chapter 19,,id90002
 id20601,section,The List,,,arabic,1,§19.1,id20600,id90002
 id20606,section,"Decimals, and Why Money Needs Them",,,arabic,2,§19.2,id20600,id90002
