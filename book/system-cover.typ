@@ -32,16 +32,14 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  FRONT COVER  (right panel)
 // ═══════════════════════════════════════════════════════════════════════════
-// The layout of an early systems-programming handbook: three red bars, an
-// italic strapline, the title broken round one very large letterform with a
-// second figure standing in it on the lower bar, a small boxed mark bottom
-// left.  Measures are from the top left corner of the trimmed front panel;
+// The layout of an early systems-programming handbook: three blue bars, an
+// italic strapline, the title broken round one very large letterform and a second
+// figure beside it.  Measures are from the top left corner of the trimmed front panel;
 // text is placed by its baseline.
 
-#let red   = rgb("#D6004C")
 #let roman = ("Nimbus Roman", "TeX Gyre Termes", "Liberation Serif")
 
-#let bar(x, y, w, h) = place(top + left, dx: fc-l + x, dy: bd + y, rect(width: w, height: h, fill: red))
+#let bar(x, y, w, h) = place(top + left, dx: fc-l + x, dy: bd + y, rect(width: w, height: h, fill: blue))
 // anchor: left, center or right of the text; x is where the anchor goes
 #let base(x, y, anchor, body) = context {
   let t = text(top-edge: "cap-height", bottom-edge: "baseline", body)
@@ -58,22 +56,14 @@
 #base(0.37in, 1.97in, left, it(26pt)[Using])
 #bar(0.36in, 2.06in, 5.19in, 0.085in)
 
-// the letter, and the figure standing in it (a white edge keeps them apart)
-#base(0.34in, 6.14in, left, up(408pt)[C])
-#base(2.72in, 6.385in, left, text(font: roman, size: 372pt, fill: white, stroke: 9pt + white)[4])
+// the two figures, side by side, centred between the bars
+#base(2.95in, 5.70in, center, text(font: roman, fill: ink, size: 318pt, tracking: 0.03em)[C4])
 #bar(0.33in, 6.30in, 5.22in, 0.09in)
-#base(2.72in, 6.385in, left, up(372pt)[4])
 
 #base(5.54in, 6.71in, right, it(26.5pt)[on a POSIX System])
 
 #base(5.52in, 8.25in, right, it(15pt)[David Walther])
 #base(5.52in, 8.70in, right, up(24pt)[Volume Two])
-
-#base(0.615in, 8.21in, center, up(8.5pt)[A C4])
-#place(top + left, dx: fc-l + 0.34in, dy: bd + 8.25in,
-  rect(width: 0.55in, height: 0.37in, stroke: 0.6pt + ink))
-#base(0.615in, 8.525in, center, up(23pt)[{ }])
-#base(0.615in, 8.73in, center, up(8.5pt)[HANDBOOK])
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
