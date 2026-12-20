@@ -2,6 +2,8 @@
 
 You can write C4. Now you want to run something.
 
+Volume 1 asked for the portable assembler back. This volume asks for the rest of the workshop.
+
 A programming **language** is the part you type. A programming **system** is everything you lean on once you have typed it: the tool that turns your text into a program, the agreement that lets one compiled piece call another, the code that runs before your first line, the library you call for files and time and numbers, and the tools that tell you what went wrong. A first course calls all of this "the computer". A working programmer spends more hours in it than in the language.
 
 This volume is written for the same two readers as the first.

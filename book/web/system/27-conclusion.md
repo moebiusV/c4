@@ -8,8 +8,6 @@
 
 *C4. No boilerplate. No Monad threading. The Haskell guys had their fun, but now C4 is done.*
 
-Volume 1 asked for the portable assembler back. This volume asked for the rest of the workshop.
-
 The first computers most programmers met were small enough to know completely. You could name every byte between the power switch and your program's first instruction. That knowledge was not nostalgia; it was what let people build reliable things. As machines grew, the knowledge was traded away a layer at a time: a startup file nobody reads, a helper call nobody wrote, a library whose errors nobody checks, a buffer that empties itself when it pleases.
 
 C4's answer is not to shrink the machine back. It has many processors, a network and hostile strangers, and they are here to stay. The answer is to make each layer say what it is, arrive only when asked, and be replaceable when it does not suit. The compiler tells you what it calls. The linker tells you why something is there. A failed check tells you the value. A file is saved or it is not. And if you want nothing at all under your program, you may have nothing.
