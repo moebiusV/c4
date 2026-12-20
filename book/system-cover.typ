@@ -32,34 +32,48 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  FRONT COVER  (right panel)
 // ═══════════════════════════════════════════════════════════════════════════
-// The layout of an early systems-programming handbook: three red
-// bars, an italic strapline, the title broken round one very large letterform.
-// Measures are from the top left corner of the trimmed front panel.
+// The layout of an early systems-programming handbook: three red bars, an
+// italic strapline, the title broken round one very large letterform with a
+// second figure standing in it on the lower bar, a small boxed mark bottom
+// left.  Measures are from the top left corner of the trimmed front panel;
+// text is placed by its baseline.
 
 #let red   = rgb("#D6004C")
 #let roman = ("Nimbus Roman", "TeX Gyre Termes", "Liberation Serif")
 
-#let bar(dy) = place(top + left, dx: fc-l + 0.36in, dy: bd + dy,
-  rect(width: 5.20in, height: 0.09in, fill: red))
-#let line-at(dy, side, body) = place(top + left, dx: fc-l + 0.38in, dy: bd + dy,
-  block(width: 5.15in, align(side, body)))
-#let it(size, body) = text(font: roman, style: "italic", fill: ink, size: size)[#body]
+#let bar(x, y, w, h) = place(top + left, dx: fc-l + x, dy: bd + y, rect(width: w, height: h, fill: red))
+// anchor: left, center or right of the text; x is where the anchor goes
+#let base(x, y, anchor, body) = context {
+  let t = text(top-edge: "cap-height", bottom-edge: "baseline", body)
+  let m = measure(t)
+  let off = if anchor == left { 0pt } else if anchor == right { m.width } else { m.width/2 }
+  place(top + left, dx: fc-l + x - off, dy: bd + y - m.height, t)
+}
+#let it(size, body) = text(font: roman, style: "italic", fill: ink, size: size, body)
+#let up(size, body) = text(font: roman, fill: ink, size: size, body)
 
-#bar(0.12in)
-#line-at(0.34in, center, it(21pt)[POSIX Systems Programming])
+#bar(0.35in, -0.04in, 5.18in, 0.09in)
+#base(2.95in, 0.33in, center, it(18.5pt)[POSIX Systems Programming])
 
-#line-at(1.62in, left, it(34pt)[Using])
-#bar(2.06in)
+#base(0.37in, 1.97in, left, it(26pt)[Using])
+#bar(0.36in, 2.06in, 5.19in, 0.085in)
 
-#place(top + left, dx: fc-l, dy: bd + 2.15in,
-  block(width: tw, height: 4.15in, align(center + horizon,
-    text(font: roman, fill: ink, size: 325pt, top-edge: "cap-height", bottom-edge: "baseline", tracking: -0.02em)[C4])))
+// the letter, and the figure standing in it (a white edge keeps them apart)
+#base(0.34in, 6.14in, left, up(408pt)[C])
+#base(2.72in, 6.385in, left, text(font: roman, size: 372pt, fill: white, stroke: 9pt + white)[4])
+#bar(0.33in, 6.30in, 5.22in, 0.09in)
+#base(2.72in, 6.385in, left, up(372pt)[4])
 
-#bar(6.30in)
-#line-at(6.52in, right, it(34pt)[on a POSIX System])
+#base(5.54in, 6.71in, right, it(26.5pt)[on a POSIX System])
 
-#line-at(8.00in, right, it(17pt)[David Walther])
-#line-at(8.46in, right, text(font: roman, fill: ink, size: 22pt)[Volume Two])
+#base(5.52in, 8.25in, right, it(15pt)[David Walther])
+#base(5.52in, 8.70in, right, up(24pt)[Volume Two])
+
+#base(0.615in, 8.21in, center, up(8.5pt)[A C4])
+#place(top + left, dx: fc-l + 0.34in, dy: bd + 8.25in,
+  rect(width: 0.55in, height: 0.37in, stroke: 0.6pt + ink))
+#base(0.615in, 8.525in, center, up(23pt)[{ }])
+#base(0.615in, 8.73in, center, up(8.5pt)[HANDBOOK])
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  SPINE
