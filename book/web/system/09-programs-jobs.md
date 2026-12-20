@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 8 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Talking Between Processes →](10-ipc.html)
+[← Chapter 9 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — Talking Between Processes →](10-ipc.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 9 — Running Programs and Jobs
+# Chapter 10 — Running Programs and Jobs
 
 *The problem: starting a program passes on more than you meant to, and its ending comes back as a packed number.*
 
-## §9.1 — Starting a Program in C
+## §10.1 — Starting a Program in C
 
 Running another program is the classic pair of Unix calls.
 
@@ -31,7 +31,7 @@ int run_sort(char *path)
 
 `fork` makes a copy of the running program and `execlp` replaces the copy with another. It is an elegant pair, and you from 1979 know it well. It goes wrong when the program has several threads, since only one is copied and any lock the others held stays locked for ever; and the returned `status` is a packed number that must be taken apart with macros. libc4's `spawn` does the pair in one step and returns a `tunion`: exited with a code, or killed by a signal.
 
-## §9.2 — Running Programs Without a Shell
+## §10.2 — Running Programs Without a Shell
 
 C's `system` hands a line to the **shell** (the command interpreter), which splits it at spaces and obeys characters such as `;`. A file name containing those becomes a command. libc4 takes a list of arguments and starts the program directly:
 
@@ -44,7 +44,7 @@ match (spawn("sort", ([3]str){ "sort", "-u", path })) {
 
 A new program inherits open files only if you say so. In Unix since your day it has inherited them unless you said not, and secrets have leaked that way.
 
-## §9.3 — Stopped Is Not Finished
+## §10.3 — Stopped Is Not Finished
 
 A job you suspend from the keyboard is neither running nor dead. C packs that third case into the same integer.
 
@@ -68,12 +68,45 @@ match (wait_for(job)) {
 
 Leave out an arm and it does not compile. The process groups and the terminal hand-over that make job control work are the kernel's, unchanged; C4 only refuses to let you forget a case.
 
-## §9.4 — Small Sharp Tools
+## §10.4 — Small Sharp Tools
 
 Bernstein's and Bercot's programs each prepare one thing (a setting, a limit, a lock) and then turn into the next program in the chain. You will recognise the spirit. The library keeps the calls that make it easy.
+
+## §10.5 — From C's Library: Processes and Environment
+
+Starting programs and leaving them.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `system`, `popen` | `spawn` with a list | no shell reads your data |
+| `fork`, `vfork`, `execve`, `execvp`, `posix_spawn` | `spawn`, `exec` | arguments are slices; descriptors passed on are listed |
+| `wait`, `waitpid` | `wait_for` | exited, killed or stopped is a `tunion` |
+| `exit`, `_exit` | `exit` | takes a `u8` status; its type is `never` |
+| `atexit`, `at_quick_exit` | none | nothing runs after `main`; finish linear values instead |
+| `getenv`, `setenv`, `putenv`, `unsetenv` | `env.get` | `env` is a value passed to `main`, not a global that moves under you |
+
+## §10.6 — Moving Over
+
+```c
+snprintf(cmd, sizeof cmd, "sort -u %s", path);
+if (system(cmd) != 0) fail();        /* path goes through a shell */
+```
+
+```c4
+match (spawn("sort", ([3]str){ "sort", "-u", path })) {
+    Child(pid) => wait_for(pid),
+    Failed(e)  => report(e),
+}
+```
+
+**Watch for:**
+
+- Redirections and pipes written in the command line become descriptors you name.
+- Wildcards and `$HOME` are no longer expanded for you.
+- Cleanup done in `atexit` handlers must move to the end of the code that owns the thing.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 8 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Talking Between Processes →](10-ipc.html)
+[← Chapter 9 — Signals](08-signals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — Talking Between Processes →](10-ipc.html)
 <!-- /web-nav-bot -->

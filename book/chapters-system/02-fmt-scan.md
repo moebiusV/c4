@@ -121,3 +121,43 @@ There is no place for the type and the conversion to disagree.
 ## {{s:id20905}} — No Format Language
 
 `printf` reads a little program, the format string, while your program runs, and trusts that the arguments match. C4 writes typed values one after another. It takes a few more keystrokes, it cannot mismatch, and only the conversions you use are linked.
+
+## {{s:id20910}} — From C's Library: printf, scanf and atoi
+
+The formatted family, all of it.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `printf`, `fprintf`, `dprintf` | `out.put`, `x.fmt(@out)` | each value is written by its own type, so it cannot be misread |
+| `sprintf`, `snprintf`, `asprintf` | `fmt` into `[..N]byte` | `N` is worked out from the type; nothing is cut off unnoticed |
+| `vprintf`, `vsnprintf` | none needed | no argument list whose types are unknown |
+| `scanf`, `fscanf`, `sscanf` | `T.scan(text)` | returns the value and how far it read, or what went wrong |
+| `atoi`, `atol`, `atoll`, `atof` | `T.scan(text)` | bad input is an error, not zero |
+| `strtol`, `strtoul`, `strtoll`, `strtoimax` | `scan` with a base | out of range is reported, and the type says the range |
+| `strtod`, `strtof`, `strtold` | `f64.scan(text)` | correctly rounded, the same on every machine |
+
+## {{s:id20911}} — Moving Over
+
+```c
+int port = atoi(arg);              /* "80abc" is 80, "x" is 0 */
+printf("port %d\n", port);
+```
+
+```c4
+match (u16.scan(arg)) {
+    Value(port, n) => {
+        if (n <> arg.len) { return usage(); }
+        out.put("port ");
+        out.put_u64(port);
+        out.put("\n");
+    },
+    Overflow(n) => { return usage(); },
+    NoDigits    => { return usage(); },
+}
+```
+
+**Watch for:**
+
+- Input that C accepted by accident is now refused. Find out whether anyone relied on it.
+- A format string becomes several calls, in the same order as the text.
+- Padding and base are properties of a type, not letters in a string.

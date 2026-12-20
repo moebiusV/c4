@@ -33,3 +33,34 @@ pub signal_safe define on_interrupt(sig i32) {
 ```
 
 `signal_safe` is a promise the compiler checks: the function, and everything it calls, does only what may be done there. Calling the buffered writer from it is a compile error that names the path of calls.
+
+## {{s:id22410}} — From C's Library: signal.h
+
+The compiler checks what a handler may do.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `signal`, `sigaction` | `on_signal` | the handler must be `signal_safe`, or it does not compile |
+| `raise`, `kill` | `raise`, `kill` | a signal is an enumerated type, a process is not a bare number |
+| `sigprocmask`, `sigsuspend` | `selfpipe` | a signal arrives as bytes you wait for like any other |
+| `abort` | `trap` | says what failed and where |
+
+## {{s:id22411}} — Moving Over
+
+```c
+volatile sig_atomic_t stop;
+void on_int(int sig) { stop = 1; printf("bye\n"); }  /* unsafe */
+```
+
+```c4
+var stop atomic u32 release := 0;
+
+pub signal_safe define on_interrupt(sig i32) {
+    stop := 1;
+}
+```
+
+**Watch for:**
+
+- Handlers that print, allocate or lock will not compile. Move that work to the code that watches the flag.
+- A program that waits for both data and signals should read the signals from a `selfpipe`.

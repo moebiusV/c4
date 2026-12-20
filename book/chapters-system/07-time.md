@@ -59,3 +59,38 @@ Every call in libc4 that can wait takes one.
 A program often must wait for whichever happens first: a key press, a network message, a timer. `iopause`, from Bernstein, waits on a set of open files until a deadline.
 
 A **signal** is an interruption the kernel delivers to a program, such as the one your interrupt key sends. The function that catches it may run between any two instructions, so it can safely do almost nothing. The **selfpipe** trick has it write one byte into a pipe the program is also waiting on, turning an interruption into ordinary input.
+
+## {{s:id21110}} — From C's Library: time.h and Waiting
+
+In C a time, an interval and a calendar year are all integers. Here they are not.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `time`, `gettimeofday`, `clock_gettime` | `clock.read`, `clock.monotonic` | wall-clock time and elapsed time are different types |
+| `difftime` | `t1 - t0` | the result is a duration with a unit |
+| `mktime`, `timegm` | `date.to_utc` | a date that does not exist is an error, not silently moved |
+| `gmtime`, `localtime`, `asctime`, `ctime` | `t.to_date(zone)` | you get your own copy; the zone is named, never global |
+| `strftime`, `strptime` | `fmt` and `scan` on `Date` | no format letters |
+| `sleep`, `usleep`, `nanosleep`, `alarm` | `sleep_until` | takes a deadline, so an interruption does not lengthen the wait |
+| `select`, `poll` | `iopause` | one call, absolute deadline, any number of descriptors |
+
+## {{s:id21111}} — Moving Over
+
+```c
+time_t start = time(NULL);
+while (!ready() && time(NULL) - start < 30)  /* the clock can jump */
+    sleep(1);
+```
+
+```c4
+let limit := clock.monotonic() + seconds(30);
+while (not ready() and clock.monotonic() < limit) {
+    sleep_until(clock.monotonic() + seconds(1));
+}
+```
+
+**Watch for:**
+
+- For each `time_t` decide which it is: a moment, a span, or a date.
+- Intervals are measured with the monotonic clock; only what people read uses the wall clock.
+- Stored times keep their old format at the file boundary. Convert there.

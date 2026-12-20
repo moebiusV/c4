@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 17 — What C's Runtime and Library Do Today](17-c-today.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — c4rt: What the Compiler Calls →](19-c4rt.html)
+[← Chapter 20 — What C's Runtime and Library Do Today](17-c-today.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 22 — c4rt: What the Compiler Calls →](19-c4rt.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 18 — Startup: crt0
+# Chapter 21 — Startup: crt0
 
 *The rule: nothing runs that you cannot see.*
 
 **Startup code** is whatever runs between the kernel starting your program and your `main` beginning.
 
-## §18.1 — The Shape of a Program
+## §21.1 — The Shape of a Program
 
 ```c
 /* Standard C */
@@ -27,7 +27,7 @@ C gives you `argv`, an array of pointers to strings that each end in a zero byte
 
 `Status` is the program's verdict on itself, zero for success. The system keeps only eight bits of it, so C's `return 256;` reports success. In C4 `Status` is a `u8` and 256 does not compile. `exit` has the type `never`: the compiler knows that nothing follows it.
 
-## §18.2 — Reading the Arguments
+## §21.2 — Reading the Arguments
 
 Here is the usual first program that uses them: print each argument and its length.
 
@@ -58,13 +58,13 @@ pub define main(args [][]u8) Status {
 
 `strlen` walks the string to find its end, each time it is asked. A slice already knows. In a program that asks often, over long strings, that difference has turned a second's work into an hour's.
 
-## §18.3 — Nothing Before, Nothing After
+## §21.3 — Nothing Before, Nothing After
 
 No C4 function runs before `main`. Global values are constants, filled in when the program is built. (Constructors inside C libraries you link still run, because those libraries depend on them.)
 
 No C4 function runs after `main` either. There is no `atexit` list and no hidden flush. A buffered writer is a value your program holds, and the compiler refuses a program that can forget it (Chapter 1). The lost output and the doubled output both disappear.
 
-## §18.4 — What Startup Keeps
+## §21.4 — What Startup Keeps
 
 The table the kernel passes, called the **auxiliary vector**, is something C reads and throws away. C4 keeps it as typed values:
 
@@ -75,7 +75,7 @@ let seed [16]u8 := runtime.auxv.random;
 
 It holds the size of a memory **page** (the unit in which the kernel hands out memory), which optional instructions the processor has, sixteen random bytes fresh for each run, and where to find the **vDSO**, a sliver of kernel code mapped into your program so that reading the clock need not enter the kernel.
 
-## §18.5 — Only the Steps You Need
+## §21.5 — Only the Steps You Need
 
 | Step | Done only when |
 |---|---|
@@ -87,7 +87,7 @@ It holds the size of a memory **page** (the unit in which the kernel hands out m
 
 A `main` that takes nothing and returns a constant needs a handful of instructions before it and one request to the kernel after it. A PDP-11 programmer would call that normal.
 
-## §18.6 — A Program With No C Library, by Hand
+## §21.6 — A Program With No C Library, by Hand
 
 To see what the crt does, do without it once. This is a whole Linux program for 64-bit Intel processors, built with `gcc -nostdlib -static`:
 
@@ -121,7 +121,7 @@ pub define main() Status {
 
 **From 1979:** the first listing is your `trap` instruction with its arguments following it, in new clothes.
 
-## §18.7 — Your Own First Instruction: start
+## §21.7 — Your Own First Instruction: start
 
 Sometimes you want the very first instruction. Define `start`:
 
@@ -197,12 +197,12 @@ define start() {
 
 **From 1979:** this is `crt0.s`, with the assembler moved inside the language.
 
-## §18.8 — Whose _start
+## §21.8 — Whose _start
 
-There can be only one `_start`. In a program made wholly of C4 it is C4's. In a program linked with C's runtime it is C's, and C4 steps aside: the compiler writes an ordinary C `main` that builds `args` and `env` and calls yours. Chapter 20 gives the rules.
+There can be only one `_start`. In a program made wholly of C4 it is C4's. In a program linked with C's runtime it is C's, and C4 steps aside: the compiler writes an ordinary C `main` that builds `args` and `env` and calls yours. Chapter 23 gives the rules.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 17 — What C's Runtime and Library Do Today](17-c-today.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — c4rt: What the Compiler Calls →](19-c4rt.html)
+[← Chapter 20 — What C's Runtime and Library Do Today](17-c-today.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 22 — c4rt: What the Compiler Calls →](19-c4rt.html)
 <!-- /web-nav-bot -->

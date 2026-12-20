@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 19 — c4rt: What the Compiler Calls](19-c4rt.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 21 — Inspecting a Binary →](21-inspecting.html)
+[← Chapter 22 — c4rt: What the Compiler Calls](19-c4rt.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — Inspecting a Binary →](21-inspecting.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 20 — Runtime Profiles: From Nothing to Living With C
+# Chapter 23 — Runtime Profiles: From Nothing to Living With C
 
 *The rule: the runtime is your choice, and the choice is written in the binary.*
 
 A **runtime profile** is a statement of which supporting code a program may use.
 
-## §20.1 — Four Profiles
+## §23.1 — Four Profiles
 
 | Profile | Startup | c4rt | libc4 | C's runtime and library |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ A **runtime profile** is a statement of which supporting code a program may use.
 
 The profile is recorded inside the compiled file. (The four spellings, and which one an everyday program gets, are still to be decided.)
 
-## §20.2 — No Runtime at All
+## §23.2 — No Runtime at All
 
 **From 1979:** you have written this. A boot block, a device's first instructions, a standalone diagnostic: your code and nothing else. Keeping it that way with a modern C compiler is a struggle, because the compiler adds calls behind your back and you find out at link time, or on the board.
 
@@ -36,7 +36,7 @@ error: u64 division needs c4rt.udiv64 and this program is rt(none)
 
 The test is blunt: the finished program's symbol table holds your symbols and nothing else. Library routines that need no support, such as whole-number math, may still be used; they are compiled in like your own.
 
-## §20.3 — A Device With No Room
+## §23.3 — A Device With No Room
 
 A small example shows what the profile buys. A small controller may have 16 kilobytes for its program. Here is a routine for one, turning a number into the digits for its display, written so that nothing else is needed:
 
@@ -71,11 +71,11 @@ define put_dec(out @[10]u8, v u32) usize {
 
 They look alike, and should. The difference is in the promise. The C version may, with a different compiler or option, grow a call to a helper for the division. The C4 version built `rt(none)` either divides with instructions or refuses to build.
 
-## §20.4 — C4 Without C's Library
+## §23.4 — C4 Without C's Library
 
 `rt(c4)` uses C4's startup and talks to the kernel directly, by **system calls** (a program's requests to the kernel). Linux promises that those requests keep their meaning from one release to the next, so this works there, and on bare hardware where you write the lowest layer yourself. OpenBSD, macOS, illumos and Windows require programs to go through the system's own library, so on them the everyday profile is `rt(c)`.
 
-## §20.5 — Living With C
+## §23.5 — Living With C
 
 Most C4 code will share a program with C. These rules keep that dull, which is the aim:
 
@@ -91,7 +91,7 @@ Most C4 code will share a program with C. These rules keep that dull, which is t
 printf("%f\n", mean(xs));
 ```
 
-## §20.6 — Calling C From C4
+## §23.6 — Calling C From C4
 
 The traffic also runs the other way. Living with C goes both ways. C4 calls a C function by declaring it:
 
@@ -111,12 +111,12 @@ unsigned long crc32(unsigned long crc,
 
 The declaration is the one place where the programmer's word is taken on trust, because a C library records nothing to check it against. Note also what had to be done: the slice was taken apart into pointer and length, which is all C can receive, and the length was narrowed, which C4 makes visible.
 
-## §20.7 — Mixing Profiles
+## §23.7 — Mixing Profiles
 
 A library built `rt(none)` fits into any program. One built `rt(c4)` cannot join a program that uses C's runtime, nor the reverse. The linker says so and names both, instead of building a program with two ideas of how to begin.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 19 — c4rt: What the Compiler Calls](19-c4rt.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 21 — Inspecting a Binary →](21-inspecting.html)
+[← Chapter 22 — c4rt: What the Compiler Calls](19-c4rt.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — Inspecting a Binary →](21-inspecting.html)
 <!-- /web-nav-bot -->

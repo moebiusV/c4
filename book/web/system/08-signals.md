@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 7 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Running Programs and Jobs →](09-programs-jobs.html)
+[← Chapter 8 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Running Programs and Jobs →](09-programs-jobs.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 8 — Signals
+# Chapter 9 — Signals
 
 *The problem: a signal handler runs in the middle of whatever you were doing, and C lets it do anything.*
 
-## §8.1 — What May Be Done in a Signal Handler
+## §9.1 — What May Be Done in a Signal Handler
 
 The handler itself is where C programs most often go wrong.
 
@@ -40,8 +40,39 @@ pub signal_safe define on_interrupt(sig i32) {
 
 `signal_safe` is a promise the compiler checks: the function, and everything it calls, does only what may be done there. Calling the buffered writer from it is a compile error that names the path of calls.
 
+## §9.2 — From C's Library: signal.h
+
+The compiler checks what a handler may do.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `signal`, `sigaction` | `on_signal` | the handler must be `signal_safe`, or it does not compile |
+| `raise`, `kill` | `raise`, `kill` | a signal is an enumerated type, a process is not a bare number |
+| `sigprocmask`, `sigsuspend` | `selfpipe` | a signal arrives as bytes you wait for like any other |
+| `abort` | `trap` | says what failed and where |
+
+## §9.3 — Moving Over
+
+```c
+volatile sig_atomic_t stop;
+void on_int(int sig) { stop = 1; printf("bye\n"); }  /* unsafe */
+```
+
+```c4
+var stop atomic u32 release := 0;
+
+pub signal_safe define on_interrupt(sig i32) {
+    stop := 1;
+}
+```
+
+**Watch for:**
+
+- Handlers that print, allocate or lock will not compile. Move that work to the code that watches the flag.
+- A program that waits for both data and signals should read the signals from a `selfpipe`.
+
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 7 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 9 — Running Programs and Jobs →](09-programs-jobs.html)
+[← Chapter 8 — Time and Waiting](07-time.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 10 — Running Programs and Jobs →](09-programs-jobs.html)
 <!-- /web-nav-bot -->

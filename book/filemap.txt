@@ -19,6 +19,7 @@ id90012:contents.md
 id20001:00-intro.md
 id20800:01-errors-buffers.md
 id20900:02-fmt-scan.md
+id22800:02a-strings-memory.md
 id22100:03-descriptors.md
 id21000:04-files.md
 id22200:05-terminals.md
@@ -29,8 +30,10 @@ id22500:09-programs-jobs.md
 id22600:10-ipc.md
 id22700:11-network.md
 id21200:12-cdb-trees-random.md
+id22900:12a-c-rest.md
 id21300:13-math.md
 id21400:14-conversions.md
+id23000:14a-porting.md
 id01100:15-abi.md
 id01300:16-modules-concurrency-debug.md
 id20400:17-c-today.md

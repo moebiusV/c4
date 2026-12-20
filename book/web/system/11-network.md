@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 10 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
+[← Chapter 11 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 11 — The Network
+# Chapter 12 — The Network
 
 *The problem: the network agrees on a byte order, and your machine may not share it.*
 
-## §11.1 — Port 20480
+## §12.1 — Port 20480
 
 The network sends the big end of a number first. Most machines store the little end first. C asks you to convert by hand.
 
@@ -31,7 +31,7 @@ struct Endpoint {
 var web := (Endpoint){ .address: 0, .port: 80 };   // stored big end first
 ```
 
-## §11.2 — Names to Addresses
+## §12.2 — Names to Addresses
 
 C's older call, `gethostbyname`, returns static storage and knows nothing of newer addresses. Its replacement, `getaddrinfo`, returns a chain you must remember to free, and reports errors by a scheme of its own.
 
@@ -45,12 +45,12 @@ match (net.resolve(host, in arena(a))) {
 
 The list lives in your arena and goes when the arena goes.
 
-## §11.3 — Nothing Waits for Ever
+## §12.3 — Nothing Waits for Ever
 
 A plain `connect` or `read` may wait longer than your user will. In libc4 every call that can block takes a deadline, the same one for the whole exchange. Sockets themselves, and the protocols over them, are the kernel's and are not changed.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
+[← Chapter 11 — Talking Between Processes](10-ipc.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Constant Databases, Trees and Random Numbers →](12-cdb-trees-random.html)
 <!-- /web-nav-bot -->

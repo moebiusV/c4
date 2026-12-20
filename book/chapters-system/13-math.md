@@ -133,3 +133,96 @@ What is the square root of minus one, in ordinary floating point? C answers with
 The square root of an exact 2 is not exact, so you must say which approximate type you want. **Units** follow the arithmetic: the square root of an area is a length, and `sin` accepts an angle or a plain number, not metres.
 
 The proposal, not yet decided, is that floating-point results are correctly rounded and therefore identical on every machine, with a named `fast` form for those who prefer speed.
+
+## {{s:id21310}} — libm: Signs, Remainders and Rounding
+
+Now the whole of `math.h`, family by family. C4 keeps the familiar names and drops the suffixes: there is no `fabsf` or `fabsl`.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `abs`, `labs`, `fabs` | `abs` | an integer result is unsigned, so the smallest number has an answer |
+| `div`, `ldiv`, `fmod` | `%`, `divmod`, `div_floor`, `div_euclid` | the rounding of a quotient is in the name |
+| `remainder`, `remquo` | `remainder`, `remquo` | two results come back as two results |
+| `fmin`, `fmax`, `fdim` | `min`, `max`, `dim` | any ordered type; both sides must have the same unit |
+| `fma` | `fma` | units multiply, then must match the thing added |
+| `floor`, `ceil`, `trunc`, `round` | the same | exact on `decimal` and `rational` |
+| `rint`, `nearbyint` | `quantize` | rounds by the type's rule, not by a hidden setting |
+
+## {{s:id21311}} — libm: Powers, Roots and Logarithms
+
+A logarithm of a length means nothing, and C4 says so.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `sqrt` | `sqrt`, `isqrt` | halves the unit: the root of an area is a length |
+| `cbrt` | `cbrt`, `iroot` | divides the unit by three |
+| `hypot` | `hypot` | both sides in one unit, result in it |
+| `pow` | `pow`, `powmod` | whole powers of exact numbers stay exact |
+| `exp`, `exp2`, `expm1` | the same | argument must be a plain number |
+| `log`, `log2`, `log10`, `log1p` | `ln`, `log2`, `log10`, `log1p` | plain numbers only; the integer form is `ilog` |
+
+```c4
+type Area is f64 where self >= 0.0 else trap;
+
+define side(area Area) f64 {
+    return sqrt(area);
+}
+```
+
+Where C would hand back NaN and carry on, the condition is checked once, at the door.
+
+## {{s:id21312}} — libm: Angles and Special Functions
+
+Trigonometry takes an angle or a plain number, never metres.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `sin`, `cos`, `tan` | the same | an angle in degrees is converted by its unit, not by you |
+| `asin`, `acos`, `atan` | the same | the result is an angle |
+| `atan2` | `atan2` | both arguments in one unit, so swapped quantities of different kinds are caught |
+| `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh` | the same | domain is a checked condition |
+| `erf`, `erfc`, `tgamma`, `lgamma` | the same | the sign of the gamma function is returned, not left in a global |
+
+## {{s:id21313}} — libm: Inside a Floating-Point Number
+
+For those who take numbers apart.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `frexp`, `ldexp`, `scalbn`, `ilogb`, `logb` | `split`, `scale2`, `exponent` | two results, no pointer to fill |
+| `modf` | `modf` | returns both parts |
+| `nextafter`, `nexttoward` | `next_toward` | both arguments the same width |
+| `copysign`, `signbit` | the same | no surprises from suffixes |
+| `isnan`, `isinf`, `isfinite`, `isnormal`, `fpclassify` | `match (classify(x))` | the cases are listed and all must be handled |
+| `fesetround`, `fegetround`, `feclearexcept`, `fetestexcept` | none | rounding is part of the type; failure is part of the result |
+
+## {{s:id21314}} — libm: Complex Numbers and Beyond
+
+`complex.h` repeats the math library under new names. Here the old names serve.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `creal`, `cimag` | `z.re`, `z.im` | fields |
+| `cabs`, `carg`, `conj`, `cproj` | `norm`, `arg`, `conj`, `proj` | also on quaternions where it makes sense |
+| `csqrt`, `cexp`, `clog`, `cpow` | `sqrt`, `exp`, `ln`, `pow` | one name; the root of -1 is an answer here |
+| `csin`, `ccos`, `ctan`, `casin`, `cacos`, `catan` | `sin` and friends | the argument picks the code |
+| `stdc_count_ones`, `stdc_leading_zeros`, `ckd_add`, `ckd_mul` | `count_ones`, `leading_zeros`, `try` | any width; overflow policy is on the type |
+
+## {{s:id21315}} — Moving Over
+
+```c
+errno = 0;
+double r = sqrt(x);
+if (errno == EDOM) r = 0.0;       /* does your libm set it? */
+```
+
+```c4
+var r f64 := 0.0;
+if (x >= 0.0) { r := sqrt(x); }
+```
+
+**Watch for:**
+
+- A NaN that used to flow through a calculation now stops at the first check. That is where the bug was.
+- Code that called `fesetround` states its rounding in the types instead.
+- Results from a fast math library may differ in the last digit. Compare tests within a tolerance.

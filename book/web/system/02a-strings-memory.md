@@ -1,0 +1,109 @@
+<!-- web-nav-top -->
+[← Chapter 2 — Text In and Out: fmt and scan](02-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Descriptors →](03-descriptors.html)
+
+---
+<!-- /web-nav-top -->
+
+# Chapter 3 — Strings, Memory and Characters
+
+*The rule: a length is never guessed.*
+
+## §3.1 — Where the Zero Byte Leads
+
+A C string is bytes up to the first zero. Its length is not written anywhere, and how much room it has is not written anywhere either.
+
+```c
+#include <string.h>
+void greet(const char *name)
+{
+    char msg[16];
+    strcpy(msg, "hello, ");
+    strcat(msg, name);     /* writes as far as name goes */
+}
+```
+
+A C4 string is a **slice**: an address and a length. A buffer that can grow up to a limit is written `[..N]u8`, and it knows both how full it is and how big.
+
+```c4
+define greet(name Text) {
+    var msg [..16]byte utf8 := "hello, ";
+    match (msg.append(name)) {
+        Ok      => show(msg),
+        NoRoom  => show_short(),
+    }
+}
+```
+
+The names here and in the tables are working names.
+
+## §3.2 — From C's Library: string.h
+
+| C | C4 | What the types change |
+|---|---|---|
+| `strlen`, `strnlen` | `s.len`, `s.cnt` | stored, not searched for; `len` counts bytes, `cnt` characters |
+| `strcpy`, `strncpy`, `strlcpy` | `dst.copy(src)` | no room is an answer; no unterminated result |
+| `strcat`, `strncat`, `strlcat` | `dst.append(src)` | checked against the capacity in the type |
+| `strcmp`, `strncmp`, `strcasecmp` | `a = b`, `compare` | a length check first; folding case is named |
+| `strchr`, `strrchr`, `strstr`, `strpbrk` | `find`, `rfind` | returns a position or none, not a pointer to write through |
+| `strspn`, `strcspn` | `take_while`, `position` | the set is a function, not another string |
+| `strtok`, `strtok_r` | `split` | does not cut up your input, and keeps no hidden place |
+| `strdup`, `strndup` | `s.copy(in arena(a))` | says where the copy lives |
+| `memcpy`, `memmove` | `copy` | one call, correct when the two overlap |
+| `memset`, `explicit_bzero` | `fill`, `wipe` | `wipe` may not be optimized away |
+| `memcmp`, `memchr` | `a = b`, `find` | lengths included |
+
+## §3.3 — From C's Library: malloc and free
+
+| C | C4 | What the types change |
+|---|---|---|
+| `malloc` | `in heap`, `in arena(a)` | memory has a type, so the size cannot be miscalculated |
+| `calloc` | the same, with an initializer | count times size cannot silently overflow |
+| `realloc`, `reallocarray` | growth of `[..]T` | no old pointer left dangling: the compiler rejects holding one |
+| `free` | end of the owner, or of the arena | freeing twice does not compile |
+| `aligned_alloc`, `posix_memalign` | `align(N)` on the type | alignment is a property, not a second function |
+
+A **growable** list may move when it grows, so C4 will not let you keep an address into it across a change. Keep the index.
+
+## §3.4 — From C's Library: ctype.h and Characters
+
+`isalpha(c)` takes an `int`. Hand it a `char` holding an accented letter, which on many machines is negative, and the behavior is undefined.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `isalpha`, `isdigit`, `isalnum`, `isspace`, `isupper`, `islower`, `ispunct` | `b.is_alpha` and so on | takes a byte or a `codepoint`; every value has an answer |
+| `toupper`, `tolower` | `upper`, `lower` | no hidden locale |
+| `setlocale`, `strcoll`, `strxfrm` | a collation passed as a value | nothing global changes the meaning of a comparison |
+| `mbstowcs`, `wcstombs`, `wchar_t` | `Text` and `codepoint` | text is UTF-8; a `codepoint` is 32 bits everywhere |
+
+## §3.5 — Moving Over
+
+```c
+char path[256];
+snprintf(path, sizeof path, "%s/%s", dir, name);   /* may be cut */
+for (char *w = strtok(line, " "); w; w = strtok(NULL, " "))
+    handle(w);                                     /* line is ruined */
+```
+
+```c4
+var path [..256]byte utf8 := "";
+match (path.append(dir, "/", name)) {
+    Ok     => {},
+    NoRoom => { return too_long(); },
+}
+for w in split(line, ' ') {
+    handle(w);
+}
+```
+
+**Watch for:**
+
+- A string from C has no length yet. Measure it once, where it enters, and pass the slice from then on.
+- A string going back to C needs its zero byte. Ask for a terminated copy at that boundary and nowhere else.
+- `strtok` skips runs of separators. Decide whether you relied on that, and drop empty pieces if you did.
+- Keep positions, not addresses, into anything that can grow.
+
+<!-- web-nav-bot -->
+---
+
+[← Chapter 2 — Text In and Out: fmt and scan](02-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Descriptors →](03-descriptors.html)
+<!-- /web-nav-bot -->

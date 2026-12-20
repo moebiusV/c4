@@ -101,3 +101,45 @@ Every call takes an open directory and a name inside it. A full path such as `/h
 Short-lived files with no target go in the directory named by `XDG_RUNTIME_DIR`, private to one user and emptied at logout. Settings, data and caches go where the **XDG** rules (the Linux desktop's agreement about which directory holds what) put them, and the library hands you those directories already open.
 
 Disks shared over a network keep weaker promises about renaming and syncing. How the library reports that is still being worked out.
+
+## {{s:id21010}} — From C's Library: Files and Directories
+
+Every path is taken relative to a directory you hold open.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `rename`, `renameat` | `rename`, `rename_noreplace` | replacing and not replacing are different calls |
+| `remove`, `unlink`, `rmdir`, `mkdir` | the same, relative to a `Dir` | no surprise from a changed working directory |
+| `stat`, `lstat`, `fstat`, `access` | `stat` | file kind is a `tunion`, size and time have their own types |
+| `tmpfile`, `tmpnam`, `mktemp`, `mkstemp` | `create_temp` | a linear value: commit or discard; no name to guess |
+| `opendir`, `readdir`, `closedir` | `dir.entries` | each name is a counted string you may keep a copy of |
+| `realpath`, `getcwd`, `chdir` | `Dir` values | results come in your buffer or arena, of any length |
+
+## {{s:id21011}} — Moving Over
+
+```c
+snprintf(tmp, sizeof tmp, "%s.tmp", path);
+FILE *f = fopen(tmp, "w");
+fputs(data, f);
+fclose(f);
+rename(tmp, path);             /* not one of these is checked */
+```
+
+```c4
+match (create_temp(dir, "config")) {
+    Failed(e) => report(e),
+    Ok(t)     => {
+        t.put(data);
+        match (t.commit()) {
+            Ok        => done(),
+            Failed(e) => report(e),
+        }
+    },
+}
+```
+
+**Watch for:**
+
+- Open the directory once and name files relative to it.
+- `commit` waits for the disk. A program that rewrites thousands of files will feel it, and should say what it can afford to lose.
+- A fixed temporary name that another program looks for is a protocol. Keep it on purpose or retire it on purpose.

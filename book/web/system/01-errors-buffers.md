@@ -128,7 +128,7 @@ You supply the buffer (`space`), so nothing is allocated and you can see its siz
 
 ## §1.6 — Values You Must Finish
 
-A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files (Chapter 4). "Remember to clean up" stops being a habit and becomes a check.
+A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files (Chapter 5). "Remember to clean up" stops being a habit and becomes a check.
 
 ## §1.7 — Giving Up Politely
 
@@ -139,6 +139,56 @@ die(111, ([3]str){ "serve", "cannot bind", addr });
 ```
 
 The program's name is passed in, not read from a global.
+
+## §1.8 — From C's Library: stdio.h
+
+C's standard input and output, and what stands in for each. The names on the C4 side are working names.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `fopen`, `fdopen`, `freopen` | `open`, `writer`, `reader` | failure is a case to match, and mode is not a string to mistype |
+| `fclose`, `fflush` | `close`, `flush` | the writer is linear: forgetting does not compile |
+| `fread`, `fgetc`, `getc`, `getchar` | `read`, `reader.byte` | end, failure and data are three different cases; no `EOF` hiding in an `int` |
+| `fwrite`, `fputc`, `fputs`, `puts`, `putchar` | `put` | takes a slice, so the length travels with the bytes |
+| `fgets`, `getline`, `gets` | `reader.line` | a line too long for your buffer says so; `gets` has no successor |
+| `ungetc` | `reader.peek` | look without taking |
+| `fseek`, `ftell`, `rewind`, `fgetpos`, `fsetpos` | `seek`, `position` | positions are 64-bit and of their own type |
+| `setvbuf`, `setbuf` | the buffer you pass to `writer` | its size is in its type |
+| `ferror`, `feof`, `clearerr`, `perror`, `strerror` | the result of each call | no flag to remember to ask about, no `errno` |
+| `stdin`, `stdout`, `stderr` | `stdin_fd` and friends | descriptors, not hidden streams |
+
+## §1.9 — Moving Over
+
+```c
+FILE *f = fopen(path, "r");
+if (!f) return -1;
+while (fgets(line, sizeof line, f))
+    handle(line);
+fclose(f);                 /* a read error looks like the end */
+```
+
+```c4
+match (open_at(dir, name, Read)) {
+    Failed(e) => report(e),
+    Ok(f)     => {
+        var src Reader := reader(f, @space);
+        loop {
+            match (src.line()) {
+                Data(text) => handle(text),
+                End        => { break; },
+                TooLong    => { return report_long(); },
+                Failed(e)  => { return report(e); },
+            }
+        }
+    },
+}
+```
+
+**Watch for:**
+
+- The line comes without its newline, and a long line is no longer split silently into two.
+- Nothing is flushed for you at exit. Every writer is finished by name.
+- While C's `stdout` and a libc4 writer share a descriptor, flush one before using the other.
 
 <!-- web-nav-bot -->
 ---

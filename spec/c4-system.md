@@ -238,6 +238,19 @@ Only what differs from C is listed. A call not mentioned is the POSIX call with 
 - **Pipes and local sockets:** a broken pipe is a returned error. libc4 does not change a signal's disposition by itself. A socket path that does not fit is an error, never truncated.
 - **Networking:** ports and addresses are `be` types, so byte order cannot be forgotten. Name lookup returns a list in the caller's arena. Every call that can wait takes a deadline.
 
+### S4.7 The C library, function by function
+
+libc4 and libm cover every main function of C's library. Volume 2 gives the mapping, table by table; its C4 names are working names (details tbd). The same six changes produce nearly every row:
+
+1. a counted slice replaces a pointer with a length or a terminating zero;
+2. failure is a `tunion` result, never `errno` or a special value;
+3. one generic name serves every type;
+4. a precondition is part of the type and is checked where the value enters;
+5. nothing returns or keeps static storage;
+6. whatever allocates says where.
+
+Wherever a C interface is replaced, the documentation shows the transition: the C code, the C4 code, and what behaves differently.
+
 ---
 
 ## S5. The Math Library

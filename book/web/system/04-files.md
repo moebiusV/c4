@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 3 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Terminals and Devices →](05-terminals.html)
+[← Chapter 4 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Terminals and Devices →](05-terminals.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 4 — Files and Temporary Files
+# Chapter 5 — Files and Temporary Files
 
 *The problem: the obvious way to save a file can destroy it.*
 
-## §4.1 — What Goes Wrong
+## §5.1 — What Goes Wrong
 
 Opening a file for writing empties it. If the program or the power fails before the new contents arrive, you have neither the old nor the new. The classic cure is to write a second file and **rename** it over the first, which happens all at once or not at all. The cure has its own traps.
 
@@ -16,7 +16,7 @@ Writing does not put data on the disk. The kernel keeps it in memory and writes 
 
 **From 1979:** you wrote `/tmp/sortXXXXX` with the process number in it. On a machine shared with friends, that was enough.
 
-## §4.2 — Saving Safely in C
+## §5.2 — Saving Safely in C
 
 Here is the careful version of saving a file in C. It is worth reading once to see how much there is to get right.
 
@@ -42,13 +42,13 @@ fail:
 }
 ```
 
-And it is still not right: the temporary file is made in the current directory, which is not necessarily the directory `dir`; a short write is treated as failure; and a signal that kills the program leaves `config.a8Qk2f` behind for ever. The C4 form in §4.4 has no room for the first mistake, and with an unnamed file none for the last.
+And it is still not right: the temporary file is made in the current directory, which is not necessarily the directory `dir`; a short write is treated as failure; and a signal that kills the program leaves `config.a8Qk2f` behind for ever. The C4 form in §5.4 has no room for the first mistake, and with an unnamed file none for the last.
 
-## §4.3 — Where skalibs Stops
+## §5.3 — Where skalibs Stops
 
 skalibs does this far better than the C library: it writes a uniquely named file beside the target and renames it into place, syncing the file if asked. It does not sync the directory, it does not use Linux's unnamed files, and syncing is an option a caller can forget.
 
-## §4.4 — The C4 Way
+## §5.4 — The C4 Way
 
 ```c4
 match (create_temp(dir, "config")) {
@@ -72,7 +72,7 @@ Behind those lines:
 
 The temporary file is linear: a path through your function that neither commits nor discards it does not compile.
 
-## §4.5 — Look Before You Leap, and Fall
+## §5.5 — Look Before You Leap, and Fall
 
 A second trap concerns the name of a file rather than its contents.
 
@@ -98,18 +98,60 @@ match (open_at(dir, name, Read)) {
 
 The rule is to ask once. Open the file, then ask questions of the open file, which cannot be exchanged for another. libc4 has no call that answers a question about a name for later use in opening it.
 
-## §4.6 — Directories You Hold Open
+## §5.6 — Directories You Hold Open
 
 Every call takes an open directory and a name inside it. A full path such as `/home/ann/x` is looked up afresh each time, and another program may change what it means between two calls. A directory you hold open stays the same directory.
 
-## §4.7 — Where Files Belong
+## §5.7 — Where Files Belong
 
 Short-lived files with no target go in the directory named by `XDG_RUNTIME_DIR`, private to one user and emptied at logout. Settings, data and caches go where the **XDG** rules (the Linux desktop's agreement about which directory holds what) put them, and the library hands you those directories already open.
 
 Disks shared over a network keep weaker promises about renaming and syncing. How the library reports that is still being worked out.
 
+## §5.8 — From C's Library: Files and Directories
+
+Every path is taken relative to a directory you hold open.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `rename`, `renameat` | `rename`, `rename_noreplace` | replacing and not replacing are different calls |
+| `remove`, `unlink`, `rmdir`, `mkdir` | the same, relative to a `Dir` | no surprise from a changed working directory |
+| `stat`, `lstat`, `fstat`, `access` | `stat` | file kind is a `tunion`, size and time have their own types |
+| `tmpfile`, `tmpnam`, `mktemp`, `mkstemp` | `create_temp` | a linear value: commit or discard; no name to guess |
+| `opendir`, `readdir`, `closedir` | `dir.entries` | each name is a counted string you may keep a copy of |
+| `realpath`, `getcwd`, `chdir` | `Dir` values | results come in your buffer or arena, of any length |
+
+## §5.9 — Moving Over
+
+```c
+snprintf(tmp, sizeof tmp, "%s.tmp", path);
+FILE *f = fopen(tmp, "w");
+fputs(data, f);
+fclose(f);
+rename(tmp, path);             /* not one of these is checked */
+```
+
+```c4
+match (create_temp(dir, "config")) {
+    Failed(e) => report(e),
+    Ok(t)     => {
+        t.put(data);
+        match (t.commit()) {
+            Ok        => done(),
+            Failed(e) => report(e),
+        }
+    },
+}
+```
+
+**Watch for:**
+
+- Open the directory once and name files relative to it.
+- `commit` waits for the disk. A program that rewrites thousands of files will feel it, and should say what it can afford to lose.
+- A fixed temporary name that another program looks for is a protocol. Keep it on purpose or retire it on purpose.
+
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Terminals and Devices →](05-terminals.html)
+[← Chapter 4 — Descriptors](03-descriptors.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 — Terminals and Devices →](05-terminals.html)
 <!-- /web-nav-bot -->

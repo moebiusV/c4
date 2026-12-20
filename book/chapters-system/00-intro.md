@@ -31,4 +31,8 @@ Nothing is taken from you. libc4 lets you do everything the C library does, with
 
 It begins where a working program begins, with the system: errors and output, descriptors and files, terminals and users, time, signals, other programs and the network. Each chapter shows only what C4 changes; where the Unix call is already right, it is left alone and not explained again. Then it goes underneath, to the binary interface, the startup code, the runtime and the tools.
 
+The main functions of the C library and `libm` are all here. Each chapter closes with a table headed **From C's Library**: the C name, what you write in C4, and what the types change. To find a function, find its job.
+
+This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and {{c:id23000}} shows how to move a whole program without ever breaking it.
+
 This is a design book, written ahead of the implementation. The names of the library calls in it are working names.

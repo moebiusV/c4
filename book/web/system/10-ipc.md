@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 9 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — The Network →](11-network.html)
+[← Chapter 10 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — The Network →](11-network.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 10 — Talking Between Processes
+# Chapter 11 — Talking Between Processes
 
 *The problem: two programs talking, and one of them leaves.*
 
-## §10.1 — Writing to Nobody
+## §11.1 — Writing to Nobody
 
 Write to a pipe whose reader has gone and the kernel sends a signal, `SIGPIPE`, whose default is to kill the writer. That suits `yes | head`. It does not suit a server, which vanishes without a message.
 
@@ -22,7 +22,7 @@ match (out.write_all(reply)) {
 
 For sockets the library asks the kernel not to send the signal. For pipes the signal is a setting of the whole program, which may be sharing it with C code, so the program says it once; the library never changes it on its own.
 
-## §10.2 — The Path That Was Cut
+## §11.2 — The Path That Was Cut
 
 A local socket is named by a path, and the structure holding it has room for about a hundred bytes.
 
@@ -40,7 +40,7 @@ void name_it(struct sockaddr_un *a, const char *path)
 
 Two different long paths become the same socket. In C4 a path that does not fit is an error.
 
-## §10.3 — Handing Over an Open File
+## §11.3 — Handing Over an Open File
 
 One process can send another an open descriptor over a local socket: the receiver gets the file without ever being allowed to open it. C does this with a block of **control messages** built by macros, famous for being copied from one program to the next. Bernstein wrapped it in two calls, and so does libc4. The `Fd` is linear, so sending it gives it up, or says plainly that you are keeping a copy.
 
@@ -54,5 +54,5 @@ match (peer.send_fd(log)) {       // log is gone from here
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 11 — The Network →](11-network.html)
+[← Chapter 10 — Running Programs and Jobs](09-programs-jobs.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — The Network →](11-network.html)
 <!-- /web-nav-bot -->

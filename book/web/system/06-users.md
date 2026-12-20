@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 5 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Time and Waiting →](07-time.html)
+[← Chapter 6 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Time and Waiting →](07-time.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 6 — Users and Privilege
+# Chapter 7 — Users and Privilege
 
 *The problem: a program that thinks it gave up its powers, and did not.*
 
-## §6.1 — The Answer That Changes Under You
+## §7.1 — The Answer That Changes Under You
 
 ```c
 #include <pwd.h>
@@ -33,7 +33,7 @@ match (user.lookup(name, in arena(a))) {
 
 `Missing` and `Failed` are different answers. In C both are a null pointer unless you remembered to clear `errno` first.
 
-## §6.2 — Stepping Down
+## §7.2 — Stepping Down
 
 A server starts with the administrator's powers to open a protected port, then gives them up.
 
@@ -59,5 +59,5 @@ One call, the right order, and the compiler will not let the result go unread.
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — Time and Waiting →](07-time.html)
+[← Chapter 6 — Terminals and Devices](05-terminals.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Time and Waiting →](07-time.html)
 <!-- /web-nav-bot -->

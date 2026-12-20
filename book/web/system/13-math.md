@@ -1,18 +1,18 @@
 <!-- web-nav-top -->
-[← Chapter 12 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 14 — Converting Between Numbers →](14-conversions.html)
+[← Chapter 14 — The Rest of C's Library](12a-c-rest.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — Converting Between Numbers →](14-conversions.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 13 — The Math Library
+# Chapter 15 — The Math Library
 
 *The rule: always within reach, never a burden.*
 
-## §13.1 — On by Default
+## §15.1 — On by Default
 
 In C you include `math.h` and, on many systems, add `-lm` to the command, a saving from machines where an unused sine routine mattered. (You remember.) In C4 the math functions need no include and no option. They still cost nothing until called: a program that uses `gcd` contains `gcd`.
 
-## §13.2 — One Name per Function
+## §15.2 — One Name per Function
 
 C has `sin`, `sinf` and `sinl` for three sizes of floating point, and `csin`, `csinf` and `csinl` for **complex numbers** (numbers with a real and an imaginary part). C4 has `sin`, and the type of the argument picks the code.
 
@@ -30,7 +30,7 @@ let g := gcd(a, b);            // u256 works as well as u32
 let q := div_floor(x, -3);     // the rounding is in the name
 ```
 
-## §13.3 — Greatest Common Divisor, Once
+## §15.3 — Greatest Common Divisor, Once
 
 A first example is one every programmer has written. C has no `gcd`, so it is written again in program after program, once for each size of number:
 
@@ -65,7 +65,7 @@ define gcd(a T, b T) T where T is integer {
 
 `where T is integer` is a **generic** definition: the compiler makes a copy for each type you use and no other. The method is Euclid's.
 
-## §13.4 — The Corners of Whole Numbers
+## §15.4 — The Corners of Whole Numbers
 
 Even without a library, whole numbers have their hazards. Some of C's least defined behavior is in its plainest arithmetic.
 
@@ -92,7 +92,7 @@ define corners(x i32, y i32 nowrap where self <> 0) i32 {
 }
 ```
 
-## §13.5 — Rotating a Vector
+## §15.5 — Rotating a Vector
 
 A larger example has four parts to each number. A quaternion is the usual way to turn a direction in space. In C the four parts of a quaternion are a structure, and the multiplication is written out by hand, where one wrong sign is easy to make and hard to find:
 
@@ -118,7 +118,7 @@ define rotate(q quaternion, v quaternion) quaternion {
 
 The product rule lives in the library, written and tested once. The order of the factors matters, and the compiler has been told so.
 
-## §13.6 — Algebras Live in the Library
+## §15.6 — Algebras Live in the Library
 
 An **algebra** here means a kind of number with its own rule for multiplying. The language knows how to build one from a shape, a product rule and a list of laws (does order matter, does grouping matter). It does not know what a quaternion is. libc4 tells it:
 
@@ -128,20 +128,113 @@ quaternion : shape [4] product hamilton
 
 So `z * w` is sugar for a library function, the optimizer (the part of the compiler that rearranges code to run faster) still knows it may not swap the two, and a program without quaternions carries no quaternion code. Whether your own programs may declare algebras is still to be decided.
 
-## §13.7 — Errors and Rounding
+## §15.7 — Errors and Rounding
 
 What is the square root of minus one, in ordinary floating point? C answers with **NaN** ("not a number", a special value that spreads through later sums), and perhaps with `errno`. C4 treats it as a failed check, handled like any other: stop, substitute a value, or hand back a result you must examine.
 
 **Rounding** (what to do when the exact answer does not fit) belongs to the type, so a function cannot inherit a rounding setting from whoever called it.
 
-## §13.8 — Exact Numbers and Units
+## §15.8 — Exact Numbers and Units
 
 The square root of an exact 2 is not exact, so you must say which approximate type you want. **Units** follow the arithmetic: the square root of an area is a length, and `sin` accepts an angle or a plain number, not metres.
 
 The proposal, not yet decided, is that floating-point results are correctly rounded and therefore identical on every machine, with a named `fast` form for those who prefer speed.
 
+## §15.9 — libm: Signs, Remainders and Rounding
+
+Now the whole of `math.h`, family by family. C4 keeps the familiar names and drops the suffixes: there is no `fabsf` or `fabsl`.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `abs`, `labs`, `fabs` | `abs` | an integer result is unsigned, so the smallest number has an answer |
+| `div`, `ldiv`, `fmod` | `%`, `divmod`, `div_floor`, `div_euclid` | the rounding of a quotient is in the name |
+| `remainder`, `remquo` | `remainder`, `remquo` | two results come back as two results |
+| `fmin`, `fmax`, `fdim` | `min`, `max`, `dim` | any ordered type; both sides must have the same unit |
+| `fma` | `fma` | units multiply, then must match the thing added |
+| `floor`, `ceil`, `trunc`, `round` | the same | exact on `decimal` and `rational` |
+| `rint`, `nearbyint` | `quantize` | rounds by the type's rule, not by a hidden setting |
+
+## §15.10 — libm: Powers, Roots and Logarithms
+
+A logarithm of a length means nothing, and C4 says so.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `sqrt` | `sqrt`, `isqrt` | halves the unit: the root of an area is a length |
+| `cbrt` | `cbrt`, `iroot` | divides the unit by three |
+| `hypot` | `hypot` | both sides in one unit, result in it |
+| `pow` | `pow`, `powmod` | whole powers of exact numbers stay exact |
+| `exp`, `exp2`, `expm1` | the same | argument must be a plain number |
+| `log`, `log2`, `log10`, `log1p` | `ln`, `log2`, `log10`, `log1p` | plain numbers only; the integer form is `ilog` |
+
+```c4
+type Area is f64 where self >= 0.0 else trap;
+
+define side(area Area) f64 {
+    return sqrt(area);
+}
+```
+
+Where C would hand back NaN and carry on, the condition is checked once, at the door.
+
+## §15.11 — libm: Angles and Special Functions
+
+Trigonometry takes an angle or a plain number, never metres.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `sin`, `cos`, `tan` | the same | an angle in degrees is converted by its unit, not by you |
+| `asin`, `acos`, `atan` | the same | the result is an angle |
+| `atan2` | `atan2` | both arguments in one unit, so swapped quantities of different kinds are caught |
+| `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh` | the same | domain is a checked condition |
+| `erf`, `erfc`, `tgamma`, `lgamma` | the same | the sign of the gamma function is returned, not left in a global |
+
+## §15.12 — libm: Inside a Floating-Point Number
+
+For those who take numbers apart.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `frexp`, `ldexp`, `scalbn`, `ilogb`, `logb` | `split`, `scale2`, `exponent` | two results, no pointer to fill |
+| `modf` | `modf` | returns both parts |
+| `nextafter`, `nexttoward` | `next_toward` | both arguments the same width |
+| `copysign`, `signbit` | the same | no surprises from suffixes |
+| `isnan`, `isinf`, `isfinite`, `isnormal`, `fpclassify` | `match (classify(x))` | the cases are listed and all must be handled |
+| `fesetround`, `fegetround`, `feclearexcept`, `fetestexcept` | none | rounding is part of the type; failure is part of the result |
+
+## §15.13 — libm: Complex Numbers and Beyond
+
+`complex.h` repeats the math library under new names. Here the old names serve.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `creal`, `cimag` | `z.re`, `z.im` | fields |
+| `cabs`, `carg`, `conj`, `cproj` | `norm`, `arg`, `conj`, `proj` | also on quaternions where it makes sense |
+| `csqrt`, `cexp`, `clog`, `cpow` | `sqrt`, `exp`, `ln`, `pow` | one name; the root of -1 is an answer here |
+| `csin`, `ccos`, `ctan`, `casin`, `cacos`, `catan` | `sin` and friends | the argument picks the code |
+| `stdc_count_ones`, `stdc_leading_zeros`, `ckd_add`, `ckd_mul` | `count_ones`, `leading_zeros`, `try` | any width; overflow policy is on the type |
+
+## §15.14 — Moving Over
+
+```c
+errno = 0;
+double r = sqrt(x);
+if (errno == EDOM) r = 0.0;       /* does your libm set it? */
+```
+
+```c4
+var r f64 := 0.0;
+if (x >= 0.0) { r := sqrt(x); }
+```
+
+**Watch for:**
+
+- A NaN that used to flow through a calculation now stops at the first check. That is where the bug was.
+- Code that called `fesetround` states its rounding in the types instead.
+- Results from a fast math library may differ in the last digit. Compare tests within a tolerance.
+
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 12 — Constant Databases, Trees and Random Numbers](12-cdb-trees-random.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 14 — Converting Between Numbers →](14-conversions.html)
+[← Chapter 14 — The Rest of C's Library](12a-c-rest.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — Converting Between Numbers →](14-conversions.html)
 <!-- /web-nav-bot -->

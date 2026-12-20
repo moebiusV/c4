@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 2 — Text In and Out: fmt and scan](02-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Files and Temporary Files →](04-files.html)
+[← Chapter 3 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Files and Temporary Files →](04-files.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 3 — Descriptors
+# Chapter 4 — Descriptors
 
 *The problem: a file descriptor is a small integer, and C will do arithmetic with it.*
 
-## §3.1 — The Number That Gets Reused
+## §4.1 — The Number That Gets Reused
 
 ```c
 #include <unistd.h>
@@ -34,7 +34,7 @@ define done(log Fd, data Fd) {
 
 A new `Fd` is not passed to programs you start unless you say so.
 
-## §3.2 — Short Is Normal
+## §4.2 — Short Is Normal
 
 `read` and `write` may move fewer bytes than you asked, on a pipe, a socket or an interrupted call. C programs that assume otherwise work until the day the data is large.
 
@@ -55,8 +55,43 @@ int write_all(int fd, const char *p, size_t n)
 
 Everyone writes this loop, and some write it wrong. libc4 has it once, as `write_all` and `read_full`; the single transfer is still there under its own name when you want it.
 
+## §4.3 — From C's Library: Descriptor Calls
+
+These are POSIX calls, the floor that `stdio` stands on.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `open`, `openat`, `creat` | `open_at` | returns an `Fd`, a type of its own; close-on-exec unless you ask otherwise |
+| `close` | `close` | an `Fd` is closed or passed on exactly once, so it cannot be used afterwards |
+| `read`, `write` | `read`, `write_all` | short transfers are finished for you; the single shot is the long name |
+| `pread`, `pwrite`, `lseek` | `read_at`, `write_at`, `seek` | offsets are 64-bit and not to be confused with lengths |
+| `dup`, `dup2`, `dup3` | `dup`, or the list given to `spawn` | who holds which descriptor is written down |
+| `fcntl` | one function per request | no untyped third argument |
+
+## §4.4 — Moving Over
+
+```c
+while ((n = read(fd, buf, sizeof buf)) < 0 && errno == EINTR)
+    ;
+if (n < 0) { perror("read"); close(fd); return -1; }
+```
+
+```c4
+match (read(fd, @buf)) {
+    Data(n)   => handle(buf[0...n]),
+    End       => done(),
+    Failed(e) => report(e),
+}
+```
+
+**Watch for:**
+
+- Delete your retry loops. The library resumes after an interruption.
+- Code that stored `-1` to mean "no descriptor" becomes an optional `Fd`.
+- A descriptor closed on one path and not another now fails to compile. Those are real leaks.
+
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 2 — Text In and Out: fmt and scan](02-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Files and Temporary Files →](04-files.html)
+[← Chapter 3 — Strings, Memory and Characters](02a-strings-memory.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 — Files and Temporary Files →](04-files.html)
 <!-- /web-nav-bot -->

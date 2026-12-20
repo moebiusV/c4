@@ -65,3 +65,36 @@ Leave out an arm and it does not compile. The process groups and the terminal ha
 ## {{s:id21105}} — Small Sharp Tools
 
 Bernstein's and Bercot's programs each prepare one thing (a setting, a limit, a lock) and then turn into the next program in the chain. You will recognise the spirit. The library keeps the calls that make it easy.
+
+## {{s:id22510}} — From C's Library: Processes and Environment
+
+Starting programs and leaving them.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `system`, `popen` | `spawn` with a list | no shell reads your data |
+| `fork`, `vfork`, `execve`, `execvp`, `posix_spawn` | `spawn`, `exec` | arguments are slices; descriptors passed on are listed |
+| `wait`, `waitpid` | `wait_for` | exited, killed or stopped is a `tunion` |
+| `exit`, `_exit` | `exit` | takes a `u8` status; its type is `never` |
+| `atexit`, `at_quick_exit` | none | nothing runs after `main`; finish linear values instead |
+| `getenv`, `setenv`, `putenv`, `unsetenv` | `env.get` | `env` is a value passed to `main`, not a global that moves under you |
+
+## {{s:id22511}} — Moving Over
+
+```c
+snprintf(cmd, sizeof cmd, "sort -u %s", path);
+if (system(cmd) != 0) fail();        /* path goes through a shell */
+```
+
+```c4
+match (spawn("sort", ([3]str){ "sort", "-u", path })) {
+    Child(pid) => wait_for(pid),
+    Failed(e)  => report(e),
+}
+```
+
+**Watch for:**
+
+- Redirections and pipes written in the command line become descriptors you name.
+- Wildcards and `$HOME` are no longer expanded for you.
+- Cleanup done in `atexit` handlers must move to the end of the code that owns the thing.

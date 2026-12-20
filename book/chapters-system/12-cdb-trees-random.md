@@ -140,3 +140,37 @@ var sim Rng := rng_seeded(7);  // repeatable, never for secrets
 ## {{s:id21205}} — Knowing the Machine
 
 skalibs discovers, when it is built, what the system it is on can do. In C4 those answers are constants known while compiling, so code for a facility your system lacks is removed entirely.
+
+## {{s:id21210}} — From C's Library: Searching, Sorting and Chance
+
+What `stdlib.h` and `search.h` offer here.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `qsort` | `sort` | typed comparison over a slice; equal strings keep their order |
+| `bsearch` | `find_sorted` | answers found, or where it would go; no `NULL` |
+| `lfind`, `lsearch` | `find` | works on any slice |
+| `hsearch`, `hcreate` | keyed hash tables | as many tables as you like, not one hidden one |
+| `tsearch`, `tfind`, `tdelete`, `twalk` | red-black trees | typed keys and values |
+| `rand`, `srand`, `random` | `random_fill`, `Rng` | secrets and repeatable sequences are different types |
+
+## {{s:id21211}} — Moving Over
+
+```c
+qsort(v, n, sizeof *v, by_value);
+int *p = bsearch(&key, v, n, sizeof *v, by_value);
+```
+
+```c4
+sort(v, by_value);
+match (find_sorted(v, key)) {
+    Found(i)  => use_at(i),
+    Absent(i) => insert_at(i),
+}
+```
+
+**Watch for:**
+
+- A C comparison returns negative, zero or positive; C4's says whether the first comes before the second.
+- A comparison that looked at global variables needs those values passed to it.
+- Tests that expect the sequence `rand` gives for a seed need that generator kept, or new expected values.

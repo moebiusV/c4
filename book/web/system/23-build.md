@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — One Format →](24-format.html)
+[← Chapter 25 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 27 — One Format →](24-format.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 23 — Building
+# Chapter 26 — Building
 
 *The problem: the tool that builds your program does not know what your program is made of.*
 
-## §23.1 — What make Cannot See
+## §26.1 — What make Cannot See
 
 ```
 prog: main.o buf.o
@@ -25,7 +25,7 @@ buf.o: buf.c
 
 **From 1979:** `make` was new, and a great advance on a shell script that compiled everything. Its rules are still a good way to say how one file comes from another.
 
-## §23.2 — One Command
+## §26.2 — One Command
 
 ```
 c4 build
@@ -41,7 +41,7 @@ c4 build --target=aarch64-linux
 
 With C4's own runtime, or none, that is the whole job: there is no second toolchain to install.
 
-## §23.3 — When You Need a Build File
+## §26.3 — When You Need a Build File
 
 Generated sources, a C library to link, two programs from one tree: these need saying. The build file is written in C4 and run by the compiler, so there is no second language to learn. It describes **steps** and which steps need which; steps that do not need each other run at the same time. The names below are a sketch.
 
@@ -53,7 +53,7 @@ define build(b @Build) {
 }
 ```
 
-## §23.4 — Only What Changed
+## §26.4 — Only What Changed
 
 C compiles a file at a time. Fix one comparison in a file of two hundred functions and all two hundred are compiled again; touch a header and so is every file that includes it.
 
@@ -69,7 +69,7 @@ The signature is the same, so a caller is compiled again only if it had taken th
 
 Zig does this today, and C4 will too. The details are still to be worked out.
 
-## §23.5 — Remembering by Content
+## §26.5 — Remembering by Content
 
 Each result is saved under a **hash**, a short fingerprint computed from everything that went into it: the source, the interfaces imported, the flags, the target and the compiler. If the fingerprint is one already seen, the result is reused. Dates play no part, so there is nothing for `make clean` to repair. The cache may be deleted at any time.
 
@@ -82,5 +82,5 @@ The ideas are borrowed from the build systems of Zig and Go. Apart from recompil
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 22 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — One Format →](24-format.html)
+[← Chapter 25 — Debugging](22-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 27 — One Format →](24-format.html)
 <!-- /web-nav-bot -->

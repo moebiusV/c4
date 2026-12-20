@@ -84,3 +84,31 @@ The order is in the type. On a machine where it matches, the compiler loads four
 ## {{s:id21405}} — Units
 
 Centimetres to metres is a change of scale, done with the type's rounding rule. Metres to seconds is not a conversion at all and does not compile. The units exist only while compiling and leave no trace in the program.
+
+## {{s:id21410}} — From C's Library: Byte Order and Rounding Calls
+
+Functions that exist only to convert, and the one word that replaces them.
+
+| C | C4 | What the types change |
+|---|---|---|
+| `htons`, `htonl`, `ntohs`, `ntohl` | `u16 be`, `u32 be` | order is in the type, so it cannot be forgotten or applied twice |
+| `lround`, `llround`, `lrint` | `x as i32` with a named rounding | out of range and NaN need a stated answer |
+| `strtoimax`, `imaxabs`, `imaxdiv` | `scan`, `abs`, `divmod` | one name for every width |
+
+## {{s:id21411}} — Moving Over
+
+```c
+uint32_t len = ntohl(*(uint32_t *)msg);
+int pct = (int)(ratio * 100.0);
+```
+
+```c4
+let len u32 := msg[0...4] as u32 be;
+type Pct is i32 where self in 0..100 else clamp;
+let pct := (ratio * 100.0) as Pct;
+```
+
+**Watch for:**
+
+- Turn on C's conversion warnings before porting: each one marks a place that will need a policy.
+- Where C wrapped on purpose, say `wrap`.
