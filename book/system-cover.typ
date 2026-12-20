@@ -104,7 +104,7 @@
     If a language is a UI (user interface), the system library and runtime are the API (application programming interface).  The API lets you interact with real systems, and with the real world.  In Volume 1, we documented the UI.  Here we document the API.
 
     #v(0.6em)
-    Our work on the compiler interface, build system, system library, runtime, and application binary interface (ABI) stands on the shoulders of giants. Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In Volume 1 we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API.
+    Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In Volume 1 we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API.
 
     #v(0.6em)
     If you've ever been caught by memory corruption, parsing/encoding mismatches, and resource exhaustion from simple string operations, you know the pain.  C4 solves it.  If your system has ever been compromised through a temporary file, C4 solves it.  The solutions aren't new, and they aren't ours, but we bring them all together into one easy-to-use package.  C4 is a smorgasbord of computer science, packaged so you can do systems programming simply and effectively.
@@ -112,7 +112,7 @@
 )
 
 // The safe, as on Volume 1: centred under the blurb and clear of the barcode zone.
-#place(top + left, dx: bc-l + 0.4in, dy: bd + 5.65in,
+#place(top + left, dx: bc-l + 0.4in, dy: bd + 5.2in,
   image("cover-safe.png", width: 2.95in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
