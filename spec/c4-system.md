@@ -1,4 +1,4 @@
-# The C4 System Specification: ABI, Runtime, Library, Debugging
+# The C4 System Specification: ABI, Runtime, Library, Debugging, Tools
 
 **Status:** first edition, 2026-12-19. This is the companion of the language specification [`c4-v4.md`](c4-v4.md). Section numbers here are written **S0** to **S8**; a bare **§** means a section of the language specification. The narrative book is Volume 2 in [`../book/`](../book/). Where a detail is marked *tbd* the decision stands and the detail is still to be worked out; what is still a question is listed in §18 of the language specification.
 
@@ -272,6 +272,15 @@ All conversion is `as`, under the Violation Law (§6):
 - **`c4 explain`** reports registers, frame, padding, the psABI rule that fired, eliminated regions, fusion, and each runtime routine a function calls with the construct that caused it.
 - **The codebase graph** (§12.2) is written by the compiler to an on-disk index; the debugger, the editor and the REPL query it. It is a build product and is never linked into the program.
 
+### S7.1 Teaching the debuggers
+
+The debuggers are taught to read the `.c4` sections and their data, so that a `tunion` prints its variant, a decimal prints its value, a quantity prints its unit and a slice prints its elements (details tbd). C4 ships the support; nothing about it is linked into the running program.
+
+- **GDB** loads scripts that an object names in its `.debug_gdb_scripts` section, or carries inline there. It runs them only from a path the user has marked safe.
+- **LLDB**, the LLVM debugger, reads formatters from an `.lldbformatters` section, written in a small bytecode, so no script interpreter is needed for them.
+- **adb** and tools like it take no extensions. They see plain symbols and C layouts, and `c4 explain` answers the rest.
+- Both kinds of formatter are generated from `.c4.iface` by the compiler, so they cannot disagree with the types. None is written by hand.
+
 ---
 
 ## S8. The ABI
@@ -280,3 +289,31 @@ The linkage rules are §13 of the language specification and are not repeated he
 
 - the artifact's runtime profile (S3) is recorded in `.c4.iface`, and linking artifacts with incompatible profiles is a link-time error that names both;
 - every libc4 and c4rt entry point follows §13: a plain C symbol, callable from C, with a generated header.
+
+---
+
+## S9. The Build (proposed)
+
+Borrowed from Zig and Go. Proposed, not yet decided.
+
+- **One command, no build language to learn.** `c4 build` reads the `module` and `import` lines and needs no file at all for an ordinary program, as `go build` does.
+- **When a build file is needed it is C4**, run by the compiler, as Zig's `build.zig` is Zig. It declares a graph of steps; independent steps run in parallel.
+- **Results are cached by content.** The key is a hash of the source, the imported interfaces, the flags, the target and the compiler. The cache directory can be deleted at any time and is never committed.
+- **An unchanged interface stops the rebuild.** `.c4.iface` is already content-addressed (§13): if a change leaves it byte-identical, importers are not recompiled.
+- **Analyse only what is referenced**, as Zig does. It is the compile-time twin of S0.3.
+- **Test results are cached** as Go caches them: the same test binary reading the same files and environment is not run again.
+- **Cross-compiling is the ordinary case**: `c4 build --target=…` needs no second toolchain for `rt(none)`, `rt(c4rt)` or `rt(c4)`.
+- **The summary says what was rebuilt and why.**
+
+---
+
+## S10. One Format (proposed)
+
+Borrowed from Go's `gofmt` and `go fix`. Proposed, not yet decided.
+
+- **`c4 fmt` has no style options.** There is one layout, so there is nothing to argue about and a diff shows only real changes.
+- **It is generated from the grammar.** The HyperBNF grammar that parses C4 also prints it, so a new construct is formatted the day it is parsed.
+- **Comments survive.** The core grammar skips them today; it must keep them before `c4 fmt` can exist.
+- **The formatter is checked**: formatting twice gives the same bytes, and the formatted file parses to the same tree. Both run over the whole test corpus.
+- **`c4 fix` rewrites code mechanically** when a language or library change needs it, shows the change as a diff on request, and leaves generated files alone.
+

@@ -42,6 +42,9 @@
 - [ ] libc4: errors, buffers, `fmt`/`scan`, files and temporary files.
 - [ ] libc4: time, events, signals, processes, cdb, trees, random.
 - [ ] libc4: the math library and conversions; man pages and fuzzers with each module.
+- [ ] Debugger support for the `.c4` sections: GDB and LLDB formatters generated from `.c4.iface` (S7.1; details tbd).
+- [ ] Keep comments in the core grammar (needed by `c4 fmt`, S10).
+- [ ] `c4 build`, `c4 fmt` and `c4 fix` (S9, S10; proposed).
 
 ---
 
