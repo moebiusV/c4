@@ -116,7 +116,7 @@
     It still links with C's own startup code and runtime, if you want it to. And it can still link to any other language that C can. Even FORTRAN.
 
     #v(0.6em)
-    #text(fill: blue, style: "italic")[Pay for what you use.]
+    #text(fill: blue, style: "italic")[Pay for what you use, and not a clock cycle more.]
   ]
 )
 
