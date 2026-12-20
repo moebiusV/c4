@@ -14,7 +14,7 @@ Modern Linux and BSD systems replaced `a.out` with **ELF** (Executable and Linka
 
 Between the two, AT&T's System V replaced `a.out` with **COFF** (Common Object File Format). COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it.
 
-The story goes that **Java** is a pun on COFF(ee). The joke fits, because the essence of Java is not the language. It is the **bytecode** machine (an imaginary processor whose instructions every real one can carry out) and an executable format of its own: class files, bundled in a JAR.
+**Java** is a pun on COFF(ee), and the joke is obvious to any Unix beard from the old days. James Gosling, who made Java, was an old Unix hand at Sun. The essence of Java is not the language. Java is meant to be a universal executable with a runtime attached: a **bytecode** machine (an imaginary processor whose instructions every real one can carry out) and a file format of its own. Even the **JAR** is just a Java archive, kin to what `ar` and `cpio` make.
 
 ## {{s:id11007}} — What Goes Wrong Without a Recorded ABI
 
