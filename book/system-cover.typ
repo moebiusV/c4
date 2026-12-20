@@ -107,7 +107,7 @@
     Fifty years of accumulated wisdom about how to do things better and more safely has been folded into the C4 architecture. In Volume 1 we showed you how the language got rid of the footguns of the C language. In this book we show you how we got rid of even more footguns from the C API.
 
     #v(0.6em)
-    If you've ever been caught by memory corruption, parsing/encoding mismatches, and resource exhaustion from simple string operations, you know the pain.  C4 solves it.  If your system has ever been compromised through a temporary file, C4 solves it.  The solutions aren't new, and they aren't ours, but we bring them all together into one easy-to-use package.  C4 is a smorgasbord of computer science, packaged so you can do systems programming simply and effectively.
+    If you've ever been caught by memory corruption, parsing/encoding mismatches, and resource exhaustion from simple string operations, you know the pain.  C4 solves it.  If your system has ever been compromised through a temporary file, C4 solves it.  The solutions aren't new, and they aren't ours, but we bring them all together into one easy-to-use package.  C4 is a smorgasbord of computer science, packaged so you can do systems programming simply, safely and effectively.
   ]
 )
 
