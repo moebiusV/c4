@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 6](06-format.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 8 — Startup: crt0 →](08-startup.html)
+[← Chapter 6](06-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Startup: crt0 →](08-startup.html)
 
 ---
 <!-- /web-nav-top -->
@@ -108,5 +108,5 @@ C can be compiled **freestanding**, meaning without the usual library, as kernel
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 6](06-format.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 8 — Startup: crt0 →](08-startup.html)
+[← Chapter 6](06-format.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 8 — Startup: crt0 →](08-startup.html)
 <!-- /web-nav-bot -->

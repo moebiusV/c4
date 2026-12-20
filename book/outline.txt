@@ -94,7 +94,7 @@ s1:id12005  Intrinsics as Assembly Functions and Additive Clobbers
 d:id01400  Afterword: From Chronicle to Compiler
 d:id01500  Quick Reference Card: C4 for C Programmers
 
-v:id90002  Learning C4 System Programming
+v:id90002  Using C4 on a POSIX System
 n:id90012  The Two Volumes
 d:id20001  Introduction: The Other Half of the System
 
@@ -257,4 +257,4 @@ s1:id21504  What the Originals Could Take
 
 d:id21600  Afterword: Open Questions
 d:id21800  Conclusion: A System You Can See Into
-d:id21700  Quick Reference Card: C4 System Programming
+d:id21700  Quick Reference Card: C4 on POSIX

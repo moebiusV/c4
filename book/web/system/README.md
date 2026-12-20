@@ -1,8 +1,8 @@
-# Learning C4 System Programming
+# Using C4 on a POSIX System
 
 *Pay for what you use.*
 
-Read online chapter by chapter below, or download the typeset [**PDF**](../../learning-c4-system-programming.pdf) or single-file [**HTML**](../../learning-c4-system-programming.html). Back to [C4 Home](../../../).
+Read online chapter by chapter below, or download the typeset [**PDF**](../../using-c4-on-a-posix-system.pdf) or single-file [**HTML**](../../using-c4-on-a-posix-system.html). Back to [C4 Home](../../../).
 
 ## Chapters
 
@@ -28,4 +28,4 @@ Read online chapter by chapter below, or download the typeset [**PDF**](../../le
 - [**Chapter 18 — Lineage: djb, skalibs, and What Changed**](18-lineage.html): What Bernstein wrote, what skalibs added, and what libc4 changes.
 - [**Afterword: Open Questions**](19-open.html): The questions still to be decided.
 - [**Conclusion: A System You Can See Into**](20-conclusion.html): What the layers add up to, for the student and for the time traveller.
-- [**Quick Reference Card: C4 System Programming**](21-quick-reference.html): C-to-C4 table, the profiles and the tools.
+- [**Quick Reference Card: C4 on POSIX**](21-quick-reference.html): C-to-C4 table, the profiles and the tools.

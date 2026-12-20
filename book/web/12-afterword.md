@@ -41,9 +41,9 @@ Everything foundational in C4 is settled. Only twelve narrow syntax and semantic
 
 None of these twelve forks threatens the core architecture. The twelve footguns of C have clear, tested answers; the precedence ladder stands intact; inline assembly connects straight to the hardware; and the portable assembler is back in the programmer's hands.
 
-## Volume 2: Learning C4 System Programming
+## Volume 2: Using C4 on a POSIX System
 
-A language is not yet a system. What happens before `main`? Which routines does the compiler call that you never wrote? How is a file saved so that a power cut cannot empty it? Volume 2, *Learning C4 System Programming*, takes up where the compiler stops.
+A language is not yet a system. What happens before `main`? Which routines does the compiler call that you never wrote? How is a file saved so that a power cut cannot empty it? Volume 2, *Using C4 on a POSIX System*, takes up where the compiler stops.
 
 <!-- web-nav-bot -->
 ---

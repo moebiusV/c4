@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability](02-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 4 — Debugging →](04-debugging.html)
+[← Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability](02-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Debugging →](04-debugging.html)
 
 ---
 <!-- /web-nav-top -->
@@ -116,5 +116,5 @@ A **slice** is a pointer together with a length, which is how C4 passes an array
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability](02-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 4 — Debugging →](04-debugging.html)
+[← Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability](02-modules-concurrency-debug.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 4 — Debugging →](04-debugging.html)
 <!-- /web-nav-bot -->

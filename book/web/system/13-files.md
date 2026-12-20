@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 12 — Text In and Out: fmt and scan](12-fmt-scan.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 14 — Time, Events, Signals and Processes →](14-time-processes.html)
+[← Chapter 12 — Text In and Out: fmt and scan](12-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 14 — Time, Events, Signals and Processes →](14-time-processes.html)
 
 ---
 <!-- /web-nav-top -->
@@ -111,5 +111,5 @@ Disks shared over a network keep weaker promises about renaming and syncing. How
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 12 — Text In and Out: fmt and scan](12-fmt-scan.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 14 — Time, Events, Signals and Processes →](14-time-processes.html)
+[← Chapter 12 — Text In and Out: fmt and scan](12-fmt-scan.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 14 — Time, Events, Signals and Processes →](14-time-processes.html)
 <!-- /web-nav-bot -->

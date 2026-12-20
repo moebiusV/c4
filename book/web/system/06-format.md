@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
+[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
 
 ---
 <!-- /web-nav-top -->
@@ -69,5 +69,5 @@ It leaves generated files alone; there the thing to fix is the generator. Like t
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
+[← Chapter 5](05-build.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 7 — What C's Runtime and Library Do Today →](07-c-today.html)
 <!-- /web-nav-bot -->

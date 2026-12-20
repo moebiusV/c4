@@ -54,7 +54,7 @@ def read_tagline(chapters_dir, fname):
 VOLUMES = [
     ("the-c4-programming-language", "chapters", "", "The C4 Programming Language",
      "*Explosively powerful. Give me back my portable assembler.*"),
-    ("learning-c4-system-programming", "chapters-system", "system", "Learning C4 System Programming",
+    ("using-c4-on-a-posix-system", "chapters-system", "system", "Using C4 on a POSIX System",
      "*Pay for what you use.*"),
 ]
 

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
+[Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
 
 ---
 <!-- /web-nav-top -->
@@ -22,7 +22,7 @@
 - Afterword: From Chronicle to Compiler
 - Quick Reference Card: C4 for C Programmers
 
-### Volume 2 — Learning C4 System Programming
+### Volume 2 — Using C4 on a POSIX System
 - Introduction: The Other Half of the System
 - Chapter 1 — The ABI: The Interface Travels With the Binary
 - Chapter 2 — Modules, Concurrency, and Whole-Program Debuggability
@@ -44,10 +44,10 @@
 - Chapter 18 — Lineage: djb, skalibs, and What Changed
 - Afterword: Open Questions
 - Conclusion: A System You Can See Into
-- Quick Reference Card: C4 System Programming
+- Quick Reference Card: C4 on POSIX
 
 <!-- web-nav-bot -->
 ---
 
-[Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
+[Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Introduction: The Other Half of the System →](00-intro.html)
 <!-- /web-nav-bot -->

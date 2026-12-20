@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-format.html)
+[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-format.html)
 
 ---
 <!-- /web-nav-top -->
@@ -82,5 +82,5 @@ The ideas are borrowed from the build systems of Zig and Go. Apart from recompil
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-format.html)
+[← Chapter 4 — Debugging](04-debugging.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 6 →](06-format.html)
 <!-- /web-nav-bot -->

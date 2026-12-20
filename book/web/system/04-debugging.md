@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
 
 ---
 <!-- /web-nav-top -->
@@ -117,5 +117,5 @@ A program built with no runtime (Chapter 10) is debugged the same way: trap inst
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
+[← Chapter 3 — Inspecting a Binary](03-inspecting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 5 →](05-build.html)
 <!-- /web-nav-bot -->

@@ -1,8 +1,8 @@
-// Learning C4 System Programming — HTML template for buildabook
+// Using C4 on a POSIX System — HTML template for buildabook
 
 #import "@preview/cmarker:0.1.8": render
 
-#let book-title     = "Learning C4 System Programming"
+#let book-title     = "Using C4 on a POSIX System"
 #let book-subtitle  = "The ABI, the Runtime, the Library, and the Debugger"
 #let book-tagline   = "Pay for what you use. Link nothing you did not ask for."
 #let book-author    = "David Walther"

@@ -1,11 +1,11 @@
-// Learning C4 System Programming — Typst PDF template for buildabook
+// Using C4 on a POSIX System — Typst PDF template for buildabook
 // Contract: book-title, running-title, fm-pages, body-pages,
 //           chapter(path, token, part, toc), pgan(id), pageof(id), cmarker render.
 // buildabook appends one #chapter(...) call per outline entry below the marker.
 
 #import "@preview/cmarker:0.1.8": render
 
-#let book-title     = "Learning C4 System Programming"
+#let book-title     = "Using C4 on a POSIX System"
 #let book-subtitle  = "The ABI, the Runtime, the Library, and the Debugger"
 #let book-tagline   = "Pay for what you use. Link nothing you did not ask for."
 #let book-author    = "David Walther"

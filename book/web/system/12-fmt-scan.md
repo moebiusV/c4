@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
+[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
 
 ---
 <!-- /web-nav-top -->
@@ -131,5 +131,5 @@ There is no place for the type and the conversion to disagree.
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
+[← Chapter 11 — libc4: Errors and Buffers](11-errors-buffers.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 13 — Files and Temporary Files →](13-files.html)
 <!-- /web-nav-bot -->

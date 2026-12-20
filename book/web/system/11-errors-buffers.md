@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 10 — Runtime Profiles: From Nothing to Living With C](10-profiles.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 12 — Text In and Out: fmt and scan →](12-fmt-scan.html)
+[← Chapter 10 — Runtime Profiles: From Nothing to Living With C](10-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Text In and Out: fmt and scan →](12-fmt-scan.html)
 
 ---
 <!-- /web-nav-top -->
@@ -143,5 +143,5 @@ The program's name is passed in, not read from a global.
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10 — Runtime Profiles: From Nothing to Living With C](10-profiles.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 12 — Text In and Out: fmt and scan →](12-fmt-scan.html)
+[← Chapter 10 — Runtime Profiles: From Nothing to Living With C](10-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 12 — Text In and Out: fmt and scan →](12-fmt-scan.html)
 <!-- /web-nav-bot -->

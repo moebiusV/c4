@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Conclusion: A System You Can See Into](20-conclusion.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../)
+[← Conclusion: A System You Can See Into](20-conclusion.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../)
 
 ---
 <!-- /web-nav-top -->
 
-# Quick Reference Card: C4 System Programming
+# Quick Reference Card: C4 on POSIX
 
 ## From C to C4
 
@@ -50,5 +50,5 @@
 <!-- web-nav-bot -->
 ---
 
-[← Conclusion: A System You Can See Into](20-conclusion.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../)
+[← Conclusion: A System You Can See Into](20-conclusion.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../)
 <!-- /web-nav-bot -->

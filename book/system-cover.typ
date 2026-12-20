@@ -1,10 +1,10 @@
-// Print cover — Learning C4 System Programming
+// Print cover — Using C4 on a POSIX System
 // 6x9 in trade paperback, single integrated spread (KDP / Lulu compatible).
 // Typographic cover in the manner of a classic programming-language text:
 // white page, double blue rules, a very large blue letterform, light
 // capitals above and below, the author in blue.  No picture.
 // buildabook cover rewrites the spine width below.
-// Compile: typst compile cover.typ learning-c4-system-programming-cover.pdf
+// Compile: typst compile cover.typ using-c4-on-a-posix-system-cover.pdf
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
@@ -50,7 +50,7 @@
 #rule2(1.05in)                       // black, blue
 
 // Title, upper part
-#at(1.225in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[LEARNING])
+#at(1.225in, text(font: serif, fill: ink, size: 44pt, tracking: 0.03em)[USING])
 #rule1(1.79in)
 
 // The large letterform
@@ -58,7 +58,7 @@
 
 #rule1(5.255in)
 
-#at(5.395in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[SYSTEM \ PROGRAMMING])
+#at(5.395in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[ON A \ POSIX SYSTEM])
 
 #rule2(6.55in, top-black: false)       // blue, black
 
@@ -85,7 +85,7 @@
   )
 }
 
-#spine-text("Learning C4 System Programming", size: 12pt, dy: 3.3in)
+#spine-text("Using C4 on a POSIX System", size: 12pt, dy: 3.3in)
 #spine-text("DAVID WALTHER", size: 8.5pt, dy: 7.35in, tracking: 0.18em, weight: "regular")
 
 // ═══════════════════════════════════════════════════════════════════════════

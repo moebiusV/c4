@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 14 — Time, Events, Signals and Processes](14-time-processes.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](16-math.html)
+[← Chapter 14 — Time, Events, Signals and Processes](14-time-processes.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](16-math.html)
 
 ---
 <!-- /web-nav-top -->
@@ -101,5 +101,5 @@ skalibs discovers, when it is built, what the system it is on can do. In C4 thos
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 14 — Time, Events, Signals and Processes](14-time-processes.html) | [Contents](./) | [PDF](../../learning-c4-system-programming.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](16-math.html)
+[← Chapter 14 — Time, Events, Signals and Processes](14-time-processes.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 16 — The Math Library →](16-math.html)
 <!-- /web-nav-bot -->
