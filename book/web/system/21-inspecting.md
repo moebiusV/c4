@@ -1,10 +1,10 @@
 <!-- web-nav-top -->
-[← Chapter 23 — Runtime Profiles: From Nothing to Living With C](20-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Debugging →](22-debugging.html)
+[← Chapter 22 — Runtime Profiles: From Nothing to Living With C](20-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — Debugging →](22-debugging.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 24 — Inspecting a Binary
+# Chapter 23 — Inspecting a Binary
 
 *The problem: a compiled C program says almost nothing about itself.*
 
@@ -14,7 +14,7 @@ A **binary** is the file the compiler and linker produce: machine instructions, 
 
 C4 writes these facts down when it compiles and reads them back when asked.
 
-## §24.1 — Why Is My Program So Big?
+## §23.1 — Why Is My Program So Big?
 
 A student meets this on the first day. Six lines of C:
 
@@ -38,7 +38,7 @@ pub define main() Status {
 
 `out_put` takes a string. It has no format to read, so it needs no number printer. The general point is worth remembering in any language: a function that decides *while running* what to do forces the linker to include everything it might decide.
 
-## §24.2 — Asking About One Function
+## §23.2 — Asking About One Function
 
 To find out what a program holds, we start with a single function.
 
@@ -59,7 +59,7 @@ fused:    fold over xs became one loop
 
 `rdi`, `rsi` and `xmm0` are **registers**, the processor's own few storage places, which on a modern 64-bit PC stand where `r0` to `r5` stood on your PDP-11. The last two lines are what C cannot give you. `calls` lists every library or runtime routine the function reaches for, *including ones that no call in your source mentions*, with the line that caused each.
 
-## §24.3 — What Got Linked, and Why
+## §23.3 — What Got Linked, and Why
 
 **Linking** is the step that joins your object files with the library routines they use. The same stored facts answer the question that decides how big a program is:
 
@@ -73,7 +73,7 @@ not linked: floating-point printing, math, quaternions, reflection
 
 If a routine is in your program, some line of yours asked for it, and this shows which.
 
-## §24.4 — Reading the Facts Yourself
+## §23.4 — Reading the Facts Yourself
 
 The same question can be asked of C, and it is worth seeing how far the answer goes. With C you reassemble the facts from several tools:
 
@@ -93,11 +93,11 @@ memcpy  <- session.copy_in   server.c4:88
 
 That is a complete answer: the line, and the construct on it. You can now decide whether the copy was what you meant. Often it was not; an array was passed by value where a view of it would have done.
 
-## §24.5 — Comparing Two Releases
+## §23.5 — Comparing Two Releases
 
 You ship a library, and a month later you ship it again. Will programs built against the first still work with the second? `c4 abi-diff old new` answers by reading both files. A **source** change means those programs must be edited. A **binary** change means they need only be compiled again. C programmers usually learn which it was from a crash.
 
-## §24.6 — Headers for C
+## §23.6 — Headers for C
 
 A C program that calls your C4 code needs a **header**, a file of declarations. C4 generates it from the compiled library, so it cannot fall out of date:
 
@@ -116,5 +116,5 @@ A **slice** is a pointer together with a length, which is how C4 passes an array
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 23 — Runtime Profiles: From Nothing to Living With C](20-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 25 — Debugging →](22-debugging.html)
+[← Chapter 22 — Runtime Profiles: From Nothing to Living With C](20-profiles.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 24 — Debugging →](22-debugging.html)
 <!-- /web-nav-bot -->

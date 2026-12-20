@@ -92,7 +92,7 @@ define pow_typed(base T, exp T) T where T is numeric {
 }
 ```
 
-In August 2026, the C4 project also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). Whether `□`/`◇` serve as Unicode aliases for `compile_` or replace the prefix outright is tracked in the Afterword's decision queue.
+In August 2026, the C4 project also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compile_` spellings.
 
 ## §10.3 — Three-Level Inlining Policy
 

@@ -28,26 +28,27 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 1: The C4 Programming Language
 
-[**Web Contents**](book/web/) · 88-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
+[**Web Contents**](book/web/) · 95-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
-- [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)
-- [Chapter 2: The Founding Principles](book/web/02-principles.html)
-- [Chapter 3: Representation in the Type: The Five Axes](book/web/03-representation.html)
-- [Chapter 4: The Crown Jewel: The Operator Precedence Ladder](book/web/04-precedence.html)
-- [Chapter 5: Syntax Niceties That Pay Rent](book/web/05-syntax-niceties.html)
-- [Chapter 6: Tunion, Match, and Disciplined Early-C Overlays](book/web/06-tunion-overlays.html)
-- [Chapter 7: Refinements, Storage, Mobility, and Honest Strings](book/web/07-refinements-storage-strings.html)
-- [Chapter 8: The Number Stack: Tower, COBOL PIC, Units, and Algebras](book/web/08-number-stack.html)
-- [Chapter 9: Functional Programming Without Hidden Allocation](book/web/09-functional.html)
-- [Chapter 10: Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](book/web/10-comptime-fexprs.html)
-- [Chapter 11: The Representation Floor: Cooperative Inline Assembly](book/web/11-inline-asm.html)
-- [Afterword: From Chronicle to Compiler](book/web/12-afterword.html)
-- [Quick Reference Card: C4 for C Programmers](book/web/13-quick-reference.html)
+- [Chapter 1 — The Twelve Footguns of C](book/web/01-twelve-footguns.html)
+- [Chapter 2 — The Founding Principles](book/web/02-principles.html)
+- [Chapter 3 — Representation in the Type: The Five Axes](book/web/03-representation.html)
+- [Chapter 4 — The Crown Jewel: The Operator Precedence Ladder](book/web/04-precedence.html)
+- [Chapter 5 — Syntax Niceties That Pay Rent](book/web/05-syntax-niceties.html)
+- [Chapter 6 — Tunion, Match, and Disciplined Early-C Overlays](book/web/06-tunion-overlays.html)
+- [Chapter 7 — Refinements, Storage, Mobility, and Honest Strings](book/web/07-refinements-storage-strings.html)
+- [Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras](book/web/08-number-stack.html)
+- [Chapter 9 — Functional Programming Without Hidden Allocation](book/web/09-functional.html)
+- [Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](book/web/10-comptime-fexprs.html)
+- [Chapter 11 — The Representation Floor: Cooperative Inline Assembly](book/web/11-inline-asm.html)
+- [Chapter 12 — Modules, Concurrency, and Whole-Program Debuggability](book/web/12-modules-concurrency-debug.html)
+- [Afterword: From Chronicle to Compiler](book/web/13-afterword.html)
+- [Quick Reference Card: C4 for C Programmers](book/web/14-quick-reference.html)
 
 ### Volume 2: Using C4 on a POSIX System
 
-[**Web Contents**](book/web/system/) · 105-page [**PDF**](book/using-c4-on-a-posix-system.pdf) · [**PDF with covers**](book/using-c4-on-a-posix-system-full.pdf) · [**HTML**](book/using-c4-on-a-posix-system.html)
+[**Web Contents**](book/web/system/) · 97-page [**PDF**](book/using-c4-on-a-posix-system.pdf) · [**PDF with covers**](book/using-c4-on-a-posix-system-full.pdf) · [**HTML**](book/using-c4-on-a-posix-system.html)
 
 - [Introduction: The Other Half of the System](book/web/system/00-intro.html)
 - [Chapter 1 — libc4: Errors and Buffers](book/web/system/01-errors-buffers.html)
@@ -68,22 +69,21 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Chapter 16 — Converting Between Numbers](book/web/system/14-conversions.html)
 - [Chapter 17 — Porting a C Program](book/web/system/14a-porting.html)
 - [Chapter 18 — The ABI: The Interface Travels With the Binary](book/web/system/15-abi.html)
-- [Chapter 19 — Modules, Concurrency, and Whole-Program Debuggability](book/web/system/16-modules-concurrency-debug.html)
-- [Chapter 20 — What C's Runtime and Library Do Today](book/web/system/17-c-today.html)
-- [Chapter 21 — Startup: crt0](book/web/system/18-startup.html)
-- [Chapter 22 — c4rt: What the Compiler Calls](book/web/system/19-c4rt.html)
-- [Chapter 23 — Runtime Profiles: From Nothing to Living With C](book/web/system/20-profiles.html)
-- [Chapter 24 — Inspecting a Binary](book/web/system/21-inspecting.html)
-- [Chapter 25 — Debugging](book/web/system/22-debugging.html)
-- [Chapter 26 — Building](book/web/system/23-build.html)
-- [Chapter 27 — One Format](book/web/system/24-format.html)
-- [Chapter 28 — Lineage: djb, skalibs, and What Changed](book/web/system/25-lineage.html)
+- [Chapter 19 — What C's Runtime and Library Do Today](book/web/system/17-c-today.html)
+- [Chapter 20 — Startup: crt0](book/web/system/18-startup.html)
+- [Chapter 21 — c4rt: What the Compiler Calls](book/web/system/19-c4rt.html)
+- [Chapter 22 — Runtime Profiles: From Nothing to Living With C](book/web/system/20-profiles.html)
+- [Chapter 23 — Inspecting a Binary](book/web/system/21-inspecting.html)
+- [Chapter 24 — Debugging](book/web/system/22-debugging.html)
+- [Chapter 25 — Building](book/web/system/23-build.html)
+- [Chapter 26 — One Format](book/web/system/24-format.html)
+- [Chapter 27 — Lineage: djb, skalibs, and What Changed](book/web/system/25-lineage.html)
 - [Conclusion: A System You Can See Into](book/web/system/27-conclusion.html)
 - [Quick Reference Card: C4 on POSIX](book/web/system/28-quick-reference.html)
 
 ## Repository Layout
 
-- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (88 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (105 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
+- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (95 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (97 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.

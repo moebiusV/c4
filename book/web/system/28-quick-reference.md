@@ -10,9 +10,9 @@
 
 | C | C4 | Where |
 |---|---|---|
-| `#include`, header guards | `module`, `import`, `use` | Chapter 19 |
-| `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Chapter 19 |
-| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | Chapter 21 |
+| `#include`, header guards | `module`, `import`, `use` | Volume 1 |
+| `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Volume 1 |
+| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | Chapter 20 |
 | `errno` | a `tunion` result and `match` | Chapter 1 |
 | `printf` | typed `put` calls on a `Writer` | Chapter 1 |
 | `atoi`, `strtol` | `scan_u64` and friends | Chapter 2 |
@@ -22,7 +22,7 @@
 | `rand` | `random_fill`; `rng_seeded` for tests | Chapter 13 |
 | `math.h`, `-lm` | nothing to include or link | Chapter 15 |
 | silent conversion | `as` with a named policy | Chapter 16 |
-| `-ffreestanding` | `rt(none)` | Chapter 23 |
+| `-ffreestanding` | `rt(none)` | Chapter 22 |
 
 ## Profiles
 

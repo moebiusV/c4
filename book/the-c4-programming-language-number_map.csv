@@ -74,5 +74,12 @@ id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,ar
 id12003,section,Names Are Addresses and Effects Are Inferred,,,arabic,3,§11.3,id01200,id90001
 id12004,section,"Scratch Registers, Comptime Immediates, and Calls Inside Assembly",,,arabic,4,§11.4,id01200,id90001
 id12005,section,Intrinsics as Assembly Functions and Additive Clobbers,,,arabic,5,§11.5,id01200,id90001
+id01300,chapter,"Modules, Concurrency, and Whole-Program Debuggability",Chapter,Chapter,arabic,12,Chapter 12,,id90001
+id13006,section,Modules Beside Headers,,,arabic,1,§12.1,id01300,id90001
+id13001,section,A C-Like Module System Without Header Guards,,,arabic,2,§12.2,id01300,id90001
+id13002,section,"LAPACK, Fortran, and Ada Optimization Signatures",,,arabic,3,§12.3,id01300,id90001
+id13005,section,"The Race, in Both Languages",,,arabic,4,§12.4,id01300,id90001
+id13003,section,"Reentrancy, Threading, and the Fifth Type Axis",,,arabic,5,§12.5,id01300,id90001
+id13004,section,Reflection and Compiler-Persisted Codebase Graph Queries,,,arabic,6,§12.6,id01300,id90001
 id01400,division,Afterword: From Chronicle to Compiler,,,,,Afterword: From Chronicle to Compiler,,id90001
 id01500,division,Quick Reference Card: C4 for C Programmers,,,,,Quick Reference Card: C4 for C Programmers,,id90001

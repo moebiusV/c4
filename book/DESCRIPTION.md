@@ -13,4 +13,5 @@ precedence ladder (the crown jewel of the language), syntax ergonomics that earn
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased
 units, and parameterized algebras), zero-hidden-allocation functional combinators, guaranteed
-dead-code elimination and hybrid linkable fexprs, and cooperative semantic inline assembly.
+dead-code elimination and hybrid linkable fexprs, cooperative semantic inline assembly, and modules,
+concurrency and reflection.

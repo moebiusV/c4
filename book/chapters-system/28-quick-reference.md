@@ -4,8 +4,8 @@
 
 | C | C4 | Where |
 |---|---|---|
-| `#include`, header guards | `module`, `import`, `use` | {{c:id01300|num}} |
-| `volatile`, hope | `atomic`, `shared`, `mmio` on the type | {{c:id01300|num}} |
+| `#include`, header guards | `module`, `import`, `use` | Volume 1 |
+| `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Volume 1 |
 | `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | {{c:id20500|num}} |
 | `errno` | a `tunion` result and `match` | {{c:id20800|num}} |
 | `printf` | typed `put` calls on a `Writer` | {{c:id20800|num}} |

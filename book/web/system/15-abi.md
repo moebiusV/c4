@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — Modules, Concurrency, and Whole-Program Debuggability →](16-modules-concurrency-debug.html)
+[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — What C's Runtime and Library Do Today →](17-c-today.html)
 
 ---
 <!-- /web-nav-top -->
@@ -106,7 +106,7 @@ struct Conn {
 var table [64]Conn := zeroed;
 ```
 
-No rule was written and none can be forgotten. A program built by someone else is beyond your graph; for that there is the recorded interface below, which refuses the mismatch instead of running it. Chapter 26 tells the rest of the story.
+No rule was written and none can be forgotten. A program built by someone else is beyond your graph; for that there is the recorded interface below, which refuses the mismatch instead of running it. Chapter 25 tells the rest of the story.
 
 ## §18.4 — Default C Linkage and Content-Addressed Interface Sections
 
@@ -136,7 +136,7 @@ Every exported item in `.c4.iface` carries **two distinct content hashes**:
 1. **Source-interface hash:** Covers C4-level semantics (types, refinement predicates, linearity, effects, constant values, rounding modes). Checked at module compile time.
 2. **Lowered-ABI hash:** Covers machine-level lowering (exact register assignments, stack frame offsets, alignment, `sret` hidden pointers, the extra pointer argument compilers secretly pass when a returned struct is too large for CPU registers, and psABI rules). Checked at link time.
 
-Splitting the two hashes cleanly separates source compatibility from binary compatibility. Editing a hidden field inside a `pub opaque struct` (Chapter 19) changes the lowered-ABI hash (signaling clients to recompile) without changing the source-interface hash (requiring zero source edits).
+Splitting the two hashes cleanly separates source compatibility from binary compatibility. Editing a hidden field inside a `pub opaque struct` (Volume 1) changes the lowered-ABI hash (signaling clients to recompile) without changing the source-interface hash (requiring zero source edits).
 
 ## §18.6 — Opt-In Dual-Body Compilation in Private Sections
 
@@ -213,10 +213,10 @@ Because `.c4.iface` is a persisted, machine-readable build artifact rather than 
 
 ## §18.9 — The ABI and the System
 
-Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 23), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
+Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; Chapter 22), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — Modules, Concurrency, and Whole-Program Debuggability →](16-modules-concurrency-debug.html)
+[← Chapter 17 — Porting a C Program](14a-porting.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Chapter 19 — What C's Runtime and Library Do Today →](17-c-today.html)
 <!-- /web-nav-bot -->

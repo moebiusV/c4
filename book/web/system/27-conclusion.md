@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 28 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 on POSIX →](28-quick-reference.html)
+[← Chapter 27 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 on POSIX →](28-quick-reference.html)
 
 ---
 <!-- /web-nav-top -->
@@ -19,5 +19,5 @@ C4's answer is not to shrink the machine back. It has many processors, a network
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 28 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 on POSIX →](28-quick-reference.html)
+[← Chapter 27 — Lineage: djb, skalibs, and What Changed](25-lineage.html) | [Contents](./) | [PDF](../../using-c4-on-a-posix-system.pdf) | [Repo Home](../../../) | [Quick Reference Card: C4 on POSIX →](28-quick-reference.html)
 <!-- /web-nav-bot -->

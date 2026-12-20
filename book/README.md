@@ -1,6 +1,6 @@
 # The C4 Programming Language
 
-Explosively powerful. Who needs footguns when you have C4? (15 documents)
+Explosively powerful. Who needs footguns when you have C4? (16 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-19</small>
 
@@ -15,7 +15,8 @@ precedence ladder (the crown jewel of the language), syntax ergonomics that earn
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased
 units, and parameterized algebras), zero-hidden-allocation functional combinators, guaranteed
-dead-code elimination and hybrid linkable fexprs, and cooperative semantic inline assembly.
+dead-code elimination and hybrid linkable fexprs, cooperative semantic inline assembly, and modules,
+concurrency and reflection.
 
 ---
 
@@ -81,11 +82,15 @@ dead-code elimination and hybrid linkable fexprs, and cooperative semantic inlin
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Afterword: From Chronicle to Compiler](the-c4-programming-language.html#ch-12-afterword)**: Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
+**[Chapter 12: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
+
+**[Afterword: From Chronicle to Compiler](the-c4-programming-language.html#ch-13-afterword)**: Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend).
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-13-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
+**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-14-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

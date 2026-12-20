@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](12-afterword.html)
+[← Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
 
 ---
 <!-- /web-nav-top -->
@@ -327,5 +327,5 @@ Two strict rules protect that escape hatch:
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](12-afterword.html)
+[← Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
 <!-- /web-nav-bot -->

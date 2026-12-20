@@ -13,8 +13,9 @@ id00800:08-number-stack.md
 id00900:09-functional.md
 id01000:10-comptime-fexprs.md
 id01200:11-inline-asm.md
-id01400:12-afterword.md
-id01500:13-quick-reference.md
+id01300:12-modules-concurrency-debug.md
+id01400:13-afterword.md
+id01500:14-quick-reference.md
 id90012:contents.md
 id20001:00-intro.md
 id20800:01-errors-buffers.md
@@ -35,7 +36,6 @@ id21300:13-math.md
 id21400:14-conversions.md
 id23000:14a-porting.md
 id01100:15-abi.md
-id01300:16-modules-concurrency-debug.md
 id20400:17-c-today.md
 id20500:18-startup.md
 id20600:19-c4rt.md
