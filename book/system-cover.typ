@@ -104,6 +104,9 @@
     C4 keeps the language small and puts the rest where you can see it and leave it out. No quaternions used, none linked. No library wanted, none linked. No runtime at all, if you ask for none, as Ada can.
 
     #v(0.6em)
+    Its library, libc4, gets right what C left to luck. A string carries its length, so there is no terminator to forget and no buffer to overrun. A temporary file has no name anyone can guess, and saving a file is one step that either survives a power cut or reports that it failed. These are interfaces that close off decades of traps.
+
+    #v(0.6em)
     It still links with C's own startup code and runtime, if you want it to.
 
     #v(0.6em)
