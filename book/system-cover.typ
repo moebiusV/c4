@@ -110,10 +110,7 @@
     String handling and temporary files are notable examples.
 
     #v(0.6em)
-    It still links with C's own startup code and runtime, if you want it to.
-
-    #v(0.6em)
-    And it can still link to any other language that C can.
+    It still links with C's own startup code and runtime, if you want it to. And it can still link to any other language that C can.
 
     #v(0.6em)
     #text(fill: blue, style: "italic")[Pay for what you use.]
