@@ -1,4 +1,0 @@
-Creation-Date: 2026-12-10
-Last-Modified: 2026-12-10
-Output-Formats:
-Tagline: Default extern C linkage, .c4.iface/.c4.symtab/.text.c4.* sections, two-hash verification split, opt-in dual-body compilation, c4 explain and abi-diff tooling, and the bridge into inline assembly.

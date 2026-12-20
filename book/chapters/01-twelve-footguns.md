@@ -57,7 +57,7 @@ let y i32 := - -x;            // two unary minus tokens, not --x
 ### 4. The Textual Preprocessor (`cpp`)
 C's preprocessor is a second, scope-blind macro language bolted onto the front of the compiler. `#include` is textual paste; `#define` ignores types, blocks, and namespaces; `#ifdef` hides dead branches from the parser so platform-specific code silently rots until someone tries to build on another OS three years later.
 
-*C4's answer:* Proper dead-code elimination (DCE, removing unreachable code from the compiled output) on named constants (`if` type-checks both branches), structural parse-don't-resolve `compile_if`/`compile_when`/`compile_match`, mandatory `inline`, hygienic special forms, and linkable hybrid fexprs (first-class functions that receive their arguments unevaluated, acting like hygienic syntax extensions) (Chapter 10), paired with real modules (Chapter 13).
+*C4's answer:* Proper dead-code elimination (DCE, removing unreachable code from the compiled output) on named constants (`if` type-checks both branches), structural parse-don't-resolve `compile_if`/`compile_when`/`compile_match`, mandatory `inline`, hygienic special forms, and linkable hybrid fexprs (first-class functions that receive their arguments unevaluated, acting like hygienic syntax extensions) (Chapter 10), paired with real modules.
 
 ```c
 // Standard C: dead #ifdef rots; macro double-evaluates x
@@ -76,7 +76,7 @@ if (DEBUG) { log_packet(pkt); }  // checked; 0 bytes emitted
 ### 5. Implicit `int` and Implicit Function Declarations
 Calling a function without a prototype silently guessed an `int` return and unchecked arguments, letting signature mismatches survive to link time and corrupt the stack. Even after C99 banned implicit prototypes, C's split between `.h` headers and `.o`/`.a` binaries still lets a header lie about what the compiled object expects.
 
-*C4's answer:* Explicit declarations everywhere, and the interface travels inside the binary in `.c4.iface` with a two-hash source and lowered-ABI (Application Binary Interface: the machine-level rules for register arguments, return values, and struct layout) split so a caller and a compiled library can never silently disagree (Chapter 11).
+*C4's answer:* Explicit declarations everywhere, and the interface travels inside the binary in `.c4.iface` with a two-hash source and lowered-ABI (Application Binary Interface: the machine-level rules for register arguments, return values, and struct layout) split so a caller and a compiled library can never silently disagree.
 
 ```c
 // Standard C: stale header mismatch links into silent stack bug

@@ -2,10 +2,11 @@
 
 *Explosively powerful. Give me back my portable assembler.*
 
-Read the book online chapter by chapter below, or download the typeset [**PDF (the-c4-programming-language.pdf)**](../the-c4-programming-language.pdf) or single-file [**HTML**](../the-c4-programming-language.html). Back to [C4 Home](../../).
+Read online chapter by chapter below, or download the typeset [**PDF**](../the-c4-programming-language.pdf) or single-file [**HTML**](../the-c4-programming-language.html). Back to [C4 Home](../../).
 
 ## Chapters
 
+- [**The Two Volumes**](contents.html): The chapters of both volumes.
 - [**Introduction: Where Did the Fun and Power Go?**](00-intro.html): Where the fun and power of C went under weaponized UB and nanny abstractions, and how C4 was designed to take the machine back.
 - [**Chapter 1 — The Twelve Footguns of C**](01-twelve-footguns.html): The twelve structural footguns of C (from March 29, 2026) and why existing successors (D, Zig, Rust, C3, Odin) missed the complete mark.
 - [**Chapter 2 — The Founding Principles**](02-principles.html): The seven founding principles of C4: representation vs. logic, the One Law, C-baseline, hardware honesty, ACM parity, Debuggable Not Preventive, and value-to-view-to-asm descent.
@@ -17,8 +18,6 @@ Read the book online chapter by chapter below, or download the typeset [**PDF (t
 - [**Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras**](08-number-stack.html): Static Scheme number tower with promote and visible allocators, COBOL PIC decimal fixed-point and rounding modes, F# erased compile-time units with rational exponents, and parameterized algebras with optimizer law flags.
 - [**Chapter 9 — Functional Programming Without Hidden Allocation**](09-functional.html): Bracketless where generics, pure combinators (map, filter, reject, fold, reduce) with guaranteed single-pass fusion, for...fold accumulation loops, for...yield comprehensions, opt-in lazy/collect, stackless unfold generators, and tail calls.
 - [**Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs**](10-comptime-fexprs.html): Guaranteed dead-code elimination on named constants, parse-don't-resolve compile_ conditionals and modal notation, three-level inlining policy, special forms, and hybrid linkable fexprs.
-- [**Chapter 11 — The ABI: The Interface Travels With the Binary**](11-abi-linkage.html): Default extern C linkage, .c4.iface/.c4.symtab/.text.c4.* sections, two-hash verification split, opt-in dual-body compilation, c4 explain and abi-diff tooling, and the bridge into inline assembly.
-- [**Chapter 12 — The Representation Floor: Cooperative Inline Assembly**](12-inline-asm.html): Direct segue from ABI metadata into cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
-- [**Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability**](13-modules-concurrency-debug.html): C-like modules without header guards, LAPACK/Fortran/Ada whole-program optimization signatures, Axis 5 SMP concurrency and reentrancy, per-type reflection, and compiler-persisted codebase graph queries.
-- [**Afterword: From Chronicle to Compiler**](14-afterword.html): Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
-- [**Quick Reference Card: C4 for C Programmers**](15-quick-reference.html): Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
+- [**Chapter 11 — The Representation Floor: Cooperative Inline Assembly**](11-inline-asm.html): Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
+- [**Afterword: From Chronicle to Compiler**](12-afterword.html): Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
+- [**Quick Reference Card: C4 for C Programmers**](13-quick-reference.html): Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.

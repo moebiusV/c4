@@ -5,24 +5,30 @@ Adds Prev / Contents / PDF / Next navigation bars to every chapter page and buil
 book/web/README.md so GitHub Pages renders each chapter as its own linked HTML page.
 """
 import os
-import re
+import shutil
 import sys
 
 BOOK_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(BOOK_DIR, "web")
 FILEMAP = os.path.join(BOOK_DIR, "filemap.txt")
-CHAPTERS_DIR = os.path.join(BOOK_DIR, "chapters")
 
 
-def read_order():
+def read_order(chapters_dir):
+    here = set(os.listdir(chapters_dir))
     entries = []
+    seen = set()
     with open(FILEMAP) as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
             uid, fname = line.split(":", 1)
-            entries.append((uid.strip(), fname.strip()))
+            fname = fname.strip()
+            number = int(uid.strip()[2:])
+            volume2 = 20000 <= number < 90000 or number in (90012,) or fname.startswith(("01-abi", "02-modules"))
+            if fname in here and fname not in seen and volume2 == chapters_dir.endswith("-system"):
+                seen.add(fname)
+                entries.append((uid.strip(), fname))
     return entries
 
 
@@ -34,8 +40,8 @@ def read_title(md_path):
     return os.path.basename(md_path)
 
 
-def read_tagline(fname):
-    desc_path = os.path.join(CHAPTERS_DIR, fname + ".desc")
+def read_tagline(chapters_dir, fname):
+    desc_path = os.path.join(chapters_dir, fname + ".desc")
     if not os.path.exists(desc_path):
         return ""
     with open(desc_path) as f:
@@ -45,65 +51,59 @@ def read_tagline(fname):
     return ""
 
 
-def strip_nav(text):
-    # Remove any previous nav block if re-run idempotently
-    text = re.sub(r"\A<!-- web-nav-top -->.*?<!-- /web-nav-top -->\n+", "", text, flags=re.S)
-    text = re.sub(r"\n+<!-- web-nav-bot -->.*?<!-- /web-nav-bot -->\s*\Z", "\n", text, flags=re.S)
-    return text
+VOLUMES = [
+    ("the-c4-programming-language", "chapters", "", "The C4 Programming Language",
+     "*Explosively powerful. Give me back my portable assembler.*"),
+    ("the-c4-programming-system", "chapters-system", "system", "The C4 Programming System",
+     "*Pay for what you use.*"),
+]
 
 
-def main():
-    entries = read_order()
+def build(slug, src, sub, book, motto):
+    chapters_dir = os.path.join(BOOK_DIR, src)
+    made = os.path.join(WEB_DIR, slug)
+    out = os.path.join(WEB_DIR, sub)
+    os.makedirs(out, exist_ok=True)
+    up = "../../" if sub else "../"
     pages = []
-    for uid, fname in entries:
-        md_path = os.path.join(WEB_DIR, fname)
+    for uid, fname in read_order(chapters_dir):
+        md_path = os.path.join(made, fname)
         if not os.path.exists(md_path):
             print(f"ERROR: missing resolved chapter {md_path}", file=sys.stderr)
             sys.exit(1)
-        title = read_title(md_path)
-        stem = fname[:-3] if fname.endswith(".md") else fname
-        pages.append((uid, fname, stem + ".html", title, read_tagline(fname)))
+        stem = fname[:-3]
+        pages.append((md_path, fname, stem + ".html", read_title(md_path), read_tagline(chapters_dir, fname)))
 
-    for i, (uid, fname, html_name, title, tagline) in enumerate(pages):
-        md_path = os.path.join(WEB_DIR, fname)
-        body = strip_nav(open(md_path).read()).rstrip() + "\n"
+    for i, (md_path, fname, html_name, title, tagline) in enumerate(pages):
+        body = open(md_path).read().rstrip() + "\n"
         parts = []
         if i > 0:
             parts.append(f"[← {pages[i-1][3]}]({pages[i-1][2]})")
         parts.append("[Contents](./)")
-        parts.append("[PDF](../the-c4-programming-language.pdf)")
-        parts.append("[Repo Home](../../)")
+        parts.append(f"[PDF]({up}{slug}.pdf)")
+        parts.append(f"[Repo Home]({up}../)")
         if i + 1 < len(pages):
             parts.append(f"[{pages[i+1][3]} →]({pages[i+1][2]})")
-        nav_line = " | ".join(parts)
-        top = f"<!-- web-nav-top -->\n{nav_line}\n\n---\n<!-- /web-nav-top -->\n\n"
-        bot = f"\n<!-- web-nav-bot -->\n---\n\n{nav_line}\n<!-- /web-nav-bot -->\n"
-        with open(md_path, "w") as f:
-            f.write(top + body + bot)
+        nav = " | ".join(parts)
+        with open(os.path.join(out, fname), "w") as f:
+            f.write(f"<!-- web-nav-top -->\n{nav}\n\n---\n<!-- /web-nav-top -->\n\n" + body
+                    + f"\n<!-- web-nav-bot -->\n---\n\n{nav}\n<!-- /web-nav-bot -->\n")
 
-    # Write book/web/README.md (the GitHub Pages index of the web edition)
-    toc_lines = [
-        "# The C4 Programming Language",
-        "",
-        "*Explosively powerful. Give me back my portable assembler.*",
-        "",
-        "Read the book online chapter by chapter below, or download the typeset "
-        "[**PDF (the-c4-programming-language.pdf)**](../the-c4-programming-language.pdf) or single-file "
-        "[**HTML**](../the-c4-programming-language.html). "
-        "Back to [C4 Home](../../).",
-        "",
-        "## Chapters",
-        "",
-    ]
-    for uid, fname, html_name, title, tagline in pages:
-        if tagline:
-            toc_lines.append(f"- [**{title}**]({html_name}): {tagline}")
-        else:
-            toc_lines.append(f"- [**{title}**]({html_name})")
-    toc_lines.append("")
-    with open(os.path.join(WEB_DIR, "README.md"), "w") as f:
-        f.write("\n".join(toc_lines))
-    print(f"Built {len(pages)} linked GitHub Pages chapter files in {WEB_DIR}/")
+    toc = [f"# {book}", "", motto, "",
+           f"Read online chapter by chapter below, or download the typeset [**PDF**]({up}{slug}.pdf) "
+           f"or single-file [**HTML**]({up}{slug}.html). Back to [C4 Home]({up}../).", "", "## Chapters", ""]
+    for md_path, fname, html_name, title, tagline in pages:
+        toc.append(f"- [**{title}**]({html_name}): {tagline}" if tagline else f"- [**{title}**]({html_name})")
+    toc.append("")
+    with open(os.path.join(out, "README.md"), "w") as f:
+        f.write("\n".join(toc))
+    shutil.rmtree(made)
+    print(f"Built {len(pages)} linked chapter files in {out}/")
+
+
+def main():
+    for volume in VOLUMES:
+        build(*volume)
 
 
 if __name__ == "__main__":

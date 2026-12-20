@@ -163,6 +163,8 @@
     #v(1.0em)
     #text(size: 9.8pt, tracking: 0.02em, book-tagline)
     #v(2.6em)
+    #text(size: 11pt, tracking: 0.14em, upper[Volume 1 of 2])
+    #v(1.4em)
     #text(size: 12.5pt, book-author)
     #v(0.35em)
     #text(size: 10pt, fill: luma(90), book-year)
@@ -181,6 +183,8 @@
 
 #show: fm-pages
 #counter(page).update(1)
+// {{FRONT-MATTER}}
+#pagebreak(weak: true)
 #v(0.15in)
 #align(center, text(size: 13pt, tracking: 0.16em, upper[Contents]))
 #v(0.2in)
@@ -188,7 +192,6 @@
 #show outline.entry: set par(first-line-indent: 0em, leading: 0.78em)
 #outline(title: none, depth: 2, indent: 1.1em)
 
-// {{FRONT-MATTER}}
 
 #show: body-pages
 #counter(page).update(1)

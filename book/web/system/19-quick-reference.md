@@ -1,0 +1,51 @@
+<!-- web-nav-top -->
+[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../)
+
+---
+<!-- /web-nav-top -->
+
+# Quick Reference Card: The C4 Programming System
+
+## From C to C4
+
+| C | C4 | Where |
+|---|---|---|
+| `#include`, header guards | `module`, `import`, `use` | Chapter 2 |
+| `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Chapter 2 |
+| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | Chapter 6 |
+| `errno` | a `tunion` result and `match` | Chapter 9 |
+| `printf` | typed `put` calls on a `Writer` | Chapter 9 |
+| `atoi`, `strtol` | `scan_u64` and friends | Chapter 10 |
+| `mkstemp`, `rename` | `create_temp`, `commit` | Chapter 11 |
+| `time_t` and timeouts | TAI types and deadlines | Chapter 12 |
+| `system` | `spawn` with a list of arguments | Chapter 12 |
+| `rand` | `random_fill`; `rng_seeded` for tests | Chapter 13 |
+| `math.h`, `-lm` | nothing to include or link | Chapter 14 |
+| silent conversion | `as` with a named policy | Chapter 15 |
+| `-ffreestanding` | `rt(none)` | Chapter 8 |
+
+## Profiles
+
+| Profile | You get |
+|---|---|
+| `rt(none)` | your own symbols and nothing else |
+| `rt(c4rt)` | the compiler's helpers |
+| `rt(c4)` | C4's startup, helpers and library |
+| `rt(c)` | all of C4 beside all of C |
+
+## Tools
+
+| Command | Answers |
+|---|---|
+| `c4 explain fn NAME` | registers, layout, and every routine the function calls |
+| `c4 explain link PROG` | why each routine is in the program |
+| `c4 abi-diff OLD NEW` | what clients must edit or recompile |
+| `c4 graph writers NAME` | every place a shared variable is changed |
+| `c4 graph effects NAME` | what a function can allocate, touch or ask of the kernel |
+| `--show-resolved` | the call behind each piece of sugar |
+
+<!-- web-nav-bot -->
+---
+
+[← Conclusion: A System You Can See Into](18-conclusion.html) | [Contents](./) | [PDF](../../the-c4-programming-system.pdf) | [Repo Home](../../../)
+<!-- /web-nav-bot -->

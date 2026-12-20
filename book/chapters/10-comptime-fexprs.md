@@ -4,7 +4,7 @@
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (with real modules handled in Chapter 13).
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules).
 
 ## {{s:id10001}} — Guaranteed Dead-Code Elimination
 
@@ -15,7 +15,7 @@ Whenever a named `const` governs an `if`, an `and`/`or` short-circuit, or a `mat
 - Zero static data or retained string literals emitted.
 - **Zero undefined linker symbol references** from the dead branch.
 
-Crucially, ordinary statement-level `if (DEBUG)` **still type-checks both branches**, which stops `DEBUG` and feature-flagged code from silently rotting behind `#ifdef` walls. And because embedded module interfaces (Chapter 11) carry and hash constant values, imported constants trigger guaranteed DCE across module boundaries too. `c4 explain` reports every eliminated region:
+Crucially, ordinary statement-level `if (DEBUG)` **still type-checks both branches**, which stops `DEBUG` and feature-flagged code from silently rotting behind `#ifdef` walls. And because compiled modules carry and hash their constant values, imported constants trigger guaranteed DCE across module boundaries too. `c4 explain` reports every eliminated region:
 
 ```c
 // Standard C: #ifdef hides dead branch from compiler -> rots!

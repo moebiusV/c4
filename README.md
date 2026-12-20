@@ -22,9 +22,13 @@ Where the C4 specification is silent, standard C semantics win; where the C4 spe
 - **Disciplined early-C overlays:** `tunion` with layout clauses, Plan 9 anonymous headers, and tracked views recover everything earliest C (V4–V6) allowed in an undisciplined way: with verified layout and zero UB.
 - **HBNF integration:** Core C4 serves as HyperBNF's default jet language and Tier-2 lowering AST, so HBNF parsers and grammar helpers compile across C, Rust, Zig, Ada, and future targets from one grammar.
 
-## The C4 Programming Language (Book)
+## The Books: Two Volumes
 
-Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 94-page typeset [**PDF (`the-c4-programming-language.pdf`)**](book/the-c4-programming-language.pdf) / the same [**PDF with the front and back covers**](book/the-c4-programming-language-full.pdf) / single-file [**HTML**](book/the-c4-programming-language.html):
+Written for a first-year computer science student and for a PDP-11 programmer arriving from 1979.
+
+### Volume 1: The C4 Programming Language
+
+[**Web Contents**](book/web/) · 88-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1: The Twelve Footguns of C](book/web/01-twelve-footguns.html)
@@ -37,34 +41,34 @@ Read online chapter by chapter ([**Web Contents**](book/web/)) or download the 9
 - [Chapter 8: The Number Stack: Tower, COBOL PIC, Units, and Algebras](book/web/08-number-stack.html)
 - [Chapter 9: Functional Programming Without Hidden Allocation](book/web/09-functional.html)
 - [Chapter 10: Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](book/web/10-comptime-fexprs.html)
-- [Chapter 11: The ABI: The Interface Travels With the Binary](book/web/11-abi-linkage.html)
-- [Chapter 12: The Representation Floor: Cooperative Inline Assembly](book/web/12-inline-asm.html)
-- [Chapter 13: Modules, Concurrency, and Whole-Program Debuggability](book/web/13-modules-concurrency-debug.html)
-- [Afterword: From Chronicle to Compiler](book/web/14-afterword.html)
-- [Quick Reference Card: C4 for C Programmers](book/web/15-quick-reference.html)
+- [Chapter 11: The Representation Floor: Cooperative Inline Assembly](book/web/11-inline-asm.html)
+- [Afterword: From Chronicle to Compiler](book/web/12-afterword.html)
+- [Quick Reference Card: C4 for C Programmers](book/web/13-quick-reference.html)
 
-## The C4 Programming System (Book)
+### Volume 2: The C4 Programming System
 
-The companion book: the ABI, debugging, the C runtime and library done right (crt0, c4rt, libc4), runtime profiles down to none at all, the math library and conversions. Its specification is [`spec/c4-system.md`](spec/c4-system.md). Read it online ([**Web Contents**](book-system/web/)) or download the [**PDF**](book-system/the-c4-programming-system.pdf) / [**PDF with covers**](book-system/the-c4-programming-system-full.pdf) / [**HTML**](book-system/the-c4-programming-system.html):
+[**Web Contents**](book/web/system/) · 48-page [**PDF**](book/the-c4-programming-system.pdf) · [**PDF with covers**](book/the-c4-programming-system-full.pdf) · [**HTML**](book/the-c4-programming-system.html)
 
-- [Introduction: The Other Half of the System](book-system/web/00-intro.html)
-- [Chapter 1: The ABI: The Interface Travels With the Binary](book-system/web/01-abi.html)
-- [Chapter 2: Inspecting a Binary](book-system/web/02-inspecting.html)
-- [Chapter 3: Debugging](book-system/web/03-debugging.html)
-- [Chapter 4: What C's Runtime and Library Do Today](book-system/web/04-c-today.html)
-- [Chapter 5: Startup: crt0](book-system/web/05-startup.html)
-- [Chapter 6: c4rt: What the Compiler Calls](book-system/web/06-c4rt.html)
-- [Chapter 7: Runtime Profiles: From Nothing to Living With C](book-system/web/07-profiles.html)
-- [Chapter 8: libc4: Errors and Buffers](book-system/web/08-errors-buffers.html)
-- [Chapter 9: Text In and Out: fmt and scan](book-system/web/09-fmt-scan.html)
-- [Chapter 10: Files and Temporary Files](book-system/web/10-files.html)
-- [Chapter 11: Time, Events, Signals and Processes](book-system/web/11-time-processes.html)
-- [Chapter 12: Constant Databases, Trees and Random Numbers](book-system/web/12-cdb-trees-random.html)
-- [Chapter 13: The Math Library](book-system/web/13-math.html)
-- [Chapter 14: Converting Between Numbers](book-system/web/14-conversions.html)
-- [Chapter 15: Lineage: djb, skalibs, and What Changed](book-system/web/15-lineage.html)
-- [Afterword: Open Questions](book-system/web/16-open.html)
-- [Quick Reference Card: The C4 Programming System](book-system/web/17-quick-reference.html)
+- [Introduction: The Other Half of the System](book/web/system/00-intro.html)
+- [Chapter 1: The ABI: The Interface Travels With the Binary](book/web/system/01-abi.html)
+- [Chapter 2: Modules, Concurrency, and Whole-Program Debuggability](book/web/system/02-modules-concurrency-debug.html)
+- [Chapter 3: Inspecting a Binary](book/web/system/03-inspecting.html)
+- [Chapter 4: Debugging](book/web/system/04-debugging.html)
+- [Chapter 5: What C's Runtime and Library Do Today](book/web/system/05-c-today.html)
+- [Chapter 6: Startup: crt0](book/web/system/06-startup.html)
+- [Chapter 7: c4rt: What the Compiler Calls](book/web/system/07-c4rt.html)
+- [Chapter 8: Runtime Profiles: From Nothing to Living With C](book/web/system/08-profiles.html)
+- [Chapter 9: libc4: Errors and Buffers](book/web/system/09-errors-buffers.html)
+- [Chapter 10: Text In and Out: fmt and scan](book/web/system/10-fmt-scan.html)
+- [Chapter 11: Files and Temporary Files](book/web/system/11-files.html)
+- [Chapter 12: Time, Events, Signals and Processes](book/web/system/12-time-processes.html)
+- [Chapter 13: Constant Databases, Trees and Random Numbers](book/web/system/13-cdb-trees-random.html)
+- [Chapter 14: The Math Library](book/web/system/14-math.html)
+- [Chapter 15: Converting Between Numbers](book/web/system/15-conversions.html)
+- [Chapter 16: Lineage: djb, skalibs, and What Changed](book/web/system/16-lineage.html)
+- [Afterword: Open Questions](book/web/system/17-open.html)
+- [Conclusion: A System You Can See Into](book/web/system/18-conclusion.html)
+- [Quick Reference Card: The C4 Programming System](book/web/system/19-quick-reference.html)
 
 ## Repository Layout
 

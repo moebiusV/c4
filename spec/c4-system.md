@@ -1,6 +1,6 @@
 # The C4 System Specification: ABI, Runtime, Library, Debugging
 
-**Status:** first edition, 2026-12-19. This is the companion of the language specification [`c4-v4.md`](c4-v4.md). Section numbers here are written **S0** to **S8**; a bare **§** means a section of the language specification. The narrative book is [`../book-system/`](../book-system/). Where a detail is marked *tbd* the decision stands and the detail is still to be worked out; what is still a question is listed in §18 of the language specification.
+**Status:** first edition, 2026-12-19. This is the companion of the language specification [`c4-v4.md`](c4-v4.md). Section numbers here are written **S0** to **S8**; a bare **§** means a section of the language specification. The narrative book is Volume 2 in [`../book/`](../book/). Where a detail is marked *tbd* the decision stands and the detail is still to be worked out; what is still a question is listed in §18 of the language specification.
 
 ---
 

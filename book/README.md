@@ -1,8 +1,8 @@
 # The C4 Programming Language
 
-Explosively powerful. Who needs footguns when you have C4? (16 documents)
+Explosively powerful. Who needs footguns when you have C4? (15 documents)
 
-<small>Created: December 2026 · Updated: 2026-12-10</small>
+<small>Created: December 2026 · Updated: 2026-12-19</small>
 
 *The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
@@ -15,9 +15,7 @@ precedence ladder (the crown jewel of the language), syntax ergonomics that earn
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased
 units, and parameterized algebras), zero-hidden-allocation functional combinators, guaranteed
-dead-code elimination and hybrid linkable fexprs, binary-section ABI linkage that segues
-directly into cooperative semantic inline assembly, C-like modules with whole-program
-optimization signatures, SMP concurrency, and compiler-persisted codebase debuggability.
+dead-code elimination and hybrid linkable fexprs, and cooperative semantic inline assembly.
 
 ---
 
@@ -25,11 +23,15 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-10 |
-| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-10 |
-| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-10 |
+| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-19 |
+| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-19 |
+| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-19 |
 
 ## Contents
+
+**[The Two Volumes](the-c4-programming-language.html#ch-contents)**: The chapters of both volumes.
+
+<small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
 **[Introduction: Where Did the Fun and Power Go?](the-c4-programming-language.html#ch-00-intro)**: Where the fun and power of C went under weaponized UB and nanny abstractions, and how C4 was designed to take the machine back.
 
@@ -75,23 +77,15 @@ optimization signatures, SMP concurrency, and compiler-persisted codebase debugg
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 11: The ABI: The Interface Travels With the Binary](the-c4-programming-language.html#ch-11-abi-linkage)**: Default extern C linkage, .c4.iface/.c4.symtab/.text.c4.* sections, two-hash verification split, opt-in dual-body compilation, c4 explain and abi-diff tooling, and the bridge into inline assembly.
+**[Chapter 11: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 12: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-12-inline-asm)**: Direct segue from ABI metadata into cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
+**[Afterword: From Chronicle to Compiler](the-c4-programming-language.html#ch-12-afterword)**: Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 13: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-13-modules-concurrency-debug)**: C-like modules without header guards, LAPACK/Fortran/Ada whole-program optimization signatures, Axis 5 SMP concurrency and reentrancy, per-type reflection, and compiler-persisted codebase graph queries.
-
-<small>Created: 2026-12-10 · Updated: 2026-12-10</small>
-
-**[Afterword: From Chronicle to Compiler](the-c4-programming-language.html#ch-14-afterword)**: Three converging implementation tracks (HyperBNF core C4, edgewise PCC over Research Unix V7, and direct LLVM backend) plus the compact twelve-item open decision queue.
-
-<small>Created: 2026-12-10 · Updated: 2026-12-10</small>
-
-**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-15-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
+**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-13-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

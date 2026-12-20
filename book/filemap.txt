@@ -1,5 +1,6 @@
-# filemap.txt — authoritative UUID:filename mapping (relative to chapters/)
+# filemap.txt — UUID:filename, each name looked up in its volume's source directory
 
+id90011:contents.md
 id00001:00-intro.md
 id00100:01-twelve-footguns.md
 id00200:02-principles.md
@@ -11,8 +12,27 @@ id00700:07-refinements-storage-strings.md
 id00800:08-number-stack.md
 id00900:09-functional.md
 id01000:10-comptime-fexprs.md
-id01100:11-abi-linkage.md
-id01200:12-inline-asm.md
-id01300:13-modules-concurrency-debug.md
-id01400:14-afterword.md
-id01500:15-quick-reference.md
+id01200:11-inline-asm.md
+id01400:12-afterword.md
+id01500:13-quick-reference.md
+id90012:contents.md
+id20001:00-intro.md
+id01100:01-abi.md
+id01300:02-modules-concurrency-debug.md
+id20200:03-inspecting.md
+id20300:04-debugging.md
+id20400:05-c-today.md
+id20500:06-startup.md
+id20600:07-c4rt.md
+id20700:08-profiles.md
+id20800:09-errors-buffers.md
+id20900:10-fmt-scan.md
+id21000:11-files.md
+id21100:12-time-processes.md
+id21200:13-cdb-trees-random.md
+id21300:14-math.md
+id21400:15-conversions.md
+id21500:16-lineage.md
+id21600:17-open.md
+id21800:18-conclusion.md
+id21700:19-quick-reference.md

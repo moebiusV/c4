@@ -8,7 +8,7 @@
 
 #let tw = 6.00in   // trim width (one panel)
 #let th = 9.00in   // trim height
-#let sw = 0.24in   // spine width (94 pp, 50# cream)
+#let sw = 0.22in   // spine width (88 pp, 50# cream)
 #let bd = 0.125in  // bleed
 
 #set page(width: tw*2 + sw + bd*2, height: th + bd*2, margin: 0pt)
@@ -61,6 +61,8 @@
 #at(5.395in, text(font: serif, fill: ink, size: 36pt, tracking: 0.02em)[PROGRAMMING \ LANGUAGE])
 
 #rule2(6.55in, top-black: false)       // blue, black
+
+#at(6.75in, text(font: serif, fill: ink, size: 12pt, tracking: 0.2em)[VOLUME ONE])
 
 // Author
 #at(7.1in, text(font: serif, fill: blue, size: 19pt, tracking: 0.08em)[DAVID WALTHER])

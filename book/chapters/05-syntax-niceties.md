@@ -184,7 +184,7 @@ C's "declaration mirrors use" principle is the sole cause of the spiral rule (`i
       return (a / b, a % b);
   }
   ```
-- **A bare function name is its address** (a one-word copyable value; no `@` needed because a function has no by-value form, matching the "names are addresses" rule of inline assembly in Chapter 12).
+- **A bare function name is its address** (a one-word copyable value; no `@` needed because a function has no by-value form, matching the "names are addresses" rule of inline assembly in {{c:id01200}}).
 - **`()` is the sole call applicator** (`fp(x)`, never `(*fp)(x)`).
 - **A function type is `define(params) ret`** (the definition minus name and body).
 

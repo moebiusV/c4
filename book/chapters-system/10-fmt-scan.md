@@ -1,0 +1,57 @@
+# {{c:id20900}} — Text In and Out: fmt and scan
+
+*The problem: C cannot reliably tell you whether a string was a number.*
+
+A computer holds a number as bits. People read and type digits. Going from digits to bits is **scanning** (or parsing); going from bits to digits is **formatting**.
+
+## {{s:id20901}} — Three Ways to Get It Wrong
+
+```c
+int n = atoi("99999999999");     /* undefined behavior */
+long v = strtol(s, &end, 10);    /* set errno = 0 first, then
+                                    check both errno and end */
+```
+
+**Undefined behavior** means the C standard permits anything at all. Bernstein's `scan_ulong` is small and fast, and when the number is too big it **wraps around** in silence, as a counter rolls over. skalibs does better: its scanner stops before the digit that would overflow and reports how many characters it took. The caller must still notice that the count is short.
+
+**From 1979:** V7's `atoi` had the same gap. In a room full of colleagues typing at terminals that was tolerable. Today the digits may come from a stranger who is trying numbers until one breaks you.
+
+## {{s:id20902}} — scan Says What Happened
+
+```c4
+pub tunion Scanned {
+    Value(u64, usize);
+    Overflow(usize);
+    NoDigits;
+}
+```
+```c4
+match (scan_u64(text)) {
+    Value(v, used) => take(v, used),
+    Overflow(at)   => reject("too large"),
+    NoDigits       => reject("not a number"),
+}
+```
+
+`used` is how many bytes were read. One form hands you the rest of the line; another treats leftovers as an error. You choose by which you call.
+
+## {{s:id20903}} — fmt Knows Its Width
+
+How long can a printed number be? In C this is folklore. C4 computes it from the type:
+
+```c4
+var text [..20]u8;
+fmt(@text, count);        // a u64 needs at most 20 digits
+```
+
+A buffer too small for the type does not compile.
+
+## {{s:id20904}} — Every Kind of Number
+
+`fmt` and `scan` handle whole numbers of any width in any base from 2 to 36 (your octal included), floating point, decimals, fractions, version numbers and quantities with units.
+
+**Floating point** is the computer's approximate form for numbers with a fractional part. C4 prints the *shortest* text that reads back as the same value, so `0.1` prints as `0.1`, and reading it back gives the *nearest* value the machine can hold. A decimal keeps its places: `12.50` stays `12.50`. There is no locale: a decimal point is a point on every machine.
+
+## {{s:id20905}} — No Format Language
+
+`printf` reads a little program, the format string, while your program runs, and trusts that the arguments match. C4 writes typed values one after another. It takes a few more keystrokes, it cannot mismatch, and only the conversions you use are linked.

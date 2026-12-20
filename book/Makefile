@@ -1,7 +1,7 @@
-# book/Makefile — The C4 Programming Language
+# book/Makefile — The C4 books, two volumes
 BUILDABOOK ?= buildabook
 
-all: pdf html web readme cover
+all: pdf html web readme cover full
 
 pdf:
 	$(BUILDABOOK) typst --literal-code
@@ -17,14 +17,17 @@ web:
 cover: pdf
 	$(BUILDABOOK) cover
 
+full: pdf
+	$(BUILDABOOK) full --literal-code
+
 readme:
 	$(BUILDABOOK) readme --literal-code
-	python3 -c 'p="README.md"; s=open(p).read().replace(" \u2014 ", ": "); open(p,"w").write(s)'
+	python3 -c 'for p in ("README.md", "README-system.md"): s=open(p).read().replace(" \u2014 ", ": "); open(p,"w").write(s)'
 
 check:
 	$(BUILDABOOK) check --literal-code
 
 clean:
-	rm -rf rendered web number_map.csv the-c4-programming-language.pdf the-c4-programming-language.html the-c4-programming-language-cover.pdf
+	rm -rf rendered web *number_map.csv the-c4-programming-*.pdf the-c4-programming-*.html
 
-.PHONY: all pdf html web readme cover check clean
+.PHONY: all pdf html web readme cover full check clean
