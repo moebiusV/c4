@@ -195,6 +195,8 @@ Every call that can fail returns a `tunion` that the caller must `match` (§3.2)
 
 Buffered input and output without stdio; `fmt` and `scan`; TAI time with absolute deadlines; `iopause`; `selfpipe`; execution and spawning without a shell; cdb, with 64-bit offsets; red-black trees (the recommended store for any data that may change; cdb for data that does not) and `genset` (index-based, which suits §7.1); descriptor passing; the kernel random source; `strerr`-style fatal messages; `sysdeps` probing as compile-time facts.
 
+**Sorting** (details tbd). `sort` bounds the *bytes* compared, not only the number of comparisons. For keys of varying length it is a merge sort, which reads at most about the total key length times `log n`: each comparison emits one element and reads no further than the shorter key. Its scratch memory is named by the caller (`sort(xs, in arena(a))`). Keys of fixed size may be sorted in place. A sort that compares long keys repeatedly can be made quadratic by chosen input (github.com/tczajka/slow-sort, December 2026).
+
 *Whether libc4 is written in C4 from these designs or binds to skalibs is open (§18).*
 
 ### S4.4 What changes

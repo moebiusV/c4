@@ -106,6 +106,27 @@ define order(xs @[]i32) {
 
 The comparison is typed, so it cannot be handed the wrong array, and it compares where the C one subtracts. Because `sort` is generic, the compiler can also place `by_value` inside the sorting loop instead of calling it through a pointer.
 
+## {{s:id21208}} — A Sort That Cannot Be Stalled
+
+A good sort of `n` items makes about `n log n` comparisons, and textbooks stop there. They count comparisons as if each cost the same. Comparing two numbers does. Comparing two strings costs as much as the stretch they have in common, and two long equal strings are read from end to end every time they meet.
+
+In December 2026 Tomek Czajka published files of 100 megabytes that look perfectly ordinary and that the standard C++ sort takes **four hours** to put in order, where a random file of the same size takes six seconds. Rust's took over an hour. A few very long strings had been placed where the algorithm would compare them with each other over and over. A server that sorts what strangers send it can be stopped that way.
+
+libc4's `sort` makes a promise about **bytes**, not only comparisons. For keys of varying length it uses a **merge sort**, which builds sorted runs and combines them two at a time. The reason it is safe fits in three lines:
+
+- each comparison is between the fronts of two runs, and sends one of them to the output;
+- a comparison reads no further than the end of the shorter string, so it costs no more than the one sent out;
+- each pass sends every string out once, and there are about `log n` passes.
+
+So the whole sort reads at most about the size of your data times `log n`, whatever a stranger puts in it. Merge sort needs room to work, and C4 takes no memory behind your back, so you say where it comes from:
+
+```c4
+sort(names, in arena(a));    // strings: bounded in bytes
+sort(numbers);               // fixed-size keys: in place
+```
+
+The compiler knows from the type which case it has. The merge sort also keeps equal items in their original order, which people often want and C's `qsort` does not promise.
+
 ## {{s:id21203}} — Hashing Under Attack
 
 A **hash** turns a key into a number that says where to look. If the recipe is public, someone can choose thousands of keys that all land in one place, and your quick lookup becomes a slow crawl. Where keys come from strangers, libc4 mixes a secret chosen at startup into the recipe.

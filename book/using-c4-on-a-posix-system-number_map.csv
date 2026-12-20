@@ -60,9 +60,10 @@ id21206,section,Looking Up a Name,,,arabic,1,§12.1,id21200,id90002
 id21201,section,cdb,,,arabic,2,§12.2,id21200,id90002
 id21202,section,"Red-Black Trees, for Data That Changes",,,arabic,3,§12.3,id21200,id90002
 id21207,section,A Comparison That Lies,,,arabic,4,§12.4,id21200,id90002
-id21203,section,Hashing Under Attack,,,arabic,5,§12.5,id21200,id90002
-id21204,section,Random Numbers,,,arabic,6,§12.6,id21200,id90002
-id21205,section,Knowing the Machine,,,arabic,7,§12.7,id21200,id90002
+id21208,section,A Sort That Cannot Be Stalled,,,arabic,5,§12.5,id21200,id90002
+id21203,section,Hashing Under Attack,,,arabic,6,§12.6,id21200,id90002
+id21204,section,Random Numbers,,,arabic,7,§12.7,id21200,id90002
+id21205,section,Knowing the Machine,,,arabic,8,§12.8,id21200,id90002
 id21300,chapter,The Math Library,Chapter,Chapter,arabic,13,Chapter 13,,id90002
 id21301,section,On by Default,,,arabic,1,§13.1,id21300,id90002
 id21302,section,One Name per Function,,,arabic,2,§13.2,id21300,id90002
