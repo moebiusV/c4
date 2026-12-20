@@ -101,13 +101,13 @@
     #text(weight: "bold", size: 11.5pt)[The C library and the C runtime, done right.]
 
     #v(0.9em)
-    Even when the language is right, your program still has to deal with the system around it. That is where so much goes wrong.
+    Even when the language itself is correct, you need to interact with the system around you.
 
     #v(0.6em)
-    So we went to work there: on the compiler's interface, the build system, the libc4 library and the C4 runtime. Drawing on the best practices of the past fifty years, we have brought them up to date, put them right, and ruled out whole families of flaws by construction.
+    Our work on the compiler interface, the build system, libc4 and the C4 runtime updates, corrects and eliminates a lot of flaws by construction, using best practices accumulated over the past 50 years.
 
     #v(0.6em)
-    String handling and temporary files are two you may already know too well.
+    String handling and temporary files are notable examples.
 
     #v(0.6em)
     It still links with C's own startup code and runtime, if you want it to.
