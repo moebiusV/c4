@@ -97,6 +97,9 @@
 
     #text(fill: blue, weight: "bold", size: 15pt)[Using the C4 Language with POSIX]
 
+    #v(0.5em)
+    #text(weight: "bold", size: 11.5pt)[Where C gets in your way, C4 makes a way.]
+
     #v(0.9em)
     If a language is a UI (user interface), the system library and runtime are the API (application programming interface).  The API lets you interact with real systems, and with the real world.  In Volume 1, we documented the UI.  Here we document the API.
 
@@ -115,8 +118,8 @@
 )
 
 // The safe, as on Volume 1: centred under the blurb and clear of the barcode zone.
-#place(top + left, dx: bc-l + 0.4in, dy: bd + 5.2in,
-  image("cover-safe.png", width: 2.95in))
+#place(top + left, dx: bc-l + 0.4in, dy: bd + 6.55in,
+  image("cover-safe.png", width: 2.3in))
 
 // Barcode zone: intentionally empty.  KDP places the barcode itself in the lower right
 // of the back cover (about 2 x 1.2 in, 0.25 in from the trim edge); anything drawn
