@@ -316,7 +316,20 @@ The linkage rules are §13 of the language specification and are not repeated he
 
 ## S9. The Build (proposed)
 
-Borrowed from Zig and Go. Proposed, not yet decided.
+Borrowed from Zig and Go.
+
+### S9.1 Recompile only what changed
+
+Decided; details tbd. The unit of recompilation is the single function or piece of static storage, not the file or the module, as in Zig's incremental compilation.
+
+- The compiler records, for each declaration, what it depends on: the types, signatures, constants and inlined bodies it used.
+- After an edit, only the declarations that changed, and those whose recorded dependencies changed, are compiled again. A new function body with the same signature touches its callers only where they inlined it.
+- The linker replaces the changed pieces in the existing output rather than writing it all again.
+- The result must behave exactly as a build from nothing does, and a test makes random edits and compares the two.
+
+### S9.2 The rest (proposed)
+
+Proposed, not yet decided.
 
 - **One command, no build language to learn.** `c4 build` reads the `module` and `import` lines and needs no file at all for an ordinary program, as `go build` does.
 - **When a build file is needed it is C4**, run by the compiler, as Zig's `build.zig` is Zig. It declares a graph of steps; independent steps run in parallel.

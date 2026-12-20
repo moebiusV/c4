@@ -53,7 +53,23 @@ define build(b @Build) {
 }
 ```
 
-## §5.4 — Remembering by Content
+## §5.4 — Only What Changed
+
+C compiles a file at a time. Fix one comparison in a file of two hundred functions and all two hundred are compiled again; touch a header and so is every file that includes it.
+
+C4 works a **declaration** at a time, meaning one function or one piece of static storage. For each it remembers what it used: which types, which signatures, which constants, whose bodies were copied into it. After an edit it compiles the declarations that changed and those that depend on what changed, and patches them into the program already built.
+
+```c4
+define limit(n usize) usize {
+    return min(n, 4096);     // was 1024
+}
+```
+
+The signature is the same, so a caller is compiled again only if it had taken this body into its own. A build made this way must behave exactly like one made from nothing.
+
+Zig does this today, and C4 will too. The details are still to be worked out.
+
+## §5.5 — Remembering by Content
 
 Each result is saved under a **hash**, a short fingerprint computed from everything that went into it: the source, the interfaces imported, the flags, the target and the compiler. If the fingerprint is one already seen, the result is reused. Dates play no part, so there is nothing for `make clean` to repair. The cache may be deleted at any time.
 
@@ -61,7 +77,7 @@ Three savings follow. A change that leaves a module's interface byte for byte th
 
 When it finishes, the build says what it rebuilt and why.
 
-The ideas are borrowed from the build systems of Zig and Go. They are a plan and not yet a ruling.
+The ideas are borrowed from the build systems of Zig and Go. Apart from recompiling only what changed, they are a plan and not yet a ruling.
 
 <!-- web-nav-bot -->
 ---

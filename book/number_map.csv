@@ -113,7 +113,8 @@ id21900,chapter,Building,Chapter,Chapter,arabic,5,Chapter 5,,id90002
 id21901,section,What make Cannot See,,,arabic,1,§5.1,id21900,id90002
 id21902,section,One Command,,,arabic,2,§5.2,id21900,id90002
 id21903,section,When You Need a Build File,,,arabic,3,§5.3,id21900,id90002
-id21904,section,Remembering by Content,,,arabic,4,§5.4,id21900,id90002
+id21905,section,Only What Changed,,,arabic,4,§5.4,id21900,id90002
+id21904,section,Remembering by Content,,,arabic,5,§5.5,id21900,id90002
 id22000,chapter,One Format,Chapter,Chapter,arabic,6,Chapter 6,,id90002
 id22001,section,The Argument Nobody Wins,,,arabic,1,§6.1,id22000,id90002
 id22002,section,The Grammar Prints What It Parses,,,arabic,2,§6.2,id22000,id90002
