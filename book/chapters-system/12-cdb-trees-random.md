@@ -45,9 +45,41 @@ match (db.find(name)) {
 
 Positions inside a cdb are 32-bit numbers, both in Bernstein's code and in skalibs, so a file stops at four gigabytes. That was more than all the disks in your building. It is now less than a film. libc4 writes a 64-bit form and reads the old one.
 
-## {{s:id21202}} — Trees That Use Numbers, Not Pointers
+## {{s:id21202}} — Red-Black Trees, for Data That Changes
 
-A **search tree** keeps items in order so that any one is found in a few steps; an **AVL tree** (1962, so you may have met it) keeps itself balanced. skalibs refers to items by their **index**, their number in a list, rather than by memory address. That suits C4: a list that grows may move in memory, and an index stays correct where an address would not.
+libc4 comes with its data structures ready, and two of them answer most questions. **If the data never changes, use cdb. If it might change, use a red-black tree.**
+
+A **search tree** keeps items in order: smaller keys down the left of each node, larger down the right, so each step throws away a whole side. Fed keys that arrive already sorted, a plain search tree grows into one long line, no better than the array you started with. A **red-black tree** (Bayer's idea of 1972, given its colours in 1978) paints each node red or black and keeps four rules:
+
+1. every node is red or black;
+2. the top node is black;
+3. a red node has no red child;
+4. every path from the top down to an empty place passes the same number of black nodes.
+
+By rules 3 and 4 no path can be more than twice as long as another. So the tree cannot go lopsided, whatever order the keys arrive in. What that buys you:
+
+- **A promise, not an average.** Finding, adding and removing each take a few steps even in the worst case. Among a million items, no search visits more than 40.
+- **Cheap changes.** After an addition at most two **rotations** (a local swap of parent and child that keeps the order) put things right; after a removal, at most three. The rest is repainting.
+- **Order, free.** Walk the tree and the keys come out sorted. Ask for the first, the last, the next one, everything from "a" to "c", or the nearest key at or above the one you have. A hash table answers none of these.
+- **No bad days.** There is no moment when the whole table is rebuilt while your program waits, and a stranger who chooses the keys cannot make it slow.
+- **Small cost.** Each node needs one extra bit, its colour.
+
+The older AVL tree (1962, so you may have met it) is balanced more tightly and searches a little faster, but one removal can make it rotate all the way up. For data that changes, red-black is the better bargain. It has earned its living: the Linux scheduler keeps waiting tasks in one, and the ordered map in most C++ libraries is one.
+
+```c4
+services.insert("ssh", 22);
+services.insert("smtp", 25);
+match (services.find(name)) {
+    Found(v)  => use_port(v),
+    Missing   => fall_back(),
+    Failed(e) => report(e),
+}
+services.remove("smtp");
+```
+
+C has had a tree in its library for years, `tsearch`, and in the GNU library it is a red-black tree. It hands you back `void *`, trusts your comparison function with more of them, and few people know it is there.
+
+libc4's trees refer to items by their **index**, their number in a list, rather than by memory address, as skalibs does with its trees. A list that grows may move in memory, and an index stays correct where an address would not.
 
 ## {{s:id21207}} — A Comparison That Lies
 

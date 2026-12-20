@@ -81,7 +81,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ## Repository Layout
 
-- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (88 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (87 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
+- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (88 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (88 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.

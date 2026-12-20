@@ -166,7 +166,7 @@ s1:id22703  Nothing Waits for Ever
 c:id21200  Constant Databases, Trees and Random Numbers
 s1:id21206  Looking Up a Name
 s1:id21201  cdb
-s1:id21202  Trees That Use Numbers, Not Pointers
+s1:id21202  Red-Black Trees, for Data That Changes
 s1:id21207  A Comparison That Lies
 s1:id21203  Hashing Under Attack
 s1:id21204  Random Numbers

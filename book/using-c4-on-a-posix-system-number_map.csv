@@ -58,7 +58,7 @@ id22703,section,Nothing Waits for Ever,,,arabic,3,§11.3,id22700,id90002
 id21200,chapter,"Constant Databases, Trees and Random Numbers",Chapter,Chapter,arabic,12,Chapter 12,,id90002
 id21206,section,Looking Up a Name,,,arabic,1,§12.1,id21200,id90002
 id21201,section,cdb,,,arabic,2,§12.2,id21200,id90002
-id21202,section,"Trees That Use Numbers, Not Pointers",,,arabic,3,§12.3,id21200,id90002
+id21202,section,"Red-Black Trees, for Data That Changes",,,arabic,3,§12.3,id21200,id90002
 id21207,section,A Comparison That Lies,,,arabic,4,§12.4,id21200,id90002
 id21203,section,Hashing Under Attack,,,arabic,5,§12.5,id21200,id90002
 id21204,section,Random Numbers,,,arabic,6,§12.6,id21200,id90002
