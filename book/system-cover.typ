@@ -113,7 +113,7 @@
     No runtime at all, if you ask for none, as Ada can.
 
     #v(0.6em)
-    It still links with C's own startup code and runtime, if you want it to. And it can still link to any other language that C can.
+    It still links with C's own startup code and runtime, if you want it to. And it can still link to any other language that C can. Even FORTRAN.
 
     #v(0.6em)
     #text(fill: blue, style: "italic")[Pay for what you use.]
