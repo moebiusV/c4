@@ -38,7 +38,7 @@ A thing belongs in the language only if the compiler cannot check it or generate
 | Operator and other notation (sugar, S0.4) | The function each sugared form calls |
 | `atomic` types (single instructions) | Locks, queues, condition variables |
 
-The parameterized algebras of §8.4 are declared **in libc4** with the language's algebra construct. The compiler knows how to apply a product rule and its law flags; it has no built-in knowledge of quaternions. *Whether user code may declare new algebras of its own is open (§18).*
+The parameterized algebras of §8.4 are declared **in libc4** with the language's algebra construct. The compiler knows how to apply a product rule and its law flags; it has no built-in knowledge of quaternions. User code may declare new algebras of its own, with operator notation, through the algebra construct only.
 
 ### S0.3 Pay only for what you use
 
@@ -120,7 +120,7 @@ A failed check reports the source place, the predicate's text and the offending 
 
 **Restarts (decided; details tbd).** Trapping learns from Common Lisp's restarts. There, signalling a fault does not unwind the stack: a handler runs while the failing frame is still live, and chooses among the ways of going on that the code there has offered.
 
-*Proposed:* a failed check offers named restarts, such as using another value, retrying, or abandoning the enclosing operation; the handler picks one or lets the program stop. A value supplied to a restart passes the same check, so no restart can carry a bad value forward. With no handler linked, the single trap instruction remains, at no added cost. To settle: how a restart is declared, how handlers are established and nested, whether an unhandled overflow offers any restart, and what is allowed inside a signal or interrupt handler.
+A failed check offers named restarts, such as using another value, retrying, or abandoning the enclosing operation; the handler picks one or lets the program stop. A value supplied to a restart passes the same check, so no restart can carry a bad value forward. With no handler linked, the single trap instruction remains, at no added cost. What is good in Common Lisp's design is what is taken. To settle: how a restart is declared, how handlers are established and nested, whether an unhandled overflow offers any restart, and what is allowed inside a signal or interrupt handler.
 
 ### S2.2 Things with a price
 
@@ -134,7 +134,7 @@ The default `heap` allocator, the reflection tree, task groups and the residual 
 
 ## S3. Runtime Profiles and Coexistence
 
-A profile is chosen per artifact and recorded in `.c4.iface`. *The spellings of the four profiles and which is the default for a hosted program are open (§18).*
+A profile is chosen per artifact and recorded in `.c4.iface`. The default for a hosted program is `rt(c4)`; on a system that accepts system calls only from its libc (S3.2) it is `rt(c)`.
 
 | Profile | crt0 | c4rt | libc4 | C's crt and libc |
 |---|---|---|---|---|
@@ -199,11 +199,12 @@ Every call that can fail returns a `tunion` that the caller must `match` (§3.2)
 
 ### S4.3 What is taken from djb and skalibs
 
+libc4 is written in C4, from the djb and skalibs designs; it is not a binding to skalibs.
+
+
 Buffered input and output without stdio; `fmt` and `scan`; TAI time with absolute deadlines; `iopause`; `selfpipe`; execution and spawning without a shell; cdb, with 64-bit offsets; red-black trees (the recommended store for any data that may change; cdb for data that does not) and `genset` (index-based, which suits §7.1); descriptor passing; the kernel random source; `strerr`-style fatal messages; `sysdeps` probing as compile-time facts.
 
 **Sorting** (details tbd). C's `qsort` in the GNU library is already a merge sort and needs no new method. libc4's `sort` keeps that method for keys of varying length, over slices, whose known lengths bound each comparison; its scratch memory is named by the caller (`sort(xs, in arena(a))`), so there is no silent fallback. Keys of fixed size may be sorted in place.
-
-*Whether libc4 is written in C4 from these designs or binds to skalibs is open (§18).*
 
 ### S4.4 What changes
 
@@ -230,9 +231,11 @@ Buffered input and output without stdio; `fmt` and `scan`; TAI time with absolut
 - Scratch files with no target go in `$XDG_RUNTIME_DIR`; other files are placed by the XDG Base Directory rules.
 - Network file systems weaken these guarantees; which calls report that is *tbd*.
 
-### S4.6 System interfaces (proposed)
+### S4.6 System interfaces
 
-Only what differs from C is listed. A call not mentioned is the POSIX call with a `tunion` result. Names are sketches.
+Only what differs from C is listed. A call not mentioned is the POSIX call with a `tunion` result. Names are tbd.
+
+- **A `Reader` is linear.** `src.close()` closes its descriptor; `src.into_fd()` gives the descriptor back.
 
 - **Descriptors** are a distinct, linear type, not an `int`: closed or passed on exactly once, close-on-exec unless asked otherwise. Reading and writing have whole-buffer forms that finish short transfers and resume after an interruption.
 - **Terminals and devices:** changing the terminal mode returns the old mode as a linear value that must be restored. Device requests are typed, one function per request; there is no `ioctl` taking any pointer.
@@ -282,7 +285,7 @@ There is no `sinf`, `sinl` or `csin`: one generic name serves every type that th
 - **Rounding comes from the type** (§8.2). There is no `fesetround` and no floating-point environment.
 - **Units:** `sqrt` halves the unit exponents (§8.3); transcendental functions take dimensionless or angle arguments.
 - **An irrational function of an exact type** needs an explicit `inexact` target.
-- **Accuracy:** *proposed, open in §18:* `f32` and `f64` results are correctly rounded and therefore identical on every platform, with a named `fast` adjective for looser and faster versions.
+- **Accuracy:** `f32` and `f64` results are correctly rounded and therefore identical on every platform, with a named `fast` adjective for looser and faster versions.
 
 ---
 
@@ -308,7 +311,7 @@ pub tunion Scanned {
 
   Whether trailing text is an error is the caller's choice: a whole-string form rejects it, a prefix form reports the count.
 - A line of output may be a sequence of typed writes, or a `printf` format.
-- **`printf` is kept (decided; details tbd).** A format string is a compact language of its own, and a good one ([`c4-v4.md`](c4-v4.md) §11.1). What was wrong with C's was the unchecked types, the variable arguments and the string handling, and those are what C4 repairs: the codes are checked against the arguments at compile time. Its codes may use each type's `fmt` (S6.3). Whether it grows toward Common Lisp's `format` is open.
+- **`printf` is kept (decided; details tbd).** A format string is a compact language of its own, and a good one ([`c4-v4.md`](c4-v4.md) §11.1). What was wrong with C's was the unchecked types, the variable arguments and the string handling, and those are what C4 repairs: the codes are checked against the arguments at compile time. Its codes may use each type's `fmt` (S6.3). It grows toward Common Lisp's `format` (details tbd).
 
 ### S6.2 Between number types
 
@@ -322,8 +325,6 @@ All conversion is `as`, under the Violation Law (§6):
 
 ### S6.3 `T.scan` and `x.fmt`
 
-**Decided:** each type gets its `fmt` and `scan` helpers. *Proposed:* the rules below for how they behave.
-
 Every type that has a text form carries two functions under its own name, whether it is a `u32`, an `f64`, a `struct` or a `tunion`:
 
 ```c4
@@ -334,7 +335,7 @@ p.fmt(@out)            // write one: the same call as Point.fmt(p, @out)
 
 - **One law.** `T.scan` reads back what `fmt` wrote, and gets an equal value. (A NaN comes back as a NaN.)
 - **The text is C4.** `fmt` writes the literal you would write in source, so strings inside it are quoted and escaped. `Writer.put` remains the way to write raw bytes.
-- **No format arguments.** Base, width and layout belong to the type, not to the call: a `pic` or an adjective on the type, or `as` to view a value as such a type.
+- **Format arguments.** `fmt` may take them (details tbd). The one law speaks of `fmt` with none, where base, width and layout come from the type: a `pic`, an adjective, or `as`.
 - **Derived from the declaration** at compile time and linked only when used (S0.3). No run-time reflection is involved. The module that declares a type may write its own pair instead, once, under the same law; no other module may.
 - **Not every type has one.** Pointers, function pointers, `union` and overlay faces have no derived form; asking for one is a compile error that names the member at fault.
 - **Scanning is constructing.** `scan` is available only where a literal of the type could be written, so it cannot forge a value of an opaque type. A refinement is checked and its failure is a returned error, never a trap.
@@ -342,7 +343,7 @@ p.fmt(@out)            // write one: the same call as Point.fmt(p, @out)
 - **A field wins.** C structures have fields called `fmt` (`struct v4l2_format`), so `x.fmt` means the field where there is one, and `T.fmt(x, @out)` always means the function. A variant or enum constant may not be named `fmt` or `scan`.
 - **Composite types** such as `([]Point).scan(text)` need a grammar rule; the core grammar accepts only a name before the dot.
 
-Open: whether `x.f(a)` is a general spelling of `T.f(x, a)`. `out.put(name)` already reads that way and no rule yet says why.
+`x.f(a)` is a general spelling of `T.f(x, a)` where `x` has no field `f`; `out.put(name)` is one case.
 
 ---
 
@@ -374,7 +375,7 @@ The linkage rules are §13 of the language specification and are not repeated he
 
 ---
 
-## S9. The Build (proposed)
+## S9. The Build
 
 Borrowed from Zig and Go.
 
@@ -388,9 +389,9 @@ Decided; details tbd. The unit of recompilation is the single function or piece 
 - The linker replaces the changed pieces in the existing output rather than writing it all again.
 - The result must behave exactly as a build from nothing does, and a test makes random edits and compares the two.
 
-### S9.2 The rest (proposed)
+### S9.2 The rest
 
-Proposed, not yet decided.
+Decided; details tbd. Modelled on Zig to begin with, and improved where we can.
 
 - **One command, no build language to learn.** `c4 build` reads the `module` and `import` lines and needs no file at all for an ordinary program, as `go build` does.
 - **When a build file is needed it is C4**, run by the compiler, as Zig's `build.zig` is Zig. It declares a graph of steps; independent steps run in parallel.
@@ -423,5 +424,5 @@ A translator turns C into C4: each dialect of C has a HyperBNF grammar, and a re
 - **The text survives.** Comments stay where they were and the indentation is kept.
 - **No guessing.** It does not turn pointers and counts into slices or return codes into results; that is the programmer's next step.
 - **The preprocessor.** C4 has none, so macros and conditional compilation must become constants, inline functions and compile-time conditions (details tbd: what becomes of a macro that is none of these).
-- **The command** is `c4 translate` (proposed name).
+- **The command** is `c4 translate`.
 

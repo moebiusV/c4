@@ -11,7 +11,7 @@
 - [x] Consolidate the entire C4 design chronicle, restored §13 Linkage, disciplined early-C `tunion` overlays, and all May–December 2026 rulings into one canonical specification ([`spec/c4-v4.md`](spec/c4-v4.md)) and remove all superseded pre-v4 drafts.
 - [x] Author initial Core C4 HBNF grammar ([`grammars/c4-core.hbnf`](grammars/c4-core.hbnf) + [`grammars/c4-core-words.hbnf`](grammars/c4-core-words.hbnf)) evolved directly from C99 with C4's settled precedence ladder, adjectives, `tunion` + `layout` overlays, `match`, `let`/`var`/`const`, `progn` blocks, and loops.
 - [x] Settle the four load-bearing Phase-0 surface choices (mandatory `;`, C-derived `struct`/`union`/`enum`/`tunion` with Plan 9 anonymous headers, C-derived loops + `for...fold`/`for...yield`, and `(T){ ... }` compound-literal constructors).
-- [ ] Close the compact remaining decision queue in [`spec/c4-v4.md` §18](spec/c4-v4.md#18-open-design-choices-compact-decision-queue).
+- [ ] Close the three items left in [`spec/c4-v4.md` §18](spec/c4-v4.md#18-open-design-choices-compact-decision-queue) (the rest of the queue was decided 2026-12-20).
 - [ ] Grow `tests/` with positive and negative `.c4` test suites covering every rule in `spec/c4-v4.md` §4 (migrating golden expression tests from `faceparser`).
 
 ## Phase 1 — HBNF Integration (Sister Language First, Then Tier-2 AST)
@@ -48,11 +48,14 @@
 - [ ] Debugger support for the `.c4` sections: GDB and LLDB formatters generated from `.c4.iface` (S7.1; details tbd).
 - [ ] Keep comments in the core grammar (needed by `c4 fmt`, S10).
 - [ ] `in arena(a)` as a call argument in the core grammar (used by the books).
-- [ ] Core grammar forms the books use and it does not yet accept: `for x in v`, `extern "c"`, `else clamp`, `atomic` with a memory order, `if` as an expression, `const x is …`, `compile_when` and the other `compile_` forms.
+- [ ] Core grammar forms the books use and it does not yet accept: `for x in v`, `extern "c"`, `else clamp`, `atomic` with a memory order, `if` as an expression, `const x is …`, `compt_when` and the other `compt_` forms.
 - [ ] `asm (arch) { … }` in the core grammar, and `define start()` as the entry point (S1.1).
 - [ ] `sizeof()`, `typeof()` and `defined()` as functions in the grammar (§12.1).
 - [ ] Recompile only the functions and static storage that changed (S9.1).
-- [ ] `c4 build`, `c4 fmt` and `c4 fix` (S9, S10; proposed).
+- [ ] `c4 build` (S9; modelled on Zig to begin with).
+- [ ] `c4 fmt` and `c4 fix` (S10; proposed).
+- [ ] Embedded little languages: `printf` formats checked at compile time and grown toward Common Lisp's `format`, regular expressions, `sql { }` (details tbd).
+- [ ] Study Python's string handling and adopt what is good in it (details tbd).
 - [ ] Automatic linting in `c4 build` and `c4 fmt`, from the HyperBNF grammar (S10; which checks: details tbd).
 
 ---
