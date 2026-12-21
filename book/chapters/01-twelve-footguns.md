@@ -200,7 +200,7 @@ if (x = 5) { }                // equality check; never mutates x
 ### 12. Overloaded `volatile` and Broken Reentrancy
 C invented `volatile` for memory-mapped I/O, then went thirty-eight years without a concurrency memory model, causing embedded code everywhere to misuse `volatile` as an atomic primitive. Meanwhile, mutable file-scope globals (`errno`), hidden function statics (`strtok`), and undocumented signal safety made reentrancy (a function's ability to be safely paused mid-execution by an interrupt or signal and called again before finishing) fragile.
 
-*C4's answer:* Model memory-mapped I/O (MMIO, hardware device registers accessed at special memory addresses) registers as pinned views (`mmio`), place C11 memory orderings directly in the type (`atomic u32 acquire`), add a fifth sharedness axis (`local`, `shared`, `atomic`, `mmio`), and make reentrancy and context-safety (`signal_safe`, `interrupt_safe`, `fork_safe`) checkable facts (Chapters 6 and 13).
+*C4's answer:* Model memory-mapped I/O (MMIO, hardware device registers accessed at special memory addresses) registers as pinned views (`mmio`), place C11 memory orderings directly in the type (`atomic u32 acquire`), add a fifth sharedness axis (`local`, `shared`, `atomic`, `mmio`), and make reentrancy and context-safety (`signal_safe`, `interrupt_safe`, `fork_safe`) checkable facts (Chapters 6 and 12).
 
 ```c
 // Standard C: volatile abused for both MMIO and shared threads
