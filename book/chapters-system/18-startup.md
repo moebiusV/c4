@@ -164,7 +164,7 @@ define start() {
         lea  rdx, [rsi+rdi*8+8];    // envp
         and  rsp, -16;              // line up the stack
         call run;
-        mov  edi, eax;              // its result is the exit status
+        movzx edi, al;              // its result is the exit status
         mov  eax, 231;
         syscall;
     }
