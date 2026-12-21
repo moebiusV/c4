@@ -19,7 +19,7 @@ Where the C4 specification is silent, standard C semantics win; where the C4 spe
 - **Structural compile-time:** Replaces C's textual preprocessor with `□`-marked compile-time evaluation and parse-don't-resolve conditionals (`□if`, `□when`), plus `◇` operatives.
 - **Blocks as expressions:** Braced blocks yield the value of their trailing expression (`progn` semantics); `let` is immutable, `var` is mutable, `const` is compile-time.
 - **Debuggable, not preventive:** Chooses *Least Astonishment Given Full Authority* over forced monadic/`Io` parameter threading: persisting the compiler's call, data-flow, and effect graphs (`intrinsic.callers`/`readers`/`writers`/`effects`, `--show-resolved`, `c4 explain`) rather than forbidding ambient state.
-- **Disciplined early-C overlays:** `tunion` with layout clauses, Plan 9 anonymous headers, and tracked views recover everything earliest C (V4–V6) allowed in an undisciplined way: with verified layout and zero UB.
+- **Disciplined early-C overlays:** `tunion` (say *tun-yon*, rhymes with *onion*) with layout clauses, Plan 9 anonymous headers, and tracked views recover everything earliest C (V4–V6) allowed in an undisciplined way: with verified layout and zero UB.
 - **HBNF integration:** Core C4 serves as HyperBNF's default jet language and Tier-2 lowering AST, so HBNF parsers and grammar helpers compile across C, Rust, Zig, Ada, and future targets from one grammar.
 
 ## The Books: Two Volumes

@@ -66,6 +66,8 @@ s1:id07002  The Violation Law
 s1:id07003  One Storage Bracket and Capacity-Derived Mobility
 s1:id07004  Named Allocators and Dargent Container Layouts
 s1:id07005  The Honest Four-Rung String Ladder
+s1:id07006  Writing Strings Down
+s1:id07007  Little Languages in Blocks
 
 c:id00800  The Number Stack: Tower, COBOL PIC, Units, and Algebras
 s1:id08001  No Operator Overloading and the Static Number Tower

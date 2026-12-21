@@ -54,8 +54,9 @@
 - [ ] Recompile only the functions and static storage that changed (S9.1).
 - [ ] `c4 build` (S9; modelled on Zig to begin with).
 - [ ] `c4 fmt` and `c4 fix` (S10; details tbd).
-- [ ] Embedded little languages: `printf` formats checked at compile time and grown toward Common Lisp's `format`, regular expressions, `sql { }` (details tbd).
-- [ ] Study Python's string handling and adopt what is good in it (details tbd).
+- [ ] Embedded little languages: `printf` formats checked at compile time and grown toward Common Lisp's `format`; `regex { }`, `fmt { }` and `sql { }` blocks (§11.1; `sql { }` details tbd).
+- [ ] String literals in the core grammar: `u"..."`, `"""..."""`, `r"..."`, `\N{...}` (§2.5).
+- [ ] Deferred: look at the format languages of Python's `%` and `.format()` for anything worth taking.
 - [ ] Automatic linting in `c4 build` and `c4 fmt`, from the HyperBNF grammar (S10; which checks: details tbd).
 
 ---

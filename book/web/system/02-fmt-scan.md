@@ -126,7 +126,7 @@ There is no place for the type and the conversion to disagree.
 
 ## §3.7 — A Format Language That Is Checked
 
-A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use.
+A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use. Or write a `fmt { }` block, with each value in its place in the text: `fmt {port \{port:5d}}`.
 
 ## §3.8 — The printf and scanf Families
 

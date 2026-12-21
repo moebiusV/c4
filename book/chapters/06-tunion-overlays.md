@@ -15,7 +15,7 @@ C4 keeps **every ounce of early C's overlay power** and leaves **every footgun**
 C4 carries four aggregate constructs with clean, non-overlapping roles:
 1. **`struct` (Product Type + Plan 9 Anonymous Promotion):** Standard C record layout extended with Plan 9's scope-promotion rule for anonymous `struct` and `union` fields. An unnamed `struct Header;` keeps its exact bytes at its exact offset while promoting `version` and `flags` directly into the enclosing struct's scope (`pkt.version`).
 2. **`enum` (Tag-Only Sum):** Named integer constants with zero payload overhead.
-3. **`tunion` (Tagged Sum + Disciplined Early-C Overlay):** Pronounced like *onion* (contracted from "tagged union"), covering both high-level algebraic sums and bit-exact wire, disk, and register overlays.
+3. **`tunion` (Tagged Sum + Disciplined Early-C Overlay):** Pronounced *tun-yon*: it rhymes with *onion*. The word is contracted from "tagged union". It covers both high-level algebraic sums and bit-exact wire, disk, and register overlays.
 4. **`union` (Quarantined C-ABI Overlap):** Retained strictly for C-ABI interop and untracked external layouts, with **explicitly defined raw-bit reinterpretation semantics** (writing member `a` and reading member `b` is defined bit-level access as in earliest C and C99, never C++-style active-member UB).
 
 ```c

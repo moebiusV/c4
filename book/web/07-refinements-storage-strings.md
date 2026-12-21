@@ -161,7 +161,7 @@ C4 kills magic `string` types that hide heap allocations or confuse bytes with c
 Three finishing touches eliminate routine Unicode errors:
 - **`codepoint`** is a 32-bit Unicode scalar value (one character code point, distinct from a raw UTF-8 byte).
 - **`len` vs. `cnt`:** `.len` is always the exact **byte** count (`"café".len = 5`); `.cnt` is always the **unit/scalar** count (`"café".cnt = 4`).
-- ASCII literals coerce freely to UTF-8; narrowing UTF-8 back to ASCII is a checked coercion obeying the Violation Law. String escapes follow JavaScript's clean set (`\n \t \r \\ \" \0 \xHH \uHHHH \u{1..6 hex}`).
+- ASCII literals coerce freely to UTF-8; narrowing UTF-8 back to ASCII is a checked coercion obeying the Violation Law.
 
 ```c
 // Standard C: bare char * conflates literal, slice, buf & heap
@@ -178,6 +178,49 @@ var scratch [..32]byte utf8 := "boot ok";     // comptime check
 var owned   String          := "ready";       // heap allocated
 // lit.len = 5 (bytes), lit.cnt = 4 (Unicode scalars)
 ```
+
+## §7.6 — Writing Strings Down
+
+A plain `"..."` is the C string you know: raw bytes, with UTF-8 typed straight in if you like. `\xHH` is exactly one byte. `\uHHHH`, `\u{...}` and `\N{EM DASH}` write a character as its UTF-8 bytes. A literal that parses as UTF-8 is a `str`; one that does not, such as `"\xE9"`, is promoted to raw bytes, `[N]byte`.
+
+When you want a promise, write `u"..."`: it is checked while compiling, and anything that is not valid Unicode is an error. The declared type names the encoding, UTF-8, UTF-16 or UTF-32, and UTF-8 applies where none is named.
+
+Python contributes two forms. Triple quotes run over several lines, and the indentation of the closing quotes is removed from every line, so the text can sit at the code's own indentation. The `r` prefix switches escapes off.
+
+```c4
+let usage := """
+    usage: port [-v] FILE
+      -v   say more
+    """;                  // indented 0 and 2
+let path  := r"C:\new\table\";  // no escapes
+```
+
+A single quote still means one character, as in C, and an unknown escape such as `\q` is a compile error.
+
+## §7.7 — Little Languages in Blocks
+
+Patterns and formatted text are small languages, so each has a block of its own that the compiler reads and checks, as `asm { }` does for instructions.
+
+A `regex { }` block follows Perl's layout rules: white space is layout and `#` starts a comment. Write a literal space as a backslash and a space, or `[ ]`, and a literal `#` as `\#`. A bad pattern is a compile error, named groups become typed fields of the match, and matching takes linear time, so there are no backreferences.
+
+```c4
+let date := regex {
+    (?<year>  \d{4} )  -
+    (?<month> \d\d  )  -
+    (?<day>   \d\d  )      # day of the month
+};
+```
+
+A `fmt { }` block is text with holes. `\{n}` puts a value in, `\{n:04x}` adds `printf`'s codes, checked against the type, and `\{n=}` writes the name with the value, `n=42`. Everything else is text: quotes and balanced braces need no escaping, so JSON and templates pass through untouched. A lone brace is `\x7B` or `\}`.
+
+```c4
+out.put(fmt {{"n": \{n:04x}}});  // {"n": 002a} for 42
+var line [..64]byte utf8 := fmt {port \{port=}};
+```
+
+The result always goes somewhere you named, a stream, a buffer or a declared `String`, so nothing is allocated behind your back.
+
+SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound parameter and is never pasted into the statement, so injection cannot be written. Pasting a table or column name takes its own explicit form.
 
 <!-- web-nav-bot -->
 ---
