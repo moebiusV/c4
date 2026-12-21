@@ -128,7 +128,7 @@ x - 3     // binary subtraction (identical to x-3)
 ```
 
 Two proofs settled the debate permanently:
-1. **The trit (ternary digit, a base-3 digit) intuition:** In balanced ternary, the digits are literally `{-1, 0, +1}`. Negative three (`-3`) is one atomic value carrying its own sign, just as `i` in complex numbers stands atomically for `sqrt(-1)`. Excel and Google Sheets got `-3^2 = 9` right. Python, Ruby, C++, Fortran, Julia, Lua, PARI/GP, and Wolfram Alpha defended `-9` by rewriting negation as multiplication by `-1` (`-1 * 3^2`), letting multiplication's precedence drag the sign right off its operand. JavaScript refused to pick and turned `-3**2` into a `SyntaxError`.
+1. **The trit (ternary digit, a base-3 digit) intuition:** In balanced ternary, the digits are literally `{-1, 0, +1}`. Negative three (`-3`) is one atomic value carrying its own sign, just as `i` in complex numbers stands atomically for `sqrt(-1)`. Excel and Google Sheets got `-3^2 = 9` right. Python, Ruby, Fortran, Julia, Lua, PARI/GP, and Wolfram Alpha defended `-9` by rewriting negation as multiplication by `-1` (`-1 * 3^2`), letting multiplication's precedence drag the sign right off its operand. JavaScript refused to pick and turned `-3**2` into a `SyntaxError`.
 2. **The `-a >> b` killer bug:** During `faceparser` testing, putting unary `-` at the additive tier silently parsed `-a >> b` as `-(a >> b)`, diverging from C's `(-a) >> b` on every odd negative integer (`-(7 >> 1) = -3` vs. `(-7) >> 1 = -4`). Tight unary binding guarantees `-a >> b` matches C, while syntactic position already separates infix subtraction (after a complete operand) from prefix negation (no left operand) with zero whitespace sensitivity.
 
 ## {{s:id04009}} — Four-Pillar Hardware Honesty and No Silent Grouping
@@ -169,7 +169,7 @@ Every "sugar" operator in C4 has a mechanical, zero-surprise desugaring. Two des
 
 Humans read `a < b < c` by mentally doubling `b` and inserting `and`. During the May 2026 chronicle debate, an early slip briefly wrote `(a < b) | (b < c)`, which fails immediately on `1 < 10 > 2` ("between" requires *both* halves to hold, so the implicit connective is always **`and`**). Because C4 rewrites the chain into `and` *before* any comparison-of-a-comparison can form, C's boolean-vs-integer bug becomes unconstructable.
 
-Here is the exact comparison between Standard C and C4's chaining desugarings:
+Compare Standard C against C4's chaining desugarings:
 
 ```c
 // Standard C: middle term repeated by hand in two comparisons
@@ -420,7 +420,7 @@ a^-3                  // a^(-3)  (never a syntax error!)
 ### 11. Tight Unary Minus on Exponents (`-3^2`, `-2^2`, `-b ^ 2`, `-2^3`)
 ```c
 // Standard C: pow(-3, 2) = 9.0, while -pow(3, 2) = -9.0;
-// Python/Ruby/C++/Fortran/PARI-GP bind ** tighter than unary -
+// Python/Ruby/Fortran/PARI-GP bind ** tighter than unary -
 // `-3**2` parses as -(3**2) = -9; JS gives SyntaxError!
 double pos = pow(-3, 2);      // 9.0
 double neg = -pow(3, 2);      // -9.0
@@ -514,7 +514,7 @@ bool lx = (a != 0) ^ (b != 0);   /* ugly C logical XOR idiom */
 ```
 ```c4
 // C4: Boolean-ring law (and > xor > or)
-if (admin or active and verified) // admin or (active&verified)
+if (admin or active and verified) // admin or (active and verified)
 let lx bool := a xor b;           // evaluates both booleans
 ```
 
