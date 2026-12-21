@@ -49,3 +49,10 @@ match (parse(s)) {
 
 - Every function between the old `longjmp` and its `setjmp` now returns a result. The compiler finds them for you, one at a time.
 - `assert` that vanished in release builds may have hidden a side effect. `where` conditions have none.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `tunion` results in place of `longjmp` | ML and Rust |
+| `never`, the type of what does not return | Rust writes it `!`, and TypeScript `never` |

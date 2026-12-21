@@ -120,7 +120,7 @@ There is no place for the type and the conversion to disagree.
 
 ## {{s:id20905}} — A Format Language That Is Checked
 
-A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use. Or write a `fmt { }` block, with each value in its place in the text: `fmt {port \{port:5d}}`.
+A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use. Or write a `fmt { }` block, with each value in its place in the text: `fmt {port \{port:5d}}`. The idea is Python's f-string and the codes are C's `printf`; checking them while compiling follows Rust and Zig.
 
 ## {{s:id20910}} — The printf and scanf Families
 
@@ -165,3 +165,11 @@ match (u16.scan(arg)) {
 - Input that C accepted by accident is now refused. Find out whether anyone relied on it.
 - A format string may stay, now checked, or become several calls in the same order as the text.
 - Padding and base can belong to a type, as well as to a code in a string.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `fmt` and `scan`, one small routine per job | djb's routines of the same names; C4 changes what happens on overflow |
+| shortest floating-point output that reads back the same | a parallel: Python and JavaScript print this way too |
+| `fmt` writes what `scan` reads | an old pair in Lisp, whose `print` writes what its `read` reads |

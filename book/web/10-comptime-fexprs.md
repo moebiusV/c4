@@ -200,6 +200,16 @@ compt_when (defined(O_TMPFILE)) {
 }
 ```
 
+**Where these forms come from.** Those not credited above:
+
+| C4 form | Elsewhere | What C4 does with it |
+|---|---|---|
+| `compt_if` and its family | D's `static if` and Zig's `comptime` | unmatched branches are parsed, not resolved |
+| Mandatory `inline` | GCC's `always_inline` does the same | failure to inline is an error |
+| Hygienic special forms | Scheme's macros | capture is declared |
+| `typeof()` | GNU C's `__typeof__`, now in C23 | a plain name, called like a function |
+| `defined()` | the C preprocessor's `defined` | asks the compiler about real declarations |
+
 <!-- web-nav-bot -->
 ---
 

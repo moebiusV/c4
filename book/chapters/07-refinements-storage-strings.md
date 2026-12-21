@@ -173,6 +173,17 @@ var owned   String          := "ready";       // heap allocated
 // lit.len = 5 (bytes), lit.cnt = 4 (Unicode scalars)
 ```
 
+**Where refinements, brackets and the ladder come from.**
+
+| C4 form | Elsewhere | What C4 does with it |
+|---|---|---|
+| `where self in 0..100` | Ada's range constraints and subtype predicates; refinement types in ML research | every failure has a declared policy |
+| Prefix `[16]u8` | Go and Zig write it this way too | one bracket holds five disciplines |
+| `[1..]u8`, never empty | Haskell's `NonEmpty` makes the same promise | said by the bounds |
+| Allocator named in the type | Zig makes allocators explicit too | part of the type, not an argument |
+| Container `layout` | Dargent, the data layout language of Cogent | overrides a built-in container |
+| `str`, `Text`, `String` | Rust separates `str` and `String` too | four rungs, with `len` and `cnt` |
+
 ## {{s:id07006}} — Writing Strings Down
 
 A plain `"..."` is a byte string, the C string you know, with UTF-8 typed straight in if you like. `\xHH` is exactly one byte. `\uHHHH`, `\u{...}` and `\N{EM DASH}` write a character as its UTF-8 bytes. A literal that parses as UTF-8 is a `str`; one that does not, such as `"\xE9"`, is promoted to plain bytes, `[N]byte`.
@@ -220,3 +231,23 @@ var line [..64]byte utf8 := fmt {port \{port=}};
 The result always goes somewhere you named, a stream, a buffer or a declared `String`, so nothing is allocated behind your back.
 
 SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound parameter and is never pasted into the statement, so injection cannot be written. Pasting a table or column name takes its own explicit form.
+
+**Where these forms come from.** Few of them are new, and each has been used in earnest somewhere:
+
+| C4 form | Precedent | What C4 does with it |
+|---|---|---|
+| Backslash escapes | C, from BCPL's and B's `*n` | keeps C's backslash |
+| `"..."` as bytes, `\xHH` as one byte | C and Go | a literal that parses as UTF-8 is also a `str` |
+| `\u{...}` | JavaScript, Rust and Swift | writes UTF-8 bytes |
+| `\N{EM DASH}` | Python and Perl | resolved while compiling |
+| `u"..."` | Python 2 and C11 | checked; the declared type picks the encoding, where C23 fixes `u` as UTF-16 (C11 left it to the implementation) |
+| `"""..."""` | Python | the closing quotes set the indentation, as in Swift and C# 11 |
+| `r"..."` | Python | unlike Python's, may end in a backslash |
+| Counting quotes | C# 11 | the same rule; Rust counts `#` marks instead |
+| Unknown escape is an error | Go, Java and Rust | the same |
+| `regex { }` | braced strings in newLISP; layout from Perl's `/x` | a block the compiler reads |
+| Named groups, checked patterns | Perl, .NET and Swift | groups are typed fields |
+| No backreferences, linear time | awk, RE2 and Go | the same |
+| `fmt { }` | Python's f-strings, C's `printf` codes | holes are `\{ }`, so bare braces stay text |
+| `\{x=}` | Python 3.8 | the same |
+| `sql { }` | COBOL's `EXEC SQL`; Python 3.14 t-strings | names are bound, never pasted |

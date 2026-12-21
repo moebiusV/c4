@@ -145,3 +145,11 @@ match (create_temp(dir, "config")) {
 - Open the directory once and name files relative to it.
 - `commit` waits for the disk. A program that rewrites thousands of files will feel it, and should say what it can afford to lose.
 - A fixed temporary name that another program looks for is a protocol. Keep it on purpose or retire it on purpose.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| write a second file, then rename it into place | the recipe of djb's programs and of skalibs' `openwritenclose`; C4 adds the unnamed file and the directory sync |
+| the unnamed file, and renaming without replacing | Linux's `O_TMPFILE` and `RENAME_NOREPLACE` |
+| directories held open | the `*at` calls of POSIX |

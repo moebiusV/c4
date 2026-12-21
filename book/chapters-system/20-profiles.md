@@ -108,3 +108,10 @@ The declaration is the one place where the programmer's word is taken on trust, 
 ## {{s:id20705}} — Mixing Profiles
 
 A library built `rt(none)` fits into any program. One built `rt(c4)` cannot join a program that uses C's runtime, nor the reverse. The linker says so and names both, instead of building a program with two ideas of how to begin.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `rt(none)`, and supplying a routine yourself | GNAT's `No_Run_Time` and zero-footprint runtimes, and Ada's `pragma Restrictions` |
+| a choice of how much runtime to have | the freestanding C of kernels, here given a full definition |

@@ -267,3 +267,16 @@ let pre bool := v1.2-rc9 < v1.2-rc10; // numeric digit-run cmp
 ```
 
 That directive rests on a **first-class `v`-prefix semantic version type** usable directly in expressions (`v1`, `v1.2`, `v1.2.3`, with undotted pre-release suffixes like `v1.2-rc1` or `v1.2-mat3`). Versions support `<`, `<=`, `>`, `>=`, `=`, `<>` under a **PEP 440 plus natural digit-run hybrid** ordering (`dev < a/alpha < b/beta < rc/c/pre < custom tag < release < post`, zero-padded release segments so `v1 = v1.0.0`, and numeric digit-run comparison so `v1.2-rc9 < v1.2-rc10` and `v1.2-mat3 < v1.2-mat4`).
+
+**Where these forms come from.** Those not credited above:
+
+| C4 form | Elsewhere | What C4 does with it |
+|---|---|---|
+| `:=` to assign, `=` to compare | ALGOL 60 and Pascal | `==` does not exist |
+| `..` and `...` | Pascal's `..` includes both ends; Ruby has both spellings with the same meanings | ranges and `in` share them |
+| `in` | Pascal's set membership | tests ranges at the comparison level |
+| Expression `if ... then ... else` | ALGOL 60 | replaces `?:` |
+| `?` kept for error propagation | Rust's `?` | reserved for `tunion` |
+| `define` | newLISP and Scheme use the word too | the form is Go's: grouped parameters, several results |
+| Left-to-right types | Pascal and Go read this way too | no "declaration mirrors use" |
+| Per-file edition | Perl's `use v5.36` and Racket's `#lang` are per file too; Rust has editions | a bare version, `c4ver v1.0.0` |

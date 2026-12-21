@@ -100,3 +100,10 @@ match (spawn("sort", ([3]str){ "sort", "-u", path })) {
 - Redirections and pipes written in the command line become descriptors you name.
 - Wildcards and `$HOME` are no longer expanded for you.
 - Cleanup done in `atexit` handlers must move to the end of the code that owns the thing.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| starting a program from a list of arguments, with no shell | djb's habit and skalibs' spawning routines; `posix_spawn`, Python's `subprocess` and Go's `os/exec` are parallels |
+| preparing one thing and becoming the next program | djb's daemontools and Bercot's execline and s6 |

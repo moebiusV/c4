@@ -49,6 +49,13 @@ The list lives in your arena and goes when the arena goes.
 
 A plain `connect` or `read` may wait longer than your user will. In libc4 every call that can block takes a deadline, the same one for the whole exchange. Sockets themselves, and the protocols over them, are the kernel's and are not changed.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| byte order written in the type | it takes the place of djb's `uint16_pack_big` and its kin |
+| one deadline for a whole exchange | djb's `iopause` |
+
 <!-- web-nav-bot -->
 ---
 

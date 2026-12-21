@@ -188,3 +188,12 @@ match (open_at(dir, name, Read)) {
 - The line comes without its newline, and a long line is no longer split silently into two.
 - Nothing is flushed for you at exit. Every writer is finished by name.
 - While C's `stdout` and a libc4 writer share a descriptor, flush one before using the other.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `tunion` results and a `match` that lists every case | the algebraic types of ML and Rust |
+| the retry loop written once, in the library | djb's and skalibs' `allwrite` |
+| a writer over a buffer you supply | djb's `buffer` |
+| `die` with status 111 | djb's `strerr_die` routines, and his custom that 111 means a failure that may pass and 100 one that will not |

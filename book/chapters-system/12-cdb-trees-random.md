@@ -176,3 +176,15 @@ match (find_sorted(v, key)) {
 - A C comparison returns negative, zero or positive; C4's says whether the first comes before the second.
 - A comparison that looked at global variables needs those values passed to it.
 - Tests that expect the sequence `rand` gives for a seed need that generator kept, or new expected values.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `cdb` | djb; the 64-bit form is C4's |
+| red-black trees | Bayer, then Guibas and Sedgewick, who gave them their colours |
+| trees that link by index | skalibs' `genset` and its trees |
+| a secret key in the hash | a parallel: Python and Perl seed their hashes too |
+| secure and repeatable random numbers kept apart | a parallel: Go's `crypto/rand` and `math/rand` |
+| `find_sorted` answering where a missing item would go | a parallel: Rust's `binary_search` |
+| facts about the system, known while compiling | skalibs' `sysdeps` |

@@ -96,3 +96,12 @@ while (not ready() and clock.monotonic() < limit) {
 - For each `time_t` decide which it is: a moment, a span, or a date.
 - Intervals are measured with the monotonic clock; only what people read uses the wall clock.
 - Stored times keep their old format at the file boundary. Convert there.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| TAI time | djb, and skalibs after him |
+| deadlines rather than timeouts, and `iopause` | djb |
+| `selfpipe` | djb named the self-pipe trick; skalibs made it a library |
+| moments and durations as different types | parallels: Go has `Time` and `Duration`, Rust has `Instant` and `Duration` |

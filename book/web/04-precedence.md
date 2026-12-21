@@ -619,6 +619,16 @@ Across all 196 ordered binary operator pairs, exactly 61 pairs diverge between C
 
 To test the ladder against real-world code rather than opinion, the C4 project designed **The Bracketizer**: a concrete-syntax-tree (CST, a parse tree preserving every parenthesis and comment) tool that fully parenthesizes real C corpora (starting with Research Unix V4 through V7) under both C's table and C4's table, counting redundant parentheses (every place a human wrote parentheses the grammar did not require is a place where the grammar disagreed with the human's mental model) and surfacing every expression where the two tables disagree. Sampling those disagreements turns "this reads better" from an aesthetic claim into a measurement.
 
+**Where the rest comes from.** The sections above name the sources of the ladder. A few other choices have these relatives.
+
+| C4 choice | Elsewhere |
+|---|---|
+| `and`, `or`, `not` as words, `not` binding tight | Pascal, which the tight `not` follows |
+| Chained comparisons | BCPL and Python chain them too |
+| Assignment yields a value, `op=` | C |
+| `¬`, `≤`, `≥`, `≠`, `←` | the symbols of mathematics and printed algorithms |
+| Several operands after `op=` | Lisp's `+` takes any number of arguments too |
+
 <!-- web-nav-bot -->
 ---
 

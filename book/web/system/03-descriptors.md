@@ -92,6 +92,14 @@ match (read(fd, @buf)) {
 - Code that stored `-1` to mean "no descriptor" becomes an optional `Fd`.
 - A descriptor closed on one path and not another now fails to compile. Those are real leaks.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| `open_at`, relative to a directory | POSIX `openat` |
+| close-on-exec unless you ask otherwise | the flag skalibs offers on request, made the default |
+| a descriptor that is its own type and is closed once | a parallel: Rust's `OwnedFd` |
+
 <!-- web-nav-bot -->
 ---
 

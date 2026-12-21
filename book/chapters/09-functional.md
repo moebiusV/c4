@@ -187,3 +187,17 @@ define fsm_step(st State, input []u8, pos usize) Result {
     return tail fsm_step(next, input, pos + 1);
 }
 ```
+
+**Where these forms come from.** `reject` is newLISP's `clean`, and `for ... fold` comes from Awk and Racket. For the rest:
+
+| C4 form | Elsewhere | What C4 does with it |
+|---|---|---|
+| `where` clauses on generics | CLU had them in the 1970s; Rust and Swift have them too | they replace the bracketed parameter list |
+| `map`, `filter`, `fold`, `reduce` | Lisp and the functional languages after it | no hidden allocation |
+| `sum(m, axis: rows)` | the named axes of einops | names, not axis numbers |
+| `\|>` | F#, OCaml and Elixir | stages fuse |
+| Fusion | Wadler's deforestation and GHC's rewrite rules | promised, or explained |
+| `for ... yield` | Scala; Python has comprehensions | reads in the order it runs |
+| `yield` as a state machine | C# compiles its iterators this way too | no heap |
+| `foreach (x in xs)` | C# | kept beside C's loops |
+| `tail` | Clang's `musttail` | a marker at the call |

@@ -113,6 +113,13 @@ _Static_assert(sizeof(c4_slice_f64) == 16, "ABI size");
 
 A **slice** is a pointer together with a length, which is how C4 passes an array. `_Static_assert` is a check made while compiling: if the header and the compiler disagree about the size, the build stops.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| asking the compiler why | parallels: SQL's `EXPLAIN` for queries, `go mod why` for dependencies |
+| comparing two releases | a parallel: libabigail's `abidiff` |
+
 <!-- web-nav-bot -->
 ---
 

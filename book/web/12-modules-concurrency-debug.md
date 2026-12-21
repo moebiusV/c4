@@ -232,6 +232,21 @@ $ c4 graph effects parse_packet
 
 You keep full authority over the machine, and you can trace every incoming edge of the graph in one query.
 
+**Where these come from.** The module system names its sources above: Modula-2, Ada, SML and the newLISP paper. For the rest:
+
+| C4 choice | Elsewhere |
+|---|---|
+| Parameterized modules | Ada's generic packages |
+| Types carried inside the binary | Java class files and .NET assemblies carry them too |
+| `in`, `out`, `inout` | Ada's parameter modes |
+| `pure`, `Global => null`, `Nonblocking` | Ada and SPARK |
+| `LDA` and array descriptors | Fortran, LAPACK and Fortran 2018's `CFI_cdesc_t` |
+| Memory orders | C11 and C++11 |
+| `Send` and `Share` | Rust's `Send` and `Sync` |
+| `signal_safe` | POSIX's async-signal-safe functions |
+| Scoped task groups | an Ada block waits for its tasks too |
+| Graph queries | SLIME's `who-calls`, Smalltalk's senders and implementors |
+
 <!-- web-nav-bot -->
 ---
 

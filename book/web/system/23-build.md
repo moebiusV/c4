@@ -79,6 +79,14 @@ When it finishes, the build says what it rebuilt and why.
 
 The ideas are borrowed from the build systems of Zig and Go.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| one command and no build file | `go build` |
+| a build file in the language itself | Zig's `build.zig` |
+| test results remembered | `go test` |
+
 <!-- web-nav-bot -->
 ---
 

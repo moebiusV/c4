@@ -465,6 +465,14 @@ A C4 library is easier to use from outside:
 
 A language that wants to use your work should not need you to describe it twice.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| what C4 adds travels in extra sections of an ordinary object file | DWARF does the same for debuggers |
+| static or dynamic, as you choose | both are kept: Unix's shared libraries and Plan 9's refusal of them each have their reasons |
+| plain C names that any language can load | the C convention itself; `extern "C"` is C++'s name for asking for it |
+
 <!-- web-nav-bot -->
 ---
 

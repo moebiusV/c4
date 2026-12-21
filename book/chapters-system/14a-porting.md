@@ -84,3 +84,5 @@ Most of it reads like the C you know. The translator handles these differences; 
 | `-1` or `NULL` for failure | a result to match |
 
 When you replace a C library call with a libc4 one, find the chapter for its job and read **Moving Over**.
+
+**Where these come from.** The translator is a use of HyperBNF's rewrite rules. Moving a large C program by machine and keeping its comments has been done before: Go's own compiler went from C to Go that way. Zig's `translate-c` also translates C by machine.

@@ -72,6 +72,8 @@ c4 fix             # make them
 
 It leaves generated files alone; there the thing to fix is the generator.
 
+**Where these come from.** One layout and no settings is `gofmt`; `c4 fix` follows `go fix`. Lint is Stephen Johnson's program for Unix, here folded into the tools you already run.
+
 <!-- web-nav-bot -->
 ---
 

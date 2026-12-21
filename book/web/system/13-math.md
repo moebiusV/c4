@@ -235,6 +235,18 @@ if (x >= 0.0) { r := sqrt(x); }
 - Code that called `fesetround` states its rounding in the types instead.
 - Results from a fast math library may differ in the last digit. Compare tests within a tolerance.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| math with no include and no option | names visible from the start, as Ada's `Standard` is |
+| one name for every type | Fortran's generic intrinsic functions; C's `tgmath.h` is a step the same way |
+| rounding that belongs to the type | a parallel: COBOL's `ROUNDED` names a rounding mode on the statement; C4 moves the choice into the type |
+| units that are checked and then erased | F#'s units of measure |
+| exact and inexact numbers | Scheme's number tower |
+| `div_euclid`, `abs` with an unsigned result | parallels: Rust has `div_euclid` and `unsigned_abs` |
+| `midpoint` | a parallel: C++20's `std::midpoint` |
+
 <!-- web-nav-bot -->
 ---
 

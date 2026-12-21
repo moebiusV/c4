@@ -58,3 +58,9 @@ match (tty.window_size()) {
     Failed(e) => wrap_at(80),
 }
 ```
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| one typed function for each device request | POSIX did this for terminals with `tcsetattr`, and later `tcgetwinsize`; C4 does it for every request |

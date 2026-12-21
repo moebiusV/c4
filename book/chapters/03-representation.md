@@ -216,3 +216,16 @@ if (m = 10) { ... }           // equality only; never mutates
 ```
 
 Whenever you want to verify what defaults the compiler supplied, `--show-resolved` prints the fully expanded five-axis type of every variable and expression.
+
+**Where these choices come from.** Much of this chapter has relatives elsewhere. "Too" marks a language that does the same thing, whether or not C4 took it from there.
+
+| C4 choice | Elsewhere | What C4 does with it |
+|---|---|---|
+| `bit32`, raw uninterpreted storage | BCPL's one type is the machine word | interpretation is an adjective added on top |
+| `u8`, `i32`, `f64` | Rust and Zig use these names too | each is an exact alias for storage plus adjective |
+| Wide inline integers, `u256` | Zig has arbitrary widths too, and C23 has `_BitInt` | no allocator needed |
+| Byte order in the type | Erlang's bit syntax and GNAT's `Scalar_Storage_Order` state it too | adds `pdp` and any permutation |
+| Wrapping as the default | Java and Go define it too | one adjective changes the policy |
+| `trap` | Ada and Swift check overflow too | chosen type by type |
+| `type Meters is u32` | Ada's `type ... is`, with derived types distinct from their parents | the same distinction |
+| `=` for equality, `:=` for assignment | ALGOL 60 and Pascal | adds `←`; `is` takes the compile-time definitions |

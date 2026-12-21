@@ -110,6 +110,15 @@ for w in split(line, ' ') {
 - `strtok` skips runs of separators. Decide whether you relied on that, and drop empty pieces if you did.
 - Keep positions, not addresses, into anything that can grow.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| a string that knows its length and its room | djb's `stralloc` |
+| `wipe`, which may not be optimized away | `explicit_bzero`, from OpenBSD |
+| UTF-8 as the one kind of text | Plan 9, where UTF-8 was designed; Go does this too |
+| memory taken from a named arena | djb's `alloc` gives way to it; Zig also has you say where memory comes from |
+
 <!-- web-nav-bot -->
 ---
 

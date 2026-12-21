@@ -255,3 +255,16 @@ loop {
     }
 }
 ```
+
+**Where these forms come from.** The overlays are early C's, the anonymous members Plan 9's, and the algebraic sum is that of ML and Rust. For the rest:
+
+| C4 form | Elsewhere | What C4 does with it |
+|---|---|---|
+| `match` with exhaustiveness and or-patterns | ML and OCaml | a missing variant is a hard error |
+| Guards with `where` | Swift writes `where` in a `case` too | guards any arm |
+| `if match`, `while match` | Rust's `if let` and `while let` | spelled with `match` |
+| No implicit fall-through | Go and Swift, which say `fallthrough`; D says `goto case` | reuses `continue` |
+| Bit positions in `layout` | Ada's record representation clauses | the tag and its values are placed too |
+| Niche tags | Rust's compiler uses niches too | the programmer can declare them |
+| Views that suspend the original | Rust's borrowing does this too | a change of type is what suspends |
+| Registers at fixed addresses | Ada places objects at addresses too | a pinned `mmio` view |

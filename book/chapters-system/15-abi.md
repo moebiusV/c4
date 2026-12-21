@@ -202,3 +202,16 @@ Because `.c4.iface` is a persisted, machine-readable build artifact rather than 
 ## {{s:id11006}} — The ABI and the System
 
 Two facts from the later chapters belong in the interface artifact. Each artifact records its **runtime profile** (whether it needs C4's runtime, C's, or none; {{c:id20700}}), and linking artifacts whose profiles cannot be combined fails with a message that names both. And every entry point in c4rt and libc4 follows the rules of this chapter: a plain C symbol, callable from C, with a generated header. The library has no private back door into the compiler.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| an interface file that outlives `strip` | Rust's `.rmeta` |
+| headers generated rather than written by hand | a parallel: `cbindgen` for Rust |
+| `abi-diff` | a parallel: `abidiff`, from libabigail |
+| `is` for an alias | the `_Alias` proposal to the C committee, N2901 |
+| hidden fields in an exported layout | Ada's private types |
+| `abi(stable)` | a parallel: Swift's stable ABI |
+| two calling conventions in one program | a parallel: Go has an internal one beside its stable one |
+| recompiling what depends on a change | Zig's incremental compilation |

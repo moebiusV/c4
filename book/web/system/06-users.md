@@ -107,6 +107,14 @@ compt_when (defined(pledge) and defined(unveil)) {
 }
 ```
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| account lookups that return your own copy | POSIX's `getpwnam_r` took the same step |
+| one call to step down, groups first and user last | the order djb's `setuidgid` follows |
+| `pledge` and `unveil` | OpenBSD, unchanged but for the results you must match |
+
 <!-- web-nav-bot -->
 ---
 

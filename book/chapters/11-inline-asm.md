@@ -317,3 +317,5 @@ pub define linux_write(fd i32, buf *u8, len usize) isize {
 Two strict rules protect that escape hatch:
 - **Additive only:** You may enlarge the inferred clobber set, never shrink it. Attempting to omit a register that the opcode semantics model proves is modified is a hard compile error.
 - **View-borrow narrowing:** When opaquely computed pointer math forces the compiler to assume a conservative full-memory clobber, attaching an explicit linear view borrow over the target slice narrows the memory effect right back to that buffer.
+
+**Where this comes from.** Assembly that names the program's variables has been done before, in Borland's Pascal, and Microsoft's C and D go further: their compilers also work out which registers the assembly touches. The `clobbers` word is GCC's. C4 takes the effects from the backend's opcode tables, and takes callees' effects from their interface records.

@@ -79,6 +79,8 @@ pub define main(args [][]u8, env [][]u8) Status {
 - **`runtime.auxv`** gives typed access to what C's startup throws away: page size, hardware capability bits, the kernel's random bytes (`AT_RANDOM`), the vDSO.
 - Startup does only what the artifact needs: self-relocation for a static position-independent executable, thread-local storage only if thread-local data exists, a stack-protector canary seeded from `AT_RANDOM` only if stack protection is on.
 
+Precedents: nothing runs before `main`, Ada's `Pure` and `Preelaborate` units; `env` beside `args`, Unix's `envp`.
+
 ### S1.1 `define start()`: your own entry point (details tbd)
 
 A program may supply the code the machine enters first, in place of crt0.
@@ -122,6 +124,8 @@ A failed check reports the source place, the predicate's text and the offending 
 
 A failed check offers named restarts, such as using another value, retrying, or abandoning the enclosing operation; the handler picks one or lets the program stop. A value supplied to a restart passes the same check, so no restart can carry a bad value forward. With no handler linked, the single trap instruction remains, at no added cost. What is good in Common Lisp's design is what is taken. To settle: how a restart is declared, how handlers are established and nested, whether an unhandled overflow offers any restart, and what is allowed inside a signal or interrupt handler.
 
+Precedents: restarts, Common Lisp; the replaceable handler, GNAT Ada's last-chance handler.
+
 ### S2.2 Things with a price
 
 The default `heap` allocator, the reflection tree, task groups and the residual `eval` are each a separate archive member, linked only when referenced:
@@ -145,12 +149,12 @@ A profile is chosen per artifact and recorded in `.c4.iface`. The default for a 
 
 ### S3.1 `rt(none)`: no runtime
 
-The models are Ada's `No_Run_Time`, zero-footprint runtimes and `pragma Restrictions`.
+The models are GNAT's `No_Run_Time` and zero-footprint runtimes, and Ada's `pragma Restrictions`.
 
 Every construct that would need a routine is, in this profile, one of three things:
 
 1. compiled inline;
-2. supplied by the program under a documented name, as Ada's last-chance handler is;
+2. supplied by the program under a documented name, as GNAT Ada's last-chance handler is;
 3. a compile error that names the construct and the routine it would have needed.
 
 Nothing is linked silently. Declarations from libc4 that need no runtime (pure math on machine types, for instance) may still be used, since their code is compiled into the artifact like the program's own.
@@ -186,6 +190,8 @@ C4's own `_start` and raw system calls. It exists for Linux, whose system-call i
 ### S4.1 Errors
 
 Every call that can fail returns a `tunion` that the caller must `match` (§3.2). There is no `errno`.
+
+Precedents: the algebraic types of ML and Rust.
 
 ### S4.2 What the language already supplies
 
@@ -245,6 +251,8 @@ Only what differs from C is listed. A call not mentioned is the POSIX call with 
 - **Pipes and local sockets:** a broken pipe is a returned error. libc4 does not change a signal's disposition by itself. A socket path that does not fit is an error, never truncated.
 - **Networking:** ports and addresses are `be` types, so byte order cannot be forgotten. Name lookup returns a list in the caller's arena. Every call that can wait takes a deadline.
 
+Precedents: relative path calls, POSIX `openat`; write and rename, djb and skalibs' `openwritenclose`; the order for giving up privilege, djb's `setuidgid`; `pledge` and `unveil`, OpenBSD; spawning from a list and passing descriptors, skalibs; deadlines, `iopause` and `selfpipe`, djb and skalibs; what a signal handler may do, POSIX's async-signal-safe functions.
+
 ### S4.7 The C library, function by function
 
 libc4 and libm cover every main function of C's library. Volume 2 gives the mapping, table by table; its C4 names are working names (details tbd). The same six changes produce nearly every row:
@@ -287,6 +295,8 @@ There is no `sinf`, `sinl` or `csin`: one generic name serves every type that th
 - **An irrational function of an exact type** needs an explicit `inexact` target.
 - **Accuracy:** `f32` and `f64` results are correctly rounded and therefore identical on every platform, with a named `fast` adjective for looser and faster versions.
 
+Precedents: the prelude, Ada's `Standard`; one generic name per function, Fortran's generic intrinsics; named rounding modes, COBOL; units, F#; exact and inexact, Scheme.
+
 ---
 
 ## S6. Conversions
@@ -322,6 +332,8 @@ All conversion is `as`, under the Violation Law (§6):
 - floating point to integer also names its rounding and what a NaN becomes (C leaves the out-of-range case undefined);
 - decimal to and from binary floating point is correctly rounded and crosses the `exact` / `inexact` line explicitly (§8.1);
 - a change of unit scale is a rescale with the type's rounding mode (§8.3).
+
+Precedents: `fmt` and `scan`, djb; exact and inexact, Scheme; the checked format string, `printf` with the compile-time checks of Rust and Zig.
 
 ### S6.3 `T.scan` and `x.fmt`
 
@@ -363,6 +375,8 @@ The debuggers are taught to read the `.c4` sections and their data, so that a `t
 - **LLDB**, the LLVM debugger, reads formatters from an `.lldbformatters` section, written in a small bytecode, so no script interpreter is needed for them.
 - **adb** and tools like it take no extensions. They see plain symbols and C layouts, and `c4 explain` answers the rest.
 - Both kinds of formatter are generated from `.c4.iface` by the compiler, so they cannot disagree with the types. None is written by hand.
+
+Precedents: the codebase graph queries, SLIME's `who-calls` and `who-sets` and Smalltalk's senders and implementors.
 
 ---
 

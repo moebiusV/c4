@@ -36,7 +36,7 @@ Two different long paths become the same socket. In C4 a path that does not fit 
 
 ## {{s:id22603}} — Handing Over an Open File
 
-One process can send another an open descriptor over a local socket: the receiver gets the file without ever being allowed to open it. C does this with a block of **control messages** built by macros, famous for being copied from one program to the next. Bernstein wrapped it in two calls, and so does libc4. The `Fd` is linear, so sending it gives it up, or says plainly that you are keeping a copy.
+One process can send another an open descriptor over a local socket: the receiver gets the file without ever being allowed to open it. C does this with a block of **control messages** built by macros, famous for being copied from one program to the next. skalibs wraps it in two calls, and so does libc4. The `Fd` is linear, so sending it gives it up, or says plainly that you are keeping a copy.
 
 ```c4
 match (peer.send_fd(log)) {       // log is gone from here
@@ -44,3 +44,10 @@ match (peer.send_fd(log)) {       // log is gone from here
     Failed(e) => report(e),
 }
 ```
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| sockets that send no `SIGPIPE` | `MSG_NOSIGNAL`, now in POSIX |
+| passing a descriptor in one call | skalibs |

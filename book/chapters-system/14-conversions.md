@@ -112,3 +112,13 @@ let pct := (ratio * 100.0) as Pct;
 
 - Turn on C's conversion warnings before porting: each one marks a place that will need a policy.
 - Where C wrapped on purpose, say `wrap`.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| signed and unsigned compared by their true values | a parallel: C++20's `std::cmp_less` |
+| exact and inexact | Scheme |
+| scale in a decimal's type | Ada's fixed-point types and COBOL's `PICTURE` |
+| units | F# |
+| byte order in the type | it takes the place of djb's `uint32_unpack_big` and its kin |

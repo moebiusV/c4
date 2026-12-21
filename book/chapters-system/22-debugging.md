@@ -108,4 +108,13 @@ The compiler also saves a **call graph** (which function calls which) and a reco
 
 ## {{s:id20304}} — When There Is No Runtime
 
-A program built with no runtime ({{c:id20700}}) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. Ada calls that a **last-chance handler**, and it is a good name.
+A program built with no runtime ({{c:id20700}}) is debugged the same way: trap instructions, DWARF and the map. Only the printed report disappears, unless the program supplies its own handler. GNAT, the GNU Ada compiler, calls that a **last-chance handler**, and it is a good name.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| asking who calls, reads or changes something | SLIME's `who-calls` and `who-sets`, and Smalltalk's senders and implementors |
+| integer arithmetic that wraps unless the type says otherwise | the machine; Java and Go wrap too |
+| formatters shipped for the debugger | a parallel: Rust ships them for GDB and LLDB |
+| the last-chance handler | GNAT Ada |

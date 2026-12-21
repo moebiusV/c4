@@ -73,6 +73,14 @@ pub signal_safe define on_interrupt(sig i32) {
 - Handlers that print, allocate or lock will not compile. Move that work to the code that watches the flag.
 - A program that waits for both data and signals should read the signals from a `selfpipe`.
 
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| what a handler may do | POSIX's list of async-signal-safe functions, with the compiler now checking it |
+| an `atomic` flag with its memory order in the type | the memory model of C11 and C++11 |
+| signals read as input | djb's self-pipe trick; Linux's `signalfd` is a parallel |
+
 <!-- web-nav-bot -->
 ---
 

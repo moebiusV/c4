@@ -194,3 +194,11 @@ define start() {
 ## {{s:id20505}} — Whose _start
 
 There can be only one `_start`. In a program made wholly of C4 it is C4's. In a program linked with C's runtime it is C's, and C4 steps aside: the compiler writes an ordinary C `main` that builds `args` and `env` and calls yours. {{c:id20700}} gives the rules.
+
+**Where these come from.**
+
+| Here | The precedent |
+|---|---|
+| nothing runs before `main` | Ada's `Preelaborate`, which limits what start-up code a unit may have |
+| arguments and environment handed to `main` | Unix's third argument, `envp`, now with lengths |
+| the auxiliary vector kept | a parallel: `getauxval` in C libraries on Linux |

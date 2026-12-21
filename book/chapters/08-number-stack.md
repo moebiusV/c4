@@ -130,3 +130,14 @@ let a matrix[4, 3](f64) col_major := ...;
 let b matrix[3, 2](f64) col_major := ...;
 let c matrix[4, 2](f64) col_major := a * b;   // shape verified!
 ```
+
+**Where the rest comes from.** The tower is Scheme's, decimals and condition names are COBOL's, scale follows Ada and units follow F#. For the others:
+
+| C4 choice | Elsewhere |
+|---|---|
+| No user operator overloading | C and Go have none either |
+| `exact` and `inexact` | Scheme has procedures of the same names |
+| Named rounding modes | IEEE 754 and Python's `decimal` name them too |
+| Product rules `hamilton` and `cayley_dickson` | named for the mathematics |
+| Law flags | Fortress let a type declare that an operator is associative or commutative |
+| Column-major matrices and stride | Fortran and LAPACK |
