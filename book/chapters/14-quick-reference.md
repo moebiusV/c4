@@ -28,7 +28,7 @@ Keep this sheet beside your keyboard when reading or writing **C4**. Everything 
 | Tagged sum & bit overlay | `enum` + unsafe `union` | `tunion ... layout { ... }` + exhaustive `match` |
 | Arrays / bounded buffers | `u8 buf[16]` (decays to ptr!) | `[16]u8` / `[..16]u8` (pinned), `[1..]u8` / `[..]u8` (movable) |
 | Strings | NUL-terminated `char *` | `str`, `Text` slice, `[..N]byte utf8`, `String` (`in heap`) |
-| Conditional compile | `#ifdef DEBUG` (rots unused arm) | `if (DEBUG)` (guaranteed DCE) or `compile_when` |
+| Conditional compile | `#ifdef DEBUG` (rots unused arm) | `if (DEBUG)` (guaranteed DCE) or `compt_when` |
 | Inline assembly | `__asm__ volatile("..." : ...)` | `asm (x86_64) { ... } else { ... }` (clobbers inferred!) |
 
 ## 2. The Fifteen-Tier Precedence Ladder
