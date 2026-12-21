@@ -290,7 +290,7 @@ There is no `sinf`, `sinl` or `csin`: one generic name serves every type that th
 
 ### S6.1 To and from text
 
-`fmt` and `scan` exist for every numeric type, for `version`, and for values with units. Together they replace `printf`, `scanf`, `atoi`, `strtol` and `strtod`.
+`fmt` and `scan` exist for every numeric type, for `version`, and for values with units. Together they replace `scanf`, `atoi`, `strtol` and `strtod`. `printf` stays, and is improved.
 
 - No locale.
 - Any base from 2 to 36 for integers.
@@ -307,7 +307,8 @@ pub tunion Scanned {
 ```
 
   Whether trailing text is an error is the caller's choice: a whole-string form rejects it, a prefix form reports the count.
-- There is no format-string language. A line of output is a sequence of typed writes.
+- A line of output may be a sequence of typed writes, or a `printf` format.
+- **`printf` is kept (decided; details tbd).** A format string is a compact language of its own, and a good one ([`c4-v4.md`](c4-v4.md) §11.1). What was wrong with C's was the unchecked types, the variable arguments and the string handling, and those are what C4 repairs: the codes are checked against the arguments at compile time. Its codes may use each type's `fmt` (S6.3). Whether it grows toward Common Lisp's `format` is open.
 
 ### S6.2 Between number types
 
@@ -319,7 +320,9 @@ All conversion is `as`, under the Violation Law (§6):
 - decimal to and from binary floating point is correctly rounded and crosses the `exact` / `inexact` line explicitly (§8.1);
 - a change of unit scale is a rescale with the type's rounding mode (§8.3).
 
-### S6.3 `T.scan` and `x.fmt` (proposed)
+### S6.3 `T.scan` and `x.fmt`
+
+**Decided:** each type gets its `fmt` and `scan` helpers. *Proposed:* the rules below for how they behave.
 
 Every type that has a text form carries two functions under its own name, whether it is a `u32`, an `f64`, a `struct` or a `tunion`:
 
