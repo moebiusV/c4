@@ -404,9 +404,9 @@ Decided; details tbd. Modelled on Zig to begin with, and improved where we can.
 
 ---
 
-## S10. One Format (proposed)
+## S10. One Format
 
-Borrowed from Go's `gofmt` and `go fix`. Proposed, not yet decided.
+Borrowed from Go's `gofmt` and `go fix`. Decided; details tbd.
 
 - **`c4 fmt` has no style options.** There is one layout, so there is nothing to argue about and a diff shows only real changes.
 - **It is generated from the grammar.** The HyperBNF grammar that parses C4 also prints it, so a new construct is formatted the day it is parsed.
