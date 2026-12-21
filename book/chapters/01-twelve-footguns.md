@@ -57,7 +57,7 @@ let y i32 := - -x;            // two unary minus tokens, not --x
 ### 4. The Textual Preprocessor (`cpp`)
 C's preprocessor is a second, scope-blind macro language bolted onto the front of the compiler. `#include` is textual paste; `#define` ignores types, blocks, and namespaces; `#ifdef` hides dead branches from the parser so platform-specific code silently rots until someone tries to build on another OS three years later.
 
-*C4's answer:* Proper dead-code elimination (DCE, removing unreachable code from the compiled output) on named constants (`if` type-checks both branches), structural parse-don't-resolve `compile_if`/`compile_when`/`compile_match`, mandatory `inline`, hygienic special forms, and linkable hybrid fexprs (first-class functions that receive their arguments unevaluated, acting like hygienic syntax extensions) (Chapter 10), paired with real modules.
+*C4's answer:* Proper dead-code elimination (DCE, removing unreachable code from the compiled output) on named constants (`if` type-checks both branches), structural parse-don't-resolve `compt_if`/`compt_when`/`compt_match`, mandatory `inline`, hygienic special forms, and linkable hybrid fexprs (first-class functions that receive their arguments unevaluated, acting like hygienic syntax extensions) (Chapter 10), paired with real modules.
 
 ```c
 // Standard C: dead #ifdef rots; macro double-evaluates x
