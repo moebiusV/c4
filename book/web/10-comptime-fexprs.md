@@ -47,13 +47,13 @@ pub define dispatch(pkt PacketHeader) {
 
 ## §10.2 — Parse-Don't-Resolve Conditionals and Modal Notation
 
-Sometimes a dead branch references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compile_` prefix family**:
-- `compile_if` (statement scope)
-- `compile_when` (declaration scope)
-- `compile_match` (compile-time type dispatch, replacing C11 `_Generic`)
-- `compile_for` and `compile_switch`
+Sometimes a dead branch references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compt_` prefix family**:
+- `compt_if` (statement scope)
+- `compt_when` (declaration scope)
+- `compt_match` (compile-time type dispatch, replacing C11 `_Generic`)
+- `compt_for` and `compt_switch`
 
-Every `compile_` construct obeys the **parse-don't-resolve rule**: the unmatched branch is fully parsed (syntax errors are always caught immediately) but skipped during name resolution, emitting an informative note (*"condition not matched, block not checked at line N"*):
+Every `compt_` construct obeys the **parse-don't-resolve rule**: the unmatched branch is fully parsed (syntax errors are always caught immediately) but skipped during name resolution, emitting an informative note (*"condition not matched, block not checked at line N"*):
 
 ```c
 // Standard C11: #if for OS dispatch + _Generic type dispatch
@@ -72,7 +72,7 @@ uint64_t monotonic_ns(void) { return bsd_clock_gettime(); }
 const target is intrinsic.config();
 
 // Declaration-scope conditional: parsed, not name-resolved
-compile_when (target.os = .linux) {
+compt_when (target.os = .linux) {
     pub define monotonic_ns() u64 {
         return linux_clock_gettime();
     }
@@ -84,7 +84,7 @@ compile_when (target.os = .linux) {
 
 // Compile-time type dispatch (replaces C11 _Generic cleanly)
 define pow_typed(base T, exp T) T where T is numeric {
-    return compile_match (T) {
+    return compt_match (T) {
         i32 | i64 => c4_powi(base, exp),
         u32 | u64 => c4_powu(base, exp),
         f32 | f64 => c4_powf(base, exp)
@@ -92,7 +92,7 @@ define pow_typed(base T, exp T) T where T is numeric {
 }
 ```
 
-C4 also adopts modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compile_` spellings.
+C4 also adopts modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compt_` spellings.
 
 ## §10.3 — Three-Level Inlining Policy
 
@@ -190,10 +190,10 @@ let t := typeof(header);               // the type itself, to ask about
 
 No macro, no underscores.
 
-Beside them stands `defined()`, which says whether a name exists. It is answered while compiling, so in a `compile_when` it chooses code by what is really there, not by guessing from the name of the system.
+Beside them stands `defined()`, which says whether a name exists. It is answered while compiling, so in a `compt_when` it chooses code by what is really there, not by guessing from the name of the system.
 
 ```c4
-compile_when (defined(O_TMPFILE)) {
+compt_when (defined(O_TMPFILE)) {
     define scratch() { open_nameless(); }
 } else {
     define scratch() { open_random_name(); }

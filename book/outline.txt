@@ -146,7 +146,7 @@ s1:id20906  Reading a Port Number
 s1:id20903  fmt Knows Its Width
 s1:id20904  Every Kind of Number
 s1:id20907  Printing a Line
-s1:id20905  No Format Language
+s1:id20905  A Format Language That Is Checked
 s1:id20910  The printf and scanf Families
 s1:id20911  Moving Over
 

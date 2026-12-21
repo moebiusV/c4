@@ -79,7 +79,7 @@ Five discipline rules keep builds fast and predictable:
 2. **Three-level Ada opacity:** `pub struct` exports fields and layout; `pub opaque struct` exports size and alignment (so callers can stack-allocate and pass by value!) while hiding internal fields; `pub struct name;` is pointer-only.
 3. **Two-phase cycle rule (Modula-2):** Cycles between module *implementations* are legal (Phase 1 extracts interfaces from declarations alone; Phase 2 compiles bodies); cycles between *interfaces* (such as cyclic struct sizes) are fatal.
 4. **No hidden module initialization (`Pure`/`Preelaborate`):** File-scope initializers must be constant or link-time expressions, eliminating C++'s static initialization order fiasco.
-5. **Headerless binary import and LSP (Language Server Protocol, powering IDE autocomplete and go-to-definition) single-pass guarantee:** Logical module names resolve along a flat search path trying standalone interface, then `.a`, then `.so` (with explicit link-name clauses on `pub` for V7 8-character `a.out` symbols or Fortran trailing underscores). Module-level `compile_if` branches must export identical interfaces, guaranteeing single-pass name resolution for language servers.
+5. **Headerless binary import and LSP (Language Server Protocol, powering IDE autocomplete and go-to-definition) single-pass guarantee:** A binary that comes without headers is imported by its path and extension, as in `import "path/lib.a"` (with explicit link-name clauses on `pub` for V7 8-character `a.out` symbols or Fortran trailing underscores). Module-level `compt_if` branches must export identical interfaces, guaranteeing single-pass name resolution for language servers.
 
 ## §12.3 — LAPACK, Fortran, and Ada Optimization Signatures
 

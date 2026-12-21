@@ -124,9 +124,9 @@ define report(out @Writer, name []u8, n usize, secs f64) {
 
 There is no place for the type and the conversion to disagree.
 
-## §3.7 — No Format Language
+## §3.7 — A Format Language That Is Checked
 
-`printf` reads a little program, the format string, while your program runs, and trusts that the arguments match. C4 writes typed values one after another. It takes a few more keystrokes, it cannot mismatch, and only the conversions you use are linked.
+A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use.
 
 ## §3.8 — The printf and scanf Families
 
@@ -134,11 +134,11 @@ These are two families and one design: a string of codes that says what types th
 
 The design's weakness is that the codes and the arguments can disagree, and then the program reads whatever happens to be there. Every member of both families inherits that. Compilers warn when the string is written out in the call, and cannot when it arrives at run time.
 
-C4 has no codes. The type of a value chooses how it is written, and the type you ask for chooses how text is read.
+C4 checks the codes, and gives every type its own `fmt` and `scan`: the type of a value knows how it is written, and the type you ask for chooses how text is read.
 
 | C | C4 | What the types change |
 |---|---|---|
-| `printf`, `fprintf`, `dprintf` | `out.put`, `x.fmt(@out)` | each value is written by its own type, so it cannot be misread |
+| `printf`, `fprintf`, `dprintf` | `printf`, `out.put`, `x.fmt(@out)` | codes are checked against the arguments, so no value is misread |
 | `sprintf`, `snprintf`, `asprintf` | `fmt` into `[..N]byte` | `N` is worked out from the type; nothing is cut off unnoticed |
 | `vprintf`, `vsnprintf` | none needed | no argument list whose types are unknown |
 | `scanf`, `fscanf`, `sscanf` | `T.scan(text)` | returns the value and how far it read, or what went wrong |
@@ -169,8 +169,8 @@ match (u16.scan(arg)) {
 **Watch for:**
 
 - Input that C accepted by accident is now refused. Find out whether anyone relied on it.
-- A format string becomes several calls, in the same order as the text.
-- Padding and base are properties of a type, not letters in a string.
+- A format string may stay, now checked, or become several calls in the same order as the text.
+- Padding and base can belong to a type, as well as to a code in a string.
 
 <!-- web-nav-bot -->
 ---

@@ -93,10 +93,10 @@ define lock_down() {
 
 Call them early: after the program has opened what it needs, and before it reads anything a stranger sent. libc4 provides these two where the system has them. Where it does not, using them is an error when you build, so nobody ships a program that only seems to be confined.
 
-A program meant for several systems says what to do where the calls are missing. `defined()` asks whether a name exists, and `compile_when` reads both branches but looks up the names in only the one that applies. The dropped branch leaves nothing in the program.
+A program meant for several systems says what to do where the calls are missing. `defined()` asks whether a name exists, and `compt_when` reads both branches but looks up the names in only the one that applies. The dropped branch leaves nothing in the program.
 
 ```c4
-compile_when (defined(pledge) and defined(unveil)) {
+compt_when (defined(pledge) and defined(unveil)) {
     define confine() {
         lock_down();                 // as above
     }

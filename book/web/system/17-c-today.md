@@ -96,7 +96,7 @@ The growable array does its own arithmetic and reports when it cannot grow. The 
 | Errors reported in a global, `errno` | a failure you ignore looks exactly like success |
 | Strings end at a zero byte | every length is a search; every copy can run over |
 | `atoi` | cannot report failure at all |
-| `printf` format strings | a small second language, run while your program runs |
+| `printf` format strings | nothing holds the arguments to what the string says |
 | Hidden saved state (`strtok`) | two users at once corrupt each other |
 | **Locale** (national settings) | the same input reads differently on another machine |
 | Saving a file with `rename` | can come back empty after a power cut |
