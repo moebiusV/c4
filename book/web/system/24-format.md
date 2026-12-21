@@ -29,7 +29,7 @@ sum(int *v, int n)
 
 The compiler sees one function. People see two, and when an editor turns one into the other the change history shows every line altered, hiding the one that mattered. Formatters for C exist, with dozens of settings, so the argument moves into the settings file.
 
-Go ended it by shipping one formatter with no settings. C4 means to do the same:
+Go ended it by shipping one formatter with no settings. C4 does the same:
 
 ```
 c4 fmt
@@ -53,7 +53,7 @@ define sum(v []i32) i64 {
 }
 ```
 
-A compiler throws comments away; they mean nothing to the machine. A formatter must not. The grammar therefore has to carry each comment along with the line it belongs to. Today's core grammar skips them, so this comes first.
+A compiler throws comments away; they mean nothing to the machine. A formatter must not. The grammar therefore carries each comment along with the line it belongs to.
 
 ## §27.4 — Linting Comes With It
 

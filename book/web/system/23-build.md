@@ -43,12 +43,12 @@ With C4's own runtime, or none, that is the whole job: there is no second toolch
 
 ## §26.3 — When You Need a Build File
 
-Generated sources, a C library to link, two programs from one tree: these need saying. The build file is written in C4 and run by the compiler, so there is no second language to learn. It describes **steps** and which steps need which; steps that do not need each other run at the same time. The names below are a sketch.
+Generated sources, a C library to link, two programs from one tree: these need saying. The build file is written in C4 and run by the compiler, so there is no second language to learn. It describes **steps** and which steps need which; steps that do not need each other run at the same time.
 
 ```c4
 define build(b @Build) {
-    lib  := b.library("buf", "buf.c4");
-    prog := b.program("prog", "main.c4");
+    let lib  := b.library("buf", "buf.c4");
+    let prog := b.program("prog", "main.c4");
     prog.needs(lib);
 }
 ```

@@ -180,10 +180,11 @@ match (open_at(dir, name, Read)) {
             match (src.line()) {
                 Data(text) => handle(text),
                 End        => { break; },
-                TooLong    => { return report_long(); },
-                Failed(e)  => { return report(e); },
+                TooLong    => { src.close(); return report_long(); },
+                Failed(e)  => { src.close(); return report(e); },
             }
         }
+        src.close();
     },
 }
 ```

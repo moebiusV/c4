@@ -19,7 +19,7 @@ Several of C's headers exist to patch over something the language lacks. When th
 | `limits.h`, `float.h` | questions asked of the type | `where` states a range and is checked |
 | `stddef.h`, `NULL`, `offsetof` | optional values; layout questions | no null that is also a pointer |
 | `stdalign.h`, `stdnoreturn.h` | `align(N)`, `never` | part of the type |
-| `errno.h` | `tunion` results | see the first chapter |
+| `errno.h` | `tunion` results | see Chapter 2 |
 
 ## §15.2 — Checks, Jumps and Variable Arguments
 

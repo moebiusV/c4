@@ -90,7 +90,7 @@ concurrency and reflection.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-14-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, forbidden C traps, and CLI inspection tools.
+**[Quick Reference Card: C4 for C Programmers](the-c4-programming-language.html#ch-14-quick-reference)**: Back-of-book C-to-C4 quick reference card: side-by-side translation table, 15-tier precedence ladder, five type axes, desugaring cheat sheet, and forbidden C traps.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 

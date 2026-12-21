@@ -426,7 +426,7 @@ A **JIT** (just-in-time compiler) writes instructions while the program runs, an
 
 None of this makes a JIT impossible. It makes one that was written with other systems in mind fail, sometimes only when the program is moved to another disk.
 
-C4 is compiled ahead of time and meets none of these. Where a program needs `eval`, it gets an interpreter, which reads instructions as data and writes none.
+C4 compiles ahead of time and meets none of these; even `eval` stays an interpreter.
 
 ## §1.18 — What C4 Adds
 

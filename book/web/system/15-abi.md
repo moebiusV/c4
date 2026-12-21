@@ -188,9 +188,9 @@ Because `.c4.iface` is a persisted, machine-readable build artifact rather than 
    $ c4 explain fn parse_packet
    symbol:    parse_packet  (extern "C", SysV AMD64 psABI)
    src-hash:  0x9a41e0c2   abi-hash: 0x3b77d410
-   params:    raw    ([]u8)  -> rdi (ptr), rsi (len)
-              limit  (usize) -> rdx
-   return:    ParseResult    -> sret in rcx (24B, 2B pad @ +2)
+   params:    raw    ([]u8)  -> rsi (ptr), rdx (len)
+              limit  (usize) -> rcx
+   return:    ParseResult    -> sret in rdi (24B, 2B pad @ +2)
    clobbers:  rax rcx rdx rsi rdi r8-r11
    dual-body: .text.c4.parse_packet (rax/rdx/r8; static callers)
    ```

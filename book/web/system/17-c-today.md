@@ -53,9 +53,11 @@ The standard repairs have traps of their own. `strncpy` may leave the result wit
 
 ```c4
 define greet(name []u8) {
-    var buf [..16]u8 := "";
-    buf.append("Hello, ");
-    buf.append(name);        // does not fit: a stated failure
+    var buf [..16]u8 := "Hello, ";
+    match (buf.append(name)) {
+        Ok     => show(buf),
+        NoRoom => show_short(),   // does not fit: a stated failure
+    }
 }
 ```
 

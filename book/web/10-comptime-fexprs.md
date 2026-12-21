@@ -21,7 +21,7 @@ Whenever a named `const` governs an `if`, an `and`/`or` short-circuit, or a `mat
 - Zero static data or retained string literals emitted.
 - **Zero undefined linker symbol references** from the dead branch.
 
-Crucially, ordinary statement-level `if (DEBUG)` **still type-checks both branches**, which stops `DEBUG` and feature-flagged code from silently rotting behind `#ifdef` walls. And because compiled modules carry and hash their constant values, imported constants trigger guaranteed DCE across module boundaries too. `c4 explain` reports every eliminated region:
+Ordinary statement-level `if (DEBUG)` **still type-checks both branches**, which stops `DEBUG` and feature-flagged code from silently rotting behind `#ifdef` walls. And because compiled modules carry and hash their constant values, imported constants trigger guaranteed DCE across module boundaries too. `c4 explain` reports every eliminated region:
 
 ```c
 // Standard C: #ifdef hides dead branch from compiler -> rots!
@@ -92,7 +92,7 @@ define pow_typed(base T, exp T) T where T is numeric {
 }
 ```
 
-In August 2026, the C4 project also studied modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compile_` spellings.
+C4 also adopts modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compile_` spellings.
 
 ## §10.3 — Three-Level Inlining Policy
 
