@@ -9,7 +9,7 @@ Several of C's headers exist to patch over something the language lacks. When th
 | C | C4 | What the types change |
 |---|---|---|
 | `stdbool.h` | `bool` | built in |
-| `stdint.h`, `inttypes.h` | `u8` to `u64`, `usize` | no format macros, since no format strings |
+| `stdint.h`, `inttypes.h` | `u8` to `u64`, `usize` | no format macros: the compiler knows each argument's type |
 | `limits.h`, `float.h` | questions asked of the type | `where` states a range and is checked |
 | `stddef.h`, `NULL`, `offsetof` | optional values; layout questions | no null that is also a pointer |
 | `stdalign.h`, `stdnoreturn.h` | `align(N)`, `never` | part of the type |
