@@ -88,7 +88,7 @@ let col_means []f64 := sum(matrix_m, axis: rows) / n;
 
 ## §9.3 — Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
-Many real systems loops compute three or four aggregates in one pass (min, max, sum, count) where nested `fold` tuples become unreadable. C4 adopts an Awk/Racket-inspired **`for ... fold`** accumulation loop:
+Many real systems loops compute three or four aggregates in one pass (min, max, sum, count) where nested `fold` tuples become unreadable. C4 adopts Racket's **`for ... fold`** accumulation loop, for the running totals an Awk program keeps:
 
 ```c
 // Standard C: multi-var loop (no outer-write guard)
@@ -194,7 +194,7 @@ define fsm_step(st State, input []u8, pos usize) Result {
 }
 ```
 
-**Where these forms come from.** `reject` is newLISP's `clean`, and `for ... fold` comes from Awk and Racket. For the rest:
+**Where these forms come from.** `reject` is newLISP's `clean`, and `for ... fold` is Racket's `for/fold`, used for the running totals an Awk program keeps. For the rest:
 
 | C4 form | Elsewhere | What C4 does with it |
 |---|---|---|

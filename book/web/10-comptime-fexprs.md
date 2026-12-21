@@ -92,7 +92,7 @@ define pow_typed(base T, exp T) T where T is numeric {
 }
 ```
 
-C4 also adopts modal logic notation from Davies and Pfenning's *A Modal Analysis of Staged Computation* (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"): **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compt_` spellings.
+C4 also adopts modal logic notation (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"), with `□` as in Davies and Pfenning's *A Modal Analysis of Staged Computation* and its dual `◇` as in Pfenning and Davies's *A Judgmental Reconstruction of Modal Logic*: **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compt_` spellings.
 
 ## §10.3 — Three-Level Inlining Policy
 
