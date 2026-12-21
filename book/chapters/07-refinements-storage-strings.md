@@ -105,12 +105,14 @@ define fill(buf @[16]u8) { ... }   // buf.len = 16 stays in type
 
 // Pinned bounded buffer: never reallocates -> ptr stays valid
 var small [..16]u8 := {};
+small.push(0x41);
 let p0 @u8 := @small[0];
 small.push(0x42);             // OK: `small` is pinned
 use(!p0);
 
 // Movable heap buffer: iterator invalidation caught statically!
 var vec [..]u8 in heap := {};
+vec.push(0x41);
 let vp @u8 := @vec[0];
 vec.push(0x42);               // ERROR: `vec` is movable!
 ```
