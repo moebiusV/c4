@@ -181,11 +181,13 @@ var owned   String          := "ready";       // heap allocated
 
 ## §7.6 — Writing Strings Down
 
-A plain `"..."` is the C string you know: raw bytes, with UTF-8 typed straight in if you like. `\xHH` is exactly one byte. `\uHHHH`, `\u{...}` and `\N{EM DASH}` write a character as its UTF-8 bytes. A literal that parses as UTF-8 is a `str`; one that does not, such as `"\xE9"`, is promoted to raw bytes, `[N]byte`.
+A plain `"..."` is a byte string, the C string you know, with UTF-8 typed straight in if you like. `\xHH` is exactly one byte. `\uHHHH`, `\u{...}` and `\N{EM DASH}` write a character as its UTF-8 bytes. A literal that parses as UTF-8 is a `str`; one that does not, such as `"\xE9"`, is promoted to plain bytes, `[N]byte`.
 
 When you want a promise, write `u"..."`: it is checked while compiling, and anything that is not valid Unicode is an error. The declared type names the encoding, UTF-8, UTF-16 or UTF-32, and UTF-8 applies where none is named.
 
 Python contributes two forms. Triple quotes run over several lines, and the indentation of the closing quotes is removed from every line, so the text can sit at the code's own indentation. The `r` prefix switches escapes off.
+
+To put three quotes inside an ordinary triple-quoted string, write `\"""`. A raw string has no escapes, so it counts quotes instead, as C# does: open with four or more and it closes only at the same number. Text that begins or ends with a quote goes on its own lines.
 
 ```c4
 let usage := """
@@ -193,6 +195,9 @@ let usage := """
       -v   say more
     """;                  // indented 0 and 2
 let path  := r"C:\new\table\";  // no escapes
+let doc   := r""""
+    Python writes """ around these.
+    """";
 ```
 
 A single quote still means one character, as in C, and an unknown escape such as `\q` is a compile error.
