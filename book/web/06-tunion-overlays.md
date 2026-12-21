@@ -10,7 +10,7 @@
 
 ## §6.1 — Keeping Early C's Power Without Its Footguns
 
-Before strict aliasing arrived in ANSI C, earliest C (Research Unix V4, V5, and V6) handed systems programmers a remarkable tool: you could lay multiple structured faces directly over the same bytes with zero copies, read shared header fields straight off a buffer pointer, pack tag bits inside an existing control word, or, from V6 on, view an IEEE float as a 32-bit integer word.
+Before strict aliasing arrived in ANSI C, earliest C (Research Unix V4, V5, and V6) handed systems programmers a remarkable tool: you could lay multiple structured faces directly over the same bytes with zero copies, read shared header fields straight off a buffer pointer, pack tag bits inside an existing control word, or view an IEEE float as a 32-bit integer word.
 
 Earliest C had real footguns: flat global struct-member namespaces (where `0177770->r` worked on an arbitrary integer), silent wrong-face reads when a manual tag drifted out of sync with a `union`, and later C/C++ active-member UB that let optimizers miscompile union punning altogether.
 
