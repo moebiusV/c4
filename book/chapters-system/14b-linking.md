@@ -290,6 +290,8 @@ Six arguments go in registers, in a fixed order, and the seventh goes on the **s
 | 64-bit Arm | `x0` to `x7` | `x0` | `x19` to `x29` |
 | RISC-V | `a0` to `a7` | `a0` | `s0` to `s11` |
 
+The result register once did a trick of its own. In the oldest C on the PDP-11 a bare `return;` left `r0` alone, so a function that ended by calling another and returning bare passed that function's result to its caller. Volume 1 tells the story with the special forms.
+
 The ABI says more than this: the size and alignment of every type, how a structure is laid out, how a large result is returned, how names are spelled in the symbol table, and how to ask the kernel for service. It is why a program can be built from several languages at once, and why an object file from one system is useless on another with the same processor. When the two sides disagree, the linker does not notice. What C4 does about that is {{c:id01100}}.
 
 ## {{s:id23107}} — a.out, COFF and ELF

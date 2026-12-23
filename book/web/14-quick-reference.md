@@ -38,6 +38,9 @@ Keep this sheet beside your keyboard when reading or writing **C4**. Everything 
 | Patterns and formatting | library calls, `printf` | `regex { }`, `fmt { }` with `\{x:codes}`, `sql { }`, `printf` |
 | Conditional compile | `#ifdef DEBUG` (rots unused arm) | `if (DEBUG)` (guaranteed DCE) or `compt_when` |
 | Inline assembly | `__asm__ volatile("..." : ...)` | `asm (x86_64) { ... } else { ... }` (clobbers inferred!) |
+| Compiler IR | none | `asm (pcc)`, `asm (gcc)`, `asm (llvm)` |
+| New kind of statement | `#define` macro | `operative` with `operand<T>` parameters |
+| Generated code | `cc -S`, `objdump -d` | `decompile(f, ast)`, `decompile(f, string)` |
 
 ## 2. The Fifteen-Tier Precedence Ladder
 
@@ -121,6 +124,17 @@ if match Ok(fd) := expr { use(fd); }
 xs |> reject(p) |> map(f) |> reduce(+)  // fused single pass
 lazy define gen() yield u64 { ... }     // lazy unfold struct
 ```
+
+## Special Forms
+
+```c4
+operative unless(cond bool, body operand<stmt>) {
+    if (not cond) { eval(body); }
+}
+hbnf { repeat = "repeat" body "until" "(" cond ")" ";" }  // surface syntax
+```
+
+The loops are special forms over `asm`; `break` jumps to the form's `.break` label and `continue` to `.continue` (cf. Chapter 11, page 75).
 
 ## 5. Copy-Paste Idioms Skeleton
 

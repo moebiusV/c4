@@ -18,6 +18,7 @@ C4 follows these principles: **keep the power, fix the footguns, and surrender n
 - The operator precedence ladder is rebuilt from first principles so expressions like `status & READY = READY`, `1 << 4 + 1`, and `0 <= idx < len` mean what every human being thinks they mean.
 - Early C's zero-copy overlays return inside a disciplined `tunion` with optional `layout` clauses, shared headers, and linear `as` views, without bringing back silent wrong-face reads or strict-aliasing UB.
 - We pitched the preprocessor out on its ear. Textual `#include` and `#define` rewrote your source before the compiler ever saw it, one of the most annoying productivity preventers in C, and modules, compile-time evaluation, and guaranteed dead-code elimination now do their jobs inside the language {{c:id01000|cf}}.
+- Special forms, one of the things sorely missed from Lisp, are yours to write. The loops are themselves special forms over assembly, so a new control structure needs no compiler patch and no `call-with-current-continuation` {{c:id01150|cf}}.
 - The compiler's knowledge of calling conventions and registers segues straight into cooperative inline assembly where names are addresses and clobbers (the CPU registers and flags an instruction overwrites) are inferred.
 - When you want to read a global, grab the kernel clock from a signal handler, or write a log line without threading an `Io` capability through forty callers, C4 lets you do it, and makes sure nothing it did is hidden from you.
 

@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — Special Forms: The Piece of Lisp That C Never Had →](10a-special-forms.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
+# Chapter 10 — Killing the Preprocessor: DCE and Comptime
 
 *Footgun solved: The scope-blind textual C preprocessor (`cpp`) (Footgun #4).*
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules).
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms, which get the next chapter to themselves (cf. Chapter 11, page 75).
 
 ## §10.1 — Guaranteed Dead-Code Elimination
 
@@ -116,57 +116,7 @@ inlinable define hint_fn(x i32) i32 { return x + 1; }
 noinline  define cold_log(err i32)  { ... }
 ```
 
-## §10.4 — Special Forms and Hybrid Linkable Fexprs
-
-When we audited the entire Research Unix V7 kernel and userland (plus `pari.h`), roughly 96% of all `#define` macros collapsed cleanly into `const`, `is`, guaranteed-DCE `if`, and mandatory `inline`. The remaining ~3.8% fell into six small, well-understood special-form capabilities:
-1. Struct field / member aliases (`b_actf` aliasing `av_forw`).
-2. Place-yielding lvalue forms (`gel(x, i) := v`).
-3. Conditionally evaluated (call-by-name) arguments, with evaluation mode visible in the signature (for `ASSERT` and `sputc`).
-4. Source-text capture via `intrinsic.source(e)` (replacing Reiser `cpp` stringification in assertions).
-5. Hygienic-by-default binding with explicit capture declarations when referencing caller locals.
-6. Named pattern groups inside `match` (replacing awk's `LEAF`/`UNARY` case-label macros).
-
-For general **operatives / fexprs** (June 2026, drawing on LISP 1.5, John Shutt's Kernel/`$vau`, Nathan Braswell's Kraken online partial evaluator, and Ross Angle's Fexpress binding-time contracts), C4 avoids the false choice between banning dynamic operatives and turning the whole language into a slow interpreter.
-
-Parameter modes form one clean three-point axis: **evaluated `value`**, **`@T` reference**, and **unevaluated `operand<T>`**. Resolvable operatives compile via partial evaluation and binding-time contracts straight down to native machine instructions. Unresolvable dynamic operatives fall into a residual bucket handled by **`eval(term, env_record) -> value`**, where **`eval` is an ordinary library function linked in only when used** (zero bytes in binaries that never need it). Escaping operands carry an explicit first-class `env_record` with known layout (containing only referenced free variables), solving the classic upward-funarg problem (returning an unevaluated expression or closure that still references local variables after the enclosing function's stack frame has exited) with zero dynamic stack peeking:
-
-```c
-// Standard C: cpp stringification + unhygienic macro expansion
-#define ASSERT_EQ(cond) do { \
-    if (!(cond)) panic("failed: " #cond " at " __FILE__); \
-} while (0)
-#define UNLESS(c, body) do { if (!(c)) { body; } } while (0)
-```
-```c4
-// Special form: conditional argument + source-text capture
-operative assert_eq(cond operand<bool>) {
-    if (not eval(cond)) {
-        panic("failed: ", intrinsic.source(cond),
-              " at ", intrinsic.src());
-    }
-}
-
-// Compile-time resolvable operative (0 `eval` linked!):
-operative unless(cond bool, body operand<stmt>) {
-    if (not cond) { eval(body); }
-}
-
-// Sugar (call sites):
-unless (cache.ready) { rebuild_cache(@cache); }
-assert_eq(hdr.version = 4);
-
-// Desugars to (partially evaluated at compile time):
-if (not cache.ready) { rebuild_cache(@cache); }
-if (not (hdr.version = 4)) {
-    panic("failed: ", "hdr.version = 4", " at ", "net.c4:42");
-}
-
-// Dynamic operative: links `eval` only when invoked at runtime
-let thunk := capture(env_record { limit, scale }, body_term);
-let res   := eval(thunk.term, thunk.env);
-```
-
-## §10.5 — Asking a Type About Itself
+## §10.4 — Asking a Type About Itself
 
 C can tell you a few things about a type, each through a different door, and most doors have a strange name on them.
 
@@ -206,12 +156,13 @@ compt_when (defined(O_TMPFILE)) {
 |---|---|---|
 | `compt_if` and its family | D's `static if` and Zig's `comptime` | unmatched branches are parsed, not resolved |
 | Mandatory `inline` | GCC's `always_inline` does the same | failure to inline is an error |
-| Hygienic special forms | Scheme's macros | capture is declared |
 | `typeof()` | GNU C's `__typeof__`, now in C23 | a plain name, called like a function |
 | `defined()` | the C preprocessor's `defined` | asks the compiler about real declarations |
+
+That leaves the last thing programmers asked of `#define`: to invent a statement the language did not have. The preprocessor could only imitate that by pasting text. C4 does it properly, and Chapter 11 is how.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — Special Forms: The Piece of Lisp That C Never Had →](10a-special-forms.html)
 <!-- /web-nav-bot -->

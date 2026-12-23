@@ -17,9 +17,10 @@
 - Chapter 7 — Refinements, Storage, Mobility, and Honest Strings
 - Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras
 - Chapter 9 — Functional Programming Without Hidden Allocation
-- Chapter 10 — Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
-- Chapter 11 — The Representation Floor: Cooperative Inline Assembly
-- Chapter 12 — Modules, Concurrency, and Whole-Program Debuggability
+- Chapter 10 — Killing the Preprocessor: DCE and Comptime
+- Chapter 11 — Special Forms: The Piece of Lisp That C Never Had
+- Chapter 12 — The Representation Floor: Cooperative Inline Assembly
+- Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability
 - Afterword: From Chronicle to Compiler
 - Quick Reference Card: C4 for C Programmers
 

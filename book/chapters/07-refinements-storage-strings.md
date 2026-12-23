@@ -232,6 +232,8 @@ The result always goes somewhere you named, a stream, a buffer or a declared `St
 
 SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound parameter and is never pasted into the statement, so injection cannot be written. Pasting a table or column name takes its own explicit form.
 
+> **Aside: these are special forms.** `regex { }`, `fmt { }`, `sql { }` and `asm { }` are not four exceptions built into the compiler for favoured languages. C4 has special forms, as Lisp does: each of these is one, with an HBNF grammar for what goes between the braces, and you can write your own. Even the loops are special forms, written over assembly ({{c:id01150|cf}}).
+
 **Where these forms come from.** Few of them are new, and each has been used in earnest somewhere:
 
 | C4 form | Precedent | What C4 does with it |

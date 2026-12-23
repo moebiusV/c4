@@ -1,0 +1,4 @@
+Creation-Date: 2026-12-23
+Last-Modified: 2026-12-23
+Output-Formats:
+Tagline: Special forms as in Lisp: loops written as operatives over asm and IR, new control structures without call/cc, HBNF grammars for little languages, hybrid linkable fexprs, and decompile.

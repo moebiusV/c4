@@ -66,4 +66,6 @@ Most languages wall off high-level types, low-level byte casting, and inline ass
 2. **Views** drop cleanly to zero-copy byte layouts with checked bit compatibility and linear lexical suspension.
 3. **Cooperative `asm`** drops to raw target instructions, sharing the exact same symbol addresses, binary ABI metadata, and compiler-inferred register and effect sets.
 
+Control structures make the same descent: the loops are special forms written over that same `asm`, and a programmer may add more ({{c:id01150|cf}}).
+
 **Where the principles come from.** The governing rule names its own source, standard C. The pseudocode is that in which algorithms are printed in ACM papers. Keeping a type apart from its physical layout has a long history in Ada, whose representation clauses are written separately from the type they describe. The graph queries answer questions that Lisp programmers put to SLIME (`who-calls`, `who-sets`) and Smalltalk programmers put to their browsers (senders, implementors), and C4 puts them to the compiler.

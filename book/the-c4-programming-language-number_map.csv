@@ -64,24 +64,31 @@ id00900,chapter,Functional Programming Without Hidden Allocation,Chapter,Chapter
 id09001,section,Bracketless Generics Bounded by Where,,,arabic,1,§9.1,id00900,id90001
 id09002,section,Core Combinators and Guaranteed Pipeline Fusion,,,arabic,2,§9.2,id00900,id90001
 id09003,section,"Accumulation Loops, Comprehensions, Laziness, and Tail Calls",,,arabic,3,§9.3,id00900,id90001
-id01000,chapter,"Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs",Chapter,Chapter,arabic,10,Chapter 10,,id90001
+id01000,chapter,Killing the Preprocessor: DCE and Comptime,Chapter,Chapter,arabic,10,Chapter 10,,id90001
 id10001,section,Guaranteed Dead-Code Elimination,,,arabic,1,§10.1,id01000,id90001
 id10002,section,Parse-Don't-Resolve Conditionals and Modal Notation,,,arabic,2,§10.2,id01000,id90001
 id10003,section,Three-Level Inlining Policy,,,arabic,3,§10.3,id01000,id90001
-id10004,section,Special Forms and Hybrid Linkable Fexprs,,,arabic,4,§10.4,id01000,id90001
-id10005,section,Asking a Type About Itself,,,arabic,5,§10.5,id01000,id90001
-id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,11,Chapter 11,,id90001
-id12001,section,Crossing the Bridge From ABI to Instructions,,,arabic,1,§11.1,id01200,id90001
-id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§11.2,id01200,id90001
-id12003,section,Names Are Addresses and Effects Are Inferred,,,arabic,3,§11.3,id01200,id90001
-id12004,section,"Scratch Registers, Comptime Immediates, and Calls Inside Assembly",,,arabic,4,§11.4,id01200,id90001
-id12005,section,Intrinsics as Assembly Functions and Additive Clobbers,,,arabic,5,§11.5,id01200,id90001
-id01300,chapter,"Modules, Concurrency, and Whole-Program Debuggability",Chapter,Chapter,arabic,12,Chapter 12,,id90001
-id13006,section,Modules Beside Headers,,,arabic,1,§12.1,id01300,id90001
-id13001,section,A C-Like Module System Without Header Guards,,,arabic,2,§12.2,id01300,id90001
-id13002,section,"LAPACK, Fortran, and Ada Optimization Signatures",,,arabic,3,§12.3,id01300,id90001
-id13005,section,"The Race, in Both Languages",,,arabic,4,§12.4,id01300,id90001
-id13003,section,"Reentrancy, Threading, and the Fifth Type Axis",,,arabic,5,§12.5,id01300,id90001
-id13004,section,Reflection and Compiler-Persisted Codebase Graph Queries,,,arabic,6,§12.6,id01300,id90001
+id10005,section,Asking a Type About Itself,,,arabic,4,§10.4,id01000,id90001
+id01150,chapter,Special Forms: The Piece of Lisp That C Never Had,Chapter,Chapter,arabic,11,Chapter 11,,id90001
+id11501,section,Early C's Bare-Bones Lisp,,,arabic,1,§11.1,id01150,id90001
+id11502,section,The Loops Are Special Forms,,,arabic,2,§11.2,id01150,id90001
+id11503,section,New Control Structures Without call/cc,,,arabic,3,§11.3,id01150,id90001
+id11504,section,Text or Tree: Each Form Has a Grammar,,,arabic,4,§11.4,id01150,id90001
+id11505,section,The Forms the Macros Needed,,,arabic,5,§11.5,id01150,id90001
+id10004,section,Hybrid Linkable Fexprs,,,arabic,6,§11.6,id01150,id90001
+id11506,section,Seeing What a Form Became,,,arabic,7,§11.7,id01150,id90001
+id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,12,Chapter 12,,id90001
+id12001,section,Crossing the Bridge From ABI to Instructions,,,arabic,1,§12.1,id01200,id90001
+id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§12.2,id01200,id90001
+id12003,section,Names Are Addresses and Effects Are Inferred,,,arabic,3,§12.3,id01200,id90001
+id12004,section,"Scratch Registers, Comptime Immediates, and Calls Inside Assembly",,,arabic,4,§12.4,id01200,id90001
+id12005,section,Intrinsics as Assembly Functions and Additive Clobbers,,,arabic,5,§12.5,id01200,id90001
+id01300,chapter,"Modules, Concurrency, and Whole-Program Debuggability",Chapter,Chapter,arabic,13,Chapter 13,,id90001
+id13006,section,Modules Beside Headers,,,arabic,1,§13.1,id01300,id90001
+id13001,section,A C-Like Module System Without Header Guards,,,arabic,2,§13.2,id01300,id90001
+id13002,section,"LAPACK, Fortran, and Ada Optimization Signatures",,,arabic,3,§13.3,id01300,id90001
+id13005,section,"The Race, in Both Languages",,,arabic,4,§13.4,id01300,id90001
+id13003,section,"Reentrancy, Threading, and the Fifth Type Axis",,,arabic,5,§13.5,id01300,id90001
+id13004,section,Reflection and Compiler-Persisted Codebase Graph Queries,,,arabic,6,§13.6,id01300,id90001
 id01400,division,Afterword: From Chronicle to Compiler,,,,,Afterword: From Chronicle to Compiler,,id90001
 id01500,division,Quick Reference Card: C4 for C Programmers,,,,,Quick Reference Card: C4 for C Programmers,,id90001

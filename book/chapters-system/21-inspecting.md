@@ -53,6 +53,8 @@ fused:    fold over xs became one loop
 
 `rdi`, `rsi` and `xmm0` are **registers**, the processor's own few storage places, which on a modern 64-bit PC stand where `r0` to `r5` stood on your PDP-11. The last two lines are what C cannot give you. `calls` lists every library or runtime routine the function reaches for, *including ones that no call in your source mentions*, with the line that caused each.
 
+To read the instructions themselves, ask for them in the program. `decompile(mean, string)` gives the function's assembly as text, and `decompile(mean, ast)` gives the same thing as a tree a program can walk. Add `as: llvm`, `as: gcc` or `as: pcc` to see a compiler's intermediate representation instead. Volume 1 introduces it with the special forms.
+
 ## {{s:id20202}} — What Got Linked, and Why
 
 **Linking** is the step that joins your object files with the library routines they use. The same stored facts answer the question that decides how big a program is:

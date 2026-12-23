@@ -80,12 +80,20 @@ s1:id09001  Bracketless Generics Bounded by Where
 s1:id09002  Core Combinators and Guaranteed Pipeline Fusion
 s1:id09003  Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
-c:id01000  Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs
+c:id01000  Killing the Preprocessor: DCE and Comptime
 s1:id10001  Guaranteed Dead-Code Elimination
 s1:id10002  Parse-Don't-Resolve Conditionals and Modal Notation
 s1:id10003  Three-Level Inlining Policy
-s1:id10004  Special Forms and Hybrid Linkable Fexprs
 s1:id10005  Asking a Type About Itself
+
+c:id01150  Special Forms: The Piece of Lisp That C Never Had
+s1:id11501  Early C's Bare-Bones Lisp
+s1:id11502  The Loops Are Special Forms
+s1:id11503  New Control Structures Without call/cc
+s1:id11504  Text or Tree: Each Form Has a Grammar
+s1:id11505  The Forms the Macros Needed
+s1:id10004  Hybrid Linkable Fexprs
+s1:id11506  Seeing What a Form Became
 
 c:id01200  The Representation Floor: Cooperative Inline Assembly
 s1:id12001  Crossing the Bridge From ABI to Instructions

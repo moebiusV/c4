@@ -110,7 +110,7 @@ None of this is linked into the running program.
 
 ## §25.6 — The Program's Own Map
 
-The compiler also saves a **call graph** (which function calls which) and a record of who reads and writes each shared variable. Questions that cost an afternoon with `grep` become one command: who can reach `flush_log`, who changes `config`, can this signal handler end up allocating memory. The full list is in Volume 1, Chapter 12. The index lives on disk beside your build. It is never part of the program, so asking questions costs the program nothing.
+The compiler also saves a **call graph** (which function calls which) and a record of who reads and writes each shared variable. Questions that cost an afternoon with `grep` become one command: who can reach `flush_log`, who changes `config`, can this signal handler end up allocating memory. The full list is in Volume 1, Chapter 13. The index lives on disk beside your build. It is never part of the program, so asking questions costs the program nothing.
 
 ## §25.7 — When There Is No Runtime
 

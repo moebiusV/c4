@@ -1,8 +1,8 @@
 # The C4 Programming Language
 
-Explosively powerful. Who needs footguns when you have C4? (16 documents)
+Explosively powerful. Who needs footguns when you have C4? (17 documents)
 
-<small>Created: December 2026 · Updated: 2026-12-19</small>
+<small>Created: December 2026 · Updated: 2026-12-23</small>
 
 *The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
@@ -15,8 +15,9 @@ precedence ladder (the crown jewel of the language), syntax ergonomics that earn
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased
 units, and parameterized algebras), zero-hidden-allocation functional combinators, guaranteed
-dead-code elimination and hybrid linkable fexprs, cooperative semantic inline assembly, and modules,
-concurrency and reflection.
+dead-code elimination, special forms as in Lisp (loops built on assembly, new control structures of
+your own, HBNF grammars for little languages, hybrid linkable fexprs), cooperative semantic inline
+assembly, and modules, concurrency and reflection.
 
 ---
 
@@ -24,9 +25,9 @@ concurrency and reflection.
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-19 |
-| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-19 |
-| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-19 |
+| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-23 |
+| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-23 |
+| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-23 |
 
 ## Contents
 
@@ -74,15 +75,19 @@ concurrency and reflection.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 10: Killing the Preprocessor: DCE, Comptime, and Hybrid Fexprs](the-c4-programming-language.html#ch-10-comptime-fexprs)**: Guaranteed dead-code elimination on named constants, parse-don't-resolve compile_ conditionals and modal notation, three-level inlining policy, special forms, and hybrid linkable fexprs.
+**[Chapter 10: Killing the Preprocessor: DCE and Comptime](the-c4-programming-language.html#ch-10-comptime-fexprs)**: Guaranteed dead-code elimination on named constants, parse-don't-resolve compile_ conditionals and modal notation, three-level inlining policy, and questions a type can answer about itself.
+
+<small>Created: 2026-12-10 · Updated: 2026-12-23</small>
+
+**[Chapter 11: Special Forms: The Piece of Lisp That C Never Had](the-c4-programming-language.html#ch-10a-special-forms)**: Special forms as in Lisp: loops written as operatives over asm and IR, new control structures without call/cc, HBNF grammars for little languages, hybrid linkable fexprs, and decompile.
+
+<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
+
+**[Chapter 12: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 11: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
-
-<small>Created: 2026-12-10 · Updated: 2026-12-10</small>
-
-**[Chapter 12: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
+**[Chapter 13: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
