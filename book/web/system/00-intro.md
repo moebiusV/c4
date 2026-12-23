@@ -25,6 +25,14 @@ This volume is written for the same two readers as the first.
 3. **No runtime at all, when you ask for none,** as programmers of the Ada language can.
 4. **A small language and a large library.** As in early C, what can be a routine is a routine. You pay for what you use and for nothing else.
 
+## What a definition leaves out
+
+It is easy to write a definition of a language that looks complete and cannot run. The famous one is Lisp's: half a page in the Lisp 1.5 manual, Lisp written in Lisp, which Alan Kay called the "Maxwell's Equations of Software". Kragen Sitaker translated it into a low-level language and reported, in the notes to his tiny language StoneKnifeForth, that "about half of the code is devoted to things outside of the scope of the metacircular interpreter". His list has memory management, the order in which arguments are evaluated, control flow, how atoms and pairs are represented, parsing, type testing, calls and returns, tail calls and the scope of names. A definition written in the thing it defines can pass over every one of them, because the reader is assumed to have them already. His answer was a compiler written in its own language, which cannot pass over them: it has to produce the code.
+
+The same holds for any language specification. It must say what it takes to run on real hardware, under a real operating system, with everything else that surrounds a program: how values lie in memory, how functions call each other, what happens before `main` and after it, what a signal does, what the linker is owed. Volume 1 defines C4 by its grammar, which settles what may be written. This volume is about the rest.
+
+The grammar teaches the same lesson in a small way. HyperBNF succeeds where a purely context-free notation fails because it can describe the context too, and keeps the context-free grammars as the easy part of what it does. A definition that leaves the surroundings out is short only until somebody has to build it.
+
 ## Three names to keep apart
 
 **crt0** (C runtime, object zero: an old Unix name) is the startup code, from the moment the kernel hands over control to your `main`, and back out again. **c4rt** is the set of helper routines that the compiler calls on your behalf, the ones you never wrote a call to. **libc4** is the library you call on purpose.

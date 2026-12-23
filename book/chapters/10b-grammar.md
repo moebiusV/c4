@@ -6,7 +6,7 @@
 
 Most languages are defined by a document in English, and each compiler is somebody's reading of it. Where two readers differ, there are two languages. C has shown how this goes: {{c:id00400}} tells of two Unix compilers, both shipped on one system, that parsed the same expression differently.
 
-C4 does not leave the question open. Its grammar is the specification. The grammar is written in HyperBNF, `hbnf` turns it into a parser, and a program is a C4 program when that parser accepts it. Prose explains what the constructs mean; on what may be written, the grammar has the last word, and it cannot drift away from the implementation because the implementation is generated from it.
+C4 does not leave the question open. Its grammar is the specification. The grammar is written in HyperBNF, `hbnf` turns it into a parser, and a program is a C4 program when that parser accepts it. Prose explains what the constructs mean; on what may be written, the grammar has the last word, and it cannot drift away from the implementation because the implementation is generated from it. What a program does when it runs on a real machine under a real system has to be specified as well; that is the business of Volume 2.
 
 Here is the operator ladder of {{c:id00400}}, as the grammar has it:
 
