@@ -57,7 +57,7 @@ operative while(cond operand<bool>, body operand<stmt>) {
 
 `operand<bool>` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
 
-The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 85). A loop written in one of them runs on every processor that back end reaches.
+The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 86). A loop written in one of them runs on every processor that back end reaches.
 
 So a control structure C never had is a few lines of your own. This one tests at the bottom and stops when the test comes true:
 

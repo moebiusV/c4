@@ -84,7 +84,7 @@ assembly, and modules, concurrency and reflection.
 
 <small>Created: 2026-12-23 · Updated: 2026-12-23</small>
 
-**[Chapter 12: The Grammar Is the Standard](the-c4-programming-language.html#ch-10b-grammar)**: The HyperBNF grammar is the specification: the rise and fall of yacc, context introduced in controlled ways, and compact grammars for C++, COBOL and ALGOL 68.
+**[Chapter 12: The Grammar Is the Standard](the-c4-programming-language.html#ch-10b-grammar)**: The HyperBNF grammar is the specification: the rise and fall of yacc, context introduced in controlled ways, and compact grammars for C++, COBOL and ALGOL 68, and every C since 1979 with its preprocessor.
 
 <small>Created: 2026-12-23 · Updated: 2026-12-23</small>
 

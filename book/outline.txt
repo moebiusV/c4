@@ -100,6 +100,7 @@ s1:id11601  One File, No Second Opinion
 s1:id11602  The Rise and Fall of yacc
 s1:id11603  Context, Under Control
 s1:id11604  The Hard Cases
+s1:id11605  Every C Since 1979
 
 c:id01200  The Representation Floor: Cooperative Inline Assembly
 s1:id12001  Crossing the Bridge From ABI to Instructions

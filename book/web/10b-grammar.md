@@ -93,6 +93,23 @@ The test of a notation is the languages that were given up on.
 
 The pay-off is size, and size is what lets a person hold a grammar in mind. The ALGOL 60 Report's BNF has 108 rules; the HyperBNF grammar has 47. GCC 4.0.4's yacc grammar for C has 172 rules; HyperBNF reads the same language in 80. Grammars that short can be read from top to bottom, argued over and amended. That is what a standard is for.
 
+## §12.5 — Every C Since 1979
+
+The oldest test is at home. HyperBNF has a grammar for each dialect of C that had a yacc grammar or a standard to be measured against, each checked with the code or compiler of its own time:
+
+| Grammar | The C it reads | Checked against |
+|---|---|---|
+| `c79` | UNIX/32V: no prototypes, `=+`, an initializer without its `=` | the 32V source tree: all 901 files that preprocess with its headers |
+| `c89` | ISO C90 | `gcc -std=c89 -pedantic-errors` |
+| `c99` | ISO C99 | 1,549 of the 1,580 files gcc accepts; the rest are GNU spellings and one string that is not UTF-8 |
+| `pcc99` | what PCC's yacc grammar reads | gcc and PCC's own grammar |
+| `gnu99` | what GCC 4.0.4's yacc grammar reads | 1,883 of 1,953 files; the rest use features newer than GCC 4.0.4, or are not UTF-8 |
+| `c11` | ISO C11, with the GNU forms system headers use | 2,478 of 2,481 files from Lua, zlib, mbedtls, SQLite, gcc's torture tests and others |
+
+Read in order they are a history of the language. A reader can open `c79` beside `c89` and see what the committee added, rule by rule, in about a hundred lines each.
+
+The preprocessor has a grammar too. `cpp.hbnf` reads C source and rewrites it: a macro is replaced by its body, a false `#if` branch disappears, an `#include` becomes the file's text, and the parser goes on reading the result. The dialect's grammar then reads what is left. It is checked token for token against gcc. It is also an honest picture of where grammar stops: the rules are about 200 lines, and the work of macro expansion is some 1,200 lines of C that the rules call. C4 has no preprocessor, but it must still read the C that has one, and these grammars are how C source is read to be turned into C4.
+
 **Where these ideas come from.**
 
 | Idea | Source | What HyperBNF does with it |

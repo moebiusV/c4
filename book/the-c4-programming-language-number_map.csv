@@ -82,6 +82,7 @@ id11601,section,"One File, No Second Opinion",,,arabic,1,§12.1,id01160,id90001
 id11602,section,The Rise and Fall of yacc,,,arabic,2,§12.2,id01160,id90001
 id11603,section,"Context, Under Control",,,arabic,3,§12.3,id01160,id90001
 id11604,section,The Hard Cases,,,arabic,4,§12.4,id01160,id90001
+id11605,section,Every C Since 1979,,,arabic,5,§12.5,id01160,id90001
 id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,13,Chapter 13,,id90001
 id12001,section,Crossing the Bridge From ABI to Instructions,,,arabic,1,§13.1,id01200,id90001
 id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§13.2,id01200,id90001
