@@ -44,7 +44,7 @@ Then the big compilers walked away from it. GCC replaced its C++ grammar with a 
 - yacc builds a table-driven machine that looks one token ahead. When a grammar does not fit, it reports a *shift/reduce conflict* between states you never wrote, not a mistake in a rule you did.
 - The words are split off into a second tool, `lex`, with its own notation.
 - Real languages depend on context. In C, `a * b;` declares a pointer if `a` names a type and multiplies otherwise. The cure was the *lexer hack*: the parser's actions filled a symbol table and the lexer read it to decide what kind of token a name was, a back channel the grammar never mentioned.
-- The grammar became a program. Once the meaning lived in the C actions, the file could not be read as a definition, nor used by any other tool.
+- Context had nowhere to go but the C actions, so part of what the language accepted was written only there, out of sight of the rules and of any other tool.
 
 So the grammar in the back of the language manual and the parser inside the compiler went their separate ways, and the grammar stopped being a standard of anything.
 
@@ -108,7 +108,7 @@ The oldest test is at home. HyperBNF has a grammar for each dialect of C that ha
 
 Read in order they are a history of the language. A reader can open `c79` beside `c89` and see what the committee added, rule by rule, in about a hundred lines each.
 
-The preprocessor has a grammar too. `cpp.hbnf` reads C source and rewrites it: a macro is replaced by its body, a false `#if` branch disappears, an `#include` becomes the file's text, and the parser goes on reading the result. The dialect's grammar then reads what is left. It is checked token for token against gcc. It is also an honest picture of where grammar stops: the rules are about 200 lines, and the work of macro expansion is some 1,200 lines of C that the rules call. C4 has no preprocessor, but it must still read the C that has one, and these grammars are how C source is read to be turned into C4.
+The preprocessor has a grammar too. `cpp.hbnf` reads C source and rewrites it: a macro is replaced by its body, a false `#if` branch disappears, an `#include` becomes the file's text, and the parser goes on reading the result. The dialect's grammar then reads what is left. It is checked token for token against gcc. It also shows HyperBNF used as it is meant to be, with rules and native code interleaved: the rules recognize, C does the computing, such as the arithmetic of `#if`, and each is written in whichever makes the whole shorter. The measure is the total number of lines, and the whole preprocessor is about 1,400. C4 has no preprocessor, but it must still read the C that has one, and these grammars are how C source is read to be turned into C4.
 
 **Where these ideas come from.**
 
