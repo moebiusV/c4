@@ -19,8 +19,9 @@
 - Chapter 9 — Functional Programming Without Hidden Allocation
 - Chapter 10 — Killing the Preprocessor: DCE and Comptime
 - Chapter 11 — Special Forms: The Piece of Lisp That C Never Had
-- Chapter 12 — The Representation Floor: Cooperative Inline Assembly
-- Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability
+- Chapter 12 — The Grammar Is the Standard
+- Chapter 13 — The Representation Floor: Cooperative Inline Assembly
+- Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability
 - Afterword: From Chronicle to Compiler
 - Quick Reference Card: C4 for C Programmers
 

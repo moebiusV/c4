@@ -30,6 +30,8 @@ Reinventing syntax for solved problems burns human memory and stalls implementat
 
 This governing rule also collapses the bootstrap problem: Core C4 parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
 
+The grammar is more than a bootstrap convenience. It is the standard: what C4's HyperBNF grammar accepts is C4 ({{c:id01160|cf}}).
+
 ## {{s:id02004}} — Zero Undefined Behavior Means Hardware Honesty
 
 "Zero undefined behavior" in C4 is a hardware-honest contract, not a promise to turn C into a managed sandbox:

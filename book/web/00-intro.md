@@ -20,6 +20,7 @@ This book documents a different path. The research effort behind it started from
 
 C4 follows these principles: **keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.**
 
+- The language is defined by its grammar. C4's HyperBNF grammar is the specification, and the parser is generated from it (cf. Chapter 12, page 81).
 - Every fact about physical representation (bit width, byte order, alignment, overflow policy, rounding mode, storage location) belongs in the type, knowable on demand without forcing noise onto every line.
 - The operator precedence ladder is rebuilt from first principles so expressions like `status & READY = READY`, `1 << 4 + 1`, and `0 <= idx < len` mean what every human being thinks they mean.
 - Early C's zero-copy overlays return inside a disciplined `tunion` with optional `layout` clauses, shared headers, and linear `as` views, without bringing back silent wrong-face reads or strict-aliasing UB.

@@ -14,6 +14,7 @@ Where the C4 specification is silent, standard C semantics win; where the C4 spe
 
 ## Key Properties
 
+- **The grammar is the standard:** C4 is defined by its [HyperBNF](https://github.com/moebiusV/hbnf) grammar, and parsers are generated from that file, not written from a description of it.
 - **Representation vs. logic split:** Representation lives in type adjectives (`u16 be`, `u32 le`, `packed`, `align(N)`, `wrap`/`nowrap`/`sat`/`trap`, `view`, `in heap | static | arena(e)`); logical constraints live in refinement types (`type Pct is u8 nowrap where self in 0..100`) and tagged sum types (`tunion` with exhaustive `match`).
 - **Repaired operator & precedence ladder:** Monotonic precedence from tight unary (`~`, `not`, `@`, `!`, `-`, `+`: including `-3^2 = (-3)^2 = 9`), right-associative exponentiation (`^`), shifts (`<<`, `>>`) at the exponent tier, multiplicative, additive, bitwise (`&`, `#`/`⊕`, `|`) *above* comparison, chainable comparisons (`=`, `<>`/`≠`, `<`, `<=`/`≤`, `>`, `>=`/`≥`, `in`), logical keywords (`and`, `xor`, `or`), and right-associative assignment/mini-folds (`:=`/`←`, `+=`, `^=`, `#=`). No `==`, no `?:`, no comma operator.
 - **Structural compile-time:** Replaces C's textual preprocessor with `□`-marked compile-time evaluation and parse-don't-resolve conditionals (`□if`, `□when`), plus `◇` operatives.
@@ -29,7 +30,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ### Volume 1: The C4 Programming Language
 
-[**Web Contents**](book/web/) · 109-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
+[**Web Contents**](book/web/) · 113-page [**PDF**](book/the-c4-programming-language.pdf) · [**PDF with covers**](book/the-c4-programming-language-full.pdf) · [**HTML**](book/the-c4-programming-language.html)
 
 - [Introduction: Where Did the Fun and Power Go?](book/web/00-intro.html)
 - [Chapter 1 — The Twelve Footguns of C](book/web/01-twelve-footguns.html)
@@ -43,8 +44,9 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 - [Chapter 9 — Functional Programming Without Hidden Allocation](book/web/09-functional.html)
 - [Chapter 10 — Killing the Preprocessor: DCE and Comptime](book/web/10-comptime-fexprs.html)
 - [Chapter 11 — Special Forms: The Piece of Lisp That C Never Had](book/web/10a-special-forms.html)
-- [Chapter 12 — The Representation Floor: Cooperative Inline Assembly](book/web/11-inline-asm.html)
-- [Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability](book/web/12-modules-concurrency-debug.html)
+- [Chapter 12 — The Grammar Is the Standard](book/web/10b-grammar.html)
+- [Chapter 13 — The Representation Floor: Cooperative Inline Assembly](book/web/11-inline-asm.html)
+- [Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability](book/web/12-modules-concurrency-debug.html)
 - [Afterword: From Chronicle to Compiler](book/web/13-afterword.html)
 - [Quick Reference Card: C4 for C Programmers](book/web/14-quick-reference.html)
 
@@ -86,7 +88,7 @@ Written for a first-year computer science student and for a PDP-11 programmer ar
 
 ## Repository Layout
 
-- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (109 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (118 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
+- [`book/`](book/): the two books, built with `buildabook`: source chapters, Typst templates and linked GitHub Pages chapters. Volume 1, ***The C4 Programming Language*** (113 pages): [web](book/web/), [PDF](book/the-c4-programming-language.pdf), [HTML](book/the-c4-programming-language.html). Volume 2, ***Using C4 on a POSIX System*** (118 pages): [web](book/web/system/), [PDF](book/using-c4-on-a-posix-system.pdf), [HTML](book/using-c4-on-a-posix-system.html).
 - [`ROADMAP.md`](ROADMAP.md): phased plan from spec & HBNF grammar through HBNF Tier-2 lowering and the LLVM backend.
 - [`spec/`](spec/): canonical language specification and provenance:
   - [The specification](spec/c4-v4.md): **canonical unified specification (Revision 4.0)**: single authoritative spec integrating all settled rulings, the precedence ladder, disciplined early-C `tunion` overlays, restored §13 Linkage, guaranteed DCE, C-like modules, number tower / COBOL `PIC` / units / algebras, combinators, reentrancy/SMP, `c4ver`, and open design choices.

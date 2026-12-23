@@ -96,7 +96,7 @@ The quarrel is only with capturing the continuation behind the program's back.
 
 ## {{s:id11504}} — Text or Tree: Each Form Has a Grammar
 
-A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4's own grammar is written.
+A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined ({{c:id01160|cf}}).
 
 The block that holds a grammar is a special form too, `hbnf { }`, or in full `hyperbnf { }`. The rule named for an operative gives the form its surface syntax, and the names in the rule are its parameters:
 

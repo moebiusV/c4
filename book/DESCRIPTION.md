@@ -8,7 +8,8 @@ of low-level fun and power under weaponized undefined behavior and nanny-languag
 the book catalogs the twelve structural footguns of C, sets out seven founding principles, and walks
 chapter by chapter through every mechanism C4 introduces to fix C without surrendering the machine.
 
-Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator
+C4 is defined by its HyperBNF grammar: the grammar is the standard, and the book tells how that became
+practical again after yacc. Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator
 precedence ladder (the crown jewel of the language), syntax ergonomics that earn their keep,
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased

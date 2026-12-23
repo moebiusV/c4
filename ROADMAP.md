@@ -8,6 +8,7 @@
 
 ## Phase 0 — Core C4 Spec & Executable HBNF Grammar *(Current)*
 
+- [ ] Make the grammar the specification in fact (the author, 2026-12-23): every form in the spec and the books accepted by `grammars/`, and nothing else.
 - [x] Consolidate the entire C4 design chronicle, restored §13 Linkage, disciplined early-C `tunion` overlays, and all May–December 2026 rulings into one canonical specification ([`spec/c4-v4.md`](spec/c4-v4.md)) and remove all superseded pre-v4 drafts.
 - [x] Author initial Core C4 HBNF grammar ([`grammars/c4-core.hbnf`](grammars/c4-core.hbnf) + [`grammars/c4-core-words.hbnf`](grammars/c4-core-words.hbnf)) evolved directly from C99 with C4's settled precedence ladder, adjectives, `tunion` + `layout` overlays, `match`, `let`/`var`/`const`, `progn` blocks, and loops.
 - [x] Settle the four load-bearing Phase-0 surface choices (mandatory `;`, C-derived `struct`/`union`/`enum`/`tunion` with Plan 9 anonymous headers, C-derived loops + `for...fold`/`for...yield`, and `(T){ ... }` compound-literal constructors).

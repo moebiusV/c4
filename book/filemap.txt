@@ -13,6 +13,7 @@ id00800:08-number-stack.md
 id00900:09-functional.md
 id01000:10-comptime-fexprs.md
 id01150:10a-special-forms.md
+id01160:10b-grammar.md
 id01200:11-inline-asm.md
 id01300:12-modules-concurrency-debug.md
 id01400:13-afterword.md

@@ -1,16 +1,16 @@
 <!-- web-nav-top -->
-[← Chapter 12 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
+[← Chapter 13 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability
+# Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability
 
 *Footguns solved: Textual `#include` and header guards (Footgun #4), overloaded `volatile` and fragile reentrancy (Footgun #12), and spooky action at a distance.*
 
 A systems language does not live inside one source file. Real programs span dozens of modules, link against Fortran/LAPACK and C libraries, run across multiple cores and signal handlers, and get debugged at two in the morning when an unexpected write corrupts shared state. This chapter ties together C4's module system, its whole-program optimization signatures, its concurrency axis, and its compiler-persisted debuggability.
 
-## §13.1 — Modules Beside Headers
+## §14.1 — Modules Beside Headers
 
 A header is pasted into every file that includes it, and each file compiles the text again. A macro defined before the `#include` can change what the header means, so the same header may describe two different things in one program.
 
@@ -43,7 +43,7 @@ pub define push(s @Stack, v i32) bool {
 
 The C program may change `depth` behind the library's back, because C makes it choose between showing the fields and forbidding local variables of the type. The C4 module is compiled once; `opaque` exports the size, so a caller can declare a `Stack`, and hides the fields.
 
-## §13.2 — A C-Like Module System Without Header Guards
+## §14.2 — A C-Like Module System Without Header Guards
 
 C4 replaces `#include`, header guards, and repeated header parsing with a clean **C-like module system** synthesizing the proven ideas of Modula-2, Ada, and SML (originally prototyped in our February 2026 newLISP module paper and refined in September 2026):
 
@@ -81,7 +81,7 @@ Five discipline rules keep builds fast and predictable:
 4. **No hidden module initialization (`Pure`/`Preelaborate`):** File-scope initializers must be constant or link-time expressions, eliminating C++'s static initialization order fiasco.
 5. **Headerless binary import and LSP (Language Server Protocol, powering IDE autocomplete and go-to-definition) single-pass guarantee:** A binary that comes without headers is imported by its path and extension, as in `import "path/lib.a"` (with explicit link-name clauses on `pub` for V7 8-character `a.out` symbols or Fortran trailing underscores). Module-level `compt_if` branches must export identical interfaces, guaranteeing single-pass name resolution for language servers.
 
-## §13.3 — LAPACK, Fortran, and Ada Optimization Signatures
+## §14.3 — LAPACK, Fortran, and Ada Optimization Signatures
 
 Fortran, COBOL, Ada, and Dennis Ritchie's PDP-11 compiler each beat modern C on specific workloads because their signatures communicate aliasing, purity, and stride facts that C's pointer model threw away. C4 exposes every one of those contracts directly in the signature and persists them inside `.c4.iface`, giving **whole-program optimization across `.a` archives without LTO (Link-Time Optimization, re-optimizing all object files together during linking)**:
 
@@ -118,7 +118,7 @@ var x aliased i32 := 1;       // Ada rule: @x requires `aliased`
 var reg_only  i32 := 2;       // non-escaping -> free register
 ```
 
-## §13.4 — The Race, in Both Languages
+## §14.4 — The Race, in Both Languages
 
 Two processors that add to one variable at the same time can lose a count. Each reads the old value, each adds one, each writes. Two additions happened and the variable rose by one. This is a **data race**.
 
@@ -145,7 +145,7 @@ define serve() {
 
 **From 1979:** with one processor you protected a variable by raising the processor priority with `spl7()`, so that no interrupt could arrive. That does not stop a second processor, and there now is one, and usually many more.
 
-## §13.5 — Reentrancy, Threading, and the Fifth Type Axis
+## §14.5 — Reentrancy, Threading, and the Fifth Type Axis
 
 C waited thirty-eight years for a memory model, leaving `errno`, `strtok`, `fork`+threads, and `volatile` as permanent reentrancy hazards. C4 addresses SMP (Symmetric Multiprocessing, multi-core shared-memory CPUs) concurrency cleanly from day one via **Axis 5 (`sync` / sharedness)**:
 1. **`local` (default, thread-private), `shared` (requires synchronization), `atomic`, and `mmio`** sit explicitly on the type.
@@ -195,7 +195,7 @@ pub signal_safe define ring_try_push(
 }
 ```
 
-## §13.6 — Reflection and Compiler-Persisted Codebase Graph Queries
+## §14.6 — Reflection and Compiler-Persisted Codebase Graph Queries
 
 Finally, C4 delivers on both halves of transparency: runtime reflection and whole-codebase debuggability.
 
@@ -250,5 +250,5 @@ You keep full authority over the machine, and you can trace every incoming edge 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 12 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
+[← Chapter 13 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
 <!-- /web-nav-bot -->

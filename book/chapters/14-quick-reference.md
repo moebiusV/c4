@@ -119,6 +119,10 @@ xs |> reject(p) |> map(f) |> reduce(+)  // fused single pass
 lazy define gen() yield u64 { ... }     // lazy unfold struct
 ```
 
+## The Standard
+
+C4 is defined by its HyperBNF grammar; the parser is generated from it ({{c:id01160|cf}}).
+
 ## Special Forms
 
 ```c4

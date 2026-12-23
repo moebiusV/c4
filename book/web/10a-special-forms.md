@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
+[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Grammar Is the Standard →](10b-grammar.html)
 
 ---
 <!-- /web-nav-top -->
@@ -57,7 +57,7 @@ operative while(cond operand<bool>, body operand<stmt>) {
 
 `operand<bool>` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
 
-The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §12.2, page 81). A loop written in one of them runs on every processor that back end reaches.
+The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 85). A loop written in one of them runs on every processor that back end reaches.
 
 So a control structure C never had is a few lines of your own. This one tests at the bottom and stops when the test comes true:
 
@@ -102,7 +102,7 @@ The quarrel is only with capturing the continuation behind the program's back.
 
 ## §11.4 — Text or Tree: Each Form Has a Grammar
 
-A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4's own grammar is written.
+A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined (cf. Chapter 12, page 81).
 
 The block that holds a grammar is a special form too, `hbnf { }`, or in full `hyperbnf { }`. The rule named for an operative gives the form its surface syntax, and the names in the rule are its parameters:
 
@@ -210,5 +210,5 @@ compt_if (decompile(spin_form, ast) <> decompile(spin_hand, ast)) {
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
+[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Grammar Is the Standard →](10b-grammar.html)
 <!-- /web-nav-bot -->

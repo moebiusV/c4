@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 11 — Special Forms: The Piece of Lisp That C Never Had](10a-special-forms.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
+[← Chapter 12 — The Grammar Is the Standard](10b-grammar.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 12 — The Representation Floor: Cooperative Inline Assembly
+# Chapter 13 — The Representation Floor: Cooperative Inline Assembly
 
 *Once register slots and layouts are first-class compiler facts, inline assembly stops being a blind string literal.*
 
-## §12.1 — Crossing the Bridge From C4 to Instructions
+## §13.1 — Crossing the Bridge From C4 to Instructions
 
 Every systems programmer who has written GCC extended inline assembly knows the misery of C's representation floor. You stuff instructions into quoted string literals that the compiler cannot parse, cannot format, and cannot analyze. Then you hand-maintain a cryptic constraint string listing every input, output, and clobbered register. Forget one register or one `"memory"` clobber, and the code passes every `-O0` test and silently corrupts state under `-O2`:
 
@@ -23,7 +23,7 @@ uint64_t cycle_count(void) {
 
 GCC built that brick wall because C treated assembly as opaque text. C4 keeps the whole ABI (Application Binary Interface: the machine-level rules for registers, the stack, and struct layout) as first-class compiler data: exact struct layouts, byte offsets, register conventions, and callee effect signatures. C4 uses that data to tear down the brick wall and build a **cooperative semantic assembler** straight into the language.
 
-## §12.2 — Architecture-Tagged Blocks and Mandatory Portable Fallbacks
+## §13.2 — Architecture-Tagged Blocks and Mandatory Portable Fallbacks
 
 Inline assembly in C4 is architecture-tagged, accepts ISA (Instruction Set Architecture, the CPU's native instruction family) feature extensions (`avx2`, `sse4_2`, `crc`, `zbb`), and requires a portable `else` fallback when targeting multiple platforms. If no `asm (arch)` block matches the build target and no `else` fallback exists, compilation fails loudly instead of silently emitting broken code.
 
@@ -99,7 +99,7 @@ pub define crc32c_u64(crc u32, word u64) u32 {
 
 Because `asm (arch) { ... }` is a structured block rather than a string literal, code formatters, linters, and syntax highlighters understand it directly.
 
-## §12.3 — Names Are Addresses and Effects Are Inferred
+## §13.3 — Names Are Addresses and Effects Are Inferred
 
 Inside an `asm` block, two rules replace GCC's constraint mini-language:
 
@@ -145,7 +145,7 @@ pub define add128(lo @u64, hi @u64, add_lo u64, add_hi u64) {
 
 You never hand-list `"rax", "rdx", "cc", "memory"` because the compiler already knows what `add`, `adc`, `adds`, and stores touch.
 
-## §12.4 — Scratch Registers, Comptime Immediates, and Calls Inside Assembly
+## §13.4 — Scratch Registers, Comptime Immediates, and Calls Inside Assembly
 
 Three everyday mechanisms make real low-level routines comfortable to write while preserving exact instruction control:
 
@@ -234,7 +234,7 @@ pub define fast_tick(counter @u64, tag u32) u64 {
 
 Notice how cleanly the pieces interlock: the hot path stays four straight instructions, and the cold path calls a normal C4 logger without a single manual clobber list or assembly-wrapper file.
 
-## §12.5 — Intrinsics as Assembly Functions and Additive Clobbers
+## §13.5 — Intrinsics as Assembly Functions and Additive Clobbers
 
 Modern C compilers split hardware programming into two messy worlds: quoted `asm` strings on one side and thousands of compiler-magic intrinsic builtins (`_mm256_fmadd_ps`, `__atomic_fetch_add`) on the other.
 
@@ -337,5 +337,5 @@ Two strict rules protect that escape hatch:
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 11 — Special Forms: The Piece of Lisp That C Never Had](10a-special-forms.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
+[← Chapter 12 — The Grammar Is the Standard](10b-grammar.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability →](12-modules-concurrency-debug.html)
 <!-- /web-nav-bot -->

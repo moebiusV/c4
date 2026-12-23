@@ -1,6 +1,6 @@
 # The C4 Programming Language
 
-Explosively powerful. Who needs footguns when you have C4? (17 documents)
+Explosively powerful. Who needs footguns when you have C4? (18 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-23</small>
 
@@ -10,7 +10,8 @@ of low-level fun and power under weaponized undefined behavior and nanny-languag
 the book catalogs the twelve structural footguns of C, sets out seven founding principles, and walks
 chapter by chapter through every mechanism C4 introduces to fix C without surrendering the machine.
 
-Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator
+C4 is defined by its HyperBNF grammar: the grammar is the standard, and the book tells how that became
+practical again after yacc. Topics include the five orthogonal representation axes, the fifteen-tier monotonic operator
 precedence ladder (the crown jewel of the language), syntax ergonomics that earn their keep,
 disciplined early-C `tunion` overlays and linear views, refinement types and capacity-derived
 mobility, the static number stack (Scheme tower, COBOL `PIC` decimal fixed-point, F# erased
@@ -83,11 +84,15 @@ assembly, and modules, concurrency and reflection.
 
 <small>Created: 2026-12-23 · Updated: 2026-12-23</small>
 
-**[Chapter 12: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
+**[Chapter 12: The Grammar Is the Standard](the-c4-programming-language.html#ch-10b-grammar)**: The HyperBNF grammar is the specification: the rise and fall of yacc, context introduced in controlled ways, and compact grammars for C++, COBOL and ALGOL 68.
+
+<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
+
+**[Chapter 13: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 13: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
+**[Chapter 14: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
