@@ -43,7 +43,7 @@ C4's own special forms include the loops, `match`, `asm { }`, `regex { }`, `fmt 
 `while`, `for`, `loop`, `foreach` and `for ... fold` are not compiler magic. They are special forms, **operatives** that receive their arguments unevaluated, and their bodies are `asm`:
 
 ```c4
-operative while(cond operand<bool>, body operand<stmt>) {
+operative while(cond operand bool, body operand stmt) {
     asm (llvm) {
     .continue:
         br i1 eval(cond), label .body, label .break;
@@ -55,14 +55,14 @@ operative while(cond operand<bool>, body operand<stmt>) {
 }
 ```
 
-`operand<bool>` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
+`operand bool` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
 
 The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 86). A loop written in one of them runs on every processor that back end reaches.
 
 So a control structure C never had is a few lines of your own. This one tests at the bottom and stops when the test comes true:
 
 ```c4
-operative repeat(body operand<stmt>, cond operand<bool>) {
+operative repeat(body operand stmt, cond operand bool) {
     asm (x86_64) {
     .top:
         eval(body);
@@ -138,7 +138,7 @@ An operative is what Lisp calls a **fexpr**: a procedure that is given its opera
 
 For general **operatives / fexprs** (June 2026, drawing on LISP 1.5, John Shutt's Kernel/`$vau`, Nathan Braswell's Kraken online partial evaluator, and Ross Angle's Fexpress binding-time contracts), C4 avoids the false choice between banning dynamic operatives and turning the whole language into a slow interpreter.
 
-Parameter modes form one clean three-point axis: **evaluated `value`**, **`@T` reference**, and **unevaluated `operand<T>`**. Resolvable operatives compile via partial evaluation and binding-time contracts straight down to native machine instructions. Unresolvable dynamic operatives fall into a residual bucket handled by **`eval(term, env_record) -> value`**, where **`eval` is an ordinary library function linked in only when used** (zero bytes in binaries that never need it). Escaping operands carry an explicit first-class `env_record` with known layout (containing only referenced free variables), solving the classic upward-funarg problem (returning an unevaluated expression or closure that still references local variables after the enclosing function's stack frame has exited) with zero dynamic stack peeking:
+Parameter modes form one clean three-point axis: **evaluated `value`**, **`@T` reference**, and **unevaluated `operand T`**. Resolvable operatives compile via partial evaluation and binding-time contracts straight down to native machine instructions. Unresolvable dynamic operatives fall into a residual bucket handled by **`eval(term, env_record) -> value`**, where **`eval` is an ordinary library function linked in only when used** (zero bytes in binaries that never need it). Escaping operands carry an explicit first-class `env_record` with known layout (containing only referenced free variables), solving the classic upward-funarg problem (returning an unevaluated expression or closure that still references local variables after the enclosing function's stack frame has exited) with zero dynamic stack peeking:
 
 ```c
 // Standard C: cpp stringification + unhygienic macro expansion
@@ -149,7 +149,7 @@ Parameter modes form one clean three-point axis: **evaluated `value`**, **`@T` r
 ```
 ```c4
 // Special form: conditional argument + source-text capture
-operative assert_eq(cond operand<bool>) {
+operative assert_eq(cond operand bool) {
     if (not eval(cond)) {
         panic("failed: ", intrinsic.source(cond),
               " at ", intrinsic.src());
@@ -157,7 +157,7 @@ operative assert_eq(cond operand<bool>) {
 }
 
 // Compile-time resolvable operative (0 `eval` linked!):
-operative unless(cond bool, body operand<stmt>) {
+operative unless(cond bool, body operand stmt) {
     if (not cond) { eval(body); }
 }
 

@@ -33,7 +33,7 @@ Keep this sheet beside your keyboard when reading or writing **C4**. Everything 
 | Conditional compile | `#ifdef DEBUG` (rots unused arm) | `if (DEBUG)` (guaranteed DCE) or `compt_when` |
 | Inline assembly | `__asm__ volatile("..." : ...)` | `asm (x86_64) { ... } else { ... }` (clobbers inferred!) |
 | Compiler IR | none | `asm (pcc)`, `asm (gcc)`, `asm (llvm)` |
-| New kind of statement | `#define` macro | `operative` with `operand<T>` parameters |
+| New kind of statement | `#define` macro | `operative` with `operand` parameters |
 | Generated code | `cc -S`, `objdump -d` | `decompile(f, ast)`, `decompile(f, string)` |
 
 ## 2. The Fifteen-Tier Precedence Ladder
@@ -126,7 +126,7 @@ C4 is defined by its HyperBNF grammar; the parser is generated from it ({{c:id01
 ## Special Forms
 
 ```c4
-operative unless(cond bool, body operand<stmt>) {
+operative unless(cond bool, body operand stmt) {
     if (not cond) { eval(body); }
 }
 hbnf { repeat = "repeat" body "until" "(" cond ")" ";" }  // surface syntax
