@@ -52,7 +52,7 @@
 - [ ] Core grammar forms the books use and it does not yet accept: `for x in v`, `extern "c"`, `else clamp`, `atomic` with a memory order, `if` as an expression, `const x is …`, `compt_when` and the other `compt_` forms.
 - [ ] `asm (arch) { … }` in the core grammar, and `define start()` as the entry point (S1.1).
 - [ ] Special forms (spec §10.3): `operative` and `operand T` in the grammar, the loops written in the prelude over `asm`, the `asm (pcc|gcc|llvm)` tags, `hbnf { }`, and `decompile` (§12.3); details tbd.
-- [ ] UTF-8 names and symbols in the grammar (spec §2.5; its `ALPHA` is ASCII only today), and the type-name lint; which characters may be in a name, and what the lint asks, details tbd.
+- [ ] Type-name lint (what it asks: details tbd); names: Unicode normalization, and the joiners some scripts need (U+200C, U+200D, refused today), details tbd.
 - [ ] `sizeof()`, `typeof()` and `defined()` as functions in the grammar (§12.1).
 - [ ] Recompile only the functions and static storage that changed (S9.1).
 - [ ] `c4 build` (S9; modelled on Zig to begin with).

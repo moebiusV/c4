@@ -1,0 +1,15 @@
+// Names are UTF-8, symbols included; the Unicode operators still split them.
+pub struct Überschrift {
+    länge u16 be;
+    имя   u8;
+}
+
+pub define μέσος(α u32, β u32) u32 {
+    let Σ u32 := α + β;
+    var 合計 u32 := Σ;
+    let ifé u32 := 合計;
+    let ∆x u32 := ifé;
+    let ok bool := ∆x≤Σ;
+    合計←∆x⊕α;
+    合計
+}

@@ -90,3 +90,18 @@ do
     fi
 done
 echo "OK: all forbidden C constructs rejected"
+
+echo "5. Checking characters that may not be in a name (must fail to parse)..."
+# no-break space, zero-width space, right-to-left override, not sign, box
+for c in '\302\240' '\342\200\213' '\342\200\256' '\302\254' '\342\226\241'
+do
+    printf "define f() u32 { let a${c}b u32 := 1; 0 }\n" > "$out/bad.c4"
+    if "$out/driver" "$out/bad.c4" >/dev/null 2>&1; then
+        echo "FAIL: should have rejected a name holding bytes $c" >&2
+        exit 1
+    fi
+done
+# the same line with an allowed character must parse
+printf 'define f() u32 { let a\303\251b u32 := 1; 0 }\n' > "$out/good.c4"
+"$out/driver" "$out/good.c4" >/dev/null
+echo "OK: names accept UTF-8 and refuse spaces, controls and notation"

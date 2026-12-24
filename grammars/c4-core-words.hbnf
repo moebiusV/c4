@@ -17,8 +17,20 @@ DIGIT  = 0x30..0x39
 ALPHA  = 0x41..0x5A | 0x61..0x7A
 
 ; --- Identifiers and reserved words ---
-idstart    = ALPHA | "_"
-idchar     = ALPHA | DIGIT | "_"
+; Names are UTF-8.  Beyond ASCII a name may use any character, symbols
+; included, except: spaces and line separators; controls and invisible
+; formatting (joiners, bidi marks, variation selectors, tags); surrogates
+; and noncharacters; and the characters that are C4 notation, which are
+; ¬ ← ≠ ≤ ≥ ⊕ □ ◇ ◈ ⟦ ⟧.
+uchar      = 0x00A1..0x00AB | 0x00AE..0x167F | 0x1681..0x180D
+           | 0x180F..0x1FFF | 0x2010..0x2027 | 0x2030..0x205E
+           | 0x2070..0x218F | 0x2191..0x225F | 0x2261..0x2263
+           | 0x2266..0x2294 | 0x2296..0x25A0 | 0x25A2..0x25C6
+           | 0x25C9..0x27E5 | 0x27E8..0x2FFF | 0x3001..0xD7FF
+           | 0xE000..0xFDCF | 0xFDF0..0xFDFF | 0xFE10..0xFEFE
+           | 0xFF00..0xFFEF | 0x10000..0xDFFFF | 0xE1000..0x10FFFF
+idstart    = ALPHA | "_" | uchar
+idchar     = ALPHA | DIGIT | "_" | uchar
 word       = idstart *idchar
 
 keyword    = "align" | "and" | "arena" | "as" | "be" | "bool" | "break"
