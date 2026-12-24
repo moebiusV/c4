@@ -148,7 +148,7 @@ pub tunion WireFrame layout {
 }
 
 pub define inspect_packet(raw []u8) {
-    let port u16 be view := raw[0..1] as u16 be; // zero-copy
+    let port @u16 be := raw[0..1] as @u16 be; // zero-copy
     total, hi := for b in raw fold total := 0u64, hi := 0u8 {
         total += b as u64;
         if (b > hi) { hi := b; }

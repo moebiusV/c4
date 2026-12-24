@@ -53,7 +53,7 @@ base-type        = one of ( "void" "bool" )
                  | identifier
 
 type-adj         = one of ( "signed" "unsigned" "float" "be" "le" "packed" "volatile"
-                            "wrap" "nowrap" "sat" "trap" "view" "utf8" )
+                            "wrap" "nowrap" "sat" "trap" "utf8" )
                  | "align" "(" expression ")"
 
 storage-clause   = "in" ( "heap" | "static" | "arena" "(" expression ")" | identifier )

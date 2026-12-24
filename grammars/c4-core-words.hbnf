@@ -27,7 +27,7 @@ keyword    = "align" | "and" | "arena" | "as" | "be" | "bool" | "break"
            | "le" | "let" | "loop" | "match" | "not" | "nowrap" | "null"
            | "or" | "packed" | "pub" | "return" | "sat" | "signed" | "sizeof"
            | "static" | "struct" | "then" | "trap" | "true" | "tunion" | "type"
-           | "union" | "unsigned" | "utf8" | "var" | "view" | "void"
+           | "union" | "unsigned" | "utf8" | "var" | "void"
            | "volatile" | "where" | "while" | "wrap" | "xor"
 
 identifier = word - keyword

@@ -667,7 +667,7 @@ pub tunion WireFrame layout {
     };
     Nak  when tag = 3 (u16 be);
 }
-</code></pre><p>Four rules keep this both as expressive as V6 C and sound:</p><ol start="1"><li><strong>Explicit bit/byte tag placement and niches:</strong> Put the discriminant at any bit or byte offset (<code>tag at bit 0..2</code>, <code>tag at byte 3</code>), bind explicit discriminant values (<code>when tag = 0</code>), or declare niche encodings (reusing bit patterns a type can never legitimately hold, such as the low zero bits of an aligned pointer, to store the tag for free). The compiler verifies bit widths, alignment, non-overlap, and niche soundness with zero wasted tag bytes.</li><li><strong>Shared prefix headers:</strong> Anonymous headers (<code>struct PacketHeader;</code>) declared on the <code>tunion</code> are readable directly (<code>frame.version</code>, <code>frame.flags</code>) without matching every variant, while remaining properly scoped and offset-verified (never V6’s global flat member namespace).</li><li><strong>Tag-checked normal access:</strong> Reading variant-specific fields requires <code>match</code>, making accidental wrong-face reads impossible.</li><li><strong>Explicit zero-copy cross-face reinterpretation:</strong> When you deliberately want to inspect the raw bits of a float, packet, or <code>tunion</code> without copying, you cross through an explicit linear <code>as</code> view (<code>val as u32 le view</code> or <code>val as bit32</code>).</li></ol><p>Compare the C99/C++ way of reading an IEEE float’s bit pattern (or dispatching a packet header) against C4:</p><pre><code data-lang="c"><span style="color: #74747c">//</span><span style="color: #74747c"> Standard C / C++: pointer cast violates strict aliasing;</span>
+</code></pre><p>Four rules keep this both as expressive as V6 C and sound:</p><ol start="1"><li><strong>Explicit bit/byte tag placement and niches:</strong> Put the discriminant at any bit or byte offset (<code>tag at bit 0..2</code>, <code>tag at byte 3</code>), bind explicit discriminant values (<code>when tag = 0</code>), or declare niche encodings (reusing bit patterns a type can never legitimately hold, such as the low zero bits of an aligned pointer, to store the tag for free). The compiler verifies bit widths, alignment, non-overlap, and niche soundness with zero wasted tag bytes.</li><li><strong>Shared prefix headers:</strong> Anonymous headers (<code>struct PacketHeader;</code>) declared on the <code>tunion</code> are readable directly (<code>frame.version</code>, <code>frame.flags</code>) without matching every variant, while remaining properly scoped and offset-verified (never V6’s global flat member namespace).</li><li><strong>Tag-checked normal access:</strong> Reading variant-specific fields requires <code>match</code>, making accidental wrong-face reads impossible.</li><li><strong>Explicit zero-copy cross-face reinterpretation:</strong> When you deliberately want to inspect the raw bits of a float, packet, or <code>tunion</code> without copying, you say so with <code>as</code>: <code>val as bit32</code> copies the bits out, and <code>@val as @u32 le</code> is a linear view of them where they lie.</li></ol><p>Compare the C99/C++ way of reading an IEEE float’s bit pattern (or dispatching a packet header) against C4:</p><pre><code data-lang="c"><span style="color: #74747c">//</span><span style="color: #74747c"> Standard C / C++: pointer cast violates strict aliasing;</span>
 <span style="color: #74747c">//</span><span style="color: #74747c"> manual pointer tagging uses raw uintptr_t bit masking!</span>
 <span style="color: #4b69c6">uint32_t</span> bits;
 <span style="color: #4b69c6">memcpy</span>(<span style="color: #d73948">&amp;</span>bits, <span style="color: #d73948">&amp;</span>val, <span style="color: #d73948">sizeof</span>(bits));
@@ -676,8 +676,8 @@ pub tunion WireFrame layout {
 Cell <span style="color: #d73948">*</span><span style="color: #4b69c6">as_cons</span>(tagged_ptr_t p) {
     <span style="color: #d73948">return</span> (Cell <span style="color: #d73948">*</span>)(p <span style="color: #d73948">&amp;</span> <span style="color: #d73948">~</span>(<span style="color: #4b69c6">uintptr_t</span>)<span style="color: #b60157">3</span>); <span style="color: #74747c">/*</span><span style="color: #74747c"> tag unchecked! </span><span style="color: #74747c">*/</span>
 }
-</code></pre><pre><code data-lang="c4">// C4: zero-copy linear view (zero UB, compiles to 1 reg move)
-let bits u32 := val as u32;
+</code></pre><pre><code data-lang="c4">// C4: the bits of a float (zero UB, compiles to 1 reg move)
+let bits bit32 := val as bit32;
 
 // C4: layout-explicit tunion checks the tag at compile time
 match frame {
@@ -718,13 +718,13 @@ pub tunion TaggedPtr layout {
 </code></pre><pre><code data-lang="c4">// C4: linear lexical view suspends raw; zero copy, zero UB
 let raw [4]u8 := read_wire_bytes();
 {
-    let port u16 be view := raw[0..1] as u16 be;
+    let port @u16 be := raw[0..1] as @u16 be;
     // `raw` is suspended under its prior view for this block.
     // Compiler proves `port` has exclusive provenance here.
     use_port(port);
 }
 // When `port` leaves scope, `raw` resumes cleanly.
-</code></pre><p>The view lattice classifies every transition statically: dominating refinements are free, layout-compatible reinterpretations are free and recorded, and bit-incompatible reinterpretations are compile errors. There is no strict-aliasing UB, no <code>-fno-strict-aliasing</code> flag, and no <code>memcpy</code> ritual just to read a big-endian port number out of a packet.</p><p>The same mechanism fixes hardware I/O: <strong>MMIO registers are modeled as pinned views (<code>mmio</code>) over fixed physical addresses</strong> with declared width and byte order. Memory access ordering follows the pinning and MMIO rule directly, eliminating C’s overloaded <code>volatile</code> roulette without dropping into inline assembly:</p><pre><code data-lang="c"><span style="color: #74747c">//</span><span style="color: #74747c"> Standard C: manual offsets + volatile casts + no byte order</span>
+</code></pre><p><code>as</code> says both things, and the target type says which. <code>x as T</code>, with a value type, makes a value: it converts the number where there is a conversion to make, reads the same bits where there is none, and in either case the result is a copy. <code>x as @T</code>, with a reference type, is a view: nothing is copied, the two types must be layout-compatible, and the original is suspended for as long as the reference lives.</p><p>The view lattice classifies every transition statically: dominating refinements are free, layout-compatible reinterpretations are free and recorded, and bit-incompatible reinterpretations are compile errors. There is no strict-aliasing UB, no <code>-fno-strict-aliasing</code> flag, and no <code>memcpy</code> ritual just to read a big-endian port number out of a packet.</p><p>The same mechanism fixes hardware I/O: <strong>MMIO registers are modeled as pinned views (<code>mmio</code>) over fixed physical addresses</strong> with declared width and byte order. Memory access ordering follows the pinning and MMIO rule directly, eliminating C’s overloaded <code>volatile</code> roulette without dropping into inline assembly:</p><pre><code data-lang="c"><span style="color: #74747c">//</span><span style="color: #74747c"> Standard C: manual offsets + volatile casts + no byte order</span>
 <span style="color: #d73948">void</span> <span style="color: #4b69c6">uart_putc</span>(<span style="color: #4b69c6">uintptr_t</span> base, <span style="color: #4b69c6">uint8_t</span> ch) {
     <span style="color: #d73948">volatile</span> <span style="color: #4b69c6">uint32_t</span> <span style="color: #d73948">*</span>status <span style="color: #d73948">=</span> (<span style="color: #d73948">volatile</span> <span style="color: #4b69c6">uint32_t</span> <span style="color: #d73948">*</span>)(base <span style="color: #d73948">+</span> <span style="color: #b60157">4</span>);
     <span style="color: #d73948">volatile</span> <span style="color: #4b69c6">uint32_t</span> <span style="color: #d73948">*</span>data   <span style="color: #d73948">=</span> (<span style="color: #d73948">volatile</span> <span style="color: #4b69c6">uint32_t</span> <span style="color: #d73948">*</span>)(base <span style="color: #d73948">+</span> <span style="color: #b60157">0</span>);
@@ -1668,7 +1668,7 @@ pub tunion WireFrame layout {
 }
 
 pub define inspect_packet(raw []u8) {
-    let port u16 be view := raw[0..1] as u16 be; // zero-copy
+    let port @u16 be := raw[0..1] as @u16 be; // zero-copy
     total, hi := for b in raw fold total := 0u64, hi := 0u8 {
         total += b as u64;
         if (b > hi) { hi := b; }

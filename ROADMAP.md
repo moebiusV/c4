@@ -32,7 +32,7 @@
   - Refinement types (`where self in ...`, `else clamp` / `else exit` / `else fix`).
   - `□` compile-time evaluation & parse-don't-resolve `□if` / `□when` / `□for` / `□match`, and `◇` operatives.
   - Architecture-tagged inline `asm (arch) { ... } clobbers (...) else { ... }`.
-  - Implicit generics (`where` constraints), `swap` linearity, views (`raw as u16 be view`), `try` / `erase`, and module/import system (`pub` opt-out).
+  - Implicit generics (`where` constraints), `swap` linearity, views (`raw as @u16 be`), `try` / `erase`, and module/import system (`pub` opt-out).
   - **"Debuggable, not preventive" codebase graph queries** (`intrinsic.callers`/`callees`/`readers`/`writers`/`effects` backed by persisted compiler graph index).
 - [ ] Write a formal conformance test suite paired with the specification.
 

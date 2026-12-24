@@ -93,7 +93,7 @@ Four rules keep this both as expressive as V6 C and sound:
 1. **Explicit bit/byte tag placement and niches:** Put the discriminant at any bit or byte offset (`tag at bit 0..2`, `tag at byte 3`), bind explicit discriminant values (`when tag = 0`), or declare niche encodings (reusing bit patterns a type can never legitimately hold, such as the low zero bits of an aligned pointer, to store the tag for free). The compiler verifies bit widths, alignment, non-overlap, and niche soundness with zero wasted tag bytes.
 2. **Shared prefix headers:** Anonymous headers (`struct PacketHeader;`) declared on the `tunion` are readable directly (`frame.version`, `frame.flags`) without matching every variant, while remaining properly scoped and offset-verified (never V6's global flat member namespace).
 3. **Tag-checked normal access:** Reading variant-specific fields requires `match`, making accidental wrong-face reads impossible.
-4. **Explicit zero-copy cross-face reinterpretation:** When you deliberately want to inspect the raw bits of a float, packet, or `tunion` without copying, you cross through an explicit linear `as` view (`val as u32 le view` or `val as bit32`).
+4. **Explicit zero-copy cross-face reinterpretation:** When you deliberately want to inspect the raw bits of a float, packet, or `tunion` without copying, you say so with `as`: `val as bit32` copies the bits out, and `@val as @u32 le` is a linear view of them where they lie.
 
 Compare the C99/C++ way of reading an IEEE float's bit pattern (or dispatching a packet header) against C4:
 
@@ -109,8 +109,8 @@ Cell *as_cons(tagged_ptr_t p) {
 }
 ```
 ```c4
-// C4: zero-copy linear view (zero UB, compiles to 1 reg move)
-let bits u32 := val as u32;
+// C4: the bits of a float (zero UB, compiles to 1 reg move)
+let bits bit32 := val as bit32;
 
 // C4: layout-explicit tunion checks the tag at compile time
 match frame {
@@ -162,13 +162,15 @@ use_port(port);
 // C4: linear lexical view suspends raw; zero copy, zero UB
 let raw [4]u8 := read_wire_bytes();
 {
-    let port u16 be view := raw[0..1] as u16 be;
+    let port @u16 be := raw[0..1] as @u16 be;
     // `raw` is suspended under its prior view for this block.
     // Compiler proves `port` has exclusive provenance here.
     use_port(port);
 }
 // When `port` leaves scope, `raw` resumes cleanly.
 ```
+
+`as` says both things, and the target type says which. `x as T`, with a value type, makes a value: it converts the number where there is a conversion to make, reads the same bits where there is none, and in either case the result is a copy. `x as @T`, with a reference type, is a view: nothing is copied, the two types must be layout-compatible, and the original is suspended for as long as the reference lives.
 
 The view lattice classifies every transition statically: dominating refinements are free, layout-compatible reinterpretations are free and recorded, and bit-incompatible reinterpretations are compile errors. There is no strict-aliasing UB, no `-fno-strict-aliasing` flag, and no `memcpy` ritual just to read a big-endian port number out of a packet.
 
