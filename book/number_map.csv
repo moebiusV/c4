@@ -40,7 +40,8 @@ id05003,section,References Without Sigil Soup: Address-Of and Prefix Dereference
 id05004,section,"Progn Blocks, No Comma Operator, and No Ternary",,,arabic,4,§5.4,id00500,id90001
 id05005,section,Juxtaposed Initializers and Compound-Literal Constructors,,,arabic,5,§5.5,id00500,id90001
 id05006,section,Go-Style Functions and the Death of the Spiral Rule,,,arabic,6,§5.6,id00500,id90001
-id05007,section,Per-File Editions and First-Class Semantic Versions,,,arabic,7,§5.7,id00500,id90001
+id05008,section,Small Letters and Capitals in Type Names,,,arabic,7,§5.7,id00500,id90001
+id05007,section,Per-File Editions and First-Class Semantic Versions,,,arabic,8,§5.8,id00500,id90001
 id00600,chapter,"Tunion, Match, and Disciplined Early-C Overlays",Chapter,Chapter,arabic,6,Chapter 6,,id90001
 id06001,section,Keeping Early C's Power Without Its Footguns,,,arabic,1,§6.1,id00600,id90001
 id06002,section,Four Aggregate Constructs,,,arabic,2,§6.2,id00600,id90001

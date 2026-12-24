@@ -147,7 +147,7 @@ for (var _i usize := 0; _i < xs.len; _i += 1) {
 
 Three final discipline rules keep costs visible:
 - **Eager by default; opt-in `lazy` and `collect`:** `lazy xs` or `lazy unfold(...)` marks a lazy view in the type; unbounded `unfold` streams and stackless `yield` generators (pausable iterators that store their state in a flat struct rather than allocating a separate call stack, compiling to `unfold` with zero hidden heap) are legal only in `lazy` form and materialize explicitly via `collect(v, @buf)` or `collect(v, alloc)`.
-- **Standard C loops remain first-class:** `while`, `for`, `loop`, `break`, `continue`, `goto`, and `foreach (x in xs)` stay right where C programmers expect them. They are special forms written over `asm`, so a loop C never had can be added beside them (cf. §11.2, page 76).
+- **Standard C loops remain first-class:** `while`, `for`, `loop`, `break`, `continue`, `goto`, and `foreach (x in xs)` stay right where C programmers expect them. They are special forms written over `asm`, so a loop C never had can be added beside them (cf. §11.2, page 77).
 - **Tail calls:** Eliminated on a best-effort basis by default (`c4 explain` reports eliminated or why-not), with an opt-in call-site `tail` marker that guarantees tail-call elimination or fails compilation:
 
 ```c

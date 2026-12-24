@@ -27,7 +27,7 @@ GCC built that brick wall because C treated assembly as opaque text. C4 keeps th
 
 Inline assembly in C4 is architecture-tagged, accepts ISA (Instruction Set Architecture, the CPU's native instruction family) feature extensions (`avx2`, `sse4_2`, `crc`, `zbb`), and requires a portable `else` fallback when targeting multiple platforms. If no `asm (arch)` block matches the build target and no `else` fallback exists, compilation fails loudly instead of silently emitting broken code.
 
-The tag may also name a compiler's intermediate representation, which is an assembly language for an idealized machine: `asm (pcc)`, `asm (gcc)` or `asm (llvm)`. Such a block serves every processor that back end reaches, and the loops are written this way (cf. §11.2, page 76):
+The tag may also name a compiler's intermediate representation, which is an assembly language for an idealized machine: `asm (pcc)`, `asm (gcc)` or `asm (llvm)`. Such a block serves every processor that back end reaches, and the loops are written this way (cf. §11.2, page 77):
 
 ```c4
 asm (llvm) {

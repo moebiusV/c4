@@ -34,7 +34,7 @@ f(x)
 }
 ```
 
-It worked until somebody added a statement between the call and the return. C4 keeps what was wanted and makes it say so: `return tail g(x + 1)` is a tail call that the compiler guarantees or refuses (cf. §9.3, page 66), and a special form is declared as one.
+It worked until somebody added a statement between the call and the return. C4 keeps what was wanted and makes it say so: `return tail g(x + 1)` is a tail call that the compiler guarantees or refuses (cf. §9.3, page 67), and a special form is declared as one.
 
 C4's own special forms include the loops, `match`, `asm { }`, `regex { }`, `fmt { }`, `sql { }` and `hbnf { }`, and yours stand beside them.
 
@@ -57,7 +57,7 @@ operative while(cond operand bool, body operand stmt) {
 
 `operand bool` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
 
-The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 86). A loop written in one of them runs on every processor that back end reaches.
+The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 87). A loop written in one of them runs on every processor that back end reaches.
 
 So a control structure C never had is a few lines of your own. This one tests at the bottom and stops when the test comes true:
 
@@ -85,7 +85,7 @@ Nothing is called and nothing is allocated. The form expands where you use it, a
 
 Scheme can build any control structure you like from `call-with-current-continuation`, which hands the program "the rest of the computation" as a value to keep and call later, as often as it pleases. It is powerful and it is a horror: the stack may have to be copied or entered twice, a function may return a second time, and neither the reader nor the compiler can see where control will go.
 
-C4 does not need it. A new control structure is a set of labels and jumps in an `asm` block, all of them visible in one place. Generators come from `yield`, compiled to a state machine (cf. §9.3, page 66).
+C4 does not need it. A new control structure is a set of labels and jumps in an `asm` block, all of them visible in one place. Generators come from `yield`, compiled to a state machine (cf. §9.3, page 67).
 
 This is no quarrel with **continuation passing**, where the caller says what happens next by handing over a function to be called with the result. That is an honest way to write a program: the continuation is an argument you can see, and it is called where the code says. With a guaranteed tail call it costs no stack:
 
@@ -102,7 +102,7 @@ The quarrel is only with capturing the continuation behind the program's back.
 
 ## §11.4 — Text or Tree: Each Form Has a Grammar
 
-A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined (cf. Chapter 12, page 81).
+A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined (cf. Chapter 12, page 82).
 
 The block that holds a grammar is a special form too, `hbnf { }`, or in full `hyperbnf { }`. The rule named for an operative gives the form its surface syntax, and the names in the rule are its parameters:
 

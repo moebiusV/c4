@@ -79,7 +79,7 @@ binary(17)         := unary
 
 **Where on the line.** `where (col = 6)` holds only in that column.
 
-**A change of language.** A rule may hand a stretch of text to another grammar and take it back afterwards. This is what happens at `asm { }`, `regex { }` and `hbnf { }` (cf. Chapter 11, page 75). C4 itself was shaped to need little else: a constructor is written `(T){ ... }` so that the parser need not know whether `T` is a type to know where a body begins.
+**A change of language.** A rule may hand a stretch of text to another grammar and take it back afterwards. This is what happens at `asm { }`, `regex { }` and `hbnf { }` (cf. Chapter 11, page 76). C4 itself was shaped to need little else: a constructor is written `(T){ ... }` so that the parser need not know whether `T` is a type to know where a body begins.
 
 ## §12.4 — The Hard Cases
 

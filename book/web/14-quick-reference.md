@@ -127,7 +127,7 @@ lazy define gen() yield u64 { ... }     // lazy unfold struct
 
 ## The Standard
 
-C4 is defined by its HyperBNF grammar; the parser is generated from it (cf. Chapter 12, page 81).
+C4 is defined by its HyperBNF grammar; the parser is generated from it (cf. Chapter 12, page 82).
 
 ## Special Forms
 
@@ -138,7 +138,7 @@ operative unless(cond bool, body operand stmt) {
 hbnf { repeat = "repeat" body "until" "(" cond ")" ";" }  // surface syntax
 ```
 
-The loops are special forms over `asm`; `break` jumps to the form's `.break` label and `continue` to `.continue` (cf. Chapter 11, page 75).
+The loops are special forms over `asm`; `break` jumps to the form's `.break` label and `continue` to `.continue` (cf. Chapter 11, page 76).
 
 ## 5. Copy-Paste Idioms Skeleton
 

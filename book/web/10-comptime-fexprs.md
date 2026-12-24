@@ -10,7 +10,7 @@
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms, which get the next chapter to themselves (cf. Chapter 11, page 75).
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms, which get the next chapter to themselves (cf. Chapter 11, page 76).
 
 ## §10.1 — Guaranteed Dead-Code Elimination
 

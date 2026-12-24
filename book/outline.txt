@@ -51,6 +51,7 @@ s1:id05003  References Without Sigil Soup: Address-Of and Prefix Dereference
 s1:id05004  Progn Blocks, No Comma Operator, and No Ternary
 s1:id05005  Juxtaposed Initializers and Compound-Literal Constructors
 s1:id05006  Go-Style Functions and the Death of the Spiral Rule
+s1:id05008  Small Letters and Capitals in Type Names
 s1:id05007  Per-File Editions and First-Class Semantic Versions
 
 c:id00600  Tunion, Match, and Disciplined Early-C Overlays

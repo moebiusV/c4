@@ -36,7 +36,7 @@ Reinventing syntax for solved problems burns human memory and stalls implementat
 
 This governing rule also collapses the bootstrap problem: Core C4 parses with a compact HyperBNF (an extended Backus-Naur Form parser generator) grammar evolved from `c99.hbnf` and lowers almost one-to-one to C99/PCC while the full compiler targets LLVM directly.
 
-The grammar is more than a bootstrap convenience. It is the standard: what C4's HyperBNF grammar accepts is C4 (cf. Chapter 12, page 81).
+The grammar is more than a bootstrap convenience. It is the standard: what C4's HyperBNF grammar accepts is C4 (cf. Chapter 12, page 82).
 
 ## §2.4 — Zero Undefined Behavior Means Hardware Honesty
 
@@ -74,7 +74,7 @@ Most languages wall off high-level types, low-level byte casting, and inline ass
 2. **Views** drop cleanly to zero-copy byte layouts with checked bit compatibility and linear lexical suspension.
 3. **Cooperative `asm`** drops to raw target instructions, sharing the exact same symbol addresses, binary ABI metadata, and compiler-inferred register and effect sets.
 
-Control structures make the same descent: the loops are special forms written over that same `asm`, and a programmer may add more (cf. Chapter 11, page 75).
+Control structures make the same descent: the loops are special forms written over that same `asm`, and a programmer may add more (cf. Chapter 11, page 76).
 
 **Where the principles come from.** The governing rule names its own source, standard C. The pseudocode is that in which algorithms are printed in ACM papers. Keeping a type apart from its physical layout has a long history in Ada, whose representation clauses are written separately from the type they describe. The graph queries answer questions that Lisp programmers put to SLIME (`who-calls`, `who-sets`) and Smalltalk programmers put to their browsers (senders, implementors), and C4 puts them to the compiler.
 
