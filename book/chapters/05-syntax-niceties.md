@@ -252,28 +252,6 @@ A type name in small letters says the type is fundamental: `bool`, `u8` and `stm
 
 C4 is a UTF-8 language, in its names as in its symbols. A name may use any character beyond ASCII except spaces, invisible controls and the symbols C4 itself writes with, such as `≤` and `←`. Most writing systems have no capital letters: Latin, Greek, Cyrillic and Armenian do; Hebrew, Arabic, Devanagari, Chinese and Japanese do not. In C4 a letter without case counts as a capital, so a type may be named in any of them without claiming to be fundamental. Go asks about the first letter too and answers the other way: a letter without case is not a capital. In Go the capital is what exports a name, so a name that begins with a Japanese character cannot be exported without a letter put in front of it. In C4 `pub` does the exporting and the capital carries no such weight.
 
-## {{s:id05007}} — Per-File Editions and First-Class Semantic Versions
-
-Because C4's edition path evolves tokens cleanly under the **two-edition rule** (free a token as a hard error in edition k+1 before reassigning it in k+2), any source file may open with a per-file edition directive before its first statement (comments allowed above it):
-
-```c
-// Standard C: version checks via #if macros and structs
-#if __STDC_VERSION__ < 201112L
-#error "C11 or newer required"
-#endif
-struct semver { int maj, min, patch; const char *pre; };
-int semver_lt(struct semver a, struct semver b); // manual cmp
-```
-```c4
-// C4: per-file edition directive + first-class versions
-c4ver v1.0.0
-
-let ok  bool := v1 = v1.0.0;        // zero-padded release eq
-let pre bool := v1.2-rc9 < v1.2-rc10; // numeric digit-run cmp
-```
-
-That directive rests on a **first-class `v`-prefix semantic version type** usable directly in expressions (`v1`, `v1.2`, `v1.2.3`, with undotted pre-release suffixes like `v1.2-rc1` or `v1.2-mat3`). Versions support `<`, `<=`, `>`, `>=`, `=`, `<>` under a **PEP 440 plus natural digit-run hybrid** ordering (`dev < a/alpha < b/beta < rc/c/pre < custom tag < release < post`, zero-padded release segments so `v1 = v1.0.0`, and numeric digit-run comparison so `v1.2-rc9 < v1.2-rc10` and `v1.2-mat3 < v1.2-mat4`).
-
 **Where these forms come from.** Those not credited above:
 
 | C4 form | Elsewhere | What C4 does with it |
@@ -285,4 +263,5 @@ That directive rests on a **first-class `v`-prefix semantic version type** usabl
 | `?` kept for error propagation | Rust's `?` | reserved for `tunion` |
 | `define` | newLISP and Scheme use the word too | the form is Go's: grouped parameters, several results |
 | Left-to-right types | Pascal and Go read this way too | no "declaration mirrors use" |
-| Per-file edition | Perl's `use v5.36` and Racket's `#lang` are per file too; Rust has editions | a bare version, `c4ver v1.0.0` |
+
+Next, {{c:id00600}} puts those types and syntax to work on aggregates, recovering early C's zero-copy overlays with `tunion`, `layout`, and linear views.

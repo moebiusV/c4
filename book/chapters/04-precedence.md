@@ -224,7 +224,7 @@ a = b = c
 }
 
 // 5. Mixed-direction chains (`a < b > c`, "b is a local peak"):
-// Legal by rule, flagged by linter as likely direction typo.
+// Legal by rule and not linted.
 // Monotonic chains (`a < b <= c`, `a <= b < c`) do NOT warn.
 a < b > c    // -> { let _t := b; (a < _t) and (_t > c); }
 
@@ -235,7 +235,7 @@ a < b > c    // -> { let _t := b; (a < _t) and (_t > c); }
 a <> b <> c  // -> { let _t := b; (a <> _t) and (_t <> c); }
 ```
 
-One final subtlety from Chapter 5's semantic versions (and IEEE floats): on **non-trichotomous values** (values where `a < b`, `a = b`, and `a > b` can all be false at once, such as IEEE `NaN`, or semver strings carrying build metadata such as `v1.0.0+alpine` vs. `v1.0.0+musl`), `not (a > b)` is not equivalent to `a <= b`. Because chaining always expands strictly to the written operators joined by `and`, `0.0 <= nan <= 1.0` cleanly evaluates to `false` without hidden negation rewrites.
+One final subtlety from {{s:id05007}}'s semantic versions (and IEEE floats): on **non-trichotomous values** (values where `a < b`, `a = b`, and `a > b` can all be false at once, such as IEEE `NaN`, or semver strings carrying build metadata such as `v1.0.0+alpine` vs. `v1.0.0+musl`), `not (a > b)` is not equivalent to `a <= b`. Because chaining always expands strictly to the written operators joined by `and`, `0.0 <= nan <= 1.0` cleanly evaluates to `false` without hidden negation rewrites.
 
 ### Assignment and Compound `op=` Mini-Folds: Complete Desugaring
 
@@ -277,335 +277,63 @@ let b u32 := i++;   // -> { let _old := i; i += 1; _old; }
 
 Compound assignment is strictly `op=`, never V6 C's deprecated `=op`: **`x =- 4` is a hard syntax error.** And claiming `/=` for divide-assign is the exact structural reason not-equal moved from Ada/Haskell's `/=` to Pascal/SQL's `<>` (Unicode `≠`).
 
-## {{s:id04011}} — Worked Examples: How Bad It Looks Any Other Way
+## {{s:id04011}} — The C vs. C4 Precedence Kill-Sheet
 
-The fastest way to see why C4's ladder matters is to line up every contested expression from the design sessions that breaks or looks absurd in other languages, side by side with C4.
+Every contested expression from the design sessions follows the same shape: a reading in C (or another mainstream language) that shocks a human reader, a C4 reading that matches high-school math and hardware reality on sight, and one structural rule that produces it with zero special cases.
 
-### 1. Shift vs. Addition (`1 << 2 + 3`, `1 << 14 + 256`, `flags >> 3 + 1`)
+| Expression | C / Other-Language Trap | C4 Reading | Structural Rule |
+|---|---|---|---|
+| `1 << 2 + 3` | `1 << (2 + 3) = 32` | `(1 << 2) + 3 = 7` | Shift above `+` (base-2 scaling) |
+| `1 << 14 + 256` | `1 << 270` (UB shift overflow) | `(1 << 14) + 256 = 16640` | Shift above `+` |
+| `addr + index << 2` | `(addr + index) << 2` | `addr + (index << 2)` | Shift scales index before offset |
+| `10 / 3 << 1` | Go/Nim/PARI: `(10 / 3) << 1 = 6` | `10 / (3 << 1) = 1` | Unbroken gradient: shift above `* / %` |
+| `a << b & c`, `a << b = c` | Requires parens around shift | `(a << b) & c`, `(a << b) = c` | Shift above bitwise & comparison |
+| `x & 1 == 0` / `x & FLAG = FLAG` | C: `x & (1 == 0)` (always 0!) | `(x & 1) = 0`, `(x & FLAG) = FLAG` | Bitwise above comparison |
+| `base + offset & MASK` | Go/Pascal break alignment idiom | `(base + offset) & MASK` | Arithmetic above bitwise |
+| `a & b \| c & d` | Ada refuses mixed `and`/`or` | `(a & b) \| (c & d)` | GF(2) ring order: `& > # > \|` |
+| `flags \| 2 ^ bit_pos` | C: XOR, and `pow()` returns `double` | `flags \| c4_powu(2, bit_pos)` | Typed right-assoc `^` exponent |
+| `2^3^4`, `2^-3` | Ada rejects unparenthesized `**` | `2^(3^4)`, `2^(-3) = 0.125` | Right-assoc `^`, atomic unary `-` |
+| `-3^2` | Python/Ruby: `-9`; JS: `SyntaxError` | `(-3)^2 = 9` (`-(3^2)` for `-9`) | All unaries tight at Tier 2 |
+| `-7 >> 1` | Additive unary `-` gives `-3` | `(-7) >> 1 = -4` (matches C ASR) | All unaries tight at Tier 2 |
+| `~a & mask` | (matches C if tight) | `(~a) & mask` | `~` stays tight at Tier 2 |
+| `not a < limit` | C: `(!a) < limit` (bool → 0/1!) | Compile error (`bool < int`) | Strong `bool` catches typo |
+| `0 <= x <= 100` | C: `(0 <= x) <= 100` (always true!) | `(0 <= _t) and (_t <= 100)` | Chained comparison, single eval |
+| `a = b = c` | C: `(5 == 5) == 5` (false!) | `(a = _t) and (_t = c)` | Uniform doubling desugar |
+| `a < b > c`, `a <> b <> c` | Non-monotonic / non-transitive | Legal, not linted (see {{s:id04010}}) | Explicit doubling, no hidden rules |
+| `if (x = 5)` / `x =- 4` | C: silent assign / V6 `=op` trap | `=` tests; `x =- 4` hard error | Strict `=` / `:=`, no V6 `=op` |
+
+Three cases deserve their own side-by-side because no other language handles all three cleanly:
+
+### Alignment + Flag Test in One Expression
 ```c
-// Standard C (shift sits BELOW addition!):
-1 << 2 + 3            // parses as 1 << (2 + 3) = 32
-1 << 14 + 256         // parses as 1 << 270 (UB shift overflow!)
-flags >> 3 + 1        // parses as flags >> 4
-```
-```c4
-// C4 (BERLDMAS): shift is base-2 scaling, above * and +
-1 << 2 + 3            // (1 << 2) + 3 = 7
-1 << 14 + 256         // (1 << 14) + 256 = 16640
-flags >> 3 + 1        // (flags >> 3) + 1
-```
-
-### 2. Scaled Array Indexing (`addr + index << 2` and `a + b << c`)
-```c
-// Standard C: shifts the ENTIRE sum, destroying pointer math!
-addr + index << 2     // parses as (addr + index) << 2
-a + b << c            // parses as (a + b) << c
-```
-```c4
-// C4: shift scales the index first, then adds base address
-addr + index << 2     // addr + (index << 2)  (4-byte stride)
-a + b << c            // a + (b << c)
-```
-
-### 3. Shift vs. Multiplication and Division (`a * b << c` and `a / b << c`)
-```c
-// Standard C (shift below +): both ops group around + first;
-// in Go/Nim/PARI-GP (shift co-tier with * /), left-to-right:
-10 / 3 << 1           // (10 / 3) << 1 = 3 << 1 = 6
-a * b << c            // (a * b) << c  (width overflow differs)
-```
-```c4
-// C4 (shift strictly above * / %: unbroken scaling gradient):
-10 / 3 << 1           // 10 / (3 << 1) = 10 / 6 = 1
-a * b << c            // a * (b << c)
-```
-
-### 4. Shift Composing With Bitwise and Comparison (`a << b & c`, `a << b = c`, `(hi as u64 << 32) | lo`)
-```c
-// Standard C: casts & parens needed; << binds looser than +
-(a << b) & c;
-(a << b) == c;
-((uint64_t)hi << 32) | lo;    // x86 RDTSC high+low combine
-```
-```c4
-// C4: shift sits cleanly above both bitwise and comparison
-a << b & c            // (a << b) & c
-a << b = c            // (a << b) = c
-(hi as u64 << 32) | lo // ((hi as u64) << 32) | lo
-```
-
-### 5. Bitwise Mask vs. Equality (`x & 1 == 0`, `x & FLAG == FLAG`, `a & b == c`)
-```c
-// Standard C: & sits BELOW == (dead bug from pre-&& B/C!):
-if (x & 1 == 0)       // parses as x & (1 == 0) -> ALWAYS 0!
-if (x & FLAG == FLAG) // parses as x & 1 (wrong bit tested!)
-```
-```c4
-// C4: bitwise sits cleanly above comparison
-if (x & 1 = 0)                  // (x & 1) = 0     (even check!)
-if (x & FLAG = FLAG)            // (x & FLAG) = FLAG
-if (mode & S_IFMT = S_IFBLK) {} // zero extra parens needed!
-```
-
-### 6. Alignment Masking AND Flag Testing Together (`base + offset & ALIGN_MASK = 0`)
-```c
-// Standard C: == wedged between + and & forces nested parens:
+// Standard C: == wedged between + and & forces nested parens
 if (((base + offset) & ALIGN_MASK) == 0) { ... }
-// Go / Pascal lift & up to *: breaks `base + offset & MASK`!
 ```
 ```c4
-// C4: arithmetic > bitwise > comparison solves BOTH idioms!
+// C4: arithmetic > bitwise > comparison dissolves BOTH traps
 let aligned usize := base + offset & ALIGN_MASK;
 if (base + offset & ALIGN_MASK = 0) { ... }
 ```
 
-### 7. Bitwise Sum-of-Products (`a & b | c & d`, `a | b & c`, `a & b # c`, `a # b | c`)
-```c
-// Standard C: uses ^ for bitwise XOR; same & > ^ > | order:
-uint32_t x = a & b | c & d;   // (a & b) | (c & d)
-uint32_t z = a & b ^ c;       // (a & b) ^ c   (^ is XOR here)
-// (Ada refuses `and`/`or` mixed without parens -> compile err)
-```
-```c4
-// C4: Boolean-ring GF(2) algebra (& > #/⊕ > |); ^ is exponent
-let x u32 := a & b | c & d;   // (a & b) | (c & d)
-let y u32 := a | b & c;       // a | (b & c)
-let z u32 := a & b # c;       // (a & b) # c
-let w u32 := a # b | c;       // (a # b) | c
-```
-
-### 8. Historic Unix `|` vs. `^` Schizophrenia (`a | b ^ c` and `b | c ^ a`)
+### Historic Unix `|` vs. `^` Schizophrenia
 ```c
 // Research Unix V4-V7 PDP-11 cc (opdope[] prec 15, 017161):
 a | b ^ c   // parsed as (a | b) ^ c
 
-// Standard ANSI C and 32V VAX pcc:
+// Standard ANSI C and 32V VAX pcc (System III shipped BOTH!):
 a | b ^ c   // parsed as a | (b ^ c)
-// System III (1980) shipped BOTH compilers in the same OS!
 ```
 ```c4
 // C4: uniform & > #/⊕ > | everywhere; ^ is exponentiation
-a | b # c   // a | (b # c)  (identical on every CPU and era)
+a | b # c   // a | (b # c) on every CPU and era
 ```
 
-### 9. Exponentiation Composing With Arithmetic, Bitwise, and Comparison
-```c
-// Standard C: ^ is XOR, and pow() returns double!
-uint32_t m = flags | (2 ^ bit_pos);    // BUG: XORs 2 ^ bit_pos!
-uint32_t n = flags | pow(2, bit_pos);  // COMPILE ERROR: double!
-```
+### No Silent Regrouping and Why BEDMAS Beats Flat Precedence
 ```c4
-// C4: ^ is typed exponentiation at Tier 3 (no double pow!)
-2^3 * 4               // (2^3) * 4 = 32
-2^3 + 4               // (2^3) + 4 = 12
-2^3 = 8               // (2^3) = 8 -> true
-flags | 2 ^ bit_pos   // flags | c4_powu(2, bit_pos)
-const BIG is 2^100;   // exact compile-time bignum fold!
+1 + x := 1;     // ERROR: unlike PARI/GP's 1 + (x = 1)
+2 * 3 + 4       // (2 * 3) + 4 = 10  (APL gives 14!)
+2 + 3 * 4       // 2 + (3 * 4) = 14  (Smalltalk gives 20!)
 ```
-
-### 10. Right-Associative Exponent Towers and Negative Exponents (`2^3^4`, `2^-3`, `a^-3`)
-```c
-// Standard C: requires nested libm pow() returning double
-double tower = pow(2, pow(3, 4));
-double inv   = pow(2, -3);
-// (Ada makes ** non-associative: 2 ** 3 ** 4 is compile error!)
-```
-```c4
-// C4: right-associative tower; negative exponent is atomic
-2^3^4                 // 2^(3^4) = 2^81 (NOT (2^3)^4 = 4096)
-2^-3                  // 2^(-3)  = 0.125
-a^-3                  // a^(-3)  (never a syntax error!)
-```
-
-### 11. Tight Unary Minus on Exponents (`-3^2`, `-2^2`, `-b ^ 2`, `-2^3`)
-```c
-// Standard C: pow(-3, 2) = 9.0, while -pow(3, 2) = -9.0;
-// Python/Ruby/Fortran/PARI-GP bind ** tighter than unary -
-// `-3**2` parses as -(3**2) = -9; JS gives SyntaxError!
-double pos = pow(-3, 2);      // 9.0
-double neg = -pow(3, 2);      // -9.0
-```
-```c4
-// C4 (Excel, Sheets & Trit Ruling): ALL unaries tight at Tier 2
--3^2                  // (-3)^2 = 9   (write -(3^2) for -9)
--2^2                  // (-2)^2 = 4
--b ^ 2                // (-b)^2
--2^3                  // (-2)^3 = -8  (odd power agrees)
-```
-
-### 12. The `-a >> b` Killer Bug (`-7 >> 1` and `-a * b`)
-```c
-// Standard C and hardware ASR: unary - binds tighter than >>
-int c_asr = -7 >> 1;  // (-7) >> 1 = -4 (rounds toward -inf)
-// Additive-tier unary - would parse -7 >> 1 as -(7 >> 1) = -3!
-```
-```c4
-// C4 (Position B): unary - tighter than >> and *, matches C!
-let asr  i32 := -7 >> 1;  // (-7) >> 1 = -4
-let prod i32 := -a * b;   // (-a) * b
-```
-
-### 13. Tight Unary Bitwise Complement (`~a & mask`)
-```c
-// Standard C: ~ binds tighter than binary ops
-uint32_t masked = ~a & mask;  // (~a) & mask
-```
-```c4
-// C4: ~ stays tight at Tier 2 (NOT demoted to Tier 8 XOR!)
-let masked u32 := ~a & mask;  // (~a) & mask
-```
-
-### 14. Tight Unary `not` Guarded by Strong Typing (`not a = b`, `not a < b`, `not a and b`)
-```c
-// Standard C: ! binds tight AND silently casts bool to 0/1 int!
-if (!a == b)          // (!a) == b -> compares 0/1 to b!
-if (!a < threshold)   // (!a) < threshold -> compares 0/1!
-```
-```c4
-// C4: ALL unaries stay at Tier 2; bool type catches typos!
-not a and b           // (not a) and b
-not a = b             // (not a) = b -> ERROR unless b is bool!
-not a < threshold     // ERROR! Write `not (a < threshold)`
-```
-
-### 15. Chained Range Comparisons (`0 <= x <= 100`, `a < b < c`, `0 <= next_byte() < 128`)
-```c
-// Standard C (and C++, Java, PARI/GP):
-if (0 <= x <= 100)    // (0 <= x) <= 100 -> ALWAYS TRUE!
-                      // Even for x = 999999, C enters branch!
-```
-```c4
-// C4: chains cleanly, middle term evaluated ONCE
-if (0 <= x <= 100)            // (0 <= _t) and (_t <= 100)
-if (0 <= next_byte() < 128)   // calls next_byte() ONCE
-for ({ a := 1; b := 10; }; a < b < 100; { a++; b++; }) { ... }
-```
-
-### 16. Chained Equality, Direction Flips, and `a <> b <> c`
-```c
-// Standard C: chained equality evaluates left-to-right!
-if (5 == 5 == 5)      // (5 == 5) == 5 -> 1 == 5 -> FALSE!
-```
-```c4
-// C4: uniform doubling desugar across all comparison operators
-if (a = b = c)        // (a = b) and (b = c) -> TRUE for 5=5=5!
-if (a < b <= c)       // (a < b) and (b <= c)
-if (a < b > c)        // (a < b) and (b > c)  (linter warns)
-if (a <> b <> c)      // (a <> b) and (b <> c) (1<>2<>1 true!)
-```
-
-### 17. Producers Above Consumers (`0 <= x and x <= 100`, `a < b and c < d`)
-```c
-// Standard C: relational < binds tighter than && (as expected)
-if (0 <= x && x <= 100) { ... }
-// (Pascal puts `and` above `<`, making a < b and c < d error!)
-```
-```c4
-// C4: comparisons produce booleans, logicals consume them
-if (0 <= x and x <= 100)      // (0 <= x) and (x <= 100)
-if (a < b and c < d)          // (a < b) and (c < d)
-```
-
-### 18. Logical `and > xor > or` (`admin or active and verified`)
-```c
-// Standard C: && > ||, but C has NO logical xor operator!
-if (admin || active && verified) { ... }
-bool lx = (a != 0) ^ (b != 0);   /* ugly C logical XOR idiom */
-```
-```c4
-// C4: Boolean-ring law (and > xor > or)
-if (admin or active and verified) // admin or (active and verified)
-let lx bool := a xor b;           // evaluates both booleans
-```
-
-### 19. Assignment vs. Equality, R's `<-` Hazard, and V6 Unix Expression Idioms
-```c
-// Standard C: silent assignment inside an if condition
-if (x = 5) { ... }    // overwrites x = 5, always true!
-// Classic Unix idioms (kept cleanly in C4!):
-while ((c = getchar()) != EOF) { ... }
-if ((bp = getblk(dev, blkno))->b_flags & B_ERROR) { ... }
-// (Compare R: `x <- 1` assigns, while `x < -1` compares!)
-```
-```c4
-// C4: = is equality ONLY; := is right-assoc expression assign
-if (x = 5) { ... }             // equality test, never mutates x
-while ((line := read_line()) <> null) { ... }
-if ((bp := getblk(dev, blkno)).b_flags & B_ERROR <> 0) { ... }
-x := y := z := 0;              // x := (y := (z := 0))
-total := (n := calculate()) * 2;
-```
-
-### 20. Compound Assignment Mini-Folds and the `/=` vs. `<>` Collision
-```c
-// Standard C: single RHS only; no pow-assign; != for not-equal
-x /= 2;
-if (x != 2) { ... }
-total += subtotal; total += tax; total += shipping;
-x = c4_powi(x, n);             /* no ^= exponent-assign in C */
-```
-```c4
-// C4: `/=` is divide-assign; `<>` is not-equal; multi-arg folds
-x /= 2;                        // x := x / 2
-if (x <> 2) { ... }            // inequality (Unicode: ≠)
-a[f()] += 1;                   // calls f() ONCE
-x += a, b, c;                  // x := fold(+, x, a, b, c)
-crc #= b0, b1, b2, b3;        // crc := fold(#, crc, b0..b3)
-x ^= n;                        // x := c4_powi(x, n)
-```
-
-### 21. Subtraction Inheriting Overflow From Addition (`5 - 7`)
-```c
-// Standard C: uint8_t wraps, while signed int8_t trap is manual
-uint8_t a = 5, b = a - 7;     /* 254 (unsigned wraps mod 256) */
-int8_t  c = -128, d = c - 1;  /* integer promotion / UB trap */
-```
-```c4
-// C4: subtraction inherits + policy cleanly via x + (-y)
-let a u8 wrap := 5;
-let b u8 wrap := a - 7;       // 5 + 249 = 254 (mod 256)
-let c u8 trap := 5;
-let d u8 trap := c - 7;       // traps on same + overflow rule
-```
-
-### 22. Refusing Silent Lvalue Regrouping (`1 + x = 1` in PARI/GP)
-```c
-// Standard C: compile error (PARI/GP parses as 1 + (x = 1)!)
-1 + x = 1;            /* error: lvalue needed on left */
-```
-```c4
-// C4: hard compile error (no silent lvalue regrouping ever!)
-1 + x := 1;           // compile error: `1 + x` not assignable
-```
-
-### 23. Whitespace Token Separation and Banning V6 `=op`
-```c
-// Research Unix V6 (and mixed V7 rx2.c and malloc.c):
-bp->m_addr =+ size;   // V6: += size;  V7/ANSI: = (+size) (BUG!)
-nerror =- 2;          // V6: -= 2;     V7/ANSI: = (-2)    (BUG!)
-// Standard C: - -x is two unary -, while --x is pre-decrement.
-```
-```c4
-// C4: V6 =op is syntax error; whitespace separates tokens
-x =- 4;               // ERROR (write `x -= 4` / `x := -4`)
-- -x                  // two unary `-` tokens (never `--x`!)
-x - 3                 // binary subtraction (identical to `x-3`)
-```
-
-### 24. Why No-Precedence Languages Fail Human Eyeballs
-```c
-// Standard C: honors grade-school BEDMAS on + and *
-int a = 2 * 3 + 4;    // (2 * 3) + 4 = 10
-int b = 2 + 3 * 4;    // 2 + (3 * 4) = 14
-// (APL gives 14 for first; Smalltalk gives 20 for second!)
-```
-```c4
-// C4: preserves universal BEDMAS, then extends it monotonically
-2 * 3 + 4             // (2 * 3) + 4 = 10
-2 + 3 * 4             // 2 + (3 * 4) = 14
-```
-
-Every one of these twenty-four cases follows the exact same shape: a reading in C (or another mainstream language) that shocks a human reader, a C4 reading that matches high school math and hardware reality on sight, and one underlying structural rule that produces it without ad-hoc exceptions.
 
 ## {{s:id04012}} — External Validation: PARI/GP and The Bracketizer
 
@@ -622,3 +350,5 @@ To test the ladder against real-world code rather than opinion, the C4 project d
 | Assignment yields a value, `op=` | C |
 | `¬`, `≤`, `≥`, `≠`, `←` | the symbols of mathematics and printed algorithms |
 | Several operands after `op=` | Lisp's `+` takes any number of arguments too |
+
+With precedence settled, {{c:id00500}} sweeps up the remaining surface syntax that earns its keep: references, `progn` blocks, compound constructors, and functions without the spiral rule.

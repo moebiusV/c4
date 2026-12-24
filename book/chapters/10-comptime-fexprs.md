@@ -4,7 +4,7 @@
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms, which get the next chapter to themselves ({{c:id01150|cf}}).
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms ({{c:id01150|cf}}), which sit directly on top of the representation floor we meet next.
 
 ## {{s:id10001}} — Guaranteed Dead-Code Elimination
 
@@ -153,4 +153,4 @@ compt_when (defined(O_TMPFILE)) {
 | `typeof()` | GNU C's `__typeof__`, now in C23 | a plain name, called like a function |
 | `defined()` | the C preprocessor's `defined` | asks the compiler about real declarations |
 
-That leaves the last thing programmers asked of `#define`: to invent a statement the language did not have. The preprocessor could only imitate that by pasting text. C4 does it properly, and {{c:id01150}} is how.
+Before building new control structures out of the machine itself, we step down to the representation floor: {{c:id01200}} shows cooperative inline assembly, and {{c:id01150}} immediately builds C4's loops and little languages right on top of it.

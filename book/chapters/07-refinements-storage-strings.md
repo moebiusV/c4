@@ -207,33 +207,6 @@ let doc   := r""""
 
 A single quote still means one character, as in C, and an unknown escape such as `\q` is a compile error.
 
-## {{s:id07007}} — Little Languages in Blocks
-
-Patterns and formatted text are small languages, so each has a block of its own that the compiler reads and checks, as `asm { }` does for instructions.
-
-A `regex { }` block follows Perl's layout rules: white space is layout and `#` starts a comment. Write a literal space as a backslash and a space, or `[ ]`, and a literal `#` as `\#`. A bad pattern is a compile error, named groups become typed fields of the match, and matching takes linear time, so there are no backreferences.
-
-```c4
-let date := regex {
-    (?<year>  \d{4} )  -
-    (?<month> \d\d  )  -
-    (?<day>   \d\d  )      # day of the month
-};
-```
-
-A `fmt { }` block is text with holes. `\{n}` puts a value in, `\{n:04x}` adds `printf`'s codes, checked against the type, and `\{n=}` writes the name with the value, `n=42`. Everything else is text: quotes and balanced braces need no escaping, so JSON and templates pass through untouched. A lone brace is `\x7B` or `\}`.
-
-```c4
-out.put(fmt {{"n": \{n:04x}}});  // {"n": 002a} for 42
-var line [..64]byte utf8 := fmt {port \{port=}};
-```
-
-The result always goes somewhere you named, a stream, a buffer or a declared `String`, so nothing is allocated behind your back.
-
-SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound parameter and is never pasted into the statement, so injection cannot be written. Pasting a table or column name takes its own explicit form.
-
-> **Aside: these are special forms.** `regex { }`, `fmt { }`, `sql { }` and `asm { }` are not four exceptions built into the compiler for favoured languages. C4 has special forms, as Lisp does: each of these is one, with an HBNF grammar for what goes between the braces, and you can write your own. Even the loops are special forms, written over assembly ({{c:id01150|cf}}).
-
 **Where these forms come from.** Few of them are new, and each has been used in earnest somewhere:
 
 | C4 form | Precedent | What C4 does with it |
@@ -247,9 +220,5 @@ SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound 
 | `r"..."` | Python | unlike Python's, may end in a backslash |
 | Counting quotes | C# 11 | the same rule; Rust counts `#` marks instead |
 | Unknown escape is an error | Go, Java and Rust | the same |
-| `regex { }` | braced strings in newLISP; layout from Perl's `/x` | a block the compiler reads |
-| Named groups, checked patterns | Perl, .NET and Swift | groups are typed fields |
-| No backreferences, linear time | awk, RE2 and Go | the same |
-| `fmt { }` | Python's f-strings, C's `printf` codes | holes are `\{ }`, so bare braces stay text |
-| `\{x=}` | Python 3.8 | the same |
-| `sql { }` | COBOL's `EXEC SQL`; Python 3.14 t-strings | names are bound, never pasted |
+
+Block-delimited little languages (`regex { }`, `fmt { }`, `sql { }`) are built on C4's special forms and arrive in {{c:id01150}}. Next, {{c:id00800}} climbs up the numeric stack: the tower, COBOL decimals, erased units, and algebras.

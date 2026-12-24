@@ -106,6 +106,28 @@ The preprocessor has a grammar too, and each C grammar includes one to match its
 
 Compilers bring things of their own to a source file before its first line: predefined macros, and answers to questions such as `__has_builtin`. GCC, LLVM, PCC and TinyCC are compared on various platforms to separate the common core from this hidden inheritance, which is kept in tables and documented apart. C4 has no preprocessor, but it must still read the C that has one, and these grammars are how C source is read to be turned into C4.
 
+## {{s:id05007}} — Per-File Editions and First-Class Semantic Versions
+
+Because C4's edition path evolves tokens cleanly under the **two-edition rule** (free a token as a hard error in edition k+1 before reassigning it in k+2), any source file may open with a per-file edition directive before its first statement (comments allowed above it):
+
+```c
+// Standard C: version checks via #if macros and structs
+#if __STDC_VERSION__ < 201112L
+#error "C11 or newer required"
+#endif
+struct semver { int maj, min, patch; const char *pre; };
+int semver_lt(struct semver a, struct semver b); // manual cmp
+```
+```c4
+// C4: per-file edition directive + first-class versions
+c4ver v1.0.0
+
+let ok  bool := v1 = v1.0.0;        // zero-padded release eq
+let pre bool := v1.2-rc9 < v1.2-rc10; // numeric digit-run cmp
+```
+
+That directive rests on a **first-class `v`-prefix semantic version type** usable directly in expressions (`v1`, `v1.2`, `v1.2.3`, with undotted pre-release suffixes like `v1.2-rc1` or `v1.2-mat3`). Versions support `<`, `<=`, `>`, `>=`, `=`, `<>` under a **PEP 440 plus natural digit-run hybrid** ordering (`dev < a/alpha < b/beta < rc/c/pre < custom tag < release < post`, zero-padded release segments so `v1 = v1.0.0`, and numeric digit-run comparison so `v1.2-rc9 < v1.2-rc10` and `v1.2-mat3 < v1.2-mat4`).
+
 **Where these ideas come from.**
 
 | Idea | Source | What HyperBNF does with it |
@@ -114,3 +136,6 @@ Compilers bring things of their own to a source file before its first line: pred
 | Generating a parser | Irons; Schorre's META II; Johnson's yacc | top down, with no conflict tables |
 | The notation | ABNF, the RFCs' grammar | extended to words, bytes and trees |
 | Rules with parameters | van Wijngaarden, ALGOL 68 | parameters range over finite sets |
+| Per-file edition | Perl's `use v5.36` and Racket's `#lang` are per file too; Rust has editions | a bare version, `c4ver v1.0.0`, selects the grammar |
+
+With the single-file language complete and specified by its grammar, {{c:id01300}} scales out to modules, multi-core concurrency, and whole-program debuggability.

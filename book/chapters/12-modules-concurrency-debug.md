@@ -240,3 +240,5 @@ You keep full authority over the machine, and you can trace every incoming edge 
 | `signal_safe` | POSIX's async-signal-safe functions |
 | Scoped task groups | an Ada block waits for its tasks too |
 | Graph queries | SLIME's `who-calls`, Smalltalk's senders and implementors |
+
+That finishes the tour of the language itself; the Afterword steps back to count the bug classes abolished by construction and lay out the engineering tracks.

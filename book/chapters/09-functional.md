@@ -201,3 +201,5 @@ define fsm_step(st State, input []u8, pos usize) Result {
 | `yield` as a state machine | C# compiles its iterators this way too | no heap |
 | `foreach (x in xs)` | C# | kept beside C's loops |
 | `tail` | Clang's `musttail` | a marker at the call |
+
+Now {{c:id01000}} evicts the last piece of C that operates outside the compiler: the textual preprocessor.

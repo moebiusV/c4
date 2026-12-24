@@ -8,7 +8,7 @@ In C, a `.h` header file and a compiled `.o` or `.a` binary have no enforceable 
 
 C4 solves this at the object-file level: **the interface travels with the binary.**
 
-Unix has carried its binaries in three formats, `a.out`, COFF and ELF ({{c:id23100}}). None of them records, by itself, what a function takes or how a structure is laid out. In 1979 the V7 C compiler put an underscore before every name, pushed arguments onto the stack from right to left, returned the result in `r0` and kept the **frame pointer** (which marks the running function's slice of the stack) in `r5`. Nothing in the `a.out` file said so, and one stale header silently corrupted the stack. ELF's named sections give C4 a place to put the missing truth, in ELF and in its Mach-O and PE counterparts, without breaking C compatibility.
+Unix has carried its binaries in three formats, `a.out`, COFF and ELF ({{c:id23200}}). None of them records, by itself, what a function takes or how a structure is laid out. In 1979 the V7 C compiler put an underscore before every name, pushed arguments onto the stack from right to left, returned the result in `r0` and kept the **frame pointer** (which marks the running function's slice of the stack) in `r5`. Nothing in the `a.out` file said so, and one stale header silently corrupted the stack. ELF's named sections give C4 a place to put the missing truth, in ELF and in its Mach-O and PE counterparts, without breaking C compatibility.
 
 ## {{s:id11007}} — What Goes Wrong Without a Recorded ABI
 

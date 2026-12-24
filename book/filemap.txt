@@ -12,9 +12,9 @@ id00700:07-refinements-storage-strings.md
 id00800:08-number-stack.md
 id00900:09-functional.md
 id01000:10-comptime-fexprs.md
+id01200:11-inline-asm.md
 id01150:10a-special-forms.md
 id01160:10b-grammar.md
-id01200:11-inline-asm.md
 id01300:12-modules-concurrency-debug.md
 id01400:13-afterword.md
 id01500:14-quick-reference.md
@@ -38,6 +38,7 @@ id21300:13-math.md
 id21400:14-conversions.md
 id23000:14a-porting.md
 id23100:14b-linking.md
+id23200:14c-formats-linking.md
 id01100:15-abi.md
 id20400:17-c-today.md
 id20500:18-startup.md

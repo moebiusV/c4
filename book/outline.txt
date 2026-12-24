@@ -52,7 +52,6 @@ s1:id05004  Progn Blocks, No Comma Operator, and No Ternary
 s1:id05005  Juxtaposed Initializers and Compound-Literal Constructors
 s1:id05006  Go-Style Functions and the Death of the Spiral Rule
 s1:id05008  Small Letters and Capitals in Type Names
-s1:id05007  Per-File Editions and First-Class Semantic Versions
 
 c:id00600  Tunion, Match, and Disciplined Early-C Overlays
 s1:id06001  Keeping Early C's Power Without Its Footguns
@@ -68,7 +67,6 @@ s1:id07003  One Storage Bracket and Capacity-Derived Mobility
 s1:id07004  Named Allocators and Dargent Container Layouts
 s1:id07005  The Honest Four-Rung String Ladder
 s1:id07006  Writing Strings Down
-s1:id07007  Little Languages in Blocks
 
 c:id00800  The Number Stack: Tower, COBOL PIC, Units, and Algebras
 s1:id08001  No Operator Overloading and the Static Number Tower
@@ -87,11 +85,19 @@ s1:id10002  Parse-Don't-Resolve Conditionals and Modal Notation
 s1:id10003  Three-Level Inlining Policy
 s1:id10005  Asking a Type About Itself
 
+c:id01200  The Representation Floor: Cooperative Inline Assembly
+s1:id12001  Crossing the Bridge From ABI to Instructions
+s1:id12002  Architecture-Tagged Blocks and Mandatory Portable Fallbacks
+s1:id12003  Names Are Addresses and Effects Are Inferred
+s1:id12004  Scratch Registers, Comptime Immediates, and Calls Inside Assembly
+s1:id12005  Intrinsics as Assembly Functions and Additive Clobbers
+
 c:id01150  Special Forms: The Piece of Lisp That C Never Had
 s1:id11501  Early C's Bare-Bones Lisp
 s1:id11502  The Loops Are Special Forms
 s1:id11503  New Control Structures Without call/cc
 s1:id11504  Text or Tree: Each Form Has a Grammar
+s1:id07007  Little Languages in Blocks
 s1:id11505  The Forms the Macros Needed
 s1:id10004  Hybrid Linkable Fexprs
 s1:id11506  Seeing What a Form Became
@@ -102,13 +108,7 @@ s1:id11602  The Rise and Fall of yacc
 s1:id11603  Context, Under Control
 s1:id11604  The Hard Cases
 s1:id11605  Every C Since 1979
-
-c:id01200  The Representation Floor: Cooperative Inline Assembly
-s1:id12001  Crossing the Bridge From ABI to Instructions
-s1:id12002  Architecture-Tagged Blocks and Mandatory Portable Fallbacks
-s1:id12003  Names Are Addresses and Effects Are Inferred
-s1:id12004  Scratch Registers, Comptime Immediates, and Calls Inside Assembly
-s1:id12005  Intrinsics as Assembly Functions and Additive Clobbers
+s1:id05007  Per-File Editions and First-Class Semantic Versions
 
 c:id01300  Modules, Concurrency, and Whole-Program Debuggability
 s1:id13006  Modules Beside Headers
@@ -132,19 +132,10 @@ s1:id23116  From a .S File to a .o File
 s1:id23103  What the Linker Does
 s1:id23104  Archives: ar and .a Files
 s1:id23105  Shared Libraries: .so, and How It Differs From .o
-s1:id23106  Libtool's .la Files
 s1:id23117  Why the Pieces Fit: The ABI
-s1:id23107  a.out, COFF and ELF
-s1:id23108  The Cousins: PE and Mach-O
 s1:id23118  DWARF: The Map Back to the Source
 s1:id23119  Running It
-s1:id23109  Static and Dynamic Linking
-s1:id23113  Why Plan 9 Has Only Static Linking
-s1:id23110  Position-Independent Code and PIE
-s1:id23111  Writable or Executable, Not Both
-s1:id23115  Why a JIT Is Hard on OpenBSD
 s1:id23112  What C4 Adds
-s1:id23114  Use From Other Languages
 
 c:id20800  libc4: Errors and Buffers
 s1:id20801  Results, Not errno
@@ -231,6 +222,7 @@ c:id22700  The Network
 s1:id22701  Port 20480
 s1:id22702  Names to Addresses
 s1:id22703  Nothing Waits for Ever
+s1:id22704  Five Bugs Gone in One Handler
 
 c:id21200  Constant Databases, Trees and Random Numbers
 s1:id21206  Looking Up a Name
@@ -281,6 +273,17 @@ s1:id23004  The Translator
 s1:id23001  One File at a Time
 s1:id23002  What to Tighten First
 s1:id23003  Reading What Came Out
+
+c:id23200  Binary Formats, Dynamic Linking, and Memory Protection
+s1:id23106  Libtool's .la Files
+s1:id23107  a.out, COFF and ELF
+s1:id23108  The Cousins: PE and Mach-O
+s1:id23109  Static and Dynamic Linking
+s1:id23113  Why Plan 9 Has Only Static Linking
+s1:id23110  Position-Independent Code and PIE
+s1:id23111  Writable or Executable, Not Both
+s1:id23115  Why a JIT Is Hard on OpenBSD
+s1:id23114  Use From Other Languages
 
 c:id01100  The ABI: The Interface Travels With the Binary
 s1:id11007  What Goes Wrong Without a Recorded ABI

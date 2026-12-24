@@ -70,4 +70,39 @@ Most languages wall off high-level types, low-level byte casting, and inline ass
 
 Control structures make the same descent: the loops are special forms written over that same `asm`, and a programmer may add more ({{c:id01150|cf}}).
 
+## One Function, Six Bugs Impossible by Construction
+
+Before unpacking each chapter, look at what happens when C4 puts representation, layout, and invariants into the same twenty lines:
+
+```c4
+type Port is u16 be nowrap where self in 1..65535 else exit;
+
+pub tunion WireFrame layout {
+    struct PacketHeader;                // promoted: frame.version, frame.flags
+    tag at bit 0..2 in flags : u8;      // discriminant lives in existing bits
+    Ack  when tag = 0 (Port);
+    Data when tag = 1 { seq u16 be; body [..64]u8; };
+}
+
+pub define handle_frame(frame WireFrame, idx usize, out @[..64]u8) bool {
+    if (frame.flags & READY = READY and 0 <= idx < out.len) {
+        match frame {
+            Ack(port)          => { out[idx] := (port as u8); return true; },
+            Data { seq, body } => { out[idx] := (seq as u8);  return body.len > 0; },
+        }
+    }
+    return false;
+}
+```
+
+Six classic C bug classes cannot even compile in that screen:
+1. **Forgotten `ntohs()` (Port 20480):** `be` sits in `Port` and `seq`; loads swap on little-endian hosts automatically.
+2. **Wrong-face union read:** `Data` and `Ack` fields are unreachable except inside exhaustive `match` arms.
+3. **Out-of-range port / silent overflow:** `Port` is checked once at entry (`1..65535`, `nowrap`).
+4. **Precedence trap (`&` below `==`, `(0 <= idx) < len`):** `flags & READY = READY` and `0 <= idx < out.len` mean what they say with zero extra parentheses.
+5. **Buffer decay / realloc invalidation:** `[..64]u8` keeps its bound across calls and stays `pinned` in place.
+6. **Dropped case on protocol change:** adding a `Nak` variant to `WireFrame` turns every unhandled `match` into a compile error.
+
 **Where the principles come from.** The governing rule names its own source, standard C. The pseudocode is that in which algorithms are printed in ACM papers. Keeping a type apart from its physical layout has a long history in Ada, whose representation clauses are written separately from the type they describe. The graph queries answer questions that Lisp programmers put to SLIME (`who-calls`, `who-sets`) and Smalltalk programmers put to their browsers (senders, implementors), and C4 puts them to the compiler.
+
+{{c:id00300}} puts the first piece on the page: the five orthogonal axes that turn representation from comments into types.

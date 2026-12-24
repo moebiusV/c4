@@ -2,6 +2,23 @@
 
 Every language design starts on paper; the ones that matter survive contact with a real parser, a real corpus, and a real backend. C4 is built along three converging engineering tracks designed to keep the language honest from day one.
 
+## Bug Classes Abolished by Construction
+
+| Disaster Class | Why It Happens in C / POSIX | What Makes It Unwriteable in C4 |
+|---|---|---|
+| Buffer over-read (Heartbleed-style) | Pointer decay + NUL-terminated `char *` | `[N]T` / slices carry exact length; `len` vs. `cnt` |
+| Switch fall-through / `goto fail` | Implicit fall-through + silent `if` assign | Stops by default (`continue` opts in); `=` vs. `:=` |
+| Unit mismatch (Mars Climate Orbiter) | Weak `typedef double` erases dimensions | Erased compile-time rational units (zero runtime cost) |
+| Wrong byte order (Port 20480) | Manual `htons` / `ntohs` easy to forget | `be`, `le`, `pdp`, `bytes(...)` live in the type |
+| Strict-aliasing miscompilation | Untracked pointer casts & union UB | `tunion layout` + linear lexical `as` views |
+| Deleted overflow bounds checks | Signed overflow UB empowers optimizer | `wrap` by default; enforced `nowrap`, `sat`, `trap` |
+| Iterator / realloc invalidation | Unchecked pointers into growing buffers | Capacity-derived `pinned` vs. `movable` mobility |
+| Catastrophic regex backtracking (ReDoS) | Backreferences in runtime regex engines | Compile-time `regex { }`, linear-time engine only |
+| SQL injection | String-concatenated query parameters | `sql { }` binds C4 names as parameters only |
+| Header / binary ABI skew | Separate `.h` headers drift from `.o`/`.a` | Content-addressed `.c4.iface` two-hash ABI in object |
+| `errno` / `volatile` data races | Global error state + misused `volatile` | `tunion` results; Axis 5 `atomic`/`shared`/`mmio` |
+| Forgotten `flush` / truncated save | Silent exit + non-atomic file writes | Linear `Writer`, `Fd`, temp-file `commit`/`discard` |
+
 ## Track 1: Executable HyperBNF Grammars (Core C4 to Full C4)
 
 Core C4 already has an executable HyperBNF grammar evolved from `c99.hbnf`. It passes `hbnf --lint` with zero diagnostics, generates parsers cleanly across C, Rust, Zig, and Ada, compiles cleanly under `gcc -Wall -Wextra`, `rustc`, and `gnatmake`, parses positive test suites covering the full precedence ladder, Unicode operator aliases, and `tunion ... layout` overlays, and rejects forbidden C traps (`==`, `!=`, `&&`, `||`, `?:`, and V6 `x =- 4`).
