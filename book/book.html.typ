@@ -12,7 +12,7 @@
 #set document(title: book-title, author: book-author)
 #set text(lang: "en")
 
-#html.elem("style")[
+#html.elem("style", ```
   :root { color-scheme: light dark; }
   body { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font: 1.05rem/1.6 Georgia, serif; }
   h1, h2, h3 { line-height: 1.25; }
@@ -33,7 +33,7 @@
   table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .92rem; }
   th, td { border: 1px solid rgba(128, 128, 128, .4); padding: .35rem .5rem; text-align: left; }
   a { color: inherit; }
-]
+```.text)
 
 #let pgan(id) = [#html.elem("span", attrs: (id: "pg-" + id))[]#label("pg-" + id)]
 #let pageof(id) = html.elem("a", attrs: (href: "#pg-" + id))[here]
