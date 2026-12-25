@@ -1,8 +1,8 @@
-# {{c:id00600}} — Tunion, Match, and Disciplined Early-C Overlays
+# [[c:id00600]] — Tunion, Match, and Disciplined Early-C Overlays
 
 *Footguns solved: Strict-aliasing UB (Footgun #1), inverted `switch` fall-through (Footgun #8), and overloaded `volatile` for MMIO (Footgun #12).*
 
-## {{s:id06001}} — Keeping Early C's Power Without Its Footguns
+## [[s:id06001]] — Keeping Early C's Power Without Its Footguns
 
 Before strict aliasing arrived in ANSI C, earliest C (Research Unix V4, V5, and V6) handed systems programmers a remarkable tool: you could lay multiple structured faces directly over the same bytes with zero copies, read shared header fields straight off a buffer pointer, pack tag bits inside an existing control word, or view an IEEE float as a 32-bit integer word.
 
@@ -10,7 +10,7 @@ Earliest C had real footguns: flat global struct-member namespaces (where `01777
 
 C4 keeps **every ounce of early C's overlay power** and leaves **every footgun** behind.
 
-## {{s:id06002}} — Four Aggregate Constructs
+## [[s:id06002]] — Four Aggregate Constructs
 
 C4 carries four aggregate constructs with clean, non-overlapping roles:
 1. **`struct` (Product Type + Plan 9 Anonymous Promotion):** Standard C record layout extended with Plan 9's scope-promotion rule for anonymous `struct` and `union` fields. An unnamed `struct Header;` keeps its exact bytes at its exact offset while promoting `version` and `flags` directly into the enclosing struct's scope (`pkt.version`).
@@ -37,7 +37,7 @@ let v u8 := pkt.version;
 enum Color { Red := 1, Green := 2, Blue := 3 }
 ```
 
-## {{s:id06003}} — Layout-Explicit Tunion Overlays and Shared Headers
+## [[s:id06003]] — Layout-Explicit Tunion Overlays and Shared Headers
 
 For ordinary application types, `tunion` works like an ML or Rust algebraic sum where the compiler chooses tag width and placement:
 
@@ -138,7 +138,7 @@ pub tunion TaggedPtr layout {
 // `(ptr_bits & ~0x3) as *Cell`.
 ```
 
-## {{s:id06004}} — Linear Views: Dissolving Strict Aliasing and Volatile MMIO
+## [[s:id06004]] — Linear Views: Dissolving Strict Aliasing and Volatile MMIO
 
 C invented strict aliasing so optimizers could assume a `float*` and an `int*` never pointed to the same memory, then broke decades of real systems code that cast byte buffers to typed headers.
 
@@ -194,7 +194,7 @@ pub define uart_putc(base usize, ch u8) {
 }
 ```
 
-## {{s:id06005}} — Two-by-Two Dispatch Symmetry: Switch and Match
+## [[s:id06005]] — Two-by-Two Dispatch Symmetry: Switch and Match
 
 C4 keeps C's `switch` alongside `match` in a clean 2x2 pairing:
 
@@ -271,4 +271,4 @@ loop {
 | Views that suspend the original | Rust's borrowing does this too | a change of type is what suspends |
 | Registers at fixed addresses | Ada places objects at addresses too | a pinned `mmio` view |
 
-Having disciplined raw overlays, {{c:id00700}} extends the same boundary-checked honesty to refinements, storage brackets, mobility, and strings.
+Having disciplined raw overlays, [[c:id00700]] extends the same boundary-checked honesty to refinements, storage brackets, mobility, and strings.

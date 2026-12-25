@@ -18,9 +18,9 @@
 - Chapter 8 — The Number Stack: Tower, COBOL PIC, Units, and Algebras
 - Chapter 9 — Functional Programming Without Hidden Allocation
 - Chapter 10 — Killing the Preprocessor: DCE and Comptime
-- Chapter 11 — Special Forms: The Piece of Lisp That C Never Had
-- Chapter 12 — The Grammar Is the Standard
-- Chapter 13 — The Representation Floor: Cooperative Inline Assembly
+- Chapter 11 — The Representation Floor: Cooperative Inline Assembly
+- Chapter 12 — Special Forms: The Piece of Lisp That C Never Had
+- Chapter 13 — The Grammar Is the Standard
 - Chapter 14 — Modules, Concurrency, and Whole-Program Debuggability
 - Afterword: From Chronicle to Compiler
 - Quick Reference Card: C4 for C Programmers
@@ -45,16 +45,17 @@
 - Chapter 16 — The Math Library
 - Chapter 17 — Converting Between Numbers
 - Chapter 18 — Porting a C Program
-- Chapter 19 — The ABI: The Interface Travels With the Binary
-- Chapter 20 — What C's Runtime and Library Do Today
-- Chapter 21 — Startup: crt0
-- Chapter 22 — c4rt: What the Compiler Calls
-- Chapter 23 — Runtime Profiles: From Nothing to Living With C
-- Chapter 24 — Inspecting a Binary
-- Chapter 25 — Debugging
-- Chapter 26 — Building
-- Chapter 27 — One Format
-- Chapter 28 — Lineage: djb, skalibs, and What Changed
+- Chapter 19 — Binary Formats, Dynamic Linking, and Memory Protection
+- Chapter 20 — The ABI: The Interface Travels With the Binary
+- Chapter 21 — What C's Runtime and Library Do Today
+- Chapter 22 — Startup: crt0
+- Chapter 23 — c4rt: What the Compiler Calls
+- Chapter 24 — Runtime Profiles: From Nothing to Living With C
+- Chapter 25 — Inspecting a Binary
+- Chapter 26 — Debugging
+- Chapter 27 — Building
+- Chapter 28 — One Format
+- Chapter 29 — Lineage: djb, skalibs, and What Changed
 - Conclusion: A System You Can See Into
 - Quick Reference Card: C4 on POSIX
 

@@ -1,8 +1,8 @@
-# {{c:id22900}} — The Rest of C's Library
+# [[c:id22900]] — The Rest of C's Library
 
 *The rule: what the language can do, the library need not.*
 
-## {{s:id22901}} — Headers That Became the Language
+## [[s:id22901]] — Headers That Became the Language
 
 Several of C's headers exist to patch over something the language lacks. When the language has it, the header has nothing left to do.
 
@@ -13,9 +13,9 @@ Several of C's headers exist to patch over something the language lacks. When th
 | `limits.h`, `float.h` | questions asked of the type | `where` states a range and is checked |
 | `stddef.h`, `NULL`, `offsetof` | optional values; layout questions | no null that is also a pointer |
 | `stdalign.h`, `stdnoreturn.h` | `align(N)`, `never` | part of the type |
-| `errno.h` | `tunion` results | see {{c:id20800}} |
+| `errno.h` | `tunion` results | see [[c:id20800]] |
 
-## {{s:id22902}} — Checks, Jumps and Variable Arguments
+## [[s:id22902]] — Checks, Jumps and Variable Arguments
 
 Three small facilities get round things C's functions cannot say. `assert` states a condition the types cannot. `setjmp` and `longjmp` return through many callers at once. `stdarg.h` lets one function take arguments of any number and kind, which it must then guess.
 
@@ -31,7 +31,7 @@ C4 can say all three directly: a condition in a type, a result that callers pass
 
 `longjmp` leaps out of the middle of a call chain, past every `free` and `close` on the way. Returning a result takes a line more in each caller, and nothing is left behind.
 
-## {{s:id22903}} — Moving Over
+## [[s:id22903]] — Moving Over
 
 ```c
 if (setjmp(env)) { cleanup(); return -1; }

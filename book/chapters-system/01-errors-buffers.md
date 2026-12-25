@@ -1,8 +1,8 @@
-# {{c:id20800}} — libc4: Errors and Buffers
+# [[c:id20800]] — libc4: Errors and Buffers
 
 *The problem: in C, the easiest thing to write is code that ignores failure.*
 
-## {{s:id20801}} — Results, Not errno
+## [[s:id20801]] — Results, Not errno
 
 ```c
 /* Standard C: V7 style, still current */
@@ -20,7 +20,7 @@ match (read(fd, buf)) {
 
 A `tunion` (a value that is exactly one of several named cases, and knows which) replaces the return code. `match` must list every case, so forgetting the failure will not compile. There is no `errno`. It was one variable for the whole program, which was fine with one thing happening at a time.
 
-## {{s:id20806}} — Writing All of It
+## [[s:id20806]] — Writing All of It
 
 The simplest case, writing some bytes, already has two ways to go wrong. `write` may write fewer bytes than asked, or be interrupted by a signal before writing any. Correct C looks like this, and every program needs it:
 
@@ -51,7 +51,7 @@ match (write_all(fd, data)) {
 }
 ```
 
-## {{s:id20807}} — Copying a File
+## [[s:id20807]] — Copying a File
 
 Put reading and writing together and we have a file copy. A first-year exercise, done completely:
 
@@ -90,7 +90,7 @@ define copy(src Fd, dst Fd) Copied {
 
 It is longer. Every line of the extra length is something that happens to real files, and the caller now learns which.
 
-## {{s:id20802}} — Borrowing From Better Libraries
+## [[s:id20802]] — Borrowing From Better Libraries
 
 In the 1990s Daniel J. Bernstein, writing mail and name-server programs that had to survive attack, stopped using most of C's library and wrote small routines of his own. Laurent Bercot's **skalibs** carries them forward. Several of their parts are simply part of C4:
 
@@ -103,7 +103,7 @@ In the 1990s Daniel J. Bernstein, writing mail and name-server programs that had
 
 High or low byte first matters because machines differ. Your PDP-11 has an order of its own for 32-bit numbers, and C4 can name that too.
 
-## {{s:id20803}} — Buffered Output Without stdio
+## [[s:id20803]] — Buffered Output Without stdio
 
 Asking the kernel to write one character at a time is slow, so programs collect output in a **buffer** and write it in one go.
 
@@ -120,11 +120,11 @@ match (out.flush()) {
 
 You supply the buffer (`space`), so nothing is allocated and you can see its size. There is no format string. `put_u64` brings in the code that prints a whole number and nothing else.
 
-## {{s:id20804}} — Values You Must Finish
+## [[s:id20804]] — Values You Must Finish
 
-A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files ({{c:id21000}}). "Remember to clean up" stops being a habit and becomes a check.
+A `Writer` is **linear**: it must be used up exactly once, here by `flush` or `discard`. A function that returns early with text still in the buffer does not compile. The same rule guards temporary files ([[c:id21000]]). "Remember to clean up" stops being a habit and becomes a check.
 
-## {{s:id20805}} — Giving Up Politely
+## [[s:id20805]] — Giving Up Politely
 
 A small program often has one right answer to failure: say why and stop.
 
@@ -134,7 +134,7 @@ die(111, ([3]str){ "serve", "cannot bind", addr });
 
 The program's name is passed in, not read from a global.
 
-## {{s:id20810}} — The stdio Family
+## [[s:id20810]] — The stdio Family
 
 `stdio.h` is the family most C programs meet first: open a stream, read or write it, close it. A `FILE *` is a descriptor with a buffer in front of it, which saves a great many trips to the kernel.
 
@@ -155,7 +155,7 @@ C4 keeps the idea, a buffer in front of a descriptor, and takes the habits out. 
 | `ferror`, `feof`, `clearerr`, `perror`, `strerror` | the result of each call | no flag to remember to ask about, no `errno` |
 | `stdin`, `stdout`, `stderr` | `stdin_fd` and friends | descriptors, not hidden streams |
 
-## {{s:id20811}} — Moving Over
+## [[s:id20811]] — Moving Over
 
 ```c
 FILE *f = fopen(path, "r");

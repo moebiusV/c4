@@ -1,16 +1,16 @@
-# {{c:id21500}} — Lineage: djb, skalibs, and What Changed
+# [[c:id21500]] — Lineage: djb, skalibs, and What Changed
 
 *Nothing here was invented from nothing.*
 
-## {{s:id21501}} — Bernstein's Routines
+## [[s:id21501]] — Bernstein's Routines
 
 Between the middle 1990s and about 2001, Daniel J. Bernstein wrote qmail (mail), djbdns (the Internet's name lookups), daemontools (keeping services running) and cdb. They became known for having very few security holes. Underneath them lay small routines that avoided most of C's library: `stralloc`, `buffer`, `fmt` and `scan`, TAI time, `iopause`. They were never issued as one library; each program carried its own copy.
 
-## {{s:id21502}} — skalibs
+## [[s:id21502]] — skalibs
 
 Laurent Bercot's skalibs is a maintained library that rebuilds those routines on modern standard types and adds much: deadlines, `selfpipe`, safe file replacement, trees and pools, passing open files between programs, starting programs, hashes and random numbers, today's Internet addresses, and probing of the system at build time. It is free to use under the ISC licence, and documented in web pages.
 
-## {{s:id21505}} — The Same Small Job Three Ways
+## [[s:id21505]] — The Same Small Job Three Ways
 
 One small job shows the difference between the three. Appending a number to a growing string shows the lineage plainly. With the C library:
 
@@ -50,7 +50,7 @@ define add_num(s @[..]u8 in heap, v u64) Appended {
 
 Read the three in order. Each step removes something the programmer had to get right by hand. The result of `stralloc_catb` may still be ignored; the C4 result may not.
 
-## {{s:id21503}} — What C4 Changes
+## [[s:id21503]] — What C4 Changes
 
 | In the originals | In libc4 |
 |---|---|
@@ -68,7 +68,7 @@ Read the three in order. Each step removes something the programmer had to get r
 
 **Fuzzing**, or random-input testing, feeds a program millions of malformed inputs and watches for crashes.
 
-## {{s:id21504}} — What the Originals Could Take
+## [[s:id21504]] — What the Originals Could Take
 
 Several improvements need no new language. skalibs could sync the directory after a rename, use unnamed files where Linux offers them, gain a 64-bit cdb, key its hashes, report overflow as its own outcome, and ship manual pages and fuzz tests.
 

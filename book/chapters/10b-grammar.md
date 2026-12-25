@@ -1,14 +1,14 @@
-# {{c:id01160}} — The Grammar Is the Standard
+# [[c:id01160]] — The Grammar Is the Standard
 
 *C4 is defined by its HyperBNF grammar. The file that says what the language is, is the file the parser is made from.*
 
-## {{s:id11601}} — One File, No Second Opinion
+## [[s:id11601]] — One File, No Second Opinion
 
-Most languages are defined by a document in English, and each compiler is somebody's reading of it. Where two readers differ, there are two languages. C has shown how this goes: {{c:id00400}} tells of two Unix compilers, both shipped on one system, that parsed the same expression differently.
+Most languages are defined by a document in English, and each compiler is somebody's reading of it. Where two readers differ, there are two languages. C has shown how this goes: [[c:id00400]] tells of two Unix compilers, both shipped on one system, that parsed the same expression differently.
 
 C4 does not leave the question open. Its grammar is the specification. The grammar is written in HyperBNF, `hbnf` turns it into a parser, and a program is a C4 program when that parser accepts it. Prose explains what the constructs mean; on what may be written, the grammar has the last word, and it cannot drift away from the implementation because the implementation is generated from it. What a program does when it runs on a real machine under a real system has to be specified as well; that is the business of Volume 2.
 
-Here is the operator ladder of {{c:id00400}}, as the grammar has it:
+Here is the operator ladder of [[c:id00400]], as the grammar has it:
 
 ```text
 exp-expr         = unary-expr [ "^" exp-expr ]
@@ -29,7 +29,7 @@ lor-expr         = lxor-expr *( "or" lxor-expr )
 
 Fifteen tiers of precedence can be argued about in prose for a long time. These lines can only be read one way. A formatter, a linter, an editor or a translator built from the same file agrees with the compiler about every program, without having copied anything. `hbnf` writes the parser in C, Rust, Zig or Ada. And an edition of the language is a grammar: the `c4ver` line at the top of a file chooses which one reads it.
 
-## {{s:id11602}} — The Rise and Fall of yacc
+## [[s:id11602]] — The Rise and Fall of yacc
 
 The idea is old. John Backus wrote ALGOL's syntax as formulas in 1959, so that two implementors could not quietly ship two languages, and Peter Naur tidied the notation into what we call BNF. In the early 1970s Stephen Johnson, at Bell Labs, wanted to add an operator to the B compiler and found its handwritten parser painful to change. Al Aho pointed him at Donald Knuth's work on LR parsing, and the result was **yacc**, "yet another compiler-compiler". You wrote BNF with a little C attached to each rule, and out came a parser. For twenty years that was how compilers were begun.
 
@@ -42,7 +42,7 @@ Then the big compilers walked away from it. GCC replaced its C++ grammar with a 
 
 So the grammar in the back of the language manual and the parser inside the compiler went their separate ways, and the grammar stopped being a standard of anything.
 
-## {{s:id11603}} — Context, Under Control
+## [[s:id11603]] — Context, Under Control
 
 Few real grammars are **context-free** (each rule meaning the same thing wherever it is used). Names change what follows them, columns matter, one language sits inside another. A grammar notation that cannot say so does not remove the context; it pushes it into handwritten code.
 
@@ -73,9 +73,9 @@ binary(17)         := unary
 
 **Where on the line.** `where (col = 6)` holds only in that column.
 
-**A change of language.** A rule may hand a stretch of text to another grammar and take it back afterwards. This is what happens at `asm { }`, `regex { }` and `hbnf { }` ({{c:id01150|cf}}). C4 itself was shaped to need little else: a constructor is written `(T){ ... }` so that the parser need not know whether `T` is a type to know where a body begins.
+**A change of language.** A rule may hand a stretch of text to another grammar and take it back afterwards. This is what happens at `asm { }`, `regex { }` and `hbnf { }` ([[c:id01150|cf]]). C4 itself was shaped to need little else: a constructor is written `(T){ ... }` so that the parser need not know whether `T` is a type to know where a body begins.
 
-## {{s:id11604}} — The Hard Cases
+## [[s:id11604]] — The Hard Cases
 
 The test of a notation is the languages that were given up on.
 
@@ -87,7 +87,7 @@ The test of a notation is the languages that were given up on.
 
 The pay-off is size, and size is what lets a person hold a grammar in mind. The ALGOL 60 Report's BNF has 108 rules; the HyperBNF grammar has 47. GCC 4.0.4's yacc grammar for C has 172 rules; HyperBNF reads the same language in 80. Grammars that short can be read from top to bottom, argued over and amended. That is what a standard is for.
 
-## {{s:id11605}} — Every C Since 1979
+## [[s:id11605]] — Every C Since 1979
 
 The oldest test is at home. HyperBNF has a grammar for each dialect of C that had a yacc grammar or a standard to be measured against, each checked with the code or compiler of its own time:
 
@@ -106,7 +106,7 @@ The preprocessor has a grammar too, and each C grammar includes one to match its
 
 Compilers bring things of their own to a source file before its first line: predefined macros, and answers to questions such as `__has_builtin`. GCC, LLVM, PCC and TinyCC are compared on various platforms to separate the common core from this hidden inheritance, which is kept in tables and documented apart. C4 has no preprocessor, but it must still read the C that has one, and these grammars are how C source is read to be turned into C4.
 
-## {{s:id05007}} — Per-File Editions and First-Class Semantic Versions
+## [[s:id05007]] — Per-File Editions and First-Class Semantic Versions
 
 Because C4's edition path evolves tokens cleanly under the **two-edition rule** (free a token as a hard error in edition k+1 before reassigning it in k+2), any source file may open with a per-file edition directive before its first statement (comments allowed above it):
 
@@ -138,4 +138,4 @@ That directive rests on a **first-class `v`-prefix semantic version type** usabl
 | Rules with parameters | van Wijngaarden, ALGOL 68 | parameters range over finite sets |
 | Per-file edition | Perl's `use v5.36` and Racket's `#lang` are per file too; Rust has editions | a bare version, `c4ver v1.0.0`, selects the grammar |
 
-With the single-file language complete and specified by its grammar, {{c:id01300}} scales out to modules, multi-core concurrency, and whole-program debuggability.
+With the single-file language complete and specified by its grammar, [[c:id01300]] scales out to modules, multi-core concurrency, and whole-program debuggability.

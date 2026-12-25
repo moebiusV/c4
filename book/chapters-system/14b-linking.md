@@ -1,4 +1,4 @@
-# {{c:id23100}} — How Source Code Becomes a Running Program
+# [[c:id23100]] — How Source Code Becomes a Running Program
 
 *The question: how does the text I typed become a program that runs?*
 
@@ -24,7 +24,7 @@ your main() is running
 
 Every step leaves a file you can look inside, and every tool in this chapter is for looking. The pieces fit because they obey one agreement about names, registers and memory, the **ABI**.
 
-## {{s:id23101}} — From Source to Program
+## [[s:id23101]] — From Source to Program
 
 Here is a program in two files.
 
@@ -58,7 +58,7 @@ $ ./prog                     # load and run
 
 The command `cc` is a driver that runs the others for you.
 
-## {{s:id23102}} — Inside a .o File
+## [[s:id23102]] — Inside a .o File
 
 An object file is a few blocks of bytes, called **sections**, and some notes about them. The three that matter first:
 
@@ -92,7 +92,7 @@ $ readelf -r main.o          # trimmed
 
 At byte `000e` of the code goes the way to `square`; at `0014`, the way to `total`. (The types say how to compute the number, and they differ from one processor to another.)
 
-## {{s:id23116}} — From a .S File to a .o File
+## [[s:id23116]] — From a .S File to a .o File
 
 Assembly language is where the mapping can be seen with nothing in between. Each **directive** (a line beginning with a dot) says where the following bytes go, each instruction becomes bytes, and each label becomes a name for a place. A file ending in `.S` is passed through C's preprocessor first; one ending in `.s` goes straight to the assembler.
 
@@ -177,7 +177,7 @@ A C compiler can show you the same road. `cc -S square.c` stops at the assembly,
 
 In principle every compiled language does this: it turns its source into assembly, the assembly becomes `.o` files, and everything from there on is the same for all of them: archives, shared libraries, the linker and the loader. That is why a program can be built from C, C4, Fortran and hand-written assembly together. (Modern compilers skip the assembly file and write the `.o` directly. The result is the same kind of file, and the assembly is still there for the asking, with `-S`, when you need to see what the compiler did.) What the languages must still agree on is how to call one another, which is the ABI.
 
-## {{s:id23103}} — What the Linker Does
+## [[s:id23103]] — What the Linker Does
 
 The linker does three things. It gathers the sections of the same kind from all the object files, all the `.text` together, all the `.data` together. It finds, for every undefined name, the one file that defines it. Then it fills in the holes, now that everything has an address.
 
@@ -193,7 +193,7 @@ multiple definition of `square'
 
 The linker knows names and nothing else. It cannot tell that two files disagree about what `square` takes.
 
-## {{s:id23104}} — Archives: ar and .a Files
+## [[s:id23104]] — Archives: ar and .a Files
 
 A library of a hundred object files would be tiresome to list. **`ar`** packs them into one file, an **archive**, ending in `.a`, with an index of which member defines which name. It does not compress and does not link. It is older than most things that use it.
 
@@ -214,7 +214,7 @@ undefined reference to `square'
 $ cc main.o libsq.a -o prog  # right: who needs comes before who supplies
 ```
 
-## {{s:id23105}} — Shared Libraries: .so, and How It Differs From .o
+## [[s:id23105]] — Shared Libraries: .so, and How It Differs From .o
 
 A **shared object**, ending in `.so`, is also built from object files, and it is not one of them.
 
@@ -232,7 +232,7 @@ $ cc main.o -L. -lsq -o prog
 
 A `.o` is raw material. A `.so` has already been through the linker: its sections are merged, its internal holes filled, and it has a table of the names it offers to others. You cannot take it apart into the objects it came from.
 
-## {{s:id23117}} — Why the Pieces Fit: The ABI
+## [[s:id23117]] — Why the Pieces Fit: The ABI
 
 `main.o` and `square.o` were compiled separately. Neither compiler run saw the other file. Yet `main` puts 7 where `square` looks for it, and finds 49 where `square` left it. Nothing in the linker arranged that. Both obeyed the same **ABI** (Application Binary Interface): the rules for how compiled code meets compiled code. Its heart is the **calling convention**, which says where the arguments go, where the result comes back, and which **registers** (the processor's own few, fast storage cells) a function must hand back unchanged.
 
@@ -276,9 +276,9 @@ Six arguments go in registers, in a fixed order, and the seventh goes on the **s
 
 The result register once did a trick of its own. In the oldest C on the PDP-11 a bare `return;` left `r0` alone, so a function that ended by calling another and returning bare passed that function's result to its caller. Volume 1 tells the story with the special forms.
 
-The ABI says more than this: the size and alignment of every type, how a structure is laid out, how a large result is returned, how names are spelled in the symbol table, and how to ask the kernel for service. It is why a program can be built from several languages at once, and why an object file from one system is useless on another with the same processor. When the two sides disagree, the linker does not notice. What C4 does about that is {{c:id01100}}.
+The ABI says more than this: the size and alignment of every type, how a structure is laid out, how a large result is returned, how names are spelled in the symbol table, and how to ask the kernel for service. It is why a program can be built from several languages at once, and why an object file from one system is useless on another with the same processor. When the two sides disagree, the linker does not notice. What C4 does about that is [[c:id01100]].
 
-## {{s:id23118}} — DWARF: The Map Back to the Source
+## [[s:id23118]] — DWARF: The Map Back to the Source
 
 Machine code has forgotten your line numbers, your variable names and your types. A debugger needs them back. Compile with `-g` and the compiler writes them down, in a format called **DWARF** (the name is a joke at ELF's expense), in sections of their own:
 
@@ -298,9 +298,9 @@ square.c                3                 0xb
 square.c                4                0x11
 ```
 
-`.debug_line` says which instructions came from which line. `.debug_info` describes functions, variables and types, and where each variable lives while the program runs. None of it is executed, and `strip` removes it. On Linux and the BSDs it rides inside the ELF file or beside it; Apple's tools keep it in a separate `.dSYM` bundle; Microsoft's compiler uses a format of its own, in a `.pdb` file, while GCC on Windows puts DWARF into PE. {{c:id20300}} puts it to work.
+`.debug_line` says which instructions came from which line. `.debug_info` describes functions, variables and types, and where each variable lives while the program runs. None of it is executed, and `strip` removes it. On Linux and the BSDs it rides inside the ELF file or beside it; Apple's tools keep it in a separate `.dSYM` bundle; Microsoft's compiler uses a format of its own, in a `.pdb` file, while GCC on Windows puts DWARF into PE. [[c:id20300]] puts it to work.
 
-## {{s:id23119}} — Running It
+## [[s:id23119]] — Running It
 
 The linker's output is an **executable**, a file the kernel knows how to start. When the shell asks for it (the `execve` call), the kernel reads the headers at the front of the file, maps the code and data into a new memory image, and jumps to the **entry point** named there. For a dynamically linked program, the file also names a **dynamic loader**, which the kernel starts first; the loader brings in the shared libraries and fills the last holes.
 
@@ -314,9 +314,9 @@ $ nm prog | grep -w '_start\|main'
 0000000000001040 T _start
 ```
 
-That is the road from source to running program. The startup code has a chapter of its own, {{c:id20500}}, and {{c:id23200}} covers the deeper choices made along the way: object formats, static versus dynamic linking, memory protection, and foreign-language loading.
+That is the road from source to running program. The startup code has a chapter of its own, [[c:id20500]], and [[c:id23200]] covers the deeper choices made along the way: object formats, static versus dynamic linking, memory protection, and foreign-language loading.
 
-## {{s:id23112}} — What C4 Adds
+## [[s:id23112]] — What C4 Adds
 
 C4 makes ordinary object files. A `pub` function is an ordinary symbol, and `nm`, `ar`, `ld` and the debuggers work on C4 output as they are.
 
@@ -326,6 +326,6 @@ pub define square(x i32) i32 {
 }
 ```
 
-What C4 adds rides in sections of its own, which the linker carries along: above all, a record of what each function takes and how each structure is laid out. That is what the linker could not check in the example above, and it is the subject of {{c:id01100}}. The tools for asking a finished program what is in it, and why, come in {{c:id20200}}.
+What C4 adds rides in sections of its own, which the linker carries along: above all, a record of what each function takes and how each structure is laid out. That is what the linker could not check in the example above, and it is the subject of [[c:id01100]]. The tools for asking a finished program what is in it, and why, come in [[c:id20200]].
 
-Now that you have seen the road from source to executable, {{c:id20800}} begins where working programs live: `libc4`, errors, and buffers.
+Now that you have seen the road from source to executable, [[c:id20800]] begins where working programs live: `libc4`, errors, and buffers.

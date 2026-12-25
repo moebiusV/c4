@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 13 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
+[← Chapter 13 — The Grammar Is the Standard](10b-grammar.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
 
 ---
 <!-- /web-nav-top -->
@@ -247,8 +247,10 @@ You keep full authority over the machine, and you can trace every incoming edge 
 | Scoped task groups | an Ada block waits for its tasks too |
 | Graph queries | SLIME's `who-calls`, Smalltalk's senders and implementors |
 
+That finishes the tour of the language itself; the Afterword steps back to count the bug classes abolished by construction and lay out the engineering tracks.
+
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 13 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
+[← Chapter 13 — The Grammar Is the Standard](10b-grammar.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Afterword: From Chronicle to Compiler →](13-afterword.html)
 <!-- /web-nav-bot -->

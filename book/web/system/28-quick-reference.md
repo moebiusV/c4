@@ -12,7 +12,7 @@
 |---|---|---|
 | `#include`, header guards | `module`, `import`, `use` | Volume 1 |
 | `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Volume 1 |
-| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | Chapter 21 |
+| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | Chapter 22 |
 | `errno` | a `tunion` result and `match` | Chapter 2 |
 | `printf` | `printf`, its codes checked against the arguments | Chapter 2, Chapter 3 |
 | `atoi`, `strtol` | `scan_u64` and friends | Chapter 3 |
@@ -22,7 +22,7 @@
 | `rand` | `random_fill`; `rng_seeded` for tests | Chapter 14 |
 | `math.h`, `-lm` | nothing to include or link | Chapter 16 |
 | silent conversion | `as` with a named policy | Chapter 17 |
-| `-ffreestanding` | `rt(none)` | Chapter 23 |
+| `-ffreestanding` | `rt(none)` | Chapter 24 |
 
 ## Profiles
 

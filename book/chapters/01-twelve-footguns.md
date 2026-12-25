@@ -1,10 +1,10 @@
-# {{c:id00100}} — The Twelve Footguns of C
+# [[c:id00100]] — The Twelve Footguns of C
 
 *Who needs footguns when you have C4?*
 
 C4 started on March 29, 2026 with an engineering audit: strip away matters of taste and find the actual problems baked into C's syntax and semantics. Twelve defects made the list. Every later chapter in this book traces straight back to fixing them while keeping C's direct grip on the hardware.
 
-## {{s:id01001}} — The Twelve Structural Defects
+## [[s:id01001]] — The Twelve Structural Defects
 
 ### 1. Weaponized Undefined Behavior
 "Undefined behavior" drifted from "the CPU does what the CPU does" to "the compiler may assume this state is unreachable and delete arbitrary surrounding code." Signed integer overflow, pointer provenance traps, strict aliasing, and unsequenced side effects turn clear systems code into an adversary game against the optimizer.
@@ -213,7 +213,7 @@ let uart @UartRegs mmio := 0x1000_0000 as @UartRegs mmio;
 var ready atomic u32 release := 0; // compiler checks order
 ```
 
-## {{s:id01002}} — Why Existing Successors Missed the Mark
+## [[s:id01002]] — Why Existing Successors Missed the Mark
 
 Before designing a new language, we checked whether an existing C successor had already solved the list.
 

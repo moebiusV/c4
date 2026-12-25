@@ -1,8 +1,8 @@
-# {{c:id22300}} — Users and Privilege
+# [[c:id22300]] — Users and Privilege
 
 *The problem: a program that thinks it gave up its powers, and did not.*
 
-## {{s:id22301}} — The Answer That Changes Under You
+## [[s:id22301]] — The Answer That Changes Under You
 
 ```c
 #include <pwd.h>
@@ -27,7 +27,7 @@ match (user.lookup(name, in arena(a))) {
 
 `Missing` and `Failed` are different answers. In C both are a null pointer unless you remembered to clear `errno` first.
 
-## {{s:id22302}} — Stepping Down
+## [[s:id22302]] — Stepping Down
 
 A server starts with the administrator's powers to open a protected port, then gives them up.
 
@@ -50,7 +50,7 @@ match (user.drop_to(account)) {
 
 One call, the right order, and the compiler will not let the result go unread.
 
-## {{s:id22303}} — Giving Up What You No Longer Need
+## [[s:id22303]] — Giving Up What You No Longer Need
 
 Changing user is one way to step down. A program can also give up **kinds of work**. A web server that only reads files has no business starting other programs, and if a stranger takes control of it, the kernel should still refuse.
 

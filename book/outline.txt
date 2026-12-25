@@ -41,7 +41,7 @@ s1:id04007  Shifts at the Exponent Tier and the Negative-Shift Caveat
 s1:id04008  Tight Unary Minus: The Excel and Trit Ruling
 s1:id04009  Four-Pillar Hardware Honesty and No Silent Grouping
 s1:id04010  Chainable Comparisons and Assignment Mini-Folds
-s1:id04011  Worked Examples: How Bad It Looks Any Other Way
+s1:id04011  The C vs. C4 Precedence Kill-Sheet
 s1:id04012  External Validation: PARI/GP and The Bracketizer
 
 c:id00500  Syntax Niceties That Pay Rent
@@ -86,7 +86,7 @@ s1:id10003  Three-Level Inlining Policy
 s1:id10005  Asking a Type About Itself
 
 c:id01200  The Representation Floor: Cooperative Inline Assembly
-s1:id12001  Crossing the Bridge From ABI to Instructions
+s1:id12001  Crossing the Bridge From C4 to Instructions
 s1:id12002  Architecture-Tagged Blocks and Mandatory Portable Fallbacks
 s1:id12003  Names Are Addresses and Effects Are Inferred
 s1:id12004  Scratch Registers, Comptime Immediates, and Calls Inside Assembly

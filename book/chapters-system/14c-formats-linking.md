@@ -1,8 +1,8 @@
-# {{c:id23200}} — Binary Formats, Dynamic Linking, and Memory Protection
+# [[c:id23200]] — Binary Formats, Dynamic Linking, and Memory Protection
 
-*The deeper road underneath {{c:id23100}}: object formats, static versus dynamic linking, W^X, and loading C4 from other languages.*
+*The deeper road underneath [[c:id23100]]: object formats, static versus dynamic linking, W^X, and loading C4 from other languages.*
 
-## {{s:id23106}} — Libtool's .la Files
+## [[s:id23106]] — Libtool's .la Files
 
 Look in a library directory and you may meet files ending in `.la`. They are not binaries at all. **Libtool**, a tool that hides how different systems build libraries, writes them, and they are plain text:
 
@@ -18,7 +18,7 @@ libdir='/usr/local/lib'
 
 The file says where the real libraries are (`.so` and `.a`), what else they need, and which version this is. Only libtool reads it. The linker never does.
 
-## {{s:id23107}} — a.out, COFF and ELF
+## [[s:id23107]] — a.out, COFF and ELF
 
 The bytes need a shape that the assembler, the linker and the kernel all understand. **`a.out` begat COFF, and COFF begat ELF** and, on the Windows side of the family, PE. Unix object files and programs have had three formats.
 
@@ -30,7 +30,7 @@ Modern Linux and BSD systems use **ELF** (Executable and Linkable Format). Inste
 
 **Java** is a pun on COFF(ee), and the joke is obvious to any Unix beard from the old days. James Gosling, who made Java, was an old Unix hand at Sun. The essence of Java is not the language. Java is meant to be a universal executable with a runtime attached. The compiled **bytecode** (instructions for an imaginary processor, which every real one can carry out) *is* the format, and a Java program is that compiled bytecode. Even the **JAR** is just a Java archive, kin to what `ar` and `cpio` make. And Java and COFF have four letters each, in keeping with ELF and `a.out`: short names, a habit from the days of small machines like the PDP-11.
 
-## {{s:id23108}} — The Cousins: PE and Mach-O
+## [[s:id23108]] — The Cousins: PE and Mach-O
 
 COFF lives on in Windows, whose **PE** (Portable Executable) format is COFF with a longer header. In front of it sits a small DOS program, so that DOS, handed a Windows program, can say that it cannot run it. Windows calls its shared libraries **DLLs**.
 
@@ -38,7 +38,7 @@ Apple's systems use **Mach-O**, named for the Mach kernel they grew from. It cal
 
 The vocabulary changes and the ideas do not: sections, symbols, relocations, a linker and a loader.
 
-## {{s:id23109}} — Static and Dynamic Linking
+## [[s:id23109]] — Static and Dynamic Linking
 
 With **static linking** every routine the program needs is copied into it. With **dynamic linking** the program records the names of shared libraries, and a **dynamic loader** (`ld.so`) finds them each time the program starts.
 
@@ -65,7 +65,7 @@ The loader must fill holes too, and it would be wasteful to patch the instructio
 
 C4 does not choose for you. The same source links either way.
 
-## {{s:id23113}} — Why Plan 9 Has Only Static Linking
+## [[s:id23113]] — Why Plan 9 Has Only Static Linking
 
 **Plan 9**, the system the makers of Unix built to follow it, has no shared libraries at all. They had seen them and said no.
 
@@ -75,7 +75,7 @@ What others do with plug-ins, Plan 9 mostly does with **file servers**: a separa
 
 It is a good answer where you control the whole system. Most of us do not.
 
-## {{s:id23110}} — Position-Independent Code and PIE
+## [[s:id23110]] — Position-Independent Code and PIE
 
 A shared library cannot know where in memory it will be put. Its code must work anywhere, so it finds things by their distance from the current instruction and through the GOT. That is **position-independent code** (the `-fPIC` above).
 
@@ -88,13 +88,13 @@ stat: ELF 64-bit LSB executable, statically linked
 spie: ELF 64-bit LSB pie executable, static-pie linked
 ```
 
-## {{s:id23111}} — Writable or Executable, Not Both
+## [[s:id23111]] — Writable or Executable, Not Both
 
 The loader gives each part of a program its permissions: code may be run and not changed; data may be changed and not run. The rule is called **W^X**, "write or execute". It defeats the oldest attack, which is to write instructions into a buffer and jump to them.
 
 A **JIT** (just-in-time compiler) writes instructions while the program runs, and then runs them. It needs what W^X forbids, so it must write first and then change the permission, or ask for an exception. C4 compiles ahead of time and asks for neither. Even its `eval`, where a program needs it, is an interpreter, which reads instructions as data and writes none.
 
-## {{s:id23115}} — Why a JIT Is Hard on OpenBSD
+## [[s:id23115]] — Why a JIT Is Hard on OpenBSD
 
 **OpenBSD** turns more of these protections on than most systems, and turns them on by default. Each one is one more thing a JIT must get past.
 
@@ -110,7 +110,7 @@ None of this makes a JIT impossible. It makes one that was written with other sy
 
 C4 compiles ahead of time and meets none of these; even `eval` stays an interpreter.
 
-## {{s:id23114}} — Use From Other Languages
+## [[s:id23114]] — Use From Other Languages
 
 A great many programs are written in languages that run inside another program: Python, Ruby, Lua, Java, the Lisps. The interpreter or virtual machine was built long before your program. It cannot link your library in. It can only load it **while running**, which is what `dlopen` and `dlsym` do: open a `.so`, then ask it for a name. That is the main reason dynamic loading is not going away.
 
@@ -143,4 +143,4 @@ A language that wants to use your work should not need you to describe it twice.
 | static or dynamic, as you choose | both are kept: Unix's shared libraries and Plan 9's refusal of them each have their reasons |
 | plain C names that any language can load | the C convention itself; `extern "C"` is C++'s name for asking for it |
 
-With the formats and linking rules on the table, {{c:id01100}} shows how C4 puts the missing truth — every signature, layout, and hash — straight into the binary.
+With the formats and linking rules on the table, [[c:id01100]] shows how C4 puts the missing truth — every signature, layout, and hash — straight into the binary.

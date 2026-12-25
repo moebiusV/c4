@@ -1,4 +1,4 @@
-# {{d:id21700}}
+# [[d:id21700]]
 
 ## From C to C4
 
@@ -6,17 +6,17 @@
 |---|---|---|
 | `#include`, header guards | `module`, `import`, `use` | Volume 1 |
 | `volatile`, hope | `atomic`, `shared`, `mmio` on the type | Volume 1 |
-| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | {{c:id20500|num}} |
-| `errno` | a `tunion` result and `match` | {{c:id20800|num}} |
-| `printf` | `printf`, its codes checked against the arguments | {{c:id20800|num}}, {{c:id20900|num}} |
-| `atoi`, `strtol` | `scan_u64` and friends | {{c:id20900|num}} |
-| `mkstemp`, `rename` | `create_temp`, `commit` | {{c:id21000|num}} |
-| `time_t` and timeouts | TAI types and deadlines | {{c:id21100|num}} |
-| `system` | `spawn` with a list of arguments | {{c:id22500|num}} |
-| `rand` | `random_fill`; `rng_seeded` for tests | {{c:id21200|num}} |
-| `math.h`, `-lm` | nothing to include or link | {{c:id21300|num}} |
-| silent conversion | `as` with a named policy | {{c:id21400|num}} |
-| `-ffreestanding` | `rt(none)` | {{c:id20700|num}} |
+| `int main(int, char **)` | `define main(args [][]u8, env [][]u8) Status` | [[c:id20500|num]] |
+| `errno` | a `tunion` result and `match` | [[c:id20800|num]] |
+| `printf` | `printf`, its codes checked against the arguments | [[c:id20800|num]], [[c:id20900|num]] |
+| `atoi`, `strtol` | `scan_u64` and friends | [[c:id20900|num]] |
+| `mkstemp`, `rename` | `create_temp`, `commit` | [[c:id21000|num]] |
+| `time_t` and timeouts | TAI types and deadlines | [[c:id21100|num]] |
+| `system` | `spawn` with a list of arguments | [[c:id22500|num]] |
+| `rand` | `random_fill`; `rng_seeded` for tests | [[c:id21200|num]] |
+| `math.h`, `-lm` | nothing to include or link | [[c:id21300|num]] |
+| silent conversion | `as` with a named policy | [[c:id21400|num]] |
+| `-ffreestanding` | `rt(none)` | [[c:id20700|num]] |
 
 ## Profiles
 

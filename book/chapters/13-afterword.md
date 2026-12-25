@@ -1,4 +1,4 @@
-# {{d:id01400}}
+# [[d:id01400]]
 
 Every language design starts on paper; the ones that matter survive contact with a real parser, a real corpus, and a real backend. C4 is built along three converging engineering tracks designed to keep the language honest from day one.
 

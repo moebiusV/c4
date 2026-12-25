@@ -1,6 +1,6 @@
 # Using C4 on a POSIX System
 
-Where C gets in your way, C4 makes a way. (32 documents)
+Where C gets in your way, C4 makes a way. (33 documents)
 
 <small>Created: December 2026 · Updated: 2026-12-20</small>
 
@@ -103,43 +103,47 @@ debugging and building, one format, and the library's debt to djb and skalibs.
 
 <small>Created: 2026-12-20 · Updated: 2026-12-20</small>
 
-**[Chapter 19: The ABI: The Interface Travels With the Binary](using-c4-on-a-posix-system.html#ch-15-abi)**: C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
+**[Chapter 19: Binary Formats, Dynamic Linking, and Memory Protection](using-c4-on-a-posix-system.html#ch-14c-formats-linking)**: 
+
+<small>Created:  · Updated: </small>
+
+**[Chapter 20: The ABI: The Interface Travels With the Binary](using-c4-on-a-posix-system.html#ch-15-abi)**: C linkage by default, interface sections that travel with the binary, the two hashes, dual bodies and versioning.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 20: What C's Runtime and Library Do Today](using-c4-on-a-posix-system.html#ch-17-c-today)**: C's startup, hidden helper calls and library habits, and why they cannot simply be left out.
+**[Chapter 21: What C's Runtime and Library Do Today](using-c4-on-a-posix-system.html#ch-17-c-today)**: C's startup, hidden helper calls and library habits, and why they cannot simply be left out.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 21: Startup: crt0](using-c4-on-a-posix-system.html#ch-18-startup)**: main with counted arguments, nothing before or after it, and only the startup steps a program needs.
+**[Chapter 22: Startup: crt0](using-c4-on-a-posix-system.html#ch-18-startup)**: main with counted arguments, nothing before or after it, and only the startup steps a program needs.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 22: c4rt: What the Compiler Calls](using-c4-on-a-posix-system.html#ch-19-c4rt)**: The compiler's helper routines, the services with a price, notation as sugar over calls, and the trap handler.
+**[Chapter 23: c4rt: What the Compiler Calls](using-c4-on-a-posix-system.html#ch-19-c4rt)**: The compiler's helper routines, the services with a price, notation as sugar over calls, and the trap handler.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 23: Runtime Profiles: From Nothing to Living With C](using-c4-on-a-posix-system.html#ch-20-profiles)**: No runtime, C4's own, or C's: four profiles and the rules that keep C4 and C from colliding.
+**[Chapter 24: Runtime Profiles: From Nothing to Living With C](using-c4-on-a-posix-system.html#ch-20-profiles)**: No runtime, C4's own, or C's: four profiles and the rules that keep C4 and C from colliding.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 24: Inspecting a Binary](using-c4-on-a-posix-system.html#ch-21-inspecting)**: c4 explain, why each routine was linked, differences between releases, and generated C headers.
+**[Chapter 25: Inspecting a Binary](using-c4-on-a-posix-system.html#ch-21-inspecting)**: c4 explain, why each routine was linked, differences between releases, and generated C headers.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 25: Debugging](using-c4-on-a-posix-system.html#ch-22-debugging)**: Either preventable, or debuggable.
+**[Chapter 26: Debugging](using-c4-on-a-posix-system.html#ch-22-debugging)**: Either preventable, or debuggable.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 26: Building](using-c4-on-a-posix-system.html#ch-23-build)**: What make cannot see, one build command, and results remembered by their content.
+**[Chapter 27: Building](using-c4-on-a-posix-system.html#ch-23-build)**: What make cannot see, one build command, and results remembered by their content.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 27: One Format](using-c4-on-a-posix-system.html#ch-24-format)**: One layout with no settings, printed from the grammar, and mechanical fixes.
+**[Chapter 28: One Format](using-c4-on-a-posix-system.html#ch-24-format)**: One layout with no settings, printed from the grammar, and mechanical fixes.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 
-**[Chapter 28: Lineage: djb, skalibs, and What Changed](using-c4-on-a-posix-system.html#ch-25-lineage)**: What Bernstein wrote, what skalibs added, and what libc4 changes.
+**[Chapter 29: Lineage: djb, skalibs, and What Changed](using-c4-on-a-posix-system.html#ch-25-lineage)**: What Bernstein wrote, what skalibs added, and what libc4 changes.
 
 <small>Created: 2026-12-19 · Updated: 2026-12-19</small>
 

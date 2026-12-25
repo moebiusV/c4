@@ -1,10 +1,10 @@
-# {{c:id20900}} — Text In and Out: fmt and scan
+# [[c:id20900]] — Text In and Out: fmt and scan
 
 *The problem: C cannot reliably tell you whether a string was a number.*
 
 A computer holds a number as bits. People read and type digits. Going from digits to bits is **scanning** (or parsing); going from bits to digits is **formatting**.
 
-## {{s:id20901}} — Three Ways to Get It Wrong
+## [[s:id20901]] — Three Ways to Get It Wrong
 
 ```c
 int n = atoi("99999999999");     /* undefined behavior */
@@ -16,7 +16,7 @@ long v = strtol(s, &end, 10);    /* set errno = 0 first, then
 
 **From 1979:** V7's `atoi` had the same gap. In a room full of colleagues typing at terminals that was tolerable. Today the digits may come from a stranger who is trying numbers until one breaks you.
 
-## {{s:id20902}} — scan Says What Happened
+## [[s:id20902]] — scan Says What Happened
 
 ```c4
 pub tunion Scanned {
@@ -35,7 +35,7 @@ match (scan_u64(text)) {
 
 `used` is how many bytes were read. One form hands you the rest of the line; another treats leftovers as an error. You choose by which you call.
 
-## {{s:id20906}} — Reading a Port Number
+## [[s:id20906]] — Reading a Port Number
 
 A complete example shows how much C leaves to the caller. The whole job: a string from a configuration file must become a number from 1 to 65535.
 
@@ -74,7 +74,7 @@ define parse_port(s []u8) Parsed {
 
 The range is stated once, in the type, and the three ways to fail are three names.
 
-## {{s:id20903}} — fmt Knows Its Width
+## [[s:id20903]] — fmt Knows Its Width
 
 How long can a printed number be? In C this is folklore. C4 computes it from the type:
 
@@ -85,13 +85,13 @@ fmt(@text, count);        // a u64 needs at most 20 digits
 
 A buffer too small for the type does not compile.
 
-## {{s:id20904}} — Every Kind of Number
+## [[s:id20904]] — Every Kind of Number
 
 `fmt` and `scan` handle whole numbers of any width in any base from 2 to 36 (your octal included), floating point, decimals, fractions, version numbers and quantities with units.
 
 **Floating point** is the computer's approximate form for numbers with a fractional part. C4 prints the *shortest* text that reads back as the same value, so `0.1` prints as `0.1`, and reading it back gives the *nearest* value the machine can hold. A decimal keeps its places: `12.50` stays `12.50`. There is no locale: a decimal point is a point on every machine.
 
-## {{s:id20907}} — Printing a Line
+## [[s:id20907]] — Printing a Line
 
 Going the other way, from numbers to text, C's usual tool is printf.
 
@@ -118,11 +118,11 @@ define report(out @Writer, name []u8, n usize, secs f64) {
 
 There is no place for the type and the conversion to disagree.
 
-## {{s:id20905}} — A Format Language That Is Checked
+## [[s:id20905]] — A Format Language That Is Checked
 
 A format string is a little language, and a good one: compact, and quick to read. What goes wrong in C is that `printf` trusts the arguments to match it. C4 keeps `printf` and checks every code against its argument while compiling. You may also write typed values one after another, which links only the conversions you use. Or write a `fmt { }` block, with each value in its place in the text: `fmt {port \{port:5d}}`. The idea is Python's f-string and the codes are C's `printf`; checking them while compiling follows Rust and Zig.
 
-## {{s:id20910}} — The printf and scanf Families
+## [[s:id20910]] — The printf and scanf Families
 
 These are two families and one design: a string of codes that says what types the other arguments are. `printf` writes by the codes, `scanf` reads by them, and each has members that work on a stream, on a string, or on an argument list. The `ato` and `strto` routines do the reading for a single number.
 
@@ -140,7 +140,7 @@ C4 checks the codes, and gives every type its own `fmt` and `scan`: the type of 
 | `strtol`, `strtoul`, `strtoll`, `strtoimax` | `scan` with a base | out of range is reported, and the type says the range |
 | `strtod`, `strtof`, `strtold` | `f64.scan(text)` | correctly rounded, the same on every machine |
 
-## {{s:id20911}} — Moving Over
+## [[s:id20911]] — Moving Over
 
 ```c
 int port = atoi(arg);              /* "80abc" is 80, "x" is 0 */

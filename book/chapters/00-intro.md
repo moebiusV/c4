@@ -1,4 +1,4 @@
-# {{d:id00001}}
+# [[d:id00001]]
 
 If you wrote C in the 1970s or 1980s, you remember why people fell in love with it. C was a portable assembler. You looked at a struct, and you knew the byte offsets. You looked at an integer, and you knew which register (a tiny, ultra-fast storage slot inside the CPU) held it. You wrote a tight loop over a wire buffer or laid two interpretations over the same packet header, and the compiler translated what you wrote into machine instructions without second-guessing your motives. There was no runtime nanny standing between you and the CPU, no stop-the-world garbage collector (GC) stalling at the wrong millisecond, and no forty-line wall of template error noise when a single line went wrong. You had direct contact with the machine, and that direct contact is what made systems programming both powerful and fun.
 
@@ -14,12 +14,12 @@ This book documents a different path. The research effort behind it started from
 
 C4 follows these principles: **keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.**
 
-- The language is defined by its grammar. C4's HyperBNF grammar is the specification, and the parser is generated from it {{c:id01160|cf}}.
+- The language is defined by its grammar. C4's HyperBNF grammar is the specification, and the parser is generated from it [[c:id01160|cf]].
 - Every fact about physical representation (bit width, byte order, alignment, overflow policy, rounding mode, storage location) belongs in the type, knowable on demand without forcing noise onto every line.
 - The operator precedence ladder is rebuilt from first principles so expressions like `status & READY = READY`, `1 << 4 + 1`, and `0 <= idx < len` mean what every human being thinks they mean.
 - Early C's zero-copy overlays return inside a disciplined `tunion` with optional `layout` clauses, shared headers, and linear `as` views, without bringing back silent wrong-face reads or strict-aliasing UB.
-- We pitched the preprocessor out on its ear. Textual `#include` and `#define` rewrote your source before the compiler ever saw it, one of the most annoying productivity preventers in C, and modules, compile-time evaluation, and guaranteed dead-code elimination now do their jobs inside the language {{c:id01000|cf}}.
-- Special forms, one of the things sorely missed from Lisp, are yours to write. The loops are themselves special forms over assembly, so a new control structure needs no compiler patch and no `call-with-current-continuation` {{c:id01150|cf}}.
+- We pitched the preprocessor out on its ear. Textual `#include` and `#define` rewrote your source before the compiler ever saw it, one of the most annoying productivity preventers in C, and modules, compile-time evaluation, and guaranteed dead-code elimination now do their jobs inside the language [[c:id01000|cf]].
+- Special forms, one of the things sorely missed from Lisp, are yours to write. The loops are themselves special forms over assembly, so a new control structure needs no compiler patch and no `call-with-current-continuation` [[c:id01150|cf]].
 - The compiler's knowledge of calling conventions and registers segues straight into cooperative inline assembly where names are addresses and clobbers (the CPU registers and flags an instruction overwrites) are inferred.
 - When you want to read a global, grab the kernel clock from a signal handler, or write a log line without threading an `Io` capability through forty callers, C4 lets you do it, and makes sure nothing it did is hidden from you.
 

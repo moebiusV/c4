@@ -1,12 +1,12 @@
-# {{c:id01000}} — Killing the Preprocessor: DCE and Comptime
+# [[c:id01000]] — Killing the Preprocessor: DCE and Comptime
 
 *Footgun solved: The scope-blind textual C preprocessor (`cpp`) (Footgun #4).*
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms ({{c:id01150|cf}}), which sit directly on top of the representation floor we meet next.
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms ([[c:id01150|cf]]), which sit directly on top of the representation floor we meet next.
 
-## {{s:id10001}} — Guaranteed Dead-Code Elimination
+## [[s:id10001]] — Guaranteed Dead-Code Elimination
 
 Plan 9 C showed thirty years ago that most `#ifdef DEBUG` blocks do not need a preprocessor at all: an ordinary `if` testing a compile-time constant lets the compiler eliminate the dead branch cleanly. C4 elevates that observation into a **language guarantee**:
 
@@ -39,7 +39,7 @@ pub define dispatch(pkt PacketHeader) {
 }
 ```
 
-## {{s:id10002}} — Parse-Don't-Resolve Conditionals and Modal Notation
+## [[s:id10002]] — Parse-Don't-Resolve Conditionals and Modal Notation
 
 Sometimes a dead branch references symbols or struct fields that do not exist on the current target OS or CPU, or lives at declaration scope rather than statement scope. For those cases, C4 provides a uniform **structural `compt_` prefix family**:
 - `compt_if` (statement scope)
@@ -88,7 +88,7 @@ define pow_typed(base T, exp T) T where T is numeric {
 
 C4 also adopts modal logic notation (from S4 modal logic, where `□` means "necessarily true in all contexts" and `◇` means "possibly true in some context"), with `□` as in Davies and Pfenning's *A Modal Analysis of Staged Computation* and its dual `◇` as in Pfenning and Davies's *A Judgmental Reconstruction of Modal Logic*: **`□`** (U+25A1, closed compile-time evaluation `□(fib 30)`, `□if`, `□when`) paired with its dual **`◇`** (U+25C7, late-bound fexpr/operative, with `◈` and `⟦ ⟧` reserved if multi-stage nesting is ever added). `□`/`◇` are Unicode aliases for the `compt_` spellings.
 
-## {{s:id10003}} — Three-Level Inlining Policy
+## [[s:id10003]] — Three-Level Inlining Policy
 
 In C, `inline` is a polite suggestion that compilers routinely ignore, forcing systems programmers back to `#define` macros whenever inlining is mandatory for performance or stack discipline. C4 turns inlining into an explicit three-level contract:
 - **`inline`:** **mandatory.** If the compiler cannot inline the call (recursion, varargs, address taken), it is a compile error. This makes `inline` functions an honest replacement for function-like macros.
@@ -110,7 +110,7 @@ inlinable define hint_fn(x i32) i32 { return x + 1; }
 noinline  define cold_log(err i32)  { ... }
 ```
 
-## {{s:id10005}} — Asking a Type About Itself
+## [[s:id10005]] — Asking a Type About Itself
 
 C can tell you a few things about a type, each through a different door, and most doors have a strange name on them.
 
@@ -153,4 +153,4 @@ compt_when (defined(O_TMPFILE)) {
 | `typeof()` | GNU C's `__typeof__`, now in C23 | a plain name, called like a function |
 | `defined()` | the C preprocessor's `defined` | asks the compiler about real declarations |
 
-Before building new control structures out of the machine itself, we step down to the representation floor: {{c:id01200}} shows cooperative inline assembly, and {{c:id01150}} immediately builds C4's loops and little languages right on top of it.
+Before building new control structures out of the machine itself, we step down to the representation floor: [[c:id01200]] shows cooperative inline assembly, and [[c:id01150]] immediately builds C4's loops and little languages right on top of it.

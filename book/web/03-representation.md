@@ -236,6 +236,8 @@ Whenever you want to verify what defaults the compiler supplied, `--show-resolve
 | `type Meters is u32` | Ada's `type ... is`, with derived types distinct from their parents | the same distinction |
 | `=` for equality, `:=` for assignment | ALGOL 60 and Pascal | adds `←`; `is` takes the compile-time definitions |
 
+With representation fixed in the type, Chapter 4 repairs the operator ladder that acts on those values.
+
 <!-- web-nav-bot -->
 ---
 

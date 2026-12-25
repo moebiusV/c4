@@ -1,12 +1,12 @@
-# {{c:id21300}} — The Math Library
+# [[c:id21300]] — The Math Library
 
 *The rule: always within reach, never a burden.*
 
-## {{s:id21301}} — On by Default
+## [[s:id21301]] — On by Default
 
 In C you include `math.h` and, on many systems, add `-lm` to the command, a saving from machines where an unused sine routine mattered. (You remember.) In C4 the math functions need no include and no option. They still cost nothing until called: a program that uses `gcd` contains `gcd`.
 
-## {{s:id21302}} — One Name per Function
+## [[s:id21302]] — One Name per Function
 
 C has `sin`, `sinf` and `sinl` for three sizes of floating point, and `csin`, `csinf` and `csinl` for **complex numbers** (numbers with a real and an imaginary part). C4 has `sin`, and the type of the argument picks the code.
 
@@ -24,7 +24,7 @@ let g := gcd(a, b);            // u256 works as well as u32
 let q := div_floor(x, -3);     // the rounding is in the name
 ```
 
-## {{s:id21307}} — Greatest Common Divisor, Once
+## [[s:id21307]] — Greatest Common Divisor, Once
 
 A first example is one every programmer has written. C has no `gcd`, so it is written again in program after program, once for each size of number:
 
@@ -59,7 +59,7 @@ define gcd(a T, b T) T where T is integer {
 
 `where T is integer` is a **generic** definition: the compiler makes a copy for each type you use and no other. The method is Euclid's.
 
-## {{s:id21306}} — The Corners of Whole Numbers
+## [[s:id21306]] — The Corners of Whole Numbers
 
 Even without a library, whole numbers have their hazards. Some of C's least defined behavior is in its plainest arithmetic.
 
@@ -86,7 +86,7 @@ define corners(x i32, y i32 nowrap where self <> 0) i32 {
 }
 ```
 
-## {{s:id21308}} — Rotating a Vector
+## [[s:id21308]] — Rotating a Vector
 
 A larger example has four parts to each number. A quaternion is the usual way to turn a direction in space. In C the four parts of a quaternion are a structure, and the multiplication is written out by hand, where one wrong sign is easy to make and hard to find:
 
@@ -112,7 +112,7 @@ define rotate(q quaternion, v quaternion) quaternion {
 
 The product rule lives in the library, written and tested once. The order of the factors matters, and the compiler has been told so.
 
-## {{s:id21303}} — Algebras Live in the Library
+## [[s:id21303]] — Algebras Live in the Library
 
 An **algebra** here means a kind of number with its own rule for multiplying. The language knows how to build one from a shape, a product rule and a list of laws (does order matter, does grouping matter). It does not know what a quaternion is. libc4 tells it:
 
@@ -122,19 +122,19 @@ quaternion : shape [4] product hamilton
 
 So `z * w` is sugar for a library function, the optimizer (the part of the compiler that rearranges code to run faster) still knows it may not swap the two, and a program without quaternions carries no quaternion code.
 
-## {{s:id21304}} — Errors and Rounding
+## [[s:id21304]] — Errors and Rounding
 
 What is the square root of minus one, in ordinary floating point? C answers with **NaN** ("not a number", a special value that spreads through later sums), and perhaps with `errno`. C4 treats it as a failed check, handled like any other: stop, substitute a value, or hand back a result you must examine.
 
 **Rounding** (what to do when the exact answer does not fit) belongs to the type, so a function cannot inherit a rounding setting from whoever called it.
 
-## {{s:id21305}} — Exact Numbers and Units
+## [[s:id21305]] — Exact Numbers and Units
 
 The square root of an exact 2 is not exact, so you must say which approximate type you want. **Units** follow the arithmetic: the square root of an area is a length, and `sin` accepts an angle or a plain number, not metres.
 
 Floating-point results are correctly rounded and therefore identical on every machine, with a named `fast` form for those who prefer speed.
 
-## {{s:id21310}} — The Rounding and Remainder Family
+## [[s:id21310]] — The Rounding and Remainder Family
 
 Now `math.h`, family by family. It names every function three times, once for each size of floating point, and reports trouble through `errno`, a floating-point flag, a special value, or some of these, depending on the system. C4 keeps the familiar names, once each.
 
@@ -150,7 +150,7 @@ This first family takes a number to a nearby one: drop the sign, drop the fracti
 | `floor`, `ceil`, `trunc`, `round` | the same | exact on `decimal` and `rational` |
 | `rint`, `nearbyint` | `quantize` | rounds by the type's rule, not by a hidden setting |
 
-## {{s:id21311}} — The Power and Logarithm Family
+## [[s:id21311]] — The Power and Logarithm Family
 
 Roots, powers, exponentials and logarithms are where `math.h` meets numbers it has no answer for: the root of a negative, the logarithm of zero, a result too large to hold. C answers with NaN or infinity and lets the program carry on. C4 lets you state the condition where the number arrives, and checks units besides.
 
@@ -173,7 +173,7 @@ define side(area Area) f64 {
 
 Where C would hand back NaN and carry on, the condition is checked once, at the door.
 
-## {{s:id21312}} — The Trigonometric Family
+## [[s:id21312]] — The Trigonometric Family
 
 The circular and hyperbolic functions, their inverses, and a few special functions from statistics and physics. In C every angle is a `double` in radians by convention, and nothing stops you passing degrees. In C4 an angle has a unit, so the convention is checked.
 
@@ -185,7 +185,7 @@ The circular and hyperbolic functions, their inverses, and a few special functio
 | `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh` | the same | domain is a checked condition |
 | `erf`, `erfc`, `tgamma`, `lgamma` | the same | the sign of the gamma function is returned, not left in a global |
 
-## {{s:id21313}} — The Floating-Point Workshop
+## [[s:id21313]] — The Floating-Point Workshop
 
 A floating-point number is a sign, a fraction and a power of two. One family of routines takes it apart, puts it together and asks what sort it is. Another, `fenv.h`, changes how all arithmetic behaves and records what went wrong, in settings that every part of the program shares. C4 keeps the first and replaces the second with types.
 
@@ -198,7 +198,7 @@ A floating-point number is a sign, a fraction and a power of two. One family of 
 | `isnan`, `isinf`, `isfinite`, `isnormal`, `fpclassify` | `match (classify(x))` | the cases are listed and all must be handled |
 | `fesetround`, `fegetround`, `feclearexcept`, `fetestexcept` | none | rounding is part of the type; failure is part of the result |
 
-## {{s:id21314}} — The Complex Family and Bit Arithmetic
+## [[s:id21314]] — The Complex Family and Bit Arithmetic
 
 `complex.h` repeats much of `math.h` with a `c` in front. The newest C adds headers for counting bits and for arithmetic that reports overflow. All are cases of one name per type of number, which C4 does not need: the argument's type picks the code.
 
@@ -210,7 +210,7 @@ A floating-point number is a sign, a fraction and a power of two. One family of 
 | `csin`, `ccos`, `ctan`, `casin`, `cacos`, `catan` | `sin` and friends | the argument picks the code |
 | `stdc_count_ones`, `stdc_leading_zeros`, `ckd_add`, `ckd_mul` | `count_ones`, `leading_zeros`, `try` | any width; overflow policy is on the type |
 
-## {{s:id21315}} — Moving Over
+## [[s:id21315]] — Moving Over
 
 ```c
 errno = 0;

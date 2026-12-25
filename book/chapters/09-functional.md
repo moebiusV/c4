@@ -1,10 +1,10 @@
-# {{c:id00900}} — Functional Programming Without Hidden Allocation
+# [[c:id00900]] — Functional Programming Without Hidden Allocation
 
 Systems programmers want higher-order data pipelines (`map`, `filter`, `fold`, `reduce`) for the exact same reason mathematicians do: they replace off-by-one index loops with clear, composable intent. The reason C programmers distrust them in higher-level languages is this: in most languages, pipelines secretly allocate intermediate arrays, copy accumulators quadratically, or silently reassociate floating-point sums.
 
 C4 delivers clean functional programming with **zero hidden allocation, guaranteed single-pass fusion, and bracketless generics.**
 
-## {{s:id09001}} — Bracketless Generics Bounded by Where
+## [[s:id09001]] — Bracketless Generics Bounded by Where
 
 C4's generics eliminate both `void*` casts and C++/Rust's ugly `<T: Trait>` bracket soup. A capitalized name in a function signature is a type-hole if and only if it is introduced and constrained by a trailing `where` clause:
 
@@ -37,7 +37,7 @@ define combine(a T, b U) T
 
 The compilation model combines the best of C++ and ML: functions are **monomorphized** per concrete type (generating a dedicated, unboxed machine-code copy for each concrete type used, inheriting the instantiated type's exact overflow and rounding policy), while constraints (`pod`, `integer`, `signed`, `unsigned`, `float`, `sized(n)`, `be`) are **checked at the definition site** so errors point cleanly to the offending line rather than dumping a forty-line template backtrace.
 
-## {{s:id09002}} — Core Combinators and Guaranteed Pipeline Fusion
+## [[s:id09002]] — Core Combinators and Guaranteed Pipeline Fusion
 
 Every combinator in C4 keeps one conventional name and one crisp meaning:
 
@@ -80,7 +80,7 @@ let ieee_sum  f64   := fold(prices, 0.0, fn(a, x) => a + x);
 let col_means []f64 := sum(matrix_m, axis: rows) / n;
 ```
 
-## {{s:id09003}} — Accumulation Loops, Comprehensions, Laziness, and Tail Calls
+## [[s:id09003]] — Accumulation Loops, Comprehensions, Laziness, and Tail Calls
 
 Many real systems loops compute three or four aggregates in one pass (min, max, sum, count) where nested `fold` tuples become unreadable. C4 adopts Racket's **`for ... fold`** accumulation loop, for the running totals an Awk program keeps:
 
@@ -141,7 +141,7 @@ for (var _i usize := 0; _i < xs.len; _i += 1) {
 
 Three final discipline rules keep costs visible:
 - **Eager by default; opt-in `lazy` and `collect`:** `lazy xs` or `lazy unfold(...)` marks a lazy view in the type; unbounded `unfold` streams and stackless `yield` generators (pausable iterators that store their state in a flat struct rather than allocating a separate call stack, compiling to `unfold` with zero hidden heap) are legal only in `lazy` form and materialize explicitly via `collect(v, @buf)` or `collect(v, alloc)`.
-- **Standard C loops remain first-class:** `while`, `for`, `loop`, `break`, `continue`, `goto`, and `foreach (x in xs)` stay right where C programmers expect them. They are special forms written over `asm`, so a loop C never had can be added beside them ({{s:id11502|cf}}).
+- **Standard C loops remain first-class:** `while`, `for`, `loop`, `break`, `continue`, `goto`, and `foreach (x in xs)` stay right where C programmers expect them. They are special forms written over `asm`, so a loop C never had can be added beside them ([[s:id11502|cf]]).
 - **Tail calls:** Eliminated on a best-effort basis by default (`c4 explain` reports eliminated or why-not), with an opt-in call-site `tail` marker that guarantees tail-call elimination or fails compilation:
 
 ```c
@@ -202,4 +202,4 @@ define fsm_step(st State, input []u8, pos usize) Result {
 | `foreach (x in xs)` | C# | kept beside C's loops |
 | `tail` | Clang's `musttail` | a marker at the call |
 
-Now {{c:id01000}} evicts the last piece of C that operates outside the compiler: the textual preprocessor.
+Now [[c:id01000]] evicts the last piece of C that operates outside the compiler: the textual preprocessor.

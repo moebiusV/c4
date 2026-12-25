@@ -35,7 +35,7 @@
   a { color: inherit; }
 ]
 
-#let pgan(id) = html.elem("span", attrs: (id: "pg-" + id))[]
+#let pgan(id) = [#html.elem("span", attrs: (id: "pg-" + id))[]#label("pg-" + id)]
 #let pageof(id) = html.elem("a", attrs: (href: "#pg-" + id))[here]
 
 #let md-title(src) = {

@@ -1,4 +1,4 @@
-# {{c:id00700}} — Refinements, Storage, Mobility, and Honest Strings
+# [[c:id00700]] — Refinements, Storage, Mobility, and Honest Strings
 
 *Footguns solved: Array-to-pointer decay (Footgun #6), null-terminated string buffer overflows (Footgun #7), and weak `typedef` without invariant enforcement (Footgun #10).*
 
@@ -6,7 +6,7 @@ In C, a percentage is an `int` with a comment reading `/* 0..100 */`. A 16-byte 
 
 C4 moves all three into the type system, checks them once at the entry boundary, and compiles interior code to straight machine speed.
 
-## {{s:id07001}} — Refinement Types: Checked Once, Then Trusted
+## [[s:id07001]] — Refinement Types: Checked Once, Then Trusted
 
 Any type can carry a pure boolean `where` predicate over `self`, composed with `and`, `or`, `not`, or named pure predicates:
 
@@ -61,7 +61,7 @@ let res Pct | RangeError := {
 };
 ```
 
-## {{s:id07002}} — The Violation Law
+## [[s:id07002]] — The Violation Law
 
 Every refinement failure policy obeys one strict rule, **the Violation Law**: a policy must either produce a valid inhabitant of the refined type or diverge (`never`, the bottom type of an expression that never returns, such as `exit` or an infinite loop). An `else ignore` policy is illegal because it would forge an invalid value.
 
@@ -74,7 +74,7 @@ Every refinement failure policy obeys one strict rule, **the Violation Law**: a 
 | `else fix(self)` | Calls a repair function returning a valid `T` or `never` |
 | `try raw as Pct` | Yields sum type `Pct \| RangeError`, forcing exhaustive `match` |
 
-## {{s:id07003}} — One Storage Bracket and Capacity-Derived Mobility
+## [[s:id07003]] — One Storage Bracket and Capacity-Derived Mobility
 
 C's postfix `u8 buf[16]` splits the element type from its length and evaporates across function calls. C4 replaces it with one unified prefix bracket `[min..max]T` spanning five storage disciplines:
 
@@ -117,7 +117,7 @@ let vp @u8 := @vec[0];
 vec.push(0x42);               // ERROR: `vec` is movable!
 ```
 
-## {{s:id07004}} — Named Allocators and Dargent Container Layouts
+## [[s:id07004]] — Named Allocators and Dargent Container Layouts
 
 Dynamic storage always names its allocator right in the type: `in heap`, `in static`, or `in arena(a)`. Nothing hides an allocation behind an ordinary-looking value.
 
@@ -143,7 +143,7 @@ type TinyBuf is [..16]u8 layout { len at 0: u4; data at 4 };
 
 The default layout for `[..16]u8` is `{ len: u8, data: [16]u8 }`; the override packs `len` into a 4-bit nibble while keeping the exact same container interface.
 
-## {{s:id07005}} — The Honest Four-Rung String Ladder
+## [[s:id07005]] — The Honest Four-Rung String Ladder
 
 C4 kills magic `string` types that hide heap allocations or confuse bytes with characters. Character encoding is an adjective just like endianness (`byte utf8`, `byte ascii`, `char(latin1)`), and strings form a transparent four-rung ladder:
 
@@ -184,7 +184,7 @@ var owned   String          := "ready";       // heap allocated
 | Container `layout` | Dargent, the data layout language of Cogent | overrides a built-in container |
 | `str`, `Text`, `String` | Rust separates `str` and `String` too | four rungs, with `len` and `cnt` |
 
-## {{s:id07006}} — Writing Strings Down
+## [[s:id07006]] — Writing Strings Down
 
 A plain `"..."` is a byte string, the C string you know, with UTF-8 typed straight in if you like. `\xHH` is exactly one byte. `\uHHHH`, `\u{...}` and `\N{EM DASH}` write a character as its UTF-8 bytes. A literal that parses as UTF-8 is a `str`; one that does not, such as `"\xE9"`, is promoted to plain bytes, `[N]byte`.
 
@@ -221,4 +221,4 @@ A single quote still means one character, as in C, and an unknown escape such as
 | Counting quotes | C# 11 | the same rule; Rust counts `#` marks instead |
 | Unknown escape is an error | Go, Java and Rust | the same |
 
-Block-delimited little languages (`regex { }`, `fmt { }`, `sql { }`) are built on C4's special forms and arrive in {{c:id01150}}. Next, {{c:id00800}} climbs up the numeric stack: the tower, COBOL decimals, erased units, and algebras.
+Block-delimited little languages (`regex { }`, `fmt { }`, `sql { }`) are built on C4's special forms and arrive in [[c:id01150]]. Next, [[c:id00800]] climbs up the numeric stack: the tower, COBOL decimals, erased units, and algebras.

@@ -1,5 +1,5 @@
 <!-- web-nav-top -->
-[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — Special Forms: The Piece of Lisp That C Never Had →](10a-special-forms.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
 
 ---
 <!-- /web-nav-top -->
@@ -10,7 +10,7 @@
 
 C's preprocessor survived fifty years not because anyone loved textual macro expansion, but because it did five concrete jobs that C itself could not do: named constants, conditional compilation, forced inlining, header inclusion, and tiny syntactic abbreviations. Kill `#define` without cleanly replacing all five jobs, and programmers will immediately pipe your language through `m4` or `cpp`.
 
-C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms, which get the next chapter to themselves (cf. Chapter 11, page 76).
+C4 replaces every one of those five jobs with clean, structural, compiler-checked mechanisms (the fifth, importing declarations, belongs to real modules). One more use, making new kinds of statement out of text, was only ever a simulation of something C did not have: special forms (cf. Chapter 12, page 78), which sit directly on top of the representation floor we meet next.
 
 ## §10.1 — Guaranteed Dead-Code Elimination
 
@@ -159,10 +159,10 @@ compt_when (defined(O_TMPFILE)) {
 | `typeof()` | GNU C's `__typeof__`, now in C23 | a plain name, called like a function |
 | `defined()` | the C preprocessor's `defined` | asks the compiler about real declarations |
 
-That leaves the last thing programmers asked of `#define`: to invent a statement the language did not have. The preprocessor could only imitate that by pasting text. C4 does it properly, and Chapter 11 is how.
+Before building new control structures out of the machine itself, we step down to the representation floor: Chapter 11 shows cooperative inline assembly, and Chapter 12 immediately builds C4's loops and little languages right on top of it.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — Special Forms: The Piece of Lisp That C Never Had →](10a-special-forms.html)
+[← Chapter 9 — Functional Programming Without Hidden Allocation](09-functional.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 11 — The Representation Floor: Cooperative Inline Assembly →](11-inline-asm.html)
 <!-- /web-nav-bot -->

@@ -31,7 +31,7 @@ id04007,section,Shifts at the Exponent Tier and the Negative-Shift Caveat,,,arab
 id04008,section,Tight Unary Minus: The Excel and Trit Ruling,,,arabic,8,§4.8,id00400,id90001
 id04009,section,Four-Pillar Hardware Honesty and No Silent Grouping,,,arabic,9,§4.9,id00400,id90001
 id04010,section,Chainable Comparisons and Assignment Mini-Folds,,,arabic,10,§4.10,id00400,id90001
-id04011,section,Worked Examples: How Bad It Looks Any Other Way,,,arabic,11,§4.11,id00400,id90001
+id04011,section,The C vs. C4 Precedence Kill-Sheet,,,arabic,11,§4.11,id00400,id90001
 id04012,section,External Validation: PARI/GP and The Bracketizer,,,arabic,12,§4.12,id00400,id90001
 id00500,chapter,Syntax Niceties That Pay Rent,Chapter,Chapter,arabic,5,Chapter 5,,id90001
 id05001,section,"Splitting Definition, Equality, and Assignment",,,arabic,1,§5.1,id00500,id90001
@@ -41,7 +41,6 @@ id05004,section,"Progn Blocks, No Comma Operator, and No Ternary",,,arabic,4,§5
 id05005,section,Juxtaposed Initializers and Compound-Literal Constructors,,,arabic,5,§5.5,id00500,id90001
 id05006,section,Go-Style Functions and the Death of the Spiral Rule,,,arabic,6,§5.6,id00500,id90001
 id05008,section,Small Letters and Capitals in Type Names,,,arabic,7,§5.7,id00500,id90001
-id05007,section,Per-File Editions and First-Class Semantic Versions,,,arabic,8,§5.8,id00500,id90001
 id00600,chapter,"Tunion, Match, and Disciplined Early-C Overlays",Chapter,Chapter,arabic,6,Chapter 6,,id90001
 id06001,section,Keeping Early C's Power Without Its Footguns,,,arabic,1,§6.1,id00600,id90001
 id06002,section,Four Aggregate Constructs,,,arabic,2,§6.2,id00600,id90001
@@ -55,7 +54,6 @@ id07003,section,One Storage Bracket and Capacity-Derived Mobility,,,arabic,3,§7
 id07004,section,Named Allocators and Dargent Container Layouts,,,arabic,4,§7.4,id00700,id90001
 id07005,section,The Honest Four-Rung String Ladder,,,arabic,5,§7.5,id00700,id90001
 id07006,section,Writing Strings Down,,,arabic,6,§7.6,id00700,id90001
-id07007,section,Little Languages in Blocks,,,arabic,7,§7.7,id00700,id90001
 id00800,chapter,"The Number Stack: Tower, COBOL PIC, Units, and Algebras",Chapter,Chapter,arabic,8,Chapter 8,,id90001
 id08001,section,No Operator Overloading and the Static Number Tower,,,arabic,1,§8.1,id00800,id90001
 id08002,section,COBOL PIC Representation and Rounding Modes,,,arabic,2,§8.2,id00800,id90001
@@ -70,26 +68,28 @@ id10001,section,Guaranteed Dead-Code Elimination,,,arabic,1,§10.1,id01000,id900
 id10002,section,Parse-Don't-Resolve Conditionals and Modal Notation,,,arabic,2,§10.2,id01000,id90001
 id10003,section,Three-Level Inlining Policy,,,arabic,3,§10.3,id01000,id90001
 id10005,section,Asking a Type About Itself,,,arabic,4,§10.4,id01000,id90001
-id01150,chapter,Special Forms: The Piece of Lisp That C Never Had,Chapter,Chapter,arabic,11,Chapter 11,,id90001
-id11501,section,Early C's Bare-Bones Lisp,,,arabic,1,§11.1,id01150,id90001
-id11502,section,The Loops Are Special Forms,,,arabic,2,§11.2,id01150,id90001
-id11503,section,New Control Structures Without call/cc,,,arabic,3,§11.3,id01150,id90001
-id11504,section,Text or Tree: Each Form Has a Grammar,,,arabic,4,§11.4,id01150,id90001
-id11505,section,The Forms the Macros Needed,,,arabic,5,§11.5,id01150,id90001
-id10004,section,Hybrid Linkable Fexprs,,,arabic,6,§11.6,id01150,id90001
-id11506,section,Seeing What a Form Became,,,arabic,7,§11.7,id01150,id90001
-id01160,chapter,The Grammar Is the Standard,Chapter,Chapter,arabic,12,Chapter 12,,id90001
-id11601,section,"One File, No Second Opinion",,,arabic,1,§12.1,id01160,id90001
-id11602,section,The Rise and Fall of yacc,,,arabic,2,§12.2,id01160,id90001
-id11603,section,"Context, Under Control",,,arabic,3,§12.3,id01160,id90001
-id11604,section,The Hard Cases,,,arabic,4,§12.4,id01160,id90001
-id11605,section,Every C Since 1979,,,arabic,5,§12.5,id01160,id90001
-id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,13,Chapter 13,,id90001
-id12001,section,Crossing the Bridge From ABI to Instructions,,,arabic,1,§13.1,id01200,id90001
-id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§13.2,id01200,id90001
-id12003,section,Names Are Addresses and Effects Are Inferred,,,arabic,3,§13.3,id01200,id90001
-id12004,section,"Scratch Registers, Comptime Immediates, and Calls Inside Assembly",,,arabic,4,§13.4,id01200,id90001
-id12005,section,Intrinsics as Assembly Functions and Additive Clobbers,,,arabic,5,§13.5,id01200,id90001
+id01200,chapter,The Representation Floor: Cooperative Inline Assembly,Chapter,Chapter,arabic,11,Chapter 11,,id90001
+id12001,section,Crossing the Bridge From C4 to Instructions,,,arabic,1,§11.1,id01200,id90001
+id12002,section,Architecture-Tagged Blocks and Mandatory Portable Fallbacks,,,arabic,2,§11.2,id01200,id90001
+id12003,section,Names Are Addresses and Effects Are Inferred,,,arabic,3,§11.3,id01200,id90001
+id12004,section,"Scratch Registers, Comptime Immediates, and Calls Inside Assembly",,,arabic,4,§11.4,id01200,id90001
+id12005,section,Intrinsics as Assembly Functions and Additive Clobbers,,,arabic,5,§11.5,id01200,id90001
+id01150,chapter,Special Forms: The Piece of Lisp That C Never Had,Chapter,Chapter,arabic,12,Chapter 12,,id90001
+id11501,section,Early C's Bare-Bones Lisp,,,arabic,1,§12.1,id01150,id90001
+id11502,section,The Loops Are Special Forms,,,arabic,2,§12.2,id01150,id90001
+id11503,section,New Control Structures Without call/cc,,,arabic,3,§12.3,id01150,id90001
+id11504,section,Text or Tree: Each Form Has a Grammar,,,arabic,4,§12.4,id01150,id90001
+id07007,section,Little Languages in Blocks,,,arabic,5,§12.5,id01150,id90001
+id11505,section,The Forms the Macros Needed,,,arabic,6,§12.6,id01150,id90001
+id10004,section,Hybrid Linkable Fexprs,,,arabic,7,§12.7,id01150,id90001
+id11506,section,Seeing What a Form Became,,,arabic,8,§12.8,id01150,id90001
+id01160,chapter,The Grammar Is the Standard,Chapter,Chapter,arabic,13,Chapter 13,,id90001
+id11601,section,"One File, No Second Opinion",,,arabic,1,§13.1,id01160,id90001
+id11602,section,The Rise and Fall of yacc,,,arabic,2,§13.2,id01160,id90001
+id11603,section,"Context, Under Control",,,arabic,3,§13.3,id01160,id90001
+id11604,section,The Hard Cases,,,arabic,4,§13.4,id01160,id90001
+id11605,section,Every C Since 1979,,,arabic,5,§13.5,id01160,id90001
+id05007,section,Per-File Editions and First-Class Semantic Versions,,,arabic,6,§13.6,id01160,id90001
 id01300,chapter,"Modules, Concurrency, and Whole-Program Debuggability",Chapter,Chapter,arabic,14,Chapter 14,,id90001
 id13006,section,Modules Beside Headers,,,arabic,1,§14.1,id01300,id90001
 id13001,section,A C-Like Module System Without Header Guards,,,arabic,2,§14.2,id01300,id90001

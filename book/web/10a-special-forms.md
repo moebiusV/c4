@@ -1,14 +1,14 @@
 <!-- web-nav-top -->
-[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Grammar Is the Standard →](10b-grammar.html)
+[← Chapter 11 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 — The Grammar Is the Standard →](10b-grammar.html)
 
 ---
 <!-- /web-nav-top -->
 
-# Chapter 11 — Special Forms: The Piece of Lisp That C Never Had
+# Chapter 12 — Special Forms: The Piece of Lisp That C Never Had
 
 *A special form decides for itself whether, when and how often its arguments are evaluated. In C4 you can write one.*
 
-## §11.1 — Early C's Bare-Bones Lisp
+## §12.1 — Early C's Bare-Bones Lisp
 
 A function receives values: every argument is evaluated before the function starts. `if` cannot work that way, or both branches would run. Neither can `while`, which evaluates its condition again on every turn. A form with rules of its own for its arguments is a **special form**, the Lisp name for it. Lisp let programmers write new ones. C kept that right for the compiler writer, and special forms were one of the things sorely missed from Lisp.
 
@@ -34,11 +34,11 @@ f(x)
 }
 ```
 
-It worked until somebody added a statement between the call and the return. C4 keeps what was wanted and makes it say so: `return tail g(x + 1)` is a tail call that the compiler guarantees or refuses (cf. §9.3, page 67), and a special form is declared as one.
+It worked until somebody added a statement between the call and the return. C4 keeps what was wanted and makes it say so: `return tail g(x + 1)` is a tail call that the compiler guarantees or refuses (cf. §9.3, page 61), and a special form is declared as one.
 
 C4's own special forms include the loops, `match`, `asm { }`, `regex { }`, `fmt { }`, `sql { }` and `hbnf { }`, and yours stand beside them.
 
-## §11.2 — The Loops Are Special Forms
+## §12.2 — The Loops Are Special Forms
 
 `while`, `for`, `loop`, `foreach` and `for ... fold` are not compiler magic. They are special forms, **operatives** that receive their arguments unevaluated, and their bodies are `asm`:
 
@@ -57,7 +57,7 @@ operative while(cond operand bool, body operand stmt) {
 
 `operand bool` says that `cond` arrives as an expression, not as an answer, and `eval(cond)` says where it is evaluated: here, at the top of every turn. A `break` in the body jumps to `.break`, and a `continue` to `.continue`.
 
-The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §13.2, page 87). A loop written in one of them runs on every processor that back end reaches.
+The block is tagged `llvm` because the intermediate representation (IR) of a compiler is an assembly language too, for a machine with as many registers as you like. PCC's, GCC's and LLVM's are all legitimate varieties of `asm`, written `asm (pcc)`, `asm (gcc)` and `asm (llvm)` (cf. §11.2, page 70). A loop written in one of them runs on every processor that back end reaches.
 
 So a control structure C never had is a few lines of your own. This one tests at the bottom and stops when the test comes true:
 
@@ -81,11 +81,11 @@ operative repeat(body operand stmt, cond operand bool) {
 
 Nothing is called and nothing is allocated. The form expands where you use it, and the optimizer sees ordinary jumps.
 
-## §11.3 — New Control Structures Without call/cc
+## §12.3 — New Control Structures Without call/cc
 
 Scheme can build any control structure you like from `call-with-current-continuation`, which hands the program "the rest of the computation" as a value to keep and call later, as often as it pleases. It is powerful and it is a horror: the stack may have to be copied or entered twice, a function may return a second time, and neither the reader nor the compiler can see where control will go.
 
-C4 does not need it. A new control structure is a set of labels and jumps in an `asm` block, all of them visible in one place. Generators come from `yield`, compiled to a state machine (cf. §9.3, page 67).
+C4 does not need it. A new control structure is a set of labels and jumps in an `asm` block, all of them visible in one place. Generators come from `yield`, compiled to a state machine (cf. §9.3, page 61).
 
 This is no quarrel with **continuation passing**, where the caller says what happens next by handing over a function to be called with the result. That is an honest way to write a program: the continuation is an argument you can see, and it is called where the code says. With a guaranteed tail call it costs no stack:
 
@@ -100,9 +100,9 @@ define find(xs []i64, key i64, found define(usize), missing define()) {
 
 The quarrel is only with capturing the continuation behind the program's back.
 
-## §11.4 — Text or Tree: Each Form Has a Grammar
+## §12.4 — Text or Tree: Each Form Has a Grammar
 
-A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined (cf. Chapter 12, page 82).
+A special form takes its operands in one of two ways. It is handed the **AST** (abstract syntax tree: the program as the compiler parsed it), as `while` and `repeat` are, or it parses the **text** of its block itself, as `regex { }` and `sql { }` do. Either way, what it accepts is written down as an HBNF (HyperBNF) grammar, the same notation in which C4 itself is defined (cf. Chapter 13, page 85).
 
 The block that holds a grammar is a special form too, `hbnf { }`, or in full `hyperbnf { }`. The rule named for an operative gives the form its surface syntax, and the names in the rule are its parameters:
 
@@ -122,7 +122,34 @@ repeat {
 
 A little language inside C4 is therefore declared in C4: its grammar says what may be written, and its operative says what that means. A mistake in the block is a compile error with a line number.
 
-## §11.5 — The Forms the Macros Needed
+## §12.5 — Little Languages in Blocks
+
+Patterns and formatted text are small languages, so each has a block of its own that the compiler reads and checks, as `asm { }` does for instructions.
+
+A `regex { }` block follows Perl's layout rules: white space is layout and `#` starts a comment. Write a literal space as a backslash and a space, or `[ ]`, and a literal `#` as `\#`. A bad pattern is a compile error, named groups become typed fields of the match, and matching takes linear time, so there are no backreferences.
+
+```c4
+let date := regex {
+    (?<year>  \d{4} )  -
+    (?<month> \d\d  )  -
+    (?<day>   \d\d  )      # day of the month
+};
+```
+
+A `fmt { }` block is text with holes. `\{n}` puts a value in, `\{n:04x}` adds `printf`'s codes, checked against the type, and `\{n=}` writes the name with the value, `n=42`. Everything else is text: quotes and balanced braces need no escaping, so JSON and templates pass through untouched. A lone brace is `\x7B` or `\}`.
+
+```c4
+out.put(fmt {{"n": \{n:04x}}});  // {"n": 002a} for 42
+var line [..64]byte utf8 := fmt {port \{port=}};
+```
+
+The result always goes somewhere you named, a stream, a buffer or a declared `String`, so nothing is allocated behind your back.
+
+SQL goes in `sql { }`. A C4 name inside it is passed to the database as a bound parameter and is never pasted into the statement, so injection cannot be written. Pasting a table or column name takes its own explicit form.
+
+> **Aside: these are special forms.** `regex { }`, `fmt { }`, `sql { }` and `asm { }` are not four exceptions built into the compiler for favoured languages. C4 has special forms, as Lisp does: each of these is one, with an HBNF grammar for what goes between the braces, and you can write your own. Even the loops are special forms, written over assembly (cf. Chapter 12, page 78).
+
+## §12.6 — The Forms the Macros Needed
 
 When we audited the entire Research Unix V7 kernel and userland (plus `pari.h`), roughly 96% of all `#define` macros collapsed cleanly into `const`, `is`, guaranteed-DCE `if`, and mandatory `inline`. The remaining ~3.8% fell into six small, well-understood special-form capabilities:
 1. Struct field / member aliases (`b_actf` aliasing `av_forw`).
@@ -132,7 +159,7 @@ When we audited the entire Research Unix V7 kernel and userland (plus `pari.h`),
 5. Hygienic-by-default binding with explicit capture declarations when referencing caller locals.
 6. Named pattern groups inside `match` (replacing awk's `LEAF`/`UNARY` case-label macros).
 
-## §11.6 — Hybrid Linkable Fexprs
+## §12.7 — Hybrid Linkable Fexprs
 
 An operative is what Lisp calls a **fexpr**: a procedure that is given its operands unevaluated.
 
@@ -176,7 +203,7 @@ let thunk := capture(env_record { limit, scale }, body_term);
 let res   := eval(thunk.term, thunk.env);
 ```
 
-## §11.7 — Seeing What a Form Became
+## §12.8 — Seeing What a Form Became
 
 A programmer who builds control structures out of assembly will want to read what came out. `decompile` returns the code generated for a function. Its second argument says in what shape:
 
@@ -206,9 +233,17 @@ compt_if (decompile(spin_form, ast) <> decompile(spin_hand, ast)) {
 | Hygienic binding | Scheme's macros | capture is declared |
 | `eval` and operatives | LISP 1.5, Kernel's `$vau`, Kraken and Fexpress | linked in only when used |
 | `decompile` | Common Lisp's `disassemble`; Forth's `see` | returns a tree or text, while compiling |
+| `regex { }` | braced strings in newLISP; layout from Perl's `/x` | a block the compiler reads |
+| Named groups, checked patterns | Perl, .NET and Swift | groups are typed fields |
+| No backreferences, linear time | awk, RE2 and Go | the same |
+| `fmt { }` | Python's f-strings, C's `printf` codes | holes are `\{ }`, so bare braces stay text |
+| `\{x=}` | Python 3.8 | the same |
+| `sql { }` | COBOL's `EXEC SQL`; Python 3.14 t-strings | names are bound, never pasted |
+
+Every special form in this chapter rests on one shared engine: the HyperBNF grammar that defines C4 itself, explored in Chapter 13.
 
 <!-- web-nav-bot -->
 ---
 
-[← Chapter 10 — Killing the Preprocessor: DCE and Comptime](10-comptime-fexprs.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 12 — The Grammar Is the Standard →](10b-grammar.html)
+[← Chapter 11 — The Representation Floor: Cooperative Inline Assembly](11-inline-asm.html) | [Contents](./) | [PDF](../the-c4-programming-language.pdf) | [Repo Home](../../) | [Chapter 13 — The Grammar Is the Standard →](10b-grammar.html)
 <!-- /web-nav-bot -->

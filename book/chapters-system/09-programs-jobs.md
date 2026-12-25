@@ -1,8 +1,8 @@
-# {{c:id22500}} — Running Programs and Jobs
+# [[c:id22500]] — Running Programs and Jobs
 
 *The problem: starting a program passes on more than you meant to, and its ending comes back as a packed number.*
 
-## {{s:id21108}} — Starting a Program in C
+## [[s:id21108]] — Starting a Program in C
 
 Running another program is the classic pair of Unix calls.
 
@@ -25,7 +25,7 @@ int run_sort(char *path)
 
 `fork` makes a copy of the running program and `execlp` replaces the copy with another. It is an elegant pair, and you from 1979 know it well. It goes wrong when the program has several threads, since only one is copied and any lock the others held stays locked for ever; and the returned `status` is a packed number that must be taken apart with macros. libc4's `spawn` does the pair in one step and returns a `tunion`: exited with a code, or killed by a signal.
 
-## {{s:id21104}} — Running Programs Without a Shell
+## [[s:id21104]] — Running Programs Without a Shell
 
 C's `system` hands a line to the **shell** (the command interpreter), which splits it at spaces and obeys characters such as `;`. A file name containing those becomes a command. libc4 takes a list of arguments and starts the program directly:
 
@@ -38,7 +38,7 @@ match (spawn("sort", ([3]str){ "sort", "-u", path })) {
 
 A new program inherits open files only if you say so. In Unix since your day it has inherited them unless you said not, and secrets have leaked that way.
 
-## {{s:id22501}} — Stopped Is Not Finished
+## [[s:id22501]] — Stopped Is Not Finished
 
 A job you suspend from the keyboard is neither running nor dead. C packs that third case into the same integer.
 
@@ -62,11 +62,11 @@ match (wait_for(job)) {
 
 Leave out an arm and it does not compile. The process groups and the terminal hand-over that make job control work are the kernel's, unchanged; C4 only refuses to let you forget a case.
 
-## {{s:id21105}} — Small Sharp Tools
+## [[s:id21105]] — Small Sharp Tools
 
 Bernstein's and Bercot's programs each prepare one thing (a setting, a limit, a lock) and then turn into the next program in the chain. You will recognise the spirit. The library keeps the calls that make it easy.
 
-## {{s:id22510}} — The Process Family
+## [[s:id22510]] — The Process Family
 
 Unix starts a program in two steps: `fork` makes a copy of the running one, `exec` replaces the copy with another. `wait` collects the result. `system` and `popen` are shortcuts that ask a shell to do it, and the environment is a global list that all of them pass along.
 
@@ -81,7 +81,7 @@ The two steps are powerful and easy to get wrong between them. The shortcuts are
 | `atexit`, `at_quick_exit` | none | nothing runs after `main`; finish linear values instead |
 | `getenv`, `setenv`, `putenv`, `unsetenv` | `env.get` | `env` is a value passed to `main`, not a global that moves under you |
 
-## {{s:id22511}} — Moving Over
+## [[s:id22511]] — Moving Over
 
 ```c
 snprintf(cmd, sizeof cmd, "sort -u %s", path);

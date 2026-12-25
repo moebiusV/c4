@@ -148,6 +148,8 @@ let c matrix[4, 2](f64) col_major := a * b;   // shape verified!
 | Law flags | Fortress let a type declare that an operator is associative or commutative |
 | Column-major matrices and stride | Fortran and LAPACK |
 
+With numeric types honest and units erased, Chapter 9 brings functional pipelines and comprehensions down to single-pass loops with zero hidden allocation.
+
 <!-- web-nav-bot -->
 ---
 

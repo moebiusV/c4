@@ -1,4 +1,4 @@
-# {{c:id20200}} — Inspecting a Binary
+# [[c:id20200]] — Inspecting a Binary
 
 *The problem: a compiled C program says almost nothing about itself.*
 
@@ -8,7 +8,7 @@ A **binary** is the file the compiler and linker produce: machine instructions, 
 
 C4 writes these facts down when it compiles and reads them back when asked.
 
-## {{s:id20205}} — Why Is My Program So Big?
+## [[s:id20205]] — Why Is My Program So Big?
 
 A student meets this on the first day. Six lines of C:
 
@@ -32,7 +32,7 @@ pub define main() Status {
 
 `out_put` takes a string. It has no format to read, so it needs no number printer. The general point is worth remembering in any language: a function that decides *while running* what to do forces the linker to include everything it might decide.
 
-## {{s:id20201}} — Asking About One Function
+## [[s:id20201]] — Asking About One Function
 
 To find out what a program holds, we start with a single function.
 
@@ -55,7 +55,7 @@ fused:    fold over xs became one loop
 
 To read the instructions themselves, ask for them in the program. `decompile(mean, string)` gives the function's assembly as text, and `decompile(mean, ast)` gives the same thing as a tree a program can walk. Add `as: llvm`, `as: gcc` or `as: pcc` to see a compiler's intermediate representation instead. Volume 1 introduces it with the special forms.
 
-## {{s:id20202}} — What Got Linked, and Why
+## [[s:id20202]] — What Got Linked, and Why
 
 **Linking** is the step that joins your object files with the library routines they use. The same stored facts answer the question that decides how big a program is:
 
@@ -69,7 +69,7 @@ not linked: floating-point printing, math, quaternions, reflection
 
 If a routine is in your program, some line of yours asked for it, and this shows which.
 
-## {{s:id20206}} — Reading the Facts Yourself
+## [[s:id20206]] — Reading the Facts Yourself
 
 The same question can be asked of C, and it is worth seeing how far the answer goes. With C you reassemble the facts from several tools:
 
@@ -89,11 +89,11 @@ memcpy  <- session.copy_in   server.c4:88
 
 That is a complete answer: the line, and the construct on it. You can now decide whether the copy was what you meant. Often it was not; an array was passed by value where a view of it would have done.
 
-## {{s:id20203}} — Comparing Two Releases
+## [[s:id20203]] — Comparing Two Releases
 
 You ship a library, and a month later you ship it again. Will programs built against the first still work with the second? `c4 abi-diff old new` answers by reading both files. A **source** change means those programs must be edited. A **binary** change means they need only be compiled again. C programmers usually learn which it was from a crash.
 
-## {{s:id20204}} — Headers for C
+## [[s:id20204]] — Headers for C
 
 A C program that calls your C4 code needs a **header**, a file of declarations. C4 generates it from the compiled library, so it cannot fall out of date:
 

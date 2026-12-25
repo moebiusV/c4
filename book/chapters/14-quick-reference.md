@@ -1,4 +1,4 @@
-# {{d:id01500}}
+# [[d:id01500]]
 
 Keep this sheet beside your keyboard when reading or writing **C4**. Everything assumes standard C99/PCC as the baseline, showing only where C4 repairs or replaces C.
 
@@ -121,7 +121,7 @@ lazy define gen() yield u64 { ... }     // lazy unfold struct
 
 ## The Standard
 
-C4 is defined by its HyperBNF grammar; the parser is generated from it ({{c:id01160|cf}}).
+C4 is defined by its HyperBNF grammar; the parser is generated from it ([[c:id01160|cf]]).
 
 ## Special Forms
 
@@ -132,7 +132,7 @@ operative unless(cond bool, body operand stmt) {
 hbnf { repeat = "repeat" body "until" "(" cond ")" ";" }  // surface syntax
 ```
 
-The loops are special forms over `asm`; `break` jumps to the form's `.break` label and `continue` to `.continue` ({{c:id01150|cf}}).
+The loops are special forms over `asm`; `break` jumps to the form's `.break` label and `continue` to `.continue` ([[c:id01150|cf]]).
 
 ## 5. Copy-Paste Idioms Skeleton
 

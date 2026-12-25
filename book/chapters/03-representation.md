@@ -1,4 +1,4 @@
-# {{c:id00300}} — Representation in the Type: The Five Axes
+# [[c:id00300]] — Representation in the Type: The Five Axes
 
 *Footguns solved: Weaponized integer overflow (Footgun #1), silent integer promotion traps (Footgun #9), and weak `typedef` aliases (Footgun #10).*
 
@@ -6,7 +6,7 @@ When you parse a network header or program a disk controller in C, five real fac
 
 C4 puts every one of those physical facts straight onto the type, organized across five orthogonal axes.
 
-## {{s:id03001}} — Raw Storage and Interpretation Adjectives
+## [[s:id03001]] — Raw Storage and Interpretation Adjectives
 
 At the floor of the type system sits raw, uninterpreted storage: `bit8`, `bit16`, `bit32`, `bit64`, and arbitrary fixed inline widths (`bitN`, `u256`, `u4096`). A bare `bit32` is thirty-two raw bits in a register or wire slot. You can shift it, mask it, or copy it without pretending those bits are already a signed integer.
 
@@ -45,7 +45,7 @@ let raw bit32 := 0xdead_beef; // uninterpreted 32 raw wire bits
 let big u256  := 1 << 200;    // native inline 256-bit integer
 ```
 
-## {{s:id03002}} — The Five Orthogonal Axes
+## [[s:id03002]] — The Five Orthogonal Axes
 
 Every C4 type occupies a point across five independent dimensions:
 
@@ -77,7 +77,7 @@ Two physical terms on Axes 2 and 4 shape every struct you write:
 - **Alignment and padding:** CPUs load a 4-byte `u32` fastest when its memory address is a multiple of 4 (`align(4)`), so compilers normally insert invisible **padding** gap bytes between struct fields unless `packed` forbids gaps.
 - **Stack, heap, and static storage:** `stack` memory lives inside the current function's call frame and vanishes automatically on return; `heap` memory is explicitly requested from an allocator and lives until freed; `static` memory sits at one fixed program-lifetime address.
 
-## {{s:id03003}} — Byte Order in the Type: Big, Little, PDP-11, and GUIDs
+## [[s:id03003]] — Byte Order in the Type: Big, Little, PDP-11, and GUIDs
 
 Endianness is a property of the data, not a comment for the reader. C4 supports little-endian (`le`), big-endian (`be`), PDP-11/VAX middle-endian (`pdp` or `me`, laying out `0x12345678` as `34 12 78 56`), and arbitrary byte permutations via `bytes(...)` (covering mixed-endian formats like Microsoft GUIDs and legacy disk superblocks). Storing the 4-byte hexadecimal number `0x12345678` at byte offsets `+0` through `+3` looks like this in memory:
 
@@ -126,7 +126,7 @@ store_raw_u16(@hdr.length, bswap16(n + 1));
 
 You cannot forget `ntohs()` because the byte order lives in the type.
 
-## {{s:id03004}} — Honest Integers: Ending Overflow UB
+## [[s:id03004]] — Honest Integers: Ending Overflow UB
 
 C made signed integer overflow undefined behavior so compilers could prove loop termination and hoist index arithmetic, then quietly broke decades of defensive checks like `if (a + b < a)`.
 
@@ -154,7 +154,7 @@ let s u16 sat     := x + y;   // hardware/clamped to 0..65535
 let p u16 promote := x + y;   // widens statically to u32!
 ```
 
-## {{s:id03005}} — Adjective Juxtaposition and Curly Aspect Escape Hatches
+## [[s:id03005]] — Adjective Juxtaposition and Curly Aspect Escape Hatches
 
 C4 bans angle brackets `<>` outside comparisons. Instead of `be<nowrap<u16>>`, adjectives sit beside the base noun in natural English order (order-free to the parser; conventionally *noun, layout, semantics, storage*):
 
@@ -190,7 +190,7 @@ type Sensor is u16 {
 };
 ```
 
-## {{s:id03006}} — Distinct Nominal Types and the Strict Triad
+## [[s:id03006]] — Distinct Nominal Types and the Strict Triad
 
 Unlike C's `typedef`, `type Meters is u32;` creates a distinct nominal type (identified by its declared name rather than just its underlying bit width). You cannot silently add `Meters` to `Seconds`, nor pass an unvalidated `u16` where a `Port` is expected.
 
@@ -230,4 +230,4 @@ Whenever you want to verify what defaults the compiler supplied, `--show-resolve
 | `type Meters is u32` | Ada's `type ... is`, with derived types distinct from their parents | the same distinction |
 | `=` for equality, `:=` for assignment | ALGOL 60 and Pascal | adds `←`; `is` takes the compile-time definitions |
 
-With representation fixed in the type, {{c:id00400}} repairs the operator ladder that acts on those values.
+With representation fixed in the type, [[c:id00400]] repairs the operator ladder that acts on those values.

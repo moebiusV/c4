@@ -183,7 +183,7 @@
 
 #show: fm-pages
 #counter(page).update(1)
-// {{FRONT-MATTER}}
+// [[FRONT-MATTER]]
 #pagebreak(weak: true)
 #v(0.15in)
 #align(center, text(size: 13pt, tracking: 0.16em, upper[Contents]))

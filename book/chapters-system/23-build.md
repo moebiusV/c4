@@ -1,8 +1,8 @@
-# {{c:id21900}} — Building
+# [[c:id21900]] — Building
 
 *The problem: the tool that builds your program does not know what your program is made of.*
 
-## {{s:id21901}} — What make Cannot See
+## [[s:id21901]] — What make Cannot See
 
 ```
 prog: main.o buf.o
@@ -19,7 +19,7 @@ buf.o: buf.c
 
 **From 1979:** `make` was new, and a great advance on a shell script that compiled everything. Its rules are still a good way to say how one file comes from another.
 
-## {{s:id21902}} — One Command
+## [[s:id21902]] — One Command
 
 ```
 c4 build
@@ -35,7 +35,7 @@ c4 build --target=aarch64-linux
 
 With C4's own runtime, or none, that is the whole job: there is no second toolchain to install.
 
-## {{s:id21903}} — When You Need a Build File
+## [[s:id21903]] — When You Need a Build File
 
 Generated sources, a C library to link, two programs from one tree: these need saying. The build file is written in C4 and run by the compiler, so there is no second language to learn. It describes **steps** and which steps need which; steps that do not need each other run at the same time.
 
@@ -47,7 +47,7 @@ define build(b @Build) {
 }
 ```
 
-## {{s:id21905}} — Only What Changed
+## [[s:id21905]] — Only What Changed
 
 C compiles a file at a time. Fix one comparison in a file of two hundred functions and all two hundred are compiled again; touch a header and so is every file that includes it.
 
@@ -63,7 +63,7 @@ The signature is the same, so a caller is compiled again only if it had taken th
 
 Zig does this, and so does C4.
 
-## {{s:id21904}} — Remembering by Content
+## [[s:id21904]] — Remembering by Content
 
 Each result is saved under a **hash**, a short fingerprint computed from everything that went into it: the source, the interfaces imported, the flags, the target and the compiler. If the fingerprint is one already seen, the result is reused. Dates play no part, so there is nothing for `make clean` to repair. The cache may be deleted at any time.
 

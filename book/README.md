@@ -80,17 +80,17 @@ assembly, and modules, concurrency and reflection.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-23</small>
 
-**[Chapter 11: Special Forms: The Piece of Lisp That C Never Had](the-c4-programming-language.html#ch-10a-special-forms)**: Special forms as in Lisp: loops written as operatives over asm and IR, new control structures without call/cc, HBNF grammars for little languages, hybrid linkable fexprs, and decompile.
-
-<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
-
-**[Chapter 12: The Grammar Is the Standard](the-c4-programming-language.html#ch-10b-grammar)**: The HyperBNF grammar is the specification: the rise and fall of yacc, context introduced in controlled ways, and compact grammars for C++, COBOL and ALGOL 68, and every C since 1979 with its preprocessor.
-
-<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
-
-**[Chapter 13: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
+**[Chapter 11: The Representation Floor: Cooperative Inline Assembly](the-c4-programming-language.html#ch-11-inline-asm)**: Cooperative semantic inline assembly: architecture-tagged blocks with mandatory else fallbacks, names-are-addresses, opcode-inferred clobbers, %scratch0, calls inside asm, and SIMD/atomics as asm functions.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
+
+**[Chapter 12: Special Forms: The Piece of Lisp That C Never Had](the-c4-programming-language.html#ch-10a-special-forms)**: Special forms as in Lisp: loops written as operatives over asm and IR, new control structures without call/cc, HBNF grammars for little languages, hybrid linkable fexprs, and decompile.
+
+<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
+
+**[Chapter 13: The Grammar Is the Standard](the-c4-programming-language.html#ch-10b-grammar)**: The HyperBNF grammar is the specification: the rise and fall of yacc, context introduced in controlled ways, and compact grammars for C++, COBOL and ALGOL 68, and every C since 1979 with its preprocessor.
+
+<small>Created: 2026-12-23 · Updated: 2026-12-23</small>
 
 **[Chapter 14: Modules, Concurrency, and Whole-Program Debuggability](the-c4-programming-language.html#ch-12-modules-concurrency-debug)**: Modules without header guards, optimization signatures, concurrency in the type, and the codebase graph.
 

@@ -1,4 +1,4 @@
-# {{d:id21800}}
+# [[d:id21800]]
 
 *C4. No boilerplate. No Monad threading. The Haskell guys had their fun, but now C4 is done.*
 

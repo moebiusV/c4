@@ -277,6 +277,8 @@ loop {
 | Views that suspend the original | Rust's borrowing does this too | a change of type is what suspends |
 | Registers at fixed addresses | Ada places objects at addresses too | a pinned `mmio` view |
 
+Having disciplined raw overlays, Chapter 7 extends the same boundary-checked honesty to refinements, storage brackets, mobility, and strings.
+
 <!-- web-nav-bot -->
 ---
 

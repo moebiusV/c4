@@ -1,6 +1,6 @@
-# {{c:id21100}} — Time and Waiting
+# [[c:id21100]] — Time and Waiting
 
-## {{s:id21101}} — Time That Does Not Run Backwards
+## [[s:id21101]] — Time That Does Not Run Backwards
 
 Unix counts seconds since 1970. Every few years the astronomers have added a **leap second** to keep clocks in step with the Earth, and the Unix count then repeats itself. **TAI** (International Atomic Time) is a plain count of seconds that never repeats. Bernstein's code used it; skalibs keeps the idea but holds TAI, everyday clock time and lengths of time in look-alike structures, with "now" in a global variable.
 
@@ -13,7 +13,7 @@ let now := clock.read();
 let limit := now + seconds(30);
 ```
 
-## {{s:id21106}} — Measuring an Interval
+## [[s:id21106]] — Measuring an Interval
 
 The simplest use of a clock is to measure how long something takes.
 
@@ -39,7 +39,7 @@ define elapsed(work define()) Duration {
 
 A reading of the monotonic clock and a time of day are different types. Subtracting one from the other does not compile.
 
-## {{s:id21102}} — Deadlines, Not Timeouts
+## [[s:id21102]] — Deadlines, Not Timeouts
 
 A 30-second timeout on each of ten reads lets the whole job take five minutes. A **deadline** is a moment shared by all ten:
 
@@ -54,13 +54,13 @@ match (conn.read_until(buf, limit)) {
 
 Every call in libc4 that can wait takes one.
 
-## {{s:id21103}} — Waiting for Many Things
+## [[s:id21103]] — Waiting for Many Things
 
 A program often must wait for whichever happens first: a key press, a network message, a timer. `iopause`, from Bernstein, waits on a set of open files until a deadline.
 
 A **signal** is an interruption the kernel delivers to a program, such as the one your interrupt key sends. The function that catches it may run between any two instructions, so it can safely do almost nothing. The **selfpipe** trick has it write one byte into a pipe the program is also waiting on, turning an interruption into ordinary input.
 
-## {{s:id21110}} — The Time Family
+## [[s:id21110]] — The Time Family
 
 `time.h` has a count of seconds (`time_t`), a broken-down date (`struct tm`), and routines to turn one into the other and either into text. Unix added finer clocks, and calls for sleeping and waiting that each take time in a different shape.
 
@@ -76,7 +76,7 @@ The trouble is that moments, spans and dates all look like numbers or bare struc
 | `sleep`, `usleep`, `nanosleep`, `alarm` | `sleep_until` | takes a deadline, so an interruption does not lengthen the wait |
 | `select`, `poll` | `iopause` | one call, absolute deadline, any number of descriptors |
 
-## {{s:id21111}} — Moving Over
+## [[s:id21111]] — Moving Over
 
 ```c
 time_t start = time(NULL);

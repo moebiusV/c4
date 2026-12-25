@@ -1,8 +1,8 @@
-# {{c:id22700}} — The Network
+# [[c:id22700]] — The Network
 
 *The problem: the network agrees on a byte order, and your machine may not share it.*
 
-## {{s:id22701}} — Port 20480
+## [[s:id22701]] — Port 20480
 
 The network sends the big end of a number first. Most machines store the little end first. C asks you to convert by hand.
 
@@ -25,7 +25,7 @@ struct Endpoint {
 var web := (Endpoint){ .address: 0, .port: 80 };   // stored big end first
 ```
 
-## {{s:id22702}} — Names to Addresses
+## [[s:id22702]] — Names to Addresses
 
 C's older call, `gethostbyname`, returns static storage and knows nothing of newer addresses. Its replacement, `getaddrinfo`, returns a chain you must remember to free, and reports errors by a scheme of its own.
 
@@ -39,11 +39,11 @@ match (net.resolve(host, in arena(a))) {
 
 The list lives in your arena and goes when the arena goes.
 
-## {{s:id22703}} — Nothing Waits for Ever
+## [[s:id22703]] — Nothing Waits for Ever
 
 A plain `connect` or `read` may wait longer than your user will. In libc4 every call that can block takes a deadline, the same one for the whole exchange. Sockets themselves, and the protocols over them, are the kernel's and are not changed.
 
-## {{s:id22704}} — Five Bugs Gone in One Handler
+## [[s:id22704]] — Five Bugs Gone in One Handler
 
 Put byte order, typed errors, linear descriptors, arenas, and deadlines into one small TCP handler:
 
@@ -96,4 +96,4 @@ Five classic POSIX networking bugs vanish in one screen:
 | byte order written in the type | it takes the place of djb's `uint16_pack_big` and its kin |
 | one deadline for a whole exchange | djb's `iopause` |
 
-Next, {{c:id21200}} turns from the wire to what your server stores and searches: constant databases, red-black trees, sorting, hashing, and randomness.
+Next, [[c:id21200]] turns from the wire to what your server stores and searches: constant databases, red-black trees, sorting, hashing, and randomness.

@@ -1,4 +1,4 @@
-# {{d:id20001}}
+# [[d:id20001]]
 
 You can write C4. Now you want to run something.
 
@@ -43,4 +43,4 @@ It begins with one question, how source code becomes a running program, and the 
 
 The main functions of the C library and `libm` are all here. A chapter that answers for some of them has a table headed **From C's Library**: the C name, what you write in C4, and what the types change. To find a function, find its job.
 
-This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and {{c:id23000}} shows how to translate a whole program, C of any age, and improve it without ever breaking it.
+This is also a book for moving C to C4. Where a C interface has been replaced by a better one, **Moving Over** shows the old code, the new, and what to watch for, and [[c:id23000]] shows how to translate a whole program, C of any age, and improve it without ever breaking it.

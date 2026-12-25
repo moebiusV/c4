@@ -1,8 +1,8 @@
-# {{c:id21400}} — Converting Between Numbers
+# [[c:id21400]] — Converting Between Numbers
 
 *The problem: C converts silently, and some conversions have no defined result.*
 
-## {{s:id21401}} — One Word: as
+## [[s:id21401]] — One Word: as
 
 ```c
 unsigned char b = 300;     /* 44, quietly */
@@ -12,7 +12,7 @@ int j = 1e20;              /* undefined behavior */
 
 A type holds only so much. An 8-bit byte holds 0 to 255, so 300 arrives as 44. In C4 you convert with the word `as`, and a conversion that can lose something says what happens then.
 
-## {{s:id21406}} — The Comparison That Is Backwards
+## [[s:id21406]] — The Comparison That Is Backwards
 
 C's trouble with conversion is that it happens where nothing is written.
 
@@ -40,7 +40,7 @@ define within(balance i32, limit u32) bool {
 
 C4 never silently turns a signed number into an unsigned one. The comparison means what it means in arithmetic.
 
-## {{s:id21402}} — Widening and Narrowing
+## [[s:id21402]] — Widening and Narrowing
 
 Going to a larger type loses nothing and needs no ceremony. Going to a smaller one names a **policy**:
 
@@ -51,15 +51,15 @@ let small := big as Level;     // above 100 becomes 100
 
 The policies are: stop (`trap`), pin to the nearest limit (`clamp`), use a stated value instead, or `try`, which hands back a result you must examine.
 
-## {{s:id21403}} — From Floating Point
+## [[s:id21403]] — From Floating Point
 
 Turning 3.9 into a whole number requires a choice: toward zero, down, up, or to the nearest. And NaN needs a stated answer. C4 makes you name both, so no case is left undefined.
 
-## {{s:id21404}} — Exact and Inexact
+## [[s:id21404]] — Exact and Inexact
 
 Whole numbers, fractions and decimals are **exact**: they mean precisely what they say. Floating point is **inexact**: it holds the nearest value it can. One tenth is not exactly representable in binary, which is why adding it ten times in floating point does not give one. C4 makes every crossing between the two visible, so money cannot drift into floating point by accident.
 
-## {{s:id21407}} — Reading Bytes as a Number
+## [[s:id21407]] — Reading Bytes as a Number
 
 Conversion also arises where numbers come from outside the program. A file or a network message stores a number as bytes in a stated order. A common C reading of it:
 
@@ -81,11 +81,11 @@ define length_of(msg [4]u8) u32 {
 
 The order is in the type. On a machine where it matches, the compiler loads four bytes; where it does not, it loads and swaps. **From 1979:** you have felt this one, moving tapes between your PDP-11 and anything else.
 
-## {{s:id21405}} — Units
+## [[s:id21405]] — Units
 
 Centimetres to metres is a change of scale, done with the type's rounding rule. Metres to seconds is not a conversion at all and does not compile. The units exist only while compiling and leave no trace in the program.
 
-## {{s:id21410}} — The Byte-Order and Conversion Family
+## [[s:id21410]] — The Byte-Order and Conversion Family
 
 C gathers its conversions in odd corners: `htonl` and its kin with the networking headers, `lround` in `math.h`, the widest-integer routines in `inttypes.h`. They are one job, turning a value of one type into another, and in C4 they are one word, `as`.
 
@@ -95,7 +95,7 @@ C gathers its conversions in odd corners: `htonl` and its kin with the networkin
 | `lround`, `llround`, `lrint` | `x as i32` with a named rounding | out of range and NaN need a stated answer |
 | `strtoimax`, `imaxabs`, `imaxdiv` | `scan`, `abs`, `divmod` | one name for every width |
 
-## {{s:id21411}} — Moving Over
+## [[s:id21411]] — Moving Over
 
 ```c
 uint32_t len = ntohl(*(uint32_t *)msg);

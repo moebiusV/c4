@@ -1,8 +1,8 @@
-# {{c:id22200}} — Terminals and Devices
+# [[c:id22200]] — Terminals and Devices
 
 *The problem: a program changes your terminal and dies before changing it back.*
 
-## {{s:id22201}} — The Shell That Stops Echoing
+## [[s:id22201]] — The Shell That Stops Echoing
 
 ```c
 #include <termios.h>
@@ -35,7 +35,7 @@ match (tty.echo_off()) {
 
 A program killed outright restores nothing, in any language. The check covers the paths your code can take.
 
-## {{s:id22202}} — ioctl Takes Anything
+## [[s:id22202]] — ioctl Takes Anything
 
 `ioctl` is the trapdoor for everything a device can do that reading and writing cannot. Its third argument may be any pointer, or an integer, and nothing checks that it suits the request.
 
