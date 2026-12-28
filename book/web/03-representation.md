@@ -12,7 +12,19 @@ When you parse a network header or program a disk controller in C, five real fac
 
 C4 puts every one of those physical facts straight onto the type, organized across five orthogonal axes.
 
-## §3.1 — Raw Storage and Interpretation Adjectives
+## §3.1 — What a Type Is For
+
+A **type system** (the rules by which a compiler classifies every value and decides which operations on it are allowed) can do two different jobs. It can describe *representation*: how many bits a value takes, where they sit, and which machine instructions apply to them. Or it can state *logic*: facts about the program that are proved before it runs, such as "this function is never handed a string where it expects a number". The two jobs grew up separately, and C was born to do the first.
+
+C's types came from need. Its parents BCPL and B had one type, the machine word. The PDP-11 broke that: it had bytes as well as words, and floating point was on its way, so the compiler had to be told which was which. `char`, `int`, `float`, pointers and structures arrived between 1971 and 1973 to tell it. A C type answered two questions, how big and which instruction, and checked very little. In Sixth Edition C a member name was an offset that could be applied to any pointer, integers and pointers were assigned to each other freely, and no call was checked against the function it called (that was left to a separate program, `lint`). The types described the machine and trusted the programmer.
+
+The other kind of type was arriving just as that C was being fixed in print. In December 1978, the year of Kernighan and Ritchie's book and weeks before Seventh Edition Unix, Robin Milner published the type discipline of ML, the command language of the Edinburgh LCF theorem prover. It is now called **Hindley-Milner** (the logician Roger Hindley had found the central result for combinatory logic in 1969, and Luis Damas proved Milner's algorithm complete in 1982). The compiler *infers* (works out for itself) the most general type of every expression with no declarations written, and one function, such as the length of a list, is checked once and works at every element type: **parametric polymorphism**. Joined in the 1980s by **algebraic data types** (values that are one of several named cases, taken apart by pattern matching), it became the foundation of Standard ML and Haskell, and its influence reaches into Rust and Swift. C's designers did not have it to use: in 1979 it was known to few people outside theorem proving and type theory. And it has a price that a systems programmer notices. To let one compiled function serve every type, the classic implementations gave every value the same shape, a single machine word, often a pointer to a box on a garbage-collected heap. Hindley-Milner types say a great deal about what a program means and nothing about where its bits are.
+
+C, meanwhile, went its own way. Its standards made the types steadily stricter and added little to what they could say. C89 brought function prototypes, `void *`, `const`, `volatile`, and the aliasing rule that C99 reworded around "effective type". C99 added `restrict` and the fixed-width names of `<stdint.h>`; C11 added `_Atomic`, `_Alignas` and `_Generic`; C23 added `typeof`, `_BitInt(N)` and a small `auto`. Half a century on, a C type still cannot state its byte order or its overflow policy, and C still has no tagged sum, no checked generic function and no range type. What the types gained instead was a list of things the programmer may no longer do with them, each one an assumption handed to the optimizer, and Chapter 1 counted the cost among its footguns. The portable assembler's types stopped describing the machine faithfully and never learned to describe the program.
+
+C4 takes up both jobs and keeps them apart, which is the first principle of Chapter 2. Representation comes first, because it is what C once had and lost: the five axes of this chapter finish what `char` and `int` began. The logical side (sums, refinements, generics) is layered on top in Chapter 6, Chapter 7 and Chapter 9, and never hides a bit to get its proofs.
+
+## §3.2 — Raw Storage and Interpretation Adjectives
 
 At the floor of the type system sits raw, uninterpreted storage: `bit8`, `bit16`, `bit32`, `bit64`, and arbitrary fixed inline widths (`bitN`, `u256`, `u4096`). A bare `bit32` is thirty-two raw bits in a register or wire slot. You can shift it, mask it, or copy it without pretending those bits are already a signed integer.
 
@@ -51,7 +63,7 @@ let raw bit32 := 0xdead_beef; // uninterpreted 32 raw wire bits
 let big u256  := 1 << 200;    // native inline 256-bit integer
 ```
 
-## §3.2 — The Five Orthogonal Axes
+## §3.3 — The Five Orthogonal Axes
 
 Every C4 type occupies a point across five independent dimensions:
 
@@ -83,7 +95,7 @@ Two physical terms on Axes 2 and 4 shape every struct you write:
 - **Alignment and padding:** CPUs load a 4-byte `u32` fastest when its memory address is a multiple of 4 (`align(4)`), so compilers normally insert invisible **padding** gap bytes between struct fields unless `packed` forbids gaps.
 - **Stack, heap, and static storage:** `stack` memory lives inside the current function's call frame and vanishes automatically on return; `heap` memory is explicitly requested from an allocator and lives until freed; `static` memory sits at one fixed program-lifetime address.
 
-## §3.3 — Byte Order in the Type: Big, Little, PDP-11, and GUIDs
+## §3.4 — Byte Order in the Type: Big, Little, PDP-11, and GUIDs
 
 Endianness is a property of the data, not a comment for the reader. C4 supports little-endian (`le`), big-endian (`be`), PDP-11/VAX middle-endian (`pdp` or `me`, laying out `0x12345678` as `34 12 78 56`), and arbitrary byte permutations via `bytes(...)` (covering mixed-endian formats like Microsoft GUIDs and legacy disk superblocks). Storing the 4-byte hexadecimal number `0x12345678` at byte offsets `+0` through `+3` looks like this in memory:
 
@@ -132,7 +144,7 @@ store_raw_u16(@hdr.length, bswap16(n + 1));
 
 You cannot forget `ntohs()` because the byte order lives in the type.
 
-## §3.4 — Honest Integers: Ending Overflow UB
+## §3.5 — Honest Integers: Ending Overflow UB
 
 C made signed integer overflow undefined behavior so compilers could prove loop termination and hoist index arithmetic, then quietly broke decades of defensive checks like `if (a + b < a)`.
 
@@ -160,7 +172,7 @@ let s u16 sat     := x + y;   // hardware/clamped to 0..65535
 let p u16 promote := x + y;   // widens statically to u32!
 ```
 
-## §3.5 — Adjective Juxtaposition and Curly Aspect Escape Hatches
+## §3.6 — Adjective Juxtaposition and Curly Aspect Escape Hatches
 
 C4 bans angle brackets `<>` outside comparisons. Instead of `be<nowrap<u16>>`, adjectives sit beside the base noun in natural English order (order-free to the parser; conventionally *noun, layout, semantics, storage*):
 
@@ -196,7 +208,7 @@ type Sensor is u16 {
 };
 ```
 
-## §3.6 — Distinct Nominal Types and the Strict Triad
+## §3.7 — Distinct Nominal Types and the Strict Triad
 
 Unlike C's `typedef`, `type Meters is u32;` creates a distinct nominal type (identified by its declared name rather than just its underlying bit width). You cannot silently add `Meters` to `Seconds`, nor pass an unvalidated `u16` where a `Port` is expected.
 

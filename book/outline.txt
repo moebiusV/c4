@@ -23,6 +23,7 @@ s1:id02006  Debuggable, Not Preventive
 s1:id02007  One Continuous Descent: Value to View to Assembly
 
 c:id00300  Representation in the Type: The Five Axes
+s1:id03007  What a Type Is For
 s1:id03001  Raw Storage and Interpretation Adjectives
 s1:id03002  The Five Orthogonal Axes
 s1:id03003  Byte Order in the Type: Big, Little, PDP-11, and GUIDs

@@ -14,12 +14,13 @@ id02005,section,Parsimony of Concepts and ACM Pseudocode Parity,,,arabic,5,§2.5
 id02006,section,"Debuggable, Not Preventive",,,arabic,6,§2.6,id00200,id90001
 id02007,section,One Continuous Descent: Value to View to Assembly,,,arabic,7,§2.7,id00200,id90001
 id00300,chapter,Representation in the Type: The Five Axes,Chapter,Chapter,arabic,3,Chapter 3,,id90001
-id03001,section,Raw Storage and Interpretation Adjectives,,,arabic,1,§3.1,id00300,id90001
-id03002,section,The Five Orthogonal Axes,,,arabic,2,§3.2,id00300,id90001
-id03003,section,"Byte Order in the Type: Big, Little, PDP-11, and GUIDs",,,arabic,3,§3.3,id00300,id90001
-id03004,section,Honest Integers: Ending Overflow UB,,,arabic,4,§3.4,id00300,id90001
-id03005,section,Adjective Juxtaposition and Curly Aspect Escape Hatches,,,arabic,5,§3.5,id00300,id90001
-id03006,section,Distinct Nominal Types and the Strict Triad,,,arabic,6,§3.6,id00300,id90001
+id03007,section,What a Type Is For,,,arabic,1,§3.1,id00300,id90001
+id03001,section,Raw Storage and Interpretation Adjectives,,,arabic,2,§3.2,id00300,id90001
+id03002,section,The Five Orthogonal Axes,,,arabic,3,§3.3,id00300,id90001
+id03003,section,"Byte Order in the Type: Big, Little, PDP-11, and GUIDs",,,arabic,4,§3.4,id00300,id90001
+id03004,section,Honest Integers: Ending Overflow UB,,,arabic,5,§3.5,id00300,id90001
+id03005,section,Adjective Juxtaposition and Curly Aspect Escape Hatches,,,arabic,6,§3.6,id00300,id90001
+id03006,section,Distinct Nominal Types and the Strict Triad,,,arabic,7,§3.7,id00300,id90001
 id00400,chapter,The Crown Jewel: The Operator Precedence Ladder,Chapter,Chapter,arabic,4,Chapter 4,,id90001
 id04001,section,Fifty Years of Bitwise Confusion and Unix Compiler Forensics,,,arabic,1,§4.1,id00400,id90001
 id04002,section,The High-School BEDMAS Rule: From BEDMAS to BERLDMAS,,,arabic,2,§4.2,id00400,id90001

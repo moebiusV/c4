@@ -2,7 +2,7 @@
 
 Explosively powerful. Who needs footguns when you have C4? (18 documents)
 
-<small>Created: December 2026 · Updated: 2026-12-23</small>
+<small>Created: December 2026 · Updated: 2026-12-28</small>
 
 *The C4 Programming Language* is the complete architectural narrative of C4,
 a systems programming language evolved directly from standard C. Starting from the disappearance
@@ -26,9 +26,9 @@ assembly, and modules, concurrency and reflection.
 
 | Format | Link | Created | Updated |
 |---|---|---|---|
-| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-23 |
-| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-23 |
-| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-23 |
+| PDF | [the-c4-programming-language.pdf](the-c4-programming-language.pdf) | 2026-12-10 | 2026-12-28 |
+| PDF with covers | [the-c4-programming-language-full.pdf](the-c4-programming-language-full.pdf) | 2026-12-10 | 2026-12-28 |
+| HTML | [the-c4-programming-language.html](the-c4-programming-language.html) | 2026-12-10 | 2026-12-28 |
 
 ## Contents
 
@@ -48,9 +48,9 @@ assembly, and modules, concurrency and reflection.
 
 <small>Created: 2026-12-10 · Updated: 2026-12-10</small>
 
-**[Chapter 3: Representation in the Type: The Five Axes](the-c4-programming-language.html#ch-03-representation)**: bitN raw storage, five orthogonal type axes, byte order in the type (le, be, pdp, bytes), honest wrapping integers, curly aspect escape hatches, and distinct nominal types.
+**[Chapter 3: Representation in the Type: The Five Axes](the-c4-programming-language.html#ch-03-representation)**: What a type system is for, bitN raw storage, five orthogonal type axes, byte order in the type (le, be, pdp, bytes), honest wrapping integers, curly aspect escape hatches, and distinct nominal types.
 
-<small>Created: 2026-12-10 · Updated: 2026-12-10</small>
+<small>Created: 2026-12-10 · Updated: 2026-12-28</small>
 
 **[Chapter 4: The Crown Jewel: The Operator Precedence Ladder](the-c4-programming-language.html#ch-04-precedence)**: The crown jewel: the fifteen-tier monotonic precedence ladder, Unix V4-V7 vs. 32V/SysIII compiler forensics, tight unary minus (Excel/trit ruling), typed exponent lowering, mini-folds, PARI/GP validation, and The Bracketizer.
 
