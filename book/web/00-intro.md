@@ -16,7 +16,7 @@ From the other direction, the modern successors offered a different bargain: *we
 
 The language-design mainstream spent three decades optimizing for *making bad things impossible*, and paid for it by making many useful, ordinary systems patterns awkward or forbidden.
 
-This book documents a different path. The research effort behind it started from one idea: bits are a fixed crystal, and every typed view is a window onto those bits. The language that emerged from that work is **C4**: explosively powerful, based on standard C, a true portable assembler for the space age.
+This book documents a different path. The research effort behind it started from one idea: bits are a fixed crystal, and every typed view is a window onto those bits (that is why the code word for the project is *facet*, which is also a pun on *facetious*, in its oldest sense of elegance, wit, and polish—C4 is a highly polished version of C). The language that emerged from that work is **C4**: explosively powerful, based on standard C, a true portable assembler for the space age.
 
 C4 follows these principles: **keep the power, fix the footguns, and surrender neither the machine nor your ergonomics.**
 

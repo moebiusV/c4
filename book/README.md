@@ -38,7 +38,7 @@ assembly, and modules, concurrency and reflection.
 
 **[Introduction: Where Did the Fun and Power Go?](the-c4-programming-language.html#ch-00-intro)**: Where the fun and power of C went under weaponized UB and nanny abstractions, and how C4 was designed to take the machine back.
 
-<small>Created: 2026-12-10 · Updated: 2026-12-10</small>
+<small>Created: 2026-12-10 · Updated: 2026-12-28</small>
 
 **[Chapter 1: The Twelve Footguns of C](the-c4-programming-language.html#ch-01-twelve-footguns)**: The twelve structural footguns of C (from March 29, 2026) and why existing successors (D, Zig, Rust, C3, Odin) missed the complete mark.
 
