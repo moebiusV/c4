@@ -33,11 +33,11 @@ idstart    = ALPHA | "_" | uchar
 idchar     = ALPHA | DIGIT | "_" | uchar
 word       = idstart *idchar
 
-keyword    = "align" | "and" | "arena" | "as" | "be" | "bool" | "break"
+keyword    = "_" | "align" | "and" | "arena" | "as" | "be" | "bool" | "break"
            | "const" | "continue" | "define" | "else" | "enum" | "false"
            | "float" | "fn" | "for" | "goto" | "heap" | "if" | "in" | "is"
            | "le" | "let" | "loop" | "match" | "not" | "nowrap" | "null"
-           | "or" | "packed" | "pub" | "return" | "sat" | "signed" | "sizeof"
+           | "opaque" | "or" | "packed" | "pub" | "return" | "sat" | "signed" | "sizeof"
            | "static" | "struct" | "then" | "trap" | "true" | "tunion" | "type"
            | "union" | "unsigned" | "utf8" | "var" | "void"
            | "volatile" | "where" | "while" | "wrap" | "xor"

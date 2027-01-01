@@ -86,6 +86,8 @@ C's postfix `u8 buf[16]` splits the element type from its length and evaporates 
 | `[1..]u8` | Growable non-empty (**structural replacement for non-null**: `first()` returns `T`, not optional) | `movable` |
 | `[..]u8` | Growable dynamic buffer (may be empty) | `movable` |
 
+`[]T` is a complete `{ptr, len}` fat slice, not C's incomplete array type. Fixed arrays with inferred length use `([_]u8){ 1, 2, 3, 4 }` or `let lut [_]u8 := ...`, syntax-only at the initializer and never a type in structs or signatures; C99 stack variable-length arrays are dropped in favor of `[..N]T` and `in arena(a)`.
+
 **Mobility falls straight out of capacity.** One of C++'s deadliest bugs is taking a pointer into a `std::vector`, pushing one item, triggering a reallocation, and dangling the pointer. C4 catches that bug statically without a full Rust borrow checker:
 - Fixed-maxcap containers (`[16]u8`, `[..16]u8`) are **`pinned`** by default: they never reallocate, so interior pointers remain valid across pushes and length changes.
 - Unbounded containers (`[..]u8`, `[1..]u8`) are **`movable`** by default: the compiler forbids holding raw interior pointers across mutations (use indices or handles instead).

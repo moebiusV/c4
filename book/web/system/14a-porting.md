@@ -87,6 +87,7 @@ Most of it reads like the C you know. The translator handles these differences; 
 | overflow of signed numbers is undefined | it has a stated policy |
 | `#define` and `#ifdef` | constants, inline functions and conditions the compiler checks |
 | a pointer and a count | one slice |
+| `extern T x[]` or flexible `char d[]` | `[*]T` (quarantined C-ABI unbounded array, until tightened to a slice or sibling-bound field) |
 | `-1` or `NULL` for failure | a result to match |
 
 When you replace a C library call with a libc4 one, find the chapter for its job and read **Moving Over**.

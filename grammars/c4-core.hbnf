@@ -26,7 +26,8 @@ return-type      = "(" type-spec *( "," type-spec ) ")" / type-spec
 
 type-def         = "type" identifier "is" type-spec [ "where" expression ] ";"
 
-struct-def       = ( "struct" / "union" ) identifier "{" *struct-member "}"
+struct-def       = "opaque" ( "struct" / "union" ) identifier "{" *struct-member "}"
+                 / ( "struct" / "union" ) identifier ( "{" *struct-member "}" / ";" )
 struct-member    = anon-member | field-decl
 anon-member      = ( "struct" / "union" ) identifier ";"
 field-decl       = identifier type-spec [ ":" expression ] ";"
@@ -45,7 +46,8 @@ enumerator       = identifier [ ":=" simple-assign-expr ]
 
 ; ---- Types: prefix containers/pointers + base noun + representation adjectives + storage ----
 type-spec        = *type-prefix base-type *type-adj [ storage-clause ]
-type-prefix      = "[" [ expression ] [ ".." [ expression ] ] "]"
+type-prefix      = "[" "*" "]"
+                 / "[" [ expression ] [ ".." [ expression ] ] "]"
                  / "*"
                  / "@"
 
@@ -74,7 +76,10 @@ block-item       = binding-stmt
                  | jump-stmt
                  | expr-stmt
 
-binding-stmt     = ( "let" / "var" / "const" ) identifier [ type-spec ] ( ":=" / u-assign ) expression ";"
+binding-stmt     = ( "let" / "var" / "const" ) binding-name [ binding-type ] ( ":=" / u-assign ) expression ";"
+binding-name     = "_" | identifier
+binding-type     = "[" "_" "]" type-spec
+                 | type-spec
 labeled-stmt     = identifier ":" block-expr
 
 if-stmt          = "if" "(" expression ")" block-expr [ "else" ( if-stmt / block-expr ) ]
@@ -113,6 +118,7 @@ primary-expr     = constant
                  | if-expr
                  | match-expr
                  | block-expr
+                 | "(" "[" "_" "]" type-spec ")" "{" [ init-list ] "}"
                  | "(" type-spec ")" "{" [ init-list ] "}"
                  | "(" expression ")"
                  | identifier

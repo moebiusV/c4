@@ -74,6 +74,8 @@ pub struct OrderBatch {
 }
 ```
 
+Because `items` depends on `n_items`, `OrderBatch` has no fixed compile-time size and lives behind a view, pointer, or explicit allocator rather than as a bare stack value or array element.
+
 ## §8.3 — Erased Compile-Time Units of Measure
 
 Modeled on F# (not runtime unit wrappers like Frink), C4 checks physical dimensions at compile time via an exponent vector over base dimensions (`m / s * s = m`; addition requires identical vectors) and **erases the dimensions before codegen** for zero runtime cost.

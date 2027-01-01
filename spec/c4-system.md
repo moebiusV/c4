@@ -437,6 +437,7 @@ A translator turns C into C4: each dialect of C has a HyperBNF grammar, and a re
 - **The same meaning.** The output means what the input meant on the machine it was written for: the sizes of `int` and `long` and the signedness of `char` become explicit types.
 - **The text survives.** Comments stay where they were and the indentation is kept.
 - **No guessing.** It does not turn pointers and counts into slices or return codes into results; that is the programmer's next step.
+- **Incomplete arrays.** `int a[] = { ... };` translates to `[_]i32` (binding/compound-literal length inference). `extern T x[];`, `T (*p)[]`, and uncounted flexible array members translate to quarantined `[*]T` (§7.1), preserving C's symbol-address and struct-offset ABI without fabricating a slice length. C array parameters (`void f(int a[])`, `void f(int a[10])`) translate to `*i32`, matching C decay. A bare file-scope external tentative definition `char x[];` translates to `[1]i8` with a diagnostic note.
 - **The preprocessor.** C4 has none, so macros and conditional compilation must become constants, inline functions and compile-time conditions (details tbd: what becomes of a macro that is none of these).
 - **The command** is `c4 translate`.
 

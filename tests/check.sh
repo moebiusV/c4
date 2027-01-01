@@ -81,7 +81,16 @@ for bad in \
     'fn f() { let x := a && b; }' \
     'fn f() { let x := a || b; }' \
     'fn f() { let x := a ? b : c; }' \
-    'fn f() { let x := 1; x =- 4; }'
+    'fn f() { let x := 1; x =- 4; }' \
+    'struct Bad { a [_]u8; }' \
+    'define f(a [_]u8) {}' \
+    'define f() [_]u8 { return 0; }' \
+    'type Bad is [_]u8;' \
+    'define f() usize { sizeof([_]u8) }' \
+    'define f() { let p *[_]u8 := null; }' \
+    'define f() { let a [_][_]u8 := ([_]u8){ 1 }; }' \
+    'define f(x u8) u8 { x as [_]u8 }' \
+    'pub opaque struct bad;'
 do
     printf '%s\n' "$bad" > "$out/bad.c4"
     if "$out/driver" "$out/bad.c4" >/dev/null 2>&1; then

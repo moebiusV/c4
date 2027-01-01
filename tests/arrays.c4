@@ -1,0 +1,28 @@
+// Array, incomplete-struct, opaque-struct, and C-ABI unbounded-array tests.
+
+pub struct file;
+
+pub opaque struct inode {
+    ino  u64;
+    mode u32;
+}
+
+struct Dirent {
+    d_ino  u64;
+    d_name [*]u8;
+}
+
+struct OrderBatch {
+    n_items u16 be;
+    items   [n_items]u64;
+}
+
+pub define array_forms() u8 {
+    let lut [_]u8 := ([_]u8){ 1, 2, 3, 4 };
+    let lut2 := ([_]u8){ 1, 2, 3, 4 };
+    let grid := ([_][2]u8){ ([2]u8){ 1, 2 }, ([2]u8){ 3, 4 } };
+    let _ := lut[0];
+    let _prefixed u32 := 1;
+    let raw_arr *[*]u8 := null;
+    return lut2[0] + grid[0][1] + (_prefixed as u8);
+}
